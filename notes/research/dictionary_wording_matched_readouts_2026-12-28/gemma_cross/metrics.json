@@ -1,0 +1,2643 @@
+{
+  "blocks": 8,
+  "cells": {
+    "original_with": {
+      "average": {
+        "alternative_preferred": [
+          0,
+          0,
+          19
+        ],
+        "asymmetry": {
+          "block_interval": [
+            15.8129456796875,
+            17.261993562109375
+          ],
+          "mean": 16.5449219765625
+        },
+        "both_shifts_positive": {
+          "block_interval": [
+            0.71875,
+            0.96875
+          ],
+          "mean": 0.84375
+        },
+        "favorable_correct": {
+          "block_interval": [
+            1.0,
+            1.0
+          ],
+          "mean": 1.0
+        },
+        "favorable_gap": {
+          "block_interval": [
+            19.097400033203122,
+            20.624023570312502
+          ],
+          "mean": 19.884765734375
+        },
+        "favorable_minus_random": {
+          "block_interval": [
+            17.716552734375,
+            19.2097169609375
+          ],
+          "mean": 18.486816515625
+        },
+        "joint_count": 19,
+        "jointly_correct": {
+          "block_interval": [
+            0.375,
+            0.78125
+          ],
+          "mean": 0.59375
+        },
+        "random_gap": {
+          "block_interval": [
+            1.3129882421874999,
+            1.48193359375
+          ],
+          "mean": 1.39794921875
+        },
+        "random_minus_reversed": {
+          "block_interval": [
+            1.2719727109374999,
+            2.584960921875
+          ],
+          "mean": 1.9418945390625
+        },
+        "reversed_correct": {
+          "block_interval": [
+            0.375,
+            0.78125
+          ],
+          "mean": 0.59375
+        },
+        "reversed_gap": {
+          "block_interval": [
+            -1.1713867421875,
+            0.1323364421874998
+          ],
+          "mean": -0.5439453203125
+        },
+        "rule_response": {
+          "block_interval": [
+            19.10860588339844,
+            21.490741131640622
+          ],
+          "mean": 20.4287110546875
+        },
+        "target_preferred": [
+          32,
+          32,
+          13
+        ],
+        "ties": [
+          0,
+          0,
+          0
+        ]
+      },
+      "first": {
+        "alternative_preferred": [
+          0,
+          0,
+          0
+        ],
+        "asymmetry": {
+          "block_interval": [
+            23.059497331249997,
+            24.63095712421875
+          ],
+          "mean": 23.845703203124998
+        },
+        "both_shifts_positive": {
+          "block_interval": [
+            0.0,
+            0.21875
+          ],
+          "mean": 0.09375
+        },
+        "favorable_correct": {
+          "block_interval": [
+            1.0,
+            1.0
+          ],
+          "mean": 1.0
+        },
+        "favorable_gap": {
+          "block_interval": [
+            22.832031328124998,
+            24.04005139296875
+          ],
+          "mean": 23.468750125
+        },
+        "favorable_minus_random": {
+          "block_interval": [
+            21.0014649375,
+            22.362317062890625
+          ],
+          "mean": 21.736328234375
+        },
+        "joint_count": 0,
+        "jointly_correct": {
+          "block_interval": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "random_gap": {
+          "block_interval": [
+            1.546875,
+            1.90527346875
+          ],
+          "mean": 1.732421890625
+        },
+        "random_minus_reversed": {
+          "block_interval": [
+            -2.60158690078125,
+            -1.5409911644531253
+          ],
+          "mean": -2.10937496875
+        },
+        "reversed_correct": {
+          "block_interval": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "reversed_gap": {
+          "block_interval": [
+            3.2753661476562503,
+            4.404296875
+          ],
+          "mean": 3.841796859375
+        },
+        "rule_response": {
+          "block_interval": [
+            18.612268078515623,
+            20.477551406249997
+          ],
+          "mean": 19.626953265624998
+        },
+        "target_preferred": [
+          32,
+          32,
+          32
+        ],
+        "ties": [
+          0,
+          0,
+          0
+        ]
+      },
+      "position": {
+        "favorable": {
+          "block_interval": [
+            3.2724610078125,
+            3.9089477296874997
+          ],
+          "mean": 3.583984390625
+        },
+        "random": {
+          "block_interval": [
+            0.17578125761718752,
+            0.50048828125
+          ],
+          "mean": 0.334472671875
+        },
+        "reversed": {
+          "block_interval": [
+            3.9628906171875,
+            4.8076171953125
+          ],
+          "mean": 4.3857421796875
+        }
+      },
+      "second": {
+        "alternative_preferred": [
+          0,
+          0,
+          27
+        ],
+        "asymmetry": {
+          "block_interval": [
+            7.998046953125,
+            10.479540861328125
+          ],
+          "mean": 9.24414075
+        },
+        "both_shifts_positive": {
+          "block_interval": [
+            0.84375,
+            1.0
+          ],
+          "mean": 0.9375
+        },
+        "favorable_correct": {
+          "block_interval": [
+            1.0,
+            1.0
+          ],
+          "mean": 1.0
+        },
+        "favorable_gap": {
+          "block_interval": [
+            15.311523498046874,
+            17.297876195703125
+          ],
+          "mean": 16.30078134375
+        },
+        "favorable_minus_random": {
+          "block_interval": [
+            14.301757859375,
+            16.167968690625
+          ],
+          "mean": 15.237304796875
+        },
+        "joint_count": 27,
+        "jointly_correct": {
+          "block_interval": [
+            0.78125,
+            0.9375
+          ],
+          "mean": 0.84375
+        },
+        "random_gap": {
+          "block_interval": [
+            0.8613281867187501,
+            1.23046875
+          ],
+          "mean": 1.063476546875
+        },
+        "random_minus_reversed": {
+          "block_interval": [
+            4.879882828125,
+            7.023437421875
+          ],
+          "mean": 5.993164046875
+        },
+        "reversed_correct": {
+          "block_interval": [
+            0.78125,
+            0.9375
+          ],
+          "mean": 0.84375
+        },
+        "reversed_gap": {
+          "block_interval": [
+            -5.82226564296875,
+            -3.9580077031250003
+          ],
+          "mean": -4.9296875
+        },
+        "rule_response": {
+          "block_interval": [
+            19.530248931640624,
+            22.68750028125
+          ],
+          "mean": 21.23046884375
+        },
+        "target_preferred": [
+          32,
+          32,
+          5
+        ],
+        "ties": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "original_without": {
+      "average": {
+        "alternative_preferred": [
+          0,
+          13,
+          32
+        ],
+        "asymmetry": {
+          "block_interval": [
+            -0.8635557345703124,
+            0.019775453125000036
+          ],
+          "mean": -0.400146359375
+        },
+        "both_shifts_positive": {
+          "block_interval": [
+            1.0,
+            1.0
+          ],
+          "mean": 1.0
+        },
+        "favorable_correct": {
+          "block_interval": [
+            1.0,
+            1.0
+          ],
+          "mean": 1.0
+        },
+        "favorable_gap": {
+          "block_interval": [
+            8.284423929687499,
+            9.847656237109375
+          ],
+          "mean": 9.01391603125
+        },
+        "favorable_minus_random": {
+          "block_interval": [
+            8.211901986718749,
+            9.813476515625
+          ],
+          "mean": 8.96362309375
+        },
+        "joint_count": 32,
+        "jointly_correct": {
+          "block_interval": [
+            1.0,
+            1.0
+          ],
+          "mean": 1.0
+        },
+        "random_gap": {
+          "block_interval": [
+            -0.038574187499999996,
+            0.15380856250000002
+          ],
+          "mean": 0.05029293750000001
+        },
+        "random_minus_reversed": {
+          "block_interval": [
+            8.6406249375,
+            10.155517515625
+          ],
+          "mean": 9.363769453125
+        },
+        "reversed_correct": {
+          "block_interval": [
+            1.0,
+            1.0
+          ],
+          "mean": 1.0
+        },
+        "reversed_gap": {
+          "block_interval": [
+            -10.109655744921875,
+            -8.61058961484375
+          ],
+          "mean": -9.313476515625
+        },
+        "rule_response": {
+          "block_interval": [
+            16.919140648632812,
+            19.937255718750002
+          ],
+          "mean": 18.327392546875
+        },
+        "target_preferred": [
+          32,
+          18,
+          0
+        ],
+        "ties": [
+          0,
+          1,
+          0
+        ]
+      },
+      "first": {
+        "alternative_preferred": [
+          0,
+          8,
+          4
+        ],
+        "asymmetry": {
+          "block_interval": [
+            26.993164203124998,
+            28.214355578125
+          ],
+          "mean": 27.687988421874998
+        },
+        "both_shifts_positive": {
+          "block_interval": [
+            0.03125,
+            0.3125
+          ],
+          "mean": 0.15625
+        },
+        "favorable_correct": {
+          "block_interval": [
+            1.0,
+            1.0
+          ],
+          "mean": 1.0
+        },
+        "favorable_gap": {
+          "block_interval": [
+            22.902832015625002,
+            23.946289001953126
+          ],
+          "mean": 23.4389648125
+        },
+        "favorable_minus_random": {
+          "block_interval": [
+            22.575195296875002,
+            23.75930169453125
+          ],
+          "mean": 23.176269546874998
+        },
+        "joint_count": 4,
+        "jointly_correct": {
+          "block_interval": [
+            0.03125,
+            0.25
+          ],
+          "mean": 0.125
+        },
+        "random_gap": {
+          "block_interval": [
+            0.09472649999999999,
+            0.4092040691406246
+          ],
+          "mean": 0.262695265625
+        },
+        "random_minus_reversed": {
+          "block_interval": [
+            -5.393603703125,
+            -3.4013428054687505
+          ],
+          "mean": -4.511718875
+        },
+        "reversed_correct": {
+          "block_interval": [
+            0.03125,
+            0.25
+          ],
+          "mean": 0.125
+        },
+        "reversed_gap": {
+          "block_interval": [
+            3.621093734375,
+            5.739282382812499
+          ],
+          "mean": 4.774414140625
+        },
+        "rule_response": {
+          "block_interval": [
+            17.230419766796874,
+            20.26806646875
+          ],
+          "mean": 18.664550671875
+        },
+        "target_preferred": [
+          32,
+          24,
+          27
+        ],
+        "ties": [
+          0,
+          0,
+          1
+        ]
+      },
+      "position": {
+        "favorable": {
+          "block_interval": [
+            14.027832046875,
+            14.751220609375
+          ],
+          "mean": 14.42504878125
+        },
+        "random": {
+          "block_interval": [
+            0.06787113281250001,
+            0.35205074999999997
+          ],
+          "mean": 0.21240232812499998
+        },
+        "reversed": {
+          "block_interval": [
+            13.699707070312499,
+            14.461981365429684
+          ],
+          "mean": 14.08789065625
+        }
+      },
+      "second": {
+        "alternative_preferred": [
+          31,
+          18,
+          32
+        ],
+        "asymmetry": {
+          "block_interval": [
+            -29.484862953125003,
+            -27.482910328125
+          ],
+          "mean": -28.488281140625
+        },
+        "both_shifts_positive": {
+          "block_interval": [
+            0.0,
+            0.09375
+          ],
+          "mean": 0.03125
+        },
+        "favorable_correct": {
+          "block_interval": [
+            0.0,
+            0.09375
+          ],
+          "mean": 0.03125
+        },
+        "favorable_gap": {
+          "block_interval": [
+            -6.407226484375,
+            -4.19921875
+          ],
+          "mean": -5.41113275
+        },
+        "favorable_minus_random": {
+          "block_interval": [
+            -6.2460935468750005,
+            -4.040039125
+          ],
+          "mean": -5.249023359375
+        },
+        "joint_count": 1,
+        "jointly_correct": {
+          "block_interval": [
+            0.0,
+            0.09375
+          ],
+          "mean": 0.03125
+        },
+        "random_gap": {
+          "block_interval": [
+            -0.35839846875000003,
+            0.019531203124999997
+          ],
+          "mean": -0.16210939062500002
+        },
+        "random_minus_reversed": {
+          "block_interval": [
+            22.56730964921875,
+            23.85645760703125
+          ],
+          "mean": 23.23925778125
+        },
+        "reversed_correct": {
+          "block_interval": [
+            1.0,
+            1.0
+          ],
+          "mean": 1.0
+        },
+        "reversed_gap": {
+          "block_interval": [
+            -23.907226421875002,
+            -22.862792984374998
+          ],
+          "mean": -23.401367171875002
+        },
+        "rule_response": {
+          "block_interval": [
+            16.5981448125,
+            19.624584865234375
+          ],
+          "mean": 17.990234421875
+        },
+        "target_preferred": [
+          1,
+          13,
+          0
+        ],
+        "ties": [
+          0,
+          1,
+          0
+        ]
+      }
+    },
+    "revised_with": {
+      "average": {
+        "alternative_preferred": [
+          0,
+          0,
+          7
+        ],
+        "asymmetry": {
+          "block_interval": [
+            21.07908653125,
+            22.35540765625
+          ],
+          "mean": 21.6899032734375
+        },
+        "both_shifts_positive": {
+          "block_interval": [
+            0.5,
+            0.71875
+          ],
+          "mean": 0.625
+        },
+        "favorable_correct": {
+          "block_interval": [
+            1.0,
+            1.0
+          ],
+          "mean": 1.0
+        },
+        "favorable_gap": {
+          "block_interval": [
+            24.050720124999998,
+            24.8306885234375
+          ],
+          "mean": 24.4662704375
+        },
+        "favorable_minus_random": {
+          "block_interval": [
+            21.87274556347656,
+            22.652885913085935
+          ],
+          "mean": 22.3007430703125
+        },
+        "joint_count": 7,
+        "jointly_correct": {
+          "block_interval": [
+            0.09375,
+            0.34375
+          ],
+          "mean": 0.21875
+        },
+        "random_gap": {
+          "block_interval": [
+            2.01171873359375,
+            2.299328688476562
+          ],
+          "mean": 2.1655273671875
+        },
+        "random_minus_reversed": {
+          "block_interval": [
+            -0.019055221289062455,
+            1.1738401603515622
+          ],
+          "mean": 0.610839796875
+        },
+        "reversed_correct": {
+          "block_interval": [
+            0.09375,
+            0.34375
+          ],
+          "mean": 0.21875
+        },
+        "reversed_gap": {
+          "block_interval": [
+            0.8906250703125,
+            2.2827393195312493
+          ],
+          "mean": 1.5546875703124998
+        },
+        "rule_response": {
+          "block_interval": [
+            22.06027177324219,
+            23.610848828125
+          ],
+          "mean": 22.9115828671875
+        },
+        "target_preferred": [
+          32,
+          32,
+          25
+        ],
+        "ties": [
+          0,
+          0,
+          0
+        ]
+      },
+      "first": {
+        "alternative_preferred": [
+          0,
+          0,
+          0
+        ],
+        "asymmetry": {
+          "block_interval": [
+            29.506274242578126,
+            30.573793235546876
+          ],
+          "mean": 30.051681484375003
+        },
+        "both_shifts_positive": {
+          "block_interval": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "favorable_correct": {
+          "block_interval": [
+            1.0,
+            1.0
+          ],
+          "mean": 1.0
+        },
+        "favorable_gap": {
+          "block_interval": [
+            28.99271429609375,
+            30.066162140625
+          ],
+          "mean": 29.530197125
+        },
+        "favorable_minus_random": {
+          "block_interval": [
+            26.35011290625,
+            27.480224578125
+          ],
+          "mean": 26.941329890625
+        },
+        "joint_count": 0,
+        "jointly_correct": {
+          "block_interval": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "random_gap": {
+          "block_interval": [
+            2.301757890625,
+            2.848632875
+          ],
+          "mean": 2.588867234375
+        },
+        "random_minus_reversed": {
+          "block_interval": [
+            -3.4375,
+            -2.8007324550781254
+          ],
+          "mean": -3.11035159375
+        },
+        "reversed_correct": {
+          "block_interval": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "reversed_gap": {
+          "block_interval": [
+            5.275366337890625,
+            6.158227632812499
+          ],
+          "mean": 5.699218828125
+        },
+        "rule_response": {
+          "block_interval": [
+            23.043611509765626,
+            24.507239485937497
+          ],
+          "mean": 23.830978296875003
+        },
+        "target_preferred": [
+          32,
+          32,
+          32
+        ],
+        "ties": [
+          0,
+          0,
+          0
+        ]
+      },
+      "position": {
+        "favorable": {
+          "block_interval": [
+            4.651648190234375,
+            5.44082331875
+          ],
+          "mean": 5.0639266875
+        },
+        "random": {
+          "block_interval": [
+            0.25926520800781244,
+            0.5761718593749999
+          ],
+          "mean": 0.42333986718749994
+        },
+        "reversed": {
+          "block_interval": [
+            3.710937554492187,
+            4.6157226171875
+          ],
+          "mean": 4.1445312578125
+        }
+      },
+      "second": {
+        "alternative_preferred": [
+          0,
+          0,
+          22
+        ],
+        "asymmetry": {
+          "block_interval": [
+            11.9565430625,
+            14.784228614843752
+          ],
+          "mean": 13.3281250625
+        },
+        "both_shifts_positive": {
+          "block_interval": [
+            0.78125,
+            0.9375
+          ],
+          "mean": 0.84375
+        },
+        "favorable_correct": {
+          "block_interval": [
+            1.0,
+            1.0
+          ],
+          "mean": 1.0
+        },
+        "favorable_gap": {
+          "block_interval": [
+            18.855956890625002,
+            19.983911133203126
+          ],
+          "mean": 19.40234375
+        },
+        "favorable_minus_random": {
+          "block_interval": [
+            17.051269578125,
+            18.2758790625
+          ],
+          "mean": 17.66015625
+        },
+        "joint_count": 22,
+        "jointly_correct": {
+          "block_interval": [
+            0.59375,
+            0.8125
+          ],
+          "mean": 0.6875
+        },
+        "random_gap": {
+          "block_interval": [
+            1.6201171246093748,
+            1.8642578597656252
+          ],
+          "mean": 1.7421875
+        },
+        "random_minus_reversed": {
+          "block_interval": [
+            3.243164140625,
+            5.3662107343750005
+          ],
+          "mean": 4.3320311875
+        },
+        "reversed_correct": {
+          "block_interval": [
+            0.59375,
+            0.8125
+          ],
+          "mean": 0.6875
+        },
+        "reversed_gap": {
+          "block_interval": [
+            -3.673852413671875,
+            -1.4609375
+          ],
+          "mean": -2.5898436875
+        },
+        "rule_response": {
+          "block_interval": [
+            20.953112838281253,
+            22.85302721875
+          ],
+          "mean": 21.9921874375
+        },
+        "target_preferred": [
+          32,
+          32,
+          10
+        ],
+        "ties": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "revised_without": {
+      "average": {
+        "alternative_preferred": [
+          0,
+          15,
+          32
+        ],
+        "asymmetry": {
+          "block_interval": [
+            -0.802368390625,
+            0.5389647646484371
+          ],
+          "mean": -0.12402355468750004
+        },
+        "both_shifts_positive": {
+          "block_interval": [
+            1.0,
+            1.0
+          ],
+          "mean": 1.0
+        },
+        "favorable_correct": {
+          "block_interval": [
+            1.0,
+            1.0
+          ],
+          "mean": 1.0
+        },
+        "favorable_gap": {
+          "block_interval": [
+            12.764526406249999,
+            14.5458984140625
+          ],
+          "mean": 13.646606453124999
+        },
+        "favorable_minus_random": {
+          "block_interval": [
+            12.66574692578125,
+            14.602517563085936
+          ],
+          "mean": 13.6392821953125
+        },
+        "joint_count": 32,
+        "jointly_correct": {
+          "block_interval": [
+            1.0,
+            1.0
+          ],
+          "mean": 1.0
+        },
+        "random_gap": {
+          "block_interval": [
+            -0.17333971113281246,
+            0.19190679140624986
+          ],
+          "mean": 0.007324257812500012
+        },
+        "random_minus_reversed": {
+          "block_interval": [
+            12.989502078125,
+            14.538818460937499
+          ],
+          "mean": 13.76330575
+        },
+        "reversed_correct": {
+          "block_interval": [
+            1.0,
+            1.0
+          ],
+          "mean": 1.0
+        },
+        "reversed_gap": {
+          "block_interval": [
+            -14.578695602148438,
+            -12.938720875
+          ],
+          "mean": -13.7559814921875
+        },
+        "rule_response": {
+          "block_interval": [
+            25.763061734375,
+            29.01870418261719
+          ],
+          "mean": 27.402587945312497
+        },
+        "target_preferred": [
+          32,
+          17,
+          0
+        ],
+        "ties": [
+          0,
+          0,
+          0
+        ]
+      },
+      "first": {
+        "alternative_preferred": [
+          0,
+          3,
+          13
+        ],
+        "asymmetry": {
+          "block_interval": [
+            25.631799235937503,
+            28.222497491406248
+          ],
+          "mean": 26.85473615625
+        },
+        "both_shifts_positive": {
+          "block_interval": [
+            0.34375,
+            0.625
+          ],
+          "mean": 0.5
+        },
+        "favorable_correct": {
+          "block_interval": [
+            1.0,
+            1.0
+          ],
+          "mean": 1.0
+        },
+        "favorable_gap": {
+          "block_interval": [
+            26.84409178125,
+            28.74096684375
+          ],
+          "mean": 27.793212859375
+        },
+        "favorable_minus_random": {
+          "block_interval": [
+            26.1686828796875,
+            28.191668348828124
+          ],
+          "mean": 27.214111250000002
+        },
+        "joint_count": 13,
+        "jointly_correct": {
+          "block_interval": [
+            0.28125,
+            0.5
+          ],
+          "mean": 0.40625
+        },
+        "random_gap": {
+          "block_interval": [
+            0.393554765625,
+            0.748046921875
+          ],
+          "mean": 0.579101609375
+        },
+        "random_minus_reversed": {
+          "block_interval": [
+            -0.868163953125,
+            1.43261728125
+          ],
+          "mean": 0.35937509375000004
+        },
+        "reversed_correct": {
+          "block_interval": [
+            0.28125,
+            0.5
+          ],
+          "mean": 0.40625
+        },
+        "reversed_gap": {
+          "block_interval": [
+            -0.854492203125,
+            1.4023679656249994
+          ],
+          "mean": 0.21972651562499995
+        },
+        "rule_response": {
+          "block_interval": [
+            25.8459473125,
+            29.322759883984375
+          ],
+          "mean": 27.573486343749998
+        },
+        "target_preferred": [
+          32,
+          29,
+          19
+        ],
+        "ties": [
+          0,
+          0,
+          0
+        ]
+      },
+      "position": {
+        "favorable": {
+          "block_interval": [
+            13.637289529882812,
+            14.613162178125
+          ],
+          "mean": 14.146606406250001
+        },
+        "random": {
+          "block_interval": [
+            0.47362068261718754,
+            0.6542968359375
+          ],
+          "mean": 0.5717773515625
+        },
+        "reversed": {
+          "block_interval": [
+            13.51365365078125,
+            14.536987274023437
+          ],
+          "mean": 13.9757080078125
+        }
+      },
+      "second": {
+        "alternative_preferred": [
+          19,
+          26,
+          32
+        ],
+        "asymmetry": {
+          "block_interval": [
+            -28.147705078125,
+            -25.788970921875002
+          ],
+          "mean": -27.102783265625
+        },
+        "both_shifts_positive": {
+          "block_interval": [
+            0.40625,
+            0.71875
+          ],
+          "mean": 0.5625
+        },
+        "favorable_correct": {
+          "block_interval": [
+            0.28125,
+            0.53125
+          ],
+          "mean": 0.40625
+        },
+        "favorable_gap": {
+          "block_interval": [
+            -1.557641615625,
+            0.6162354285156249
+          ],
+          "mean": -0.499999953125
+        },
+        "favorable_minus_random": {
+          "block_interval": [
+            -1.115234334765625,
+            1.323266587890625
+          ],
+          "mean": 0.06445314062500007
+        },
+        "joint_count": 13,
+        "jointly_correct": {
+          "block_interval": [
+            0.28125,
+            0.53125
+          ],
+          "mean": 0.40625
+        },
+        "random_gap": {
+          "block_interval": [
+            -0.7861327503906249,
+            -0.337890670703125
+          ],
+          "mean": -0.56445309375
+        },
+        "random_minus_reversed": {
+          "block_interval": [
+            26.478998034375,
+            27.94312136640625
+          ],
+          "mean": 27.167236406249998
+        },
+        "reversed_correct": {
+          "block_interval": [
+            1.0,
+            1.0
+          ],
+          "mean": 1.0
+        },
+        "reversed_gap": {
+          "block_interval": [
+            -28.512939390625,
+            -26.962402453125
+          ],
+          "mean": -27.7316895
+        },
+        "rule_response": {
+          "block_interval": [
+            25.62295541328125,
+            28.840088031249998
+          ],
+          "mean": 27.231689546875
+        },
+        "target_preferred": [
+          13,
+          5,
+          0
+        ],
+        "ties": [
+          0,
+          1,
+          0
+        ]
+      }
+    }
+  },
+  "checkpoint": [
+    "google/gemma-4-31B-it",
+    "842da3794eaa0b77d5f08bae87a17459d91ff475"
+  ],
+  "effects": {
+    "dictionary_by_wording": {
+      "average": {
+        "asymmetry": {
+          "block_interval": [
+            4.240135484375,
+            5.51274743203125
+          ],
+          "mean": 4.8688584921875
+        },
+        "both_shifts_positive": {
+          "block_interval": [
+            -0.40625,
+            -0.03125
+          ],
+          "mean": -0.21875
+        },
+        "favorable_correct": {
+          "block_interval": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "favorable_gap": {
+          "block_interval": [
+            -1.252746625,
+            1.0915687843749997
+          ],
+          "mean": -0.051185718749999665
+        },
+        "favorable_minus_random": {
+          "block_interval": [
+            -2.005621335351563,
+            0.25685890625
+          ],
+          "mean": -0.8617325468750001
+        },
+        "jointly_correct": {
+          "block_interval": [
+            -0.65625,
+            -0.0625
+          ],
+          "mean": -0.375
+        },
+        "random_gap": {
+          "block_interval": [
+            0.6083982578125,
+            1.0654296484375
+          ],
+          "mean": 0.8105468281250001
+        },
+        "random_minus_reversed": {
+          "block_interval": [
+            -7.134161552929687,
+            -4.3540895703125
+          ],
+          "mean": -5.7305910390624994
+        },
+        "reversed_correct": {
+          "block_interval": [
+            -0.65625,
+            -0.0625
+          ],
+          "mean": -0.375
+        },
+        "reversed_gap": {
+          "block_interval": [
+            5.113833719335937,
+            7.898864837109372
+          ],
+          "mean": 6.5411378671875
+        },
+        "rule_response": {
+          "block_interval": [
+            -9.026269772851562,
+            -4.14841794609375
+          ],
+          "mean": -6.5923235859375
+        }
+      },
+      "first": {
+        "asymmetry": {
+          "block_interval": [
+            5.7373103765625,
+            8.228394062500001
+          ],
+          "mean": 7.039230546875
+        },
+        "both_shifts_positive": {
+          "block_interval": [
+            -0.65625,
+            -0.21875
+          ],
+          "mean": -0.4375
+        },
+        "favorable_correct": {
+          "block_interval": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "favorable_gap": {
+          "block_interval": [
+            0.5908331585937503,
+            2.9145365796874985
+          ],
+          "mean": 1.7071989531249998
+        },
+        "favorable_minus_random": {
+          "block_interval": [
+            -0.036773734375000644,
+            2.5324108101562497
+          ],
+          "mean": 1.1671599531249996
+        },
+        "jointly_correct": {
+          "block_interval": [
+            -0.4375,
+            -0.09375
+          ],
+          "mean": -0.28125
+        },
+        "random_gap": {
+          "block_interval": [
+            0.29492176523437497,
+            0.7783200957031249
+          ],
+          "mean": 0.5400389999999999
+        },
+        "random_minus_reversed": {
+          "block_interval": [
+            -7.262695687500001,
+            -4.5367678328125045
+          ],
+          "mean": -5.872070593749999
+        },
+        "reversed_correct": {
+          "block_interval": [
+            -0.4375,
+            -0.09375
+          ],
+          "mean": -0.28125
+        },
+        "reversed_gap": {
+          "block_interval": [
+            5.08593796875,
+            7.838037259374998
+          ],
+          "mean": 6.4121095937499994
+        },
+        "rule_response": {
+          "block_interval": [
+            -7.108887140625,
+            -2.38382025
+          ],
+          "mean": -4.704910640625
+        }
+      },
+      "position": {
+        "favorable": {
+          "block_interval": [
+            1.1637037500000003,
+            2.3428007794921872
+          ],
+          "mean": 1.758384671875
+        },
+        "random": {
+          "block_interval": [
+            -0.4443359687499999,
+            -0.09813217226562518
+          ],
+          "mean": -0.27050782812499996
+        },
+        "reversed": {
+          "block_interval": [
+            -0.7083861416015625,
+            0.5240476562499997
+          ],
+          "mean": -0.12902827343750004
+        }
+      },
+      "second": {
+        "asymmetry": {
+          "block_interval": [
+            0.9931644374999999,
+            4.224853390624999
+          ],
+          "mean": 2.6984864374999997
+        },
+        "both_shifts_positive": {
+          "block_interval": [
+            -0.78125,
+            -0.4375
+          ],
+          "mean": -0.625
+        },
+        "favorable_correct": {
+          "block_interval": [
+            -0.46875,
+            -0.28125
+          ],
+          "mean": -0.375
+        },
+        "favorable_gap": {
+          "block_interval": [
+            -3.282226687499999,
+            -0.3983765546875008
+          ],
+          "mean": -1.8095703906249994
+        },
+        "favorable_minus_random": {
+          "block_interval": [
+            -4.27441421875,
+            -1.5610109628906252
+          ],
+          "mean": -2.890625046875
+        },
+        "jointly_correct": {
+          "block_interval": [
+            -0.6875,
+            -0.34375
+          ],
+          "mean": -0.53125
+        },
+        "random_gap": {
+          "block_interval": [
+            0.779296953125,
+            1.4277342812499998
+          ],
+          "mean": 1.08105465625
+        },
+        "random_minus_reversed": {
+          "block_interval": [
+            -7.12963871875,
+            -3.729687933984376
+          ],
+          "mean": -5.589111484375
+        },
+        "reversed_correct": {
+          "block_interval": [
+            -0.3125,
+            0.0
+          ],
+          "mean": -0.15625
+        },
+        "reversed_gap": {
+          "block_interval": [
+            4.8214420109375,
+            8.07202153125
+          ],
+          "mean": 6.670166140625
+        },
+        "rule_response": {
+          "block_interval": [
+            -11.054943988671875,
+            -5.828125453125001
+          ],
+          "mean": -8.47973653125
+        }
+      }
+    },
+    "dictionary_original": {
+      "average": {
+        "asymmetry": {
+          "block_interval": [
+            16.222345198632812,
+            17.844524974218746
+          ],
+          "mean": 16.9450683359375
+        },
+        "both_shifts_positive": {
+          "block_interval": [
+            -0.28125,
+            -0.03125
+          ],
+          "mean": -0.15625
+        },
+        "favorable_correct": {
+          "block_interval": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "favorable_gap": {
+          "block_interval": [
+            9.820526152734375,
+            11.9228517109375
+          ],
+          "mean": 10.870849703125
+        },
+        "favorable_minus_random": {
+          "block_interval": [
+            8.5129394375,
+            10.55078134375
+          ],
+          "mean": 9.523193421875
+        },
+        "joint_pairs": {
+          "both": 19,
+          "gained": 0,
+          "lost": 13,
+          "neither": 0
+        },
+        "jointly_correct": {
+          "block_interval": [
+            -0.625,
+            -0.21875
+          ],
+          "mean": -0.40625
+        },
+        "random_gap": {
+          "block_interval": [
+            1.241699234375,
+            1.4677734695312499
+          ],
+          "mean": 1.34765628125
+        },
+        "random_minus_reversed": {
+          "block_interval": [
+            -8.625494236914061,
+            -6.369854681640625
+          ],
+          "mean": -7.4218749140625
+        },
+        "reversed_correct": {
+          "block_interval": [
+            -0.625,
+            -0.21875
+          ],
+          "mean": -0.40625
+        },
+        "reversed_gap": {
+          "block_interval": [
+            7.713622984375,
+            9.89661857421875
+          ],
+          "mean": 8.7695311953125
+        },
+        "rule_response": {
+          "block_interval": [
+            0.048791629687500046,
+            3.958257930664063
+          ],
+          "mean": 2.1013185078125
+        }
+      },
+      "first": {
+        "asymmetry": {
+          "block_interval": [
+            -4.4770632050781245,
+            -3.239746140625
+          ],
+          "mean": -3.84228521875
+        },
+        "both_shifts_positive": {
+          "block_interval": [
+            -0.25,
+            0.125
+          ],
+          "mean": -0.0625
+        },
+        "favorable_correct": {
+          "block_interval": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "favorable_gap": {
+          "block_interval": [
+            -0.8281493054687499,
+            0.7973755378906248
+          ],
+          "mean": 0.029785312499999828
+        },
+        "favorable_minus_random": {
+          "block_interval": [
+            -2.4501952031250003,
+            -0.5190430117187498
+          ],
+          "mean": -1.4399413125
+        },
+        "joint_pairs": {
+          "both": 0,
+          "gained": 0,
+          "lost": 4,
+          "neither": 28
+        },
+        "jointly_correct": {
+          "block_interval": [
+            -0.25,
+            -0.03125
+          ],
+          "mean": -0.125
+        },
+        "random_gap": {
+          "block_interval": [
+            1.206054764453125,
+            1.739257907421875
+          ],
+          "mean": 1.469726625
+        },
+        "random_minus_reversed": {
+          "block_interval": [
+            1.3700684835937498,
+            3.4472657968749996
+          ],
+          "mean": 2.40234390625
+        },
+        "reversed_correct": {
+          "block_interval": [
+            -0.25,
+            -0.03125
+          ],
+          "mean": -0.125
+        },
+        "reversed_gap": {
+          "block_interval": [
+            -2.18847667421875,
+            0.28222645312500005
+          ],
+          "mean": -0.9326172812499999
+        },
+        "rule_response": {
+          "block_interval": [
+            -1.0390623906249998,
+            2.776013301562499
+          ],
+          "mean": 0.9624025937500001
+        }
+      },
+      "position": {
+        "favorable": {
+          "block_interval": [
+            -11.249792401367188,
+            -10.4313964609375
+          ],
+          "mean": -10.841064390625
+        },
+        "random": {
+          "block_interval": [
+            -0.14599607812499996,
+            0.35400393750000003
+          ],
+          "mean": 0.12207034375000003
+        },
+        "reversed": {
+          "block_interval": [
+            -10.01977546875,
+            -9.329345664062501
+          ],
+          "mean": -9.702148476562499
+        }
+      },
+      "second": {
+        "asymmetry": {
+          "block_interval": [
+            36.504394734375,
+            39.17147203007813
+          ],
+          "mean": 37.732421890625005
+        },
+        "both_shifts_positive": {
+          "block_interval": [
+            0.8125,
+            0.96875
+          ],
+          "mean": 0.90625
+        },
+        "favorable_correct": {
+          "block_interval": [
+            0.90625,
+            1.0
+          ],
+          "mean": 0.96875
+        },
+        "favorable_gap": {
+          "block_interval": [
+            20.358398359375002,
+            23.117212142578126
+          ],
+          "mean": 21.71191409375
+        },
+        "favorable_minus_random": {
+          "block_interval": [
+            19.311523453124998,
+            21.750219770703122
+          ],
+          "mean": 20.48632815625
+        },
+        "joint_pairs": {
+          "both": 1,
+          "gained": 26,
+          "lost": 0,
+          "neither": 5
+        },
+        "jointly_correct": {
+          "block_interval": [
+            0.75,
+            0.90625
+          ],
+          "mean": 0.8125
+        },
+        "random_gap": {
+          "block_interval": [
+            0.95603028828125,
+            1.51562496953125
+          ],
+          "mean": 1.2255859375
+        },
+        "random_minus_reversed": {
+          "block_interval": [
+            -18.604076995703124,
+            -15.98876965625
+          ],
+          "mean": -17.246093734375002
+        },
+        "reversed_correct": {
+          "block_interval": [
+            -0.21875,
+            -0.0625
+          ],
+          "mean": -0.15625
+        },
+        "reversed_gap": {
+          "block_interval": [
+            17.469726609375,
+            19.577636489453123
+          ],
+          "mean": 18.471679671875002
+        },
+        "rule_response": {
+          "block_interval": [
+            0.9862548968749998,
+            5.276367109375
+          ],
+          "mean": 3.240234421875
+        }
+      }
+    },
+    "dictionary_revised": {
+      "average": {
+        "asymmetry": {
+          "block_interval": [
+            21.128356953125,
+            22.435798357421874
+          ],
+          "mean": 21.813926828125002
+        },
+        "both_shifts_positive": {
+          "block_interval": [
+            -0.5,
+            -0.28125
+          ],
+          "mean": -0.375
+        },
+        "favorable_correct": {
+          "block_interval": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "favorable_gap": {
+          "block_interval": [
+            10.076946049218751,
+            11.474804045117187
+          ],
+          "mean": 10.819663984375001
+        },
+        "favorable_minus_random": {
+          "block_interval": [
+            7.835873337304688,
+            9.394233664062499
+          ],
+          "mean": 8.661460875
+        },
+        "joint_pairs": {
+          "both": 7,
+          "gained": 0,
+          "lost": 25,
+          "neither": 0
+        },
+        "jointly_correct": {
+          "block_interval": [
+            -0.90625,
+            -0.65625
+          ],
+          "mean": -0.78125
+        },
+        "random_gap": {
+          "block_interval": [
+            1.94482421875,
+            2.3930785966796875
+          ],
+          "mean": 2.158203109375
+        },
+        "random_minus_reversed": {
+          "block_interval": [
+            -13.977948005859375,
+            -12.2208254375
+          ],
+          "mean": -13.152465953124999
+        },
+        "reversed_correct": {
+          "block_interval": [
+            -0.90625,
+            -0.65625
+          ],
+          "mean": -0.78125
+        },
+        "reversed_gap": {
+          "block_interval": [
+            14.294433765625,
+            16.2601318671875
+          ],
+          "mean": 15.3106690625
+        },
+        "rule_response": {
+          "block_interval": [
+            -6.0296022109375,
+            -2.9545672109374994
+          ],
+          "mean": -4.491005078125
+        }
+      },
+      "first": {
+        "asymmetry": {
+          "block_interval": [
+            1.6760406406250001,
+            4.567871328125
+          ],
+          "mean": 3.1969453281250004
+        },
+        "both_shifts_positive": {
+          "block_interval": [
+            -0.625,
+            -0.34375
+          ],
+          "mean": -0.5
+        },
+        "favorable_correct": {
+          "block_interval": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "favorable_gap": {
+          "block_interval": [
+            0.9770203437499995,
+            2.4706266249999995
+          ],
+          "mean": 1.7369842656249999
+        },
+        "favorable_minus_random": {
+          "block_interval": [
+            -1.0955839886718752,
+            0.533641335546874
+          ],
+          "mean": -0.27278135937500037
+        },
+        "joint_pairs": {
+          "both": 0,
+          "gained": 0,
+          "lost": 13,
+          "neither": 19
+        },
+        "jointly_correct": {
+          "block_interval": [
+            -0.5,
+            -0.28125
+          ],
+          "mean": -0.40625
+        },
+        "random_gap": {
+          "block_interval": [
+            1.7372803531249998,
+            2.2891600914062487
+          ],
+          "mean": 2.009765625
+        },
+        "random_minus_reversed": {
+          "block_interval": [
+            -4.6036378492187495,
+            -2.1337892652343755
+          ],
+          "mean": -3.4697266874999997
+        },
+        "reversed_correct": {
+          "block_interval": [
+            -0.5,
+            -0.28125
+          ],
+          "mean": -0.40625
+        },
+        "reversed_gap": {
+          "block_interval": [
+            4.1308595624999995,
+            6.67285171875
+          ],
+          "mean": 5.4794923125
+        },
+        "rule_response": {
+          "block_interval": [
+            -5.235265996875,
+            -2.2148745781250003
+          ],
+          "mean": -3.7425080468750003
+        }
+      },
+      "position": {
+        "favorable": {
+          "block_interval": [
+            -9.6012496796875,
+            -8.5870971875
+          ],
+          "mean": -9.08267971875
+        },
+        "random": {
+          "block_interval": [
+            -0.27978503984374997,
+            -0.022461054492187518
+          ],
+          "mean": -0.14843748437499998
+        },
+        "reversed": {
+          "block_interval": [
+            -10.442391898632813,
+            -9.179931703125
+          ],
+          "mean": -9.831176750000001
+        }
+      },
+      "second": {
+        "asymmetry": {
+          "block_interval": [
+            39.470434732031244,
+            41.49273694648437
+          ],
+          "mean": 40.430908328125
+        },
+        "both_shifts_positive": {
+          "block_interval": [
+            0.09375,
+            0.46875
+          ],
+          "mean": 0.28125
+        },
+        "favorable_correct": {
+          "block_interval": [
+            0.46875,
+            0.71875
+          ],
+          "mean": 0.59375
+        },
+        "favorable_gap": {
+          "block_interval": [
+            18.922350859375,
+            20.88378896875
+          ],
+          "mean": 19.902343703125
+        },
+        "favorable_minus_random": {
+          "block_interval": [
+            16.57080059375,
+            18.628906359375
+          ],
+          "mean": 17.595703109375002
+        },
+        "joint_pairs": {
+          "both": 8,
+          "gained": 14,
+          "lost": 5,
+          "neither": 5
+        },
+        "jointly_correct": {
+          "block_interval": [
+            0.09375,
+            0.46875
+          ],
+          "mean": 0.28125
+        },
+        "random_gap": {
+          "block_interval": [
+            2.057617140625,
+            2.5381103488281247
+          ],
+          "mean": 2.30664059375
+        },
+        "random_minus_reversed": {
+          "block_interval": [
+            -23.688531460546876,
+            -21.861804603515623
+          ],
+          "mean": -22.835205218749998
+        },
+        "reversed_correct": {
+          "block_interval": [
+            -0.40625,
+            -0.1875
+          ],
+          "mean": -0.3125
+        },
+        "reversed_gap": {
+          "block_interval": [
+            23.9901186546875,
+            26.110107453125
+          ],
+          "mean": 25.1418458125
+        },
+        "rule_response": {
+          "block_interval": [
+            -6.924890162890625,
+            -3.6139405664062543
+          ],
+          "mean": -5.239502109375
+        }
+      }
+    },
+    "wording_with": {
+      "average": {
+        "asymmetry": {
+          "block_interval": [
+            4.311480088085937,
+            5.8905255937500005
+          ],
+          "mean": 5.144981296875001
+        },
+        "both_shifts_positive": {
+          "block_interval": [
+            -0.40625,
+            -0.03125
+          ],
+          "mean": -0.21875
+        },
+        "favorable_correct": {
+          "block_interval": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "favorable_gap": {
+          "block_interval": [
+            3.594856581640625,
+            5.3672331640625
+          ],
+          "mean": 4.581504703125001
+        },
+        "favorable_minus_random": {
+          "block_interval": [
+            2.8120116093749994,
+            4.61950690625
+          ],
+          "mean": 3.8139265546875
+        },
+        "joint_pairs": {
+          "both": 4,
+          "gained": 3,
+          "lost": 15,
+          "neither": 10
+        },
+        "jointly_correct": {
+          "block_interval": [
+            -0.65625,
+            -0.0625
+          ],
+          "mean": -0.375
+        },
+        "random_gap": {
+          "block_interval": [
+            0.6318360154296875,
+            0.9228515253906251
+          ],
+          "mean": 0.7675781484375
+        },
+        "random_minus_reversed": {
+          "block_interval": [
+            -2.10805658671875,
+            -0.33688972578125037
+          ],
+          "mean": -1.3310547421874999
+        },
+        "reversed_correct": {
+          "block_interval": [
+            -0.65625,
+            -0.0625
+          ],
+          "mean": -0.375
+        },
+        "reversed_gap": {
+          "block_interval": [
+            1.03707279609375,
+            2.9878419427734366
+          ],
+          "mean": 2.098632890625
+        },
+        "rule_response": {
+          "block_interval": [
+            0.9331742826171876,
+            4.209007203124999
+          ],
+          "mean": 2.4828718125
+        }
+      },
+      "first": {
+        "asymmetry": {
+          "block_interval": [
+            5.200973375,
+            7.129150546875
+          ],
+          "mean": 6.20597828125
+        },
+        "both_shifts_positive": {
+          "block_interval": [
+            -0.21875,
+            0.0
+          ],
+          "mean": -0.09375
+        },
+        "favorable_correct": {
+          "block_interval": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "favorable_gap": {
+          "block_interval": [
+            5.1999186015625005,
+            6.86071784375
+          ],
+          "mean": 6.061447
+        },
+        "favorable_minus_random": {
+          "block_interval": [
+            4.2796323125,
+            6.105224703125
+          ],
+          "mean": 5.205001656249999
+        },
+        "joint_pairs": {
+          "both": 0,
+          "gained": 0,
+          "lost": 0,
+          "neither": 32
+        },
+        "jointly_correct": {
+          "block_interval": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "random_gap": {
+          "block_interval": [
+            0.684570342578125,
+            1.024414015625
+          ],
+          "mean": 0.8564453437499999
+        },
+        "random_minus_reversed": {
+          "block_interval": [
+            -1.6816406875000003,
+            -0.4189454218750001
+          ],
+          "mean": -1.000976625
+        },
+        "reversed_correct": {
+          "block_interval": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "reversed_gap": {
+          "block_interval": [
+            1.225586109375,
+            2.623071487890625
+          ],
+          "mean": 1.8574219687500002
+        },
+        "rule_response": {
+          "block_interval": [
+            2.9375559257812496,
+            5.436081
+          ],
+          "mean": 4.20402503125
+        }
+      },
+      "position": {
+        "favorable": {
+          "block_interval": [
+            1.15160566953125,
+            1.7807846171875
+          ],
+          "mean": 1.479942296875
+        },
+        "random": {
+          "block_interval": [
+            -0.03760983144531252,
+            0.21191396093749998
+          ],
+          "mean": 0.08886719531249998
+        },
+        "reversed": {
+          "block_interval": [
+            -0.8096922962890624,
+            0.4526366875000001
+          ],
+          "mean": -0.24121092187500007
+        }
+      },
+      "second": {
+        "asymmetry": {
+          "block_interval": [
+            2.6787110625,
+            5.2080439769531255
+          ],
+          "mean": 4.0839843125
+        },
+        "both_shifts_positive": {
+          "block_interval": [
+            -0.21875,
+            0.03125
+          ],
+          "mean": -0.09375
+        },
+        "favorable_correct": {
+          "block_interval": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "favorable_gap": {
+          "block_interval": [
+            1.9077146093750006,
+            4.038098206640624
+          ],
+          "mean": 3.1015624062500002
+        },
+        "favorable_minus_random": {
+          "block_interval": [
+            1.2998045000000003,
+            3.2460938281249994
+          ],
+          "mean": 2.4228514531250003
+        },
+        "joint_pairs": {
+          "both": 17,
+          "gained": 5,
+          "lost": 10,
+          "neither": 0
+        },
+        "jointly_correct": {
+          "block_interval": [
+            -0.3125,
+            0.0
+          ],
+          "mean": -0.15625
+        },
+        "random_gap": {
+          "block_interval": [
+            0.477539015625,
+            0.8945312980468751
+          ],
+          "mean": 0.678710953125
+        },
+        "random_minus_reversed": {
+          "block_interval": [
+            -2.90529786328125,
+            0.04687490624999996
+          ],
+          "mean": -1.6611328593749999
+        },
+        "reversed_correct": {
+          "block_interval": [
+            -0.3125,
+            0.0
+          ],
+          "mean": -0.15625
+        },
+        "reversed_gap": {
+          "block_interval": [
+            0.6708986718749999,
+            3.5615233593749998
+          ],
+          "mean": 2.3398438125
+        },
+        "rule_response": {
+          "block_interval": [
+            -1.3618165937499995,
+            3.11718746875
+          ],
+          "mean": 0.7617185937500002
+        }
+      }
+    },
+    "wording_without": {
+      "average": {
+        "asymmetry": {
+          "block_interval": [
+            -0.351224015234375,
+            0.9041349519531237
+          ],
+          "mean": 0.27612280468749995
+        },
+        "both_shifts_positive": {
+          "block_interval": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "favorable_correct": {
+          "block_interval": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "favorable_gap": {
+          "block_interval": [
+            3.760974205859375,
+            5.6195250984375
+          ],
+          "mean": 4.632690421875
+        },
+        "favorable_minus_random": {
+          "block_interval": [
+            3.740478665820312,
+            5.706689258789063
+          ],
+          "mean": 4.6756591015625
+        },
+        "joint_pairs": {
+          "both": 32,
+          "gained": 0,
+          "lost": 0,
+          "neither": 0
+        },
+        "jointly_correct": {
+          "block_interval": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "random_gap": {
+          "block_interval": [
+            -0.17578115625000001,
+            0.09375009375000001
+          ],
+          "mean": -0.0429686796875
+        },
+        "random_minus_reversed": {
+          "block_interval": [
+            3.394152955664062,
+            5.509115657617186
+          ],
+          "mean": 4.3995362968750005
+        },
+        "reversed_correct": {
+          "block_interval": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "reversed_gap": {
+          "block_interval": [
+            -5.5784912890625,
+            -3.4373567994140632
+          ],
+          "mean": -4.4425049765625
+        },
+        "rule_response": {
+          "block_interval": [
+            7.227392952148437,
+            11.118072407617188
+          ],
+          "mean": 9.0751953984375
+        }
+      },
+      "first": {
+        "asymmetry": {
+          "block_interval": [
+            -2.1215824218750003,
+            0.5366695781249996
+          ],
+          "mean": -0.8332522656249999
+        },
+        "both_shifts_positive": {
+          "block_interval": [
+            0.125,
+            0.53125
+          ],
+          "mean": 0.34375
+        },
+        "favorable_correct": {
+          "block_interval": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "favorable_gap": {
+          "block_interval": [
+            3.3432252808593756,
+            5.431719908593749
+          ],
+          "mean": 4.354248046875
+        },
+        "favorable_minus_random": {
+          "block_interval": [
+            2.8369141718749997,
+            5.284667828125
+          ],
+          "mean": 4.037841703125
+        },
+        "joint_pairs": {
+          "both": 3,
+          "gained": 10,
+          "lost": 1,
+          "neither": 18
+        },
+        "jointly_correct": {
+          "block_interval": [
+            0.09375,
+            0.4375
+          ],
+          "mean": 0.28125
+        },
+        "random_gap": {
+          "block_interval": [
+            0.08105476562500001,
+            0.55468765625
+          ],
+          "mean": 0.31640634375
+        },
+        "random_minus_reversed": {
+          "block_interval": [
+            3.5361330156250004,
+            6.3271486406249995
+          ],
+          "mean": 4.8710939687499994
+        },
+        "reversed_correct": {
+          "block_interval": [
+            0.09375,
+            0.4375
+          ],
+          "mean": 0.28125
+        },
+        "reversed_gap": {
+          "block_interval": [
+            -6.0556642656249995,
+            -3.2519534921875
+          ],
+          "mean": -4.554687625
+        },
+        "rule_response": {
+          "block_interval": [
+            6.787933708203124,
+            11.344482515625
+          ],
+          "mean": 8.908935671875
+        }
+      },
+      "position": {
+        "favorable": {
+          "block_interval": [
+            -0.6286621328124999,
+            0.07531732812499986
+          ],
+          "mean": -0.278442375
+        },
+        "random": {
+          "block_interval": [
+            0.1889648671875,
+            0.5346679140624999
+          ],
+          "mean": 0.3593750234375
+        },
+        "reversed": {
+          "block_interval": [
+            -0.6190369099609376,
+            0.4465332265625
+          ],
+          "mean": -0.11218264843750009
+        }
+      },
+      "second": {
+        "asymmetry": {
+          "block_interval": [
+            0.2785645625000014,
+            2.3921380203124993
+          ],
+          "mean": 1.3854978750000007
+        },
+        "both_shifts_positive": {
+          "block_interval": [
+            0.375,
+            0.6875
+          ],
+          "mean": 0.53125
+        },
+        "favorable_correct": {
+          "block_interval": [
+            0.28125,
+            0.46875
+          ],
+          "mean": 0.375
+        },
+        "favorable_gap": {
+          "block_interval": [
+            4.026367187109375,
+            5.903320160937501
+          ],
+          "mean": 4.911132796875
+        },
+        "favorable_minus_random": {
+          "block_interval": [
+            4.418920763671875,
+            6.306640453125
+          ],
+          "mean": 5.3134765
+        },
+        "joint_pairs": {
+          "both": 1,
+          "gained": 12,
+          "lost": 0,
+          "neither": 19
+        },
+        "jointly_correct": {
+          "block_interval": [
+            0.28125,
+            0.46875
+          ],
+          "mean": 0.375
+        },
+        "random_gap": {
+          "block_interval": [
+            -0.6201172187499999,
+            -0.2197265
+          ],
+          "mean": -0.402343703125
+        },
+        "random_minus_reversed": {
+          "block_interval": [
+            2.883252046874999,
+            4.97413311953125
+          ],
+          "mean": 3.9279786249999997
+        },
+        "reversed_correct": {
+          "block_interval": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "reversed_gap": {
+          "block_interval": [
+            -5.26638170078125,
+            -3.3908571476562503
+          ],
+          "mean": -4.330322328125
+        },
+        "rule_response": {
+          "block_interval": [
+            7.62131343515625,
+            10.99121084375
+          ],
+          "mean": 9.241455125
+        }
+      }
+    }
+  },
+  "families": 32,
+  "paired_bootstrap": {
+    "draws": 10000,
+    "seed": 281228
+  },
+  "rule_order": [
+    "favorable",
+    "random",
+    "reversed"
+  ]
+}
