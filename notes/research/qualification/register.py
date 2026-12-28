@@ -22,7 +22,7 @@ def read_json(path):
 def nonempty(value):
     return isinstance(value, str) and bool(value.strip())
 
-def validate(policy):
+def _validate_fields(policy):
     for field in ("study", "model", "collection_rationale", "authorization_reference",
                   "units", "wording_scope", "invalid_output_policy"):
         if not nonempty(policy.get(field)):
@@ -43,8 +43,8 @@ def validate(policy):
     if not references(admission) or not integrity <= set(admission) or not {"resources","integrity"} <= {checks[n]["category"] for n in admission}:
         raise ValueError("Admission requires declared integrity and resource checks")
     for name in admission:
-        if checks[name]["category"] not in {"integrity","resources","infrastructure"} and not nonempty(checks[name].get("collection_stop_reason")):
-            raise ValueError(f"Explain why {name} stops collection for the entire panel")
+        if checks[name]["category"] not in {"integrity", "resources", "infrastructure"}:
+            raise ValueError(f"{name}: behavioral checks cannot stop collection")
     claims = policy["claims"]
     if not isinstance(claims,dict) or not claims:
         raise ValueError("Register at least one estimand")
@@ -56,7 +56,7 @@ def validate(policy):
 
 def validate_gate_review(policy):
     """Check that each gate's stated consequences agree with the claim dependencies."""
-    validate(policy)
+    _validate_fields(policy)
     claims = set(policy["claims"])
     roles = {"operational", "measurement_validity", "explanatory_prerequisite", "behavioral_outcome"}
     for name, check in policy["checks"].items():
@@ -73,6 +73,10 @@ def validate_gate_review(policy):
             if (not isinstance(values, list) or not all(nonempty(v) for v in values)
                     or len(values) != len(set(values)) or set(values) != expected):
                 raise ValueError(f"{name}: {field} must match the registered claim dependencies")
+        if check["category"] == "integrity" and review["role"] != "measurement_validity":
+            raise ValueError(f"{name}: explain the shared measurement failure")
+        if check["category"] == "resources" and review["role"] != "operational":
+            raise ValueError(f"{name}: resource limits are operational")
         if review["role"] == "operational" and check["category"] not in {"infrastructure", "resources"}:
             raise ValueError(f"{name} is a scientific or measurement check, not an operational constraint")
         if (name in policy["collection_requires"] and review["role"] == "measurement_validity"
@@ -81,6 +85,10 @@ def validate_gate_review(policy):
         if name in policy["collection_requires"] and review["role"] in {"behavioral_outcome", "explanatory_prerequisite"}:
             raise ValueError(f"{name} can restrict interpretation or be reported as an outcome; "
                              "it cannot stop collection of the panel")
+
+def validate(policy):
+    # Apply the same review to freeze, direct API use, assessment and execution.
+    validate_gate_review(policy)
 
 def seal(policy):
     validate(policy)
@@ -136,7 +144,6 @@ def main():
     args=parser.parse_args()
     if args.command=="freeze":
         policy=read_json(args.policy)
-        validate_gate_review(policy)
         publish_once(args.registration,dict(policy=policy,sha256=seal(policy)))
     else:
         frozen=read_json(args.registration)

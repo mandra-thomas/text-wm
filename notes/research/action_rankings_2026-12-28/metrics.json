@@ -1,0 +1,278 @@
+{
+  "gemma": {
+    "logits": {
+      "inverted_failure": {
+        "favorable": {
+          "accuracy": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "correct": 64,
+          "ties": 0,
+          "total": 64
+        },
+        "reversed": {
+          "accuracy": 0.203125,
+          "ci95": [
+            0.109375,
+            0.3125
+          ],
+          "correct": 13,
+          "ties": 1,
+          "total": 64
+        }
+      },
+      "paired": {
+        "favorable": {
+          "accuracy": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "correct": 64,
+          "ties": 0,
+          "total": 64
+        },
+        "reversed": {
+          "accuracy": 0.40625,
+          "ci95": [
+            0.296875,
+            0.53125
+          ],
+          "correct": 26,
+          "ties": 0,
+          "total": 64
+        }
+      },
+      "success": {
+        "favorable": {
+          "accuracy": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "correct": 64,
+          "ties": 0,
+          "total": 64
+        },
+        "reversed": {
+          "accuracy": 0.640625,
+          "ci95": [
+            0.515625,
+            0.765625
+          ],
+          "correct": 41,
+          "ties": 0,
+          "total": 64
+        }
+      }
+    },
+    "logprobs": {
+      "inverted_failure": {
+        "favorable": {
+          "accuracy": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "correct": 64,
+          "ties": 0,
+          "total": 64
+        },
+        "reversed": {
+          "accuracy": 0.21875,
+          "ci95": [
+            0.125,
+            0.328125
+          ],
+          "correct": 14,
+          "ties": 0,
+          "total": 64
+        }
+      },
+      "paired": {
+        "favorable": {
+          "accuracy": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "correct": 64,
+          "ties": 0,
+          "total": 64
+        },
+        "reversed": {
+          "accuracy": 0.40625,
+          "ci95": [
+            0.296875,
+            0.53125
+          ],
+          "correct": 26,
+          "ties": 0,
+          "total": 64
+        }
+      },
+      "success": {
+        "favorable": {
+          "accuracy": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "correct": 64,
+          "ties": 0,
+          "total": 64
+        },
+        "reversed": {
+          "accuracy": 0.640625,
+          "ci95": [
+            0.515625,
+            0.765625
+          ],
+          "correct": 41,
+          "ties": 0,
+          "total": 64
+        }
+      }
+    }
+  },
+  "qwen": {
+    "logits": {
+      "inverted_failure": {
+        "favorable": {
+          "accuracy": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "correct": 64,
+          "ties": 0,
+          "total": 64
+        },
+        "reversed": {
+          "accuracy": 0.03125,
+          "ci95": [
+            0.0,
+            0.078125
+          ],
+          "correct": 2,
+          "ties": 4,
+          "total": 64
+        }
+      },
+      "paired": {
+        "favorable": {
+          "accuracy": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "correct": 64,
+          "ties": 0,
+          "total": 64
+        },
+        "reversed": {
+          "accuracy": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "correct": 0,
+          "ties": 0,
+          "total": 64
+        }
+      },
+      "success": {
+        "favorable": {
+          "accuracy": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "correct": 64,
+          "ties": 0,
+          "total": 64
+        },
+        "reversed": {
+          "accuracy": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "correct": 0,
+          "ties": 0,
+          "total": 64
+        }
+      }
+    },
+    "logprobs": {
+      "inverted_failure": {
+        "favorable": {
+          "accuracy": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "correct": 64,
+          "ties": 0,
+          "total": 64
+        },
+        "reversed": {
+          "accuracy": 0.0625,
+          "ci95": [
+            0.015625,
+            0.125
+          ],
+          "correct": 4,
+          "ties": 0,
+          "total": 64
+        }
+      },
+      "paired": {
+        "favorable": {
+          "accuracy": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "correct": 64,
+          "ties": 0,
+          "total": 64
+        },
+        "reversed": {
+          "accuracy": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "correct": 0,
+          "ties": 0,
+          "total": 64
+        }
+      },
+      "success": {
+        "favorable": {
+          "accuracy": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "correct": 64,
+          "ties": 0,
+          "total": 64
+        },
+        "reversed": {
+          "accuracy": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "correct": 0,
+          "ties": 0,
+          "total": 64
+        }
+      }
+    }
+  }
+}

@@ -15,7 +15,8 @@
         "role": "measurement_validity",
         "claims_required": [
           "success_ranking",
-          "failure_classification"
+          "failure_classification",
+          "observed_scores"
         ],
         "unaffected_claims": [],
         "failure_rationale": "The weights and scorer define the measurement for both endpoints.",
@@ -30,7 +31,8 @@
         "claims_required": [],
         "unaffected_claims": [
           "success_ranking",
-          "failure_classification"
+          "failure_classification",
+          "observed_scores"
         ],
         "failure_rationale": "Holds acquisition if spending lacks authorization or exceeds the allowance. Verified prior results persist.",
         "continuous_alternative": "Report projected and remaining GPU hours alongside the admission decision."
@@ -45,7 +47,8 @@
           "success_ranking"
         ],
         "unaffected_claims": [
-          "failure_classification"
+          "failure_classification",
+          "observed_scores"
         ],
         "failure_rationale": "Attributing a cue ranking to a physical forecast requires evidence that this score distinguishes revealed outcomes. The observed ranks remain reportable.",
         "continuous_alternative": "Report matched win counts, ties, separation and across-case AUROC for the full set."
@@ -60,7 +63,8 @@
           "failure_classification"
         ],
         "unaffected_claims": [
-          "success_ranking"
+          "success_ranking",
+          "observed_scores"
         ],
         "failure_rationale": "A claim of reliable binary decisions at this cutoff requires accurate known-outcome classifications in both true classes. Report any failure as observed behavior.",
         "continuous_alternative": "Publish separate true-class accuracies, score distributions and within-family rankings."
@@ -74,7 +78,7 @@
   "claims": {
     "success_ranking": {
       "tier": "supplementary",
-      "estimand": "Share of families with the correct cue order under both strong rules on success questions.",
+      "estimand": "Interpretation of cue ordering as discrimination of physical outcomes.",
       "requires": [
         "identity",
         "success_order"
@@ -82,10 +86,17 @@
     },
     "failure_classification": {
       "tier": "supplementary",
-      "estimand": "Accuracy of the fixed zero cutoff on failure questions.",
+      "estimand": "Reliability of the zero cutoff for classifying physical failures.",
       "requires": [
         "identity",
         "failure_sign"
+      ]
+    },
+    "observed_scores": {
+      "tier": "descriptive",
+      "estimand": "Observed cue rankings, sign counts and ties for both questions.",
+      "requires": [
+        "identity"
       ]
     }
   }
