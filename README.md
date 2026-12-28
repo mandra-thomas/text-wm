@@ -2,7 +2,7 @@
 
 **New to the project? Start with [notes/GUIDE.md](notes/GUIDE.md)**, a reader's guide to how the experiments are set up and scored.
 
-The [tentative research agenda](notes/research/AGENDA.md) connects the original study below to a broader question. When should a planner learn from another agent’s requests and choices, and when would that lead it astray? The [evidence and priorities](notes/research/AGENDA.md#priorities-and-evidence) link to studies across research branches.
+The [tentative research agenda](notes/research/AGENDA.md) connects the original study below to two questions. What can a model infer from another agent’s requests? [How do the policies that generate training experience shape a world model](notes/research/POLICY_TRANSFER.md) and its usefulness to a different agent? See [evidence and priorities](notes/research/AGENDA.md#priorities-and-evidence) for the studies across research branches.
 
 Language-model agents increasingly consult a **world model**, a language model asked what the environment will reply to an action, before they act. That world model is often shown the agent's task.
 

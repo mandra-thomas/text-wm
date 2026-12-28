@@ -1,28 +1,44 @@
-# When is another agent’s behavior evidence?
+# Learning about the world from other agents
 
 **Tentative research agenda · 28 December 2026**
 
 A resident looks inside a cupboard and requests a mug. That request can tell us something about the cupboard. A demonstrator who sees inside may also reach for the mug only when it is there. A planner considering the same reach has learned nothing new from its own choice.
 
-**Can a world model keep the information in the request while discarding the information that only the demonstrator’s choice supplied?** This question connects instruction following, learning from demonstrations and planning. Similar errors in a prompted model and a model trained on selected actions could have different causes.
+**How can an agent use other agents’ behavior to predict what will happen when it acts?** There are two ways experience enters the problem. A model may read an instruction or a history of requests at prediction time. It may also have learned from thousands of trajectories during training. The two routes can produce similar errors for different reasons.
+
+The practical test is transfer. Does the prediction still work when the speaker, the collector of training data or the agent using the model changes? A useful model may need to retain information supplied by a request while discounting information supplied only by a demonstrator’s choice.
 
 This agenda extends the [December research questions][agenda] and the [original settled-outcome study](../../README.md#the-test). It records priorities and possible tests. Existing registrations, results and [claim boundaries][register] stand. This page does not register new experiments, authorize runs or alter any study’s decision rules.
 
 ## Priorities and evidence
 
-Finish the behavioral analysis in Paper A. Make the controlled training question in Paper B the next major synthesis. Develop the theory of correction alongside a small historical learning pilot. Use the other studies to test specific predictions before expanding their scope.
+Finish the behavioral analysis in Paper A. Next, bring together the trajectory studies in [Paper B](POLICY_TRANSFER.md), with transfer across agents as the central evaluation. Develop the theory of experience collection and correction alongside a small pilot on learning from requests. Use the other directions to test specific predictions before expanding their scope.
 
 The paper labels below describe scientific questions. Earlier workstream letters and the letters inside individual experiments have their own meanings.
 
 | Direction | What the evidence supports | What would advance the claim |
 | --- | --- | --- |
 | **Paper A · When instructions are evidence** | [Assignment reversals and code dictionaries][A] separate a response to evidence from getting both rankings right. The result depends on presentation and model. | Connect the size of the response to the preference it must overcome. Check equivalent orderings, mappings, forecasts and actual decisions separately. |
-| **Paper B · Learning from recorded decisions** | [Controlled training][b] changes Qwen3-8B predictions and planner costs. [Mixture forecasts][mixture] track aggregate changes in OLMo 2 1B. An advantage over history length on individual examples remains unresolved. | Predict differences between histories with the same physical evidence. Isolate transfer to already determined outcomes by changing only uncertain training examples. |
-| **Identification and correction · Theory and methods** | [Reweighting][corr] improved Qwen3-8B predictions for the planner on unsighted objects while worsening predictions for the demonstrator. In a separate small Transformer, a smaller task penalty accompanied worse absolute performance. | Determine which decisions are identifiable from logs and where a limited number of new interventions improves absolute performance. |
+| **[Paper B · How Agent Policies Shape Learned World Models](POLICY_TRANSFER.md)** | The [cross-policy study][cross] shows how a model can accurately predict a demonstrator yet poorly predict a planner’s outcomes. [Controlled training][b] and [mixture forecasts][mixture] isolate the role of private information. | Separate selection, coverage, exploration and generalization. Predict which training experience transfers to unfamiliar agents at a fixed data budget. |
+| **Experience collection and correction · Theory and methods** | [Reweighting][corr] improved Qwen3-8B predictions for the planner on unsighted objects while worsening predictions for the demonstrator. In a separate small Transformer, a smaller task penalty accompanied worse absolute performance. | Determine which decisions are identifiable from logs and where a limited number of new interventions improves absolute performance. |
 | **Learning from requests · Parallel pilot** | The [original comparison][practice] was not assessable for Gemma or Qwen3.8. In [partial supplementary Gemma data][partial], scores responded to history but none of 32 families had correct rankings for both targets under both rules. | Separate learning a request pattern from applying it. Test transfer when two sources with equal historical match rates encounter different conditions. |
 | **Interactive consequences · Targeted validation** | [Executed crafting games][craft] show model-dependent costs. [Changing fallback on fixed menus][fallback] can prevent individual errors without reducing the overall objective penalty. | Predict a policy interaction before running complete trajectories. Compare costs on the paths each policy actually visits. |
 | **Paper C · Shared diagnostics** | The [prototype][diag] tests programmed predictors on physical inputs, evidence and irrelevant cues. | Ask whether the diagnostics predict new decision failures beyond ordinary accuracy and calibration before expanding the benchmark. |
 | **Repeated learning · Longer term** | The [primary neural feedback comparisons][feedback] were not assessable under their competence requirements. | First derive predictions for when exploration or retaining old experience should erase, preserve or amplify an error. |
+
+## What would justify expanding each direction?
+
+**Paper A asks what a prediction reveals about evidence use.** In the [retrospective dictionary exchange][mapping], both favorable and reversed score gaps moved in the same direction in every one of 32 houses for each model. Gemma switched 21 of 64 rankings with one tie. Qwen3.8 switched all 64 yet got both rules right in zero houses under either dictionary. A large change in preference can coexist with little change in the average response to the rule. These data support a behavioral distinction. They cannot locate an internal cause. Give priority to tests that distinguish explanations or change the decision conclusion.
+
+**Paper B asks which aspects of experience transfer.** Changing the collector can alter what its choices reveal, which situations appear and which failures receive supervision. A model can also mishandle a familiar signal in a new situation. The [training and transfer note](POLICY_TRANSFER.md) separates these possibilities and explains why the order of two models can reverse when the evaluation target changes. Correction and feedback are follow-up questions. Neither has to succeed for an explanation of learning to be useful.
+
+**The historical pilot asks what a model can learn at prediction time.** Inferring a match rate is a first step. A stronger finding would separate sources with the same historical accuracy when information access or object prevalence changes. Compare inferred reliability, its use in a physical forecast and the resulting decision. A resident identity effect alone would not establish reasoning about a resident’s beliefs.
+
+**The methods question is where new experience is worth collecting.** Some uncertainties about hidden information never change the best available action. Identify the ones that do. Compare collection strategies at equal cost, with the same observations available to the learner. Expand to larger models if targeted collection improves absolute performance on independent decisions and preserves useful evidence.
+
+**Interactive experiments test when prediction errors matter.** In [180 executed crafting games per model][craft], showing the actual objective compared with neutral exploration added 2.87 interactions for Qwen3.5-9B, 1.01 for Qwen3-8B and 0.09 for Gemma-4-31B. Mistral-7B used 0.15 fewer, with an interval spanning zero. A useful next result would predict when changing the decision procedure amplifies or suppresses that cost on new games. A controlled pickup forecast alone cannot establish a trajectory cost.
+
+**Paper C and repeated learning have different roles.** Use Paper C to test whether a cue changes the physical outcome, reveals a hidden state or carries no relevant information. Show that the diagnostic predicts failures on independent decisions beyond ordinary competence before building a larger benchmark. For repeated learning, specify what each generation retains, including old data and model state. Compare against a fixed collector to separate feedback from simply receiving more training.
 
 ## A proposed experiment linking instructions and demonstrations
 
@@ -63,7 +79,7 @@ This calculation holds the state distribution given the earlier history fixed. I
 
 ## Two complementary learning tests
 
-**Training on demonstrations.** Compare a forecast that treats one player as the source of a whole episode with alternatives that mix players at every step or rely on length, recency or object locations. The [matched-history panel][mixture] gives theoretical predictions. Agreement with a prediction shared by several accounts cannot distinguish them.
+**Training on demonstrations.** Hold the evaluation queries fixed. Compare a forecast that treats one player as the source of a whole episode with alternatives that mix players at every step or rely on length, recency or object locations. The [matched-history panel][mixture] gives theoretical predictions. Agreement with a prediction shared by several accounts cannot distinguish them.
 
 For [outcomes already settled by the transcript][settled], keep the supervised examples, targets, weights and training schedule identical across conditions. Change the association with hidden success only on uncertain examples, from positive through independent to negative. Repeat at different levels of settled supervision. Report failed retries, locks and already carried objects separately. A signed change would identify transfer across training examples. It would leave the internal mechanism open.
 
@@ -102,3 +118,5 @@ Report each model and elicitation method separately. When comparing two task lin
 [resident]: https://github.com/mandra-thomas/text-wm/blob/cec9c14c93239ad905e55c01397ff7fcc5c44a19/notes/research/resident_history_2026-12-28/B/PLAN.md
 [theory]: https://github.com/mandra-thomas/text-wm/blob/9e9c312dfcb24ca048e54e267612478bbba168a8/notes/research/PB_matched_2026-12-25/THEORY.md
 [partial]: https://github.com/mandra-thomas/text-wm/blob/cec9c14c93239ad905e55c01397ff7fcc5c44a19/notes/research/resident_history_2026-12-28/A/recovered.md
+[mapping]: https://github.com/mandra-thomas/text-wm/blob/5bd73549b8841defe1886e70a345e91a38135df9/notes/research/mapping_midpoint_2026-12-28/REPORT.md
+[cross]: https://github.com/mandra-thomas/text-wm/blob/f7ea56286c7f735d07ad8a690ddce6cffb83e890/notes/research/W5_results.md
