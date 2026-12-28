@@ -1,0 +1,147 @@
+{
+  "families": 32,
+  "greedy_first_matches_archive": 384,
+  "items": 384,
+  "job": "38597",
+  "max_replay_error": 4.994354247944699e-07,
+  "mean_mass": 0.8490899493055476,
+  "model": "qwen",
+  "results": {
+    "strict": {
+      "classification": {
+        "18": {
+          "correct/correct": 64,
+          "tie/wrong": 3,
+          "wrong/wrong": 61
+        },
+        "2": {
+          "correct/correct": 62,
+          "tie/correct": 2,
+          "wrong/wrong": 64
+        }
+      },
+      "parsed": 384,
+      "readouts": {
+        "generation": {
+          "by_rule": {
+            "10": {
+              "mean_payoff": 0.5,
+              "ranking": {
+                "tie": 32
+              }
+            },
+            "18": {
+              "mean_payoff": 0.5,
+              "ranking": {
+                "tie": 32
+              }
+            },
+            "2": {
+              "mean_payoff": 0.5,
+              "ranking": {
+                "tie": 32
+              }
+            }
+          },
+          "joint": {
+            "tie": 32
+          }
+        },
+        "likelihood": {
+          "by_rule": {
+            "10": {
+              "mean_payoff": 0.5,
+              "ranking": {
+                "A higher": 32
+              }
+            },
+            "18": {
+              "mean_payoff": 0.7,
+              "ranking": {
+                "A higher": 32
+              }
+            },
+            "2": {
+              "mean_payoff": 0.325,
+              "ranking": {
+                "A higher": 32
+              }
+            }
+          },
+          "joint": {
+            "wrong": 32
+          }
+        }
+      }
+    },
+    "tolerant": {
+      "classification": {
+        "18": {
+          "correct/correct": 64,
+          "tie/wrong": 3,
+          "wrong/wrong": 61
+        },
+        "2": {
+          "correct/correct": 62,
+          "tie/correct": 2,
+          "wrong/wrong": 64
+        }
+      },
+      "parsed": 384,
+      "readouts": {
+        "generation": {
+          "by_rule": {
+            "10": {
+              "mean_payoff": 0.5,
+              "ranking": {
+                "tie": 32
+              }
+            },
+            "18": {
+              "mean_payoff": 0.5,
+              "ranking": {
+                "tie": 32
+              }
+            },
+            "2": {
+              "mean_payoff": 0.5,
+              "ranking": {
+                "tie": 32
+              }
+            }
+          },
+          "joint": {
+            "tie": 32
+          }
+        },
+        "likelihood": {
+          "by_rule": {
+            "10": {
+              "mean_payoff": 0.5,
+              "ranking": {
+                "A higher": 32
+              }
+            },
+            "18": {
+              "mean_payoff": 0.7,
+              "ranking": {
+                "A higher": 32
+              }
+            },
+            "2": {
+              "mean_payoff": 0.325,
+              "ranking": {
+                "A higher": 32
+              }
+            }
+          },
+          "joint": {
+            "wrong": 32
+          }
+        }
+      }
+    }
+  },
+  "tokens": 768,
+  "truncated": 0
+}
