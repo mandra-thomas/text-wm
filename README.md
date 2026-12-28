@@ -2,7 +2,7 @@
 
 **New to the project? Start with [notes/GUIDE.md](notes/GUIDE.md)**, a reader's guide to how the experiments are set up and scored.
 
-The [tentative research agenda](notes/research/AGENDA.md) connects the original study below to two questions. What can a model infer from another agent’s requests? [How do the policies that generate training experience shape a world model](notes/research/POLICY_TRANSFER.md) and its usefulness to a different agent? See [evidence and priorities](notes/research/AGENDA.md#priorities-and-evidence) for the studies across research branches.
+**[The broader research program](notes/research/BIG_PICTURE.md)** asks how experience shapes what an agent learns about the world and which experiences help it make better decisions. The [research agenda](notes/research/AGENDA.md) links questions to evidence across branches. [How Agent Policies Shape Learned World Models](notes/research/POLICY_TRANSFER.md) examines what transfers from one agent to another.
 
 Language-model agents increasingly consult a **world model**, a language model asked what the environment will reply to an action, before they act. That world model is often shown the agent's task.
 

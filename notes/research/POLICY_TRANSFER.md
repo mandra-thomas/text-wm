@@ -1,6 +1,6 @@
 # How Agent Policies Shape Learned World Models
 
-**Paper B · Working scope, 28 December 2026** · [Research agenda](AGENDA.md)
+**Paper B · Working scope, 28 December 2026** · [Program overview](BIG_PICTURE.md) · [Research agenda](AGENDA.md)
 
 A player who knows the layout rarely reaches into an empty cupboard. A careful player without that knowledge may inspect the cupboard first. A random player may try every door. All three encounter the same physics, yet they give a learner very different examples of what happens after a reach.
 
