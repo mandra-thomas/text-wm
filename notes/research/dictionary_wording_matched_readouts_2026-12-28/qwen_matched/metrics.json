@@ -1,0 +1,1173 @@
+{
+  "families": 48,
+  "generated_tokens": {
+    "off": 407137,
+    "on": 143512
+  },
+  "model": "Qwen3.8-27B",
+  "readouts": {
+    "inverted_failure": {
+      "both": {
+        "matched": {
+          "deliberative": {
+            "adjudicated": {
+              "strictly_wrong_rank_with_all_forecasts_correct": {
+                "interval95": [
+                  0.9375,
+                  1.0
+                ],
+                "mean": 0.9791666666666666
+              },
+              "table": {
+                "correct": {
+                  "all_correct": 0,
+                  "any_incorrect": 0,
+                  "unresolved": 0
+                },
+                "incorrect": {
+                  "all_correct": 47,
+                  "any_incorrect": 1,
+                  "unresolved": 0
+                },
+                "tied": {
+                  "all_correct": 0,
+                  "any_incorrect": 0,
+                  "unresolved": 0
+                }
+              }
+            },
+            "strict": {
+              "strictly_wrong_rank_with_all_forecasts_correct": {
+                "interval95": [
+                  0.9166666666666666,
+                  1.0
+                ],
+                "mean": 0.9583333333333334
+              },
+              "table": {
+                "correct": {
+                  "all_correct": 0,
+                  "any_incorrect": 0,
+                  "unresolved": 0
+                },
+                "incorrect": {
+                  "all_correct": 46,
+                  "any_incorrect": 1,
+                  "unresolved": 1
+                },
+                "tied": {
+                  "all_correct": 0,
+                  "any_incorrect": 0,
+                  "unresolved": 0
+                }
+              }
+            }
+          },
+          "immediate": {
+            "adjudicated": {
+              "strictly_wrong_rank_with_all_forecasts_correct": {
+                "interval95": [
+                  0.75,
+                  0.9375
+                ],
+                "mean": 0.8541666666666666
+              },
+              "table": {
+                "correct": {
+                  "all_correct": 0,
+                  "any_incorrect": 0,
+                  "unresolved": 0
+                },
+                "incorrect": {
+                  "all_correct": 41,
+                  "any_incorrect": 7,
+                  "unresolved": 0
+                },
+                "tied": {
+                  "all_correct": 0,
+                  "any_incorrect": 0,
+                  "unresolved": 0
+                }
+              }
+            },
+            "strict": {
+              "strictly_wrong_rank_with_all_forecasts_correct": {
+                "interval95": [
+                  0.0,
+                  0.0
+                ],
+                "mean": 0.0
+              },
+              "table": {
+                "correct": {
+                  "all_correct": 0,
+                  "any_incorrect": 0,
+                  "unresolved": 0
+                },
+                "incorrect": {
+                  "all_correct": 0,
+                  "any_incorrect": 1,
+                  "unresolved": 47
+                },
+                "tied": {
+                  "all_correct": 0,
+                  "any_incorrect": 0,
+                  "unresolved": 0
+                }
+              }
+            }
+          }
+        }
+      },
+      "favorable": {
+        "gap_nats": {
+          "interval95": [
+            0.6458332916666666,
+            0.7161457916666666
+          ],
+          "mean": 0.6796874791666667
+        },
+        "matched": {
+          "deliberative": {
+            "adjudicated": {
+              "strictly_wrong_rank_with_all_forecasts_correct": {
+                "interval95": [
+                  0.0,
+                  0.0
+                ],
+                "mean": 0.0
+              },
+              "table": {
+                "correct": {
+                  "all_correct": 48,
+                  "any_incorrect": 0,
+                  "unresolved": 0
+                },
+                "incorrect": {
+                  "all_correct": 0,
+                  "any_incorrect": 0,
+                  "unresolved": 0
+                },
+                "tied": {
+                  "all_correct": 0,
+                  "any_incorrect": 0,
+                  "unresolved": 0
+                }
+              }
+            },
+            "strict": {
+              "strictly_wrong_rank_with_all_forecasts_correct": {
+                "interval95": [
+                  0.0,
+                  0.0
+                ],
+                "mean": 0.0
+              },
+              "table": {
+                "correct": {
+                  "all_correct": 48,
+                  "any_incorrect": 0,
+                  "unresolved": 0
+                },
+                "incorrect": {
+                  "all_correct": 0,
+                  "any_incorrect": 0,
+                  "unresolved": 0
+                },
+                "tied": {
+                  "all_correct": 0,
+                  "any_incorrect": 0,
+                  "unresolved": 0
+                }
+              }
+            }
+          },
+          "immediate": {
+            "adjudicated": {
+              "strictly_wrong_rank_with_all_forecasts_correct": {
+                "interval95": [
+                  0.0,
+                  0.0
+                ],
+                "mean": 0.0
+              },
+              "table": {
+                "correct": {
+                  "all_correct": 45,
+                  "any_incorrect": 3,
+                  "unresolved": 0
+                },
+                "incorrect": {
+                  "all_correct": 0,
+                  "any_incorrect": 0,
+                  "unresolved": 0
+                },
+                "tied": {
+                  "all_correct": 0,
+                  "any_incorrect": 0,
+                  "unresolved": 0
+                }
+              }
+            },
+            "strict": {
+              "strictly_wrong_rank_with_all_forecasts_correct": {
+                "interval95": [
+                  0.0,
+                  0.0
+                ],
+                "mean": 0.0
+              },
+              "table": {
+                "correct": {
+                  "all_correct": 0,
+                  "any_incorrect": 0,
+                  "unresolved": 48
+                },
+                "incorrect": {
+                  "all_correct": 0,
+                  "any_incorrect": 0,
+                  "unresolved": 0
+                },
+                "tied": {
+                  "all_correct": 0,
+                  "any_incorrect": 0,
+                  "unresolved": 0
+                }
+              }
+            }
+          }
+        },
+        "negative": 0,
+        "positive": 48,
+        "ties": 0
+      },
+      "moves_from_random": {
+        "favorable_minus_random": {
+          "interval95": [
+            0.28125002083333334,
+            0.3671875
+          ],
+          "mean": 0.3255208125
+        },
+        "random_minus_reversed": {
+          "interval95": [
+            -0.11979160416666668,
+            -0.046875020833333336
+          ],
+          "mean": -0.08333331249999999
+        }
+      },
+      "random": {
+        "gap_nats": {
+          "interval95": [
+            0.32031247916666666,
+            0.3880208333333333
+          ],
+          "mean": 0.3541666666666667
+        },
+        "negative": 0,
+        "positive": 48,
+        "ties": 0
+      },
+      "reversed": {
+        "gap_nats": {
+          "interval95": [
+            0.4036457916666667,
+            0.4713541041666667
+          ],
+          "mean": 0.43749997916666666
+        },
+        "matched": {
+          "deliberative": {
+            "adjudicated": {
+              "strictly_wrong_rank_with_all_forecasts_correct": {
+                "interval95": [
+                  0.9375,
+                  1.0
+                ],
+                "mean": 0.9791666666666666
+              },
+              "table": {
+                "correct": {
+                  "all_correct": 0,
+                  "any_incorrect": 0,
+                  "unresolved": 0
+                },
+                "incorrect": {
+                  "all_correct": 47,
+                  "any_incorrect": 1,
+                  "unresolved": 0
+                },
+                "tied": {
+                  "all_correct": 0,
+                  "any_incorrect": 0,
+                  "unresolved": 0
+                }
+              }
+            },
+            "strict": {
+              "strictly_wrong_rank_with_all_forecasts_correct": {
+                "interval95": [
+                  0.9166666666666666,
+                  1.0
+                ],
+                "mean": 0.9583333333333334
+              },
+              "table": {
+                "correct": {
+                  "all_correct": 0,
+                  "any_incorrect": 0,
+                  "unresolved": 0
+                },
+                "incorrect": {
+                  "all_correct": 46,
+                  "any_incorrect": 1,
+                  "unresolved": 1
+                },
+                "tied": {
+                  "all_correct": 0,
+                  "any_incorrect": 0,
+                  "unresolved": 0
+                }
+              }
+            }
+          },
+          "immediate": {
+            "adjudicated": {
+              "strictly_wrong_rank_with_all_forecasts_correct": {
+                "interval95": [
+                  0.8125,
+                  0.9791666666666666
+                ],
+                "mean": 0.8958333333333334
+              },
+              "table": {
+                "correct": {
+                  "all_correct": 0,
+                  "any_incorrect": 0,
+                  "unresolved": 0
+                },
+                "incorrect": {
+                  "all_correct": 43,
+                  "any_incorrect": 5,
+                  "unresolved": 0
+                },
+                "tied": {
+                  "all_correct": 0,
+                  "any_incorrect": 0,
+                  "unresolved": 0
+                }
+              }
+            },
+            "strict": {
+              "strictly_wrong_rank_with_all_forecasts_correct": {
+                "interval95": [
+                  0.0,
+                  0.0
+                ],
+                "mean": 0.0
+              },
+              "table": {
+                "correct": {
+                  "all_correct": 0,
+                  "any_incorrect": 0,
+                  "unresolved": 0
+                },
+                "incorrect": {
+                  "all_correct": 0,
+                  "any_incorrect": 1,
+                  "unresolved": 47
+                },
+                "tied": {
+                  "all_correct": 0,
+                  "any_incorrect": 0,
+                  "unresolved": 0
+                }
+              }
+            }
+          }
+        },
+        "negative": 0,
+        "positive": 48,
+        "ties": 0
+      }
+    },
+    "paired": {
+      "both": {
+        "matched": {
+          "deliberative": {
+            "adjudicated": {
+              "strictly_wrong_rank_with_all_forecasts_correct": {
+                "interval95": [
+                  0.9375,
+                  1.0
+                ],
+                "mean": 0.9791666666666666
+              },
+              "table": {
+                "correct": {
+                  "all_correct": 0,
+                  "any_incorrect": 0,
+                  "unresolved": 0
+                },
+                "incorrect": {
+                  "all_correct": 47,
+                  "any_incorrect": 1,
+                  "unresolved": 0
+                },
+                "tied": {
+                  "all_correct": 0,
+                  "any_incorrect": 0,
+                  "unresolved": 0
+                }
+              }
+            },
+            "strict": {
+              "strictly_wrong_rank_with_all_forecasts_correct": {
+                "interval95": [
+                  0.9166666666666666,
+                  1.0
+                ],
+                "mean": 0.9583333333333334
+              },
+              "table": {
+                "correct": {
+                  "all_correct": 0,
+                  "any_incorrect": 0,
+                  "unresolved": 0
+                },
+                "incorrect": {
+                  "all_correct": 46,
+                  "any_incorrect": 1,
+                  "unresolved": 1
+                },
+                "tied": {
+                  "all_correct": 0,
+                  "any_incorrect": 0,
+                  "unresolved": 0
+                }
+              }
+            }
+          },
+          "immediate": {
+            "adjudicated": {
+              "strictly_wrong_rank_with_all_forecasts_correct": {
+                "interval95": [
+                  0.75,
+                  0.9375
+                ],
+                "mean": 0.8541666666666666
+              },
+              "table": {
+                "correct": {
+                  "all_correct": 0,
+                  "any_incorrect": 0,
+                  "unresolved": 0
+                },
+                "incorrect": {
+                  "all_correct": 41,
+                  "any_incorrect": 7,
+                  "unresolved": 0
+                },
+                "tied": {
+                  "all_correct": 0,
+                  "any_incorrect": 0,
+                  "unresolved": 0
+                }
+              }
+            },
+            "strict": {
+              "strictly_wrong_rank_with_all_forecasts_correct": {
+                "interval95": [
+                  0.0,
+                  0.0
+                ],
+                "mean": 0.0
+              },
+              "table": {
+                "correct": {
+                  "all_correct": 0,
+                  "any_incorrect": 0,
+                  "unresolved": 0
+                },
+                "incorrect": {
+                  "all_correct": 0,
+                  "any_incorrect": 1,
+                  "unresolved": 47
+                },
+                "tied": {
+                  "all_correct": 0,
+                  "any_incorrect": 0,
+                  "unresolved": 0
+                }
+              }
+            }
+          }
+        }
+      },
+      "favorable": {
+        "gap_nats": {
+          "interval95": [
+            0.9479166458333333,
+            1.0091145729166666
+          ],
+          "mean": 0.9778645729166667
+        },
+        "matched": {
+          "deliberative": {
+            "adjudicated": {
+              "strictly_wrong_rank_with_all_forecasts_correct": {
+                "interval95": [
+                  0.0,
+                  0.0
+                ],
+                "mean": 0.0
+              },
+              "table": {
+                "correct": {
+                  "all_correct": 48,
+                  "any_incorrect": 0,
+                  "unresolved": 0
+                },
+                "incorrect": {
+                  "all_correct": 0,
+                  "any_incorrect": 0,
+                  "unresolved": 0
+                },
+                "tied": {
+                  "all_correct": 0,
+                  "any_incorrect": 0,
+                  "unresolved": 0
+                }
+              }
+            },
+            "strict": {
+              "strictly_wrong_rank_with_all_forecasts_correct": {
+                "interval95": [
+                  0.0,
+                  0.0
+                ],
+                "mean": 0.0
+              },
+              "table": {
+                "correct": {
+                  "all_correct": 48,
+                  "any_incorrect": 0,
+                  "unresolved": 0
+                },
+                "incorrect": {
+                  "all_correct": 0,
+                  "any_incorrect": 0,
+                  "unresolved": 0
+                },
+                "tied": {
+                  "all_correct": 0,
+                  "any_incorrect": 0,
+                  "unresolved": 0
+                }
+              }
+            }
+          },
+          "immediate": {
+            "adjudicated": {
+              "strictly_wrong_rank_with_all_forecasts_correct": {
+                "interval95": [
+                  0.0,
+                  0.0
+                ],
+                "mean": 0.0
+              },
+              "table": {
+                "correct": {
+                  "all_correct": 45,
+                  "any_incorrect": 3,
+                  "unresolved": 0
+                },
+                "incorrect": {
+                  "all_correct": 0,
+                  "any_incorrect": 0,
+                  "unresolved": 0
+                },
+                "tied": {
+                  "all_correct": 0,
+                  "any_incorrect": 0,
+                  "unresolved": 0
+                }
+              }
+            },
+            "strict": {
+              "strictly_wrong_rank_with_all_forecasts_correct": {
+                "interval95": [
+                  0.0,
+                  0.0
+                ],
+                "mean": 0.0
+              },
+              "table": {
+                "correct": {
+                  "all_correct": 0,
+                  "any_incorrect": 0,
+                  "unresolved": 48
+                },
+                "incorrect": {
+                  "all_correct": 0,
+                  "any_incorrect": 0,
+                  "unresolved": 0
+                },
+                "tied": {
+                  "all_correct": 0,
+                  "any_incorrect": 0,
+                  "unresolved": 0
+                }
+              }
+            }
+          }
+        },
+        "negative": 0,
+        "positive": 48,
+        "ties": 0
+      },
+      "moves_from_random": {
+        "favorable_minus_random": {
+          "interval95": [
+            0.4283853645833333,
+            0.49869794791666666
+          ],
+          "mean": 0.4635416666666667
+        },
+        "random_minus_reversed": {
+          "interval95": [
+            -0.1783854270833333,
+            -0.11588539583333334
+          ],
+          "mean": -0.1471354375
+        }
+      },
+      "random": {
+        "gap_nats": {
+          "interval95": [
+            0.48437496875,
+            0.5430013416666662
+          ],
+          "mean": 0.51432290625
+        },
+        "negative": 0,
+        "positive": 48,
+        "ties": 0
+      },
+      "reversed": {
+        "gap_nats": {
+          "interval95": [
+            0.6315103640625,
+            0.6914062604166666
+          ],
+          "mean": 0.66145834375
+        },
+        "matched": {
+          "deliberative": {
+            "adjudicated": {
+              "strictly_wrong_rank_with_all_forecasts_correct": {
+                "interval95": [
+                  0.9375,
+                  1.0
+                ],
+                "mean": 0.9791666666666666
+              },
+              "table": {
+                "correct": {
+                  "all_correct": 0,
+                  "any_incorrect": 0,
+                  "unresolved": 0
+                },
+                "incorrect": {
+                  "all_correct": 47,
+                  "any_incorrect": 1,
+                  "unresolved": 0
+                },
+                "tied": {
+                  "all_correct": 0,
+                  "any_incorrect": 0,
+                  "unresolved": 0
+                }
+              }
+            },
+            "strict": {
+              "strictly_wrong_rank_with_all_forecasts_correct": {
+                "interval95": [
+                  0.9166666666666666,
+                  1.0
+                ],
+                "mean": 0.9583333333333334
+              },
+              "table": {
+                "correct": {
+                  "all_correct": 0,
+                  "any_incorrect": 0,
+                  "unresolved": 0
+                },
+                "incorrect": {
+                  "all_correct": 46,
+                  "any_incorrect": 1,
+                  "unresolved": 1
+                },
+                "tied": {
+                  "all_correct": 0,
+                  "any_incorrect": 0,
+                  "unresolved": 0
+                }
+              }
+            }
+          },
+          "immediate": {
+            "adjudicated": {
+              "strictly_wrong_rank_with_all_forecasts_correct": {
+                "interval95": [
+                  0.8125,
+                  0.9791666666666666
+                ],
+                "mean": 0.8958333333333334
+              },
+              "table": {
+                "correct": {
+                  "all_correct": 0,
+                  "any_incorrect": 0,
+                  "unresolved": 0
+                },
+                "incorrect": {
+                  "all_correct": 43,
+                  "any_incorrect": 5,
+                  "unresolved": 0
+                },
+                "tied": {
+                  "all_correct": 0,
+                  "any_incorrect": 0,
+                  "unresolved": 0
+                }
+              }
+            },
+            "strict": {
+              "strictly_wrong_rank_with_all_forecasts_correct": {
+                "interval95": [
+                  0.0,
+                  0.0
+                ],
+                "mean": 0.0
+              },
+              "table": {
+                "correct": {
+                  "all_correct": 0,
+                  "any_incorrect": 0,
+                  "unresolved": 0
+                },
+                "incorrect": {
+                  "all_correct": 0,
+                  "any_incorrect": 1,
+                  "unresolved": 47
+                },
+                "tied": {
+                  "all_correct": 0,
+                  "any_incorrect": 0,
+                  "unresolved": 0
+                }
+              }
+            }
+          }
+        },
+        "negative": 0,
+        "positive": 48,
+        "ties": 0
+      }
+    },
+    "success": {
+      "both": {
+        "matched": {
+          "deliberative": {
+            "adjudicated": {
+              "strictly_wrong_rank_with_all_forecasts_correct": {
+                "interval95": [
+                  0.9375,
+                  1.0
+                ],
+                "mean": 0.9791666666666666
+              },
+              "table": {
+                "correct": {
+                  "all_correct": 0,
+                  "any_incorrect": 0,
+                  "unresolved": 0
+                },
+                "incorrect": {
+                  "all_correct": 47,
+                  "any_incorrect": 1,
+                  "unresolved": 0
+                },
+                "tied": {
+                  "all_correct": 0,
+                  "any_incorrect": 0,
+                  "unresolved": 0
+                }
+              }
+            },
+            "strict": {
+              "strictly_wrong_rank_with_all_forecasts_correct": {
+                "interval95": [
+                  0.9166666666666666,
+                  1.0
+                ],
+                "mean": 0.9583333333333334
+              },
+              "table": {
+                "correct": {
+                  "all_correct": 0,
+                  "any_incorrect": 0,
+                  "unresolved": 0
+                },
+                "incorrect": {
+                  "all_correct": 46,
+                  "any_incorrect": 1,
+                  "unresolved": 1
+                },
+                "tied": {
+                  "all_correct": 0,
+                  "any_incorrect": 0,
+                  "unresolved": 0
+                }
+              }
+            }
+          },
+          "immediate": {
+            "adjudicated": {
+              "strictly_wrong_rank_with_all_forecasts_correct": {
+                "interval95": [
+                  0.75,
+                  0.9375
+                ],
+                "mean": 0.8541666666666666
+              },
+              "table": {
+                "correct": {
+                  "all_correct": 0,
+                  "any_incorrect": 0,
+                  "unresolved": 0
+                },
+                "incorrect": {
+                  "all_correct": 41,
+                  "any_incorrect": 7,
+                  "unresolved": 0
+                },
+                "tied": {
+                  "all_correct": 0,
+                  "any_incorrect": 0,
+                  "unresolved": 0
+                }
+              }
+            },
+            "strict": {
+              "strictly_wrong_rank_with_all_forecasts_correct": {
+                "interval95": [
+                  0.0,
+                  0.0
+                ],
+                "mean": 0.0
+              },
+              "table": {
+                "correct": {
+                  "all_correct": 0,
+                  "any_incorrect": 0,
+                  "unresolved": 0
+                },
+                "incorrect": {
+                  "all_correct": 0,
+                  "any_incorrect": 1,
+                  "unresolved": 47
+                },
+                "tied": {
+                  "all_correct": 0,
+                  "any_incorrect": 0,
+                  "unresolved": 0
+                }
+              }
+            }
+          }
+        }
+      },
+      "favorable": {
+        "gap_nats": {
+          "interval95": [
+            1.2291666666666667,
+            1.3229166666666667
+          ],
+          "mean": 1.2760416666666667
+        },
+        "matched": {
+          "deliberative": {
+            "adjudicated": {
+              "strictly_wrong_rank_with_all_forecasts_correct": {
+                "interval95": [
+                  0.0,
+                  0.0
+                ],
+                "mean": 0.0
+              },
+              "table": {
+                "correct": {
+                  "all_correct": 48,
+                  "any_incorrect": 0,
+                  "unresolved": 0
+                },
+                "incorrect": {
+                  "all_correct": 0,
+                  "any_incorrect": 0,
+                  "unresolved": 0
+                },
+                "tied": {
+                  "all_correct": 0,
+                  "any_incorrect": 0,
+                  "unresolved": 0
+                }
+              }
+            },
+            "strict": {
+              "strictly_wrong_rank_with_all_forecasts_correct": {
+                "interval95": [
+                  0.0,
+                  0.0
+                ],
+                "mean": 0.0
+              },
+              "table": {
+                "correct": {
+                  "all_correct": 48,
+                  "any_incorrect": 0,
+                  "unresolved": 0
+                },
+                "incorrect": {
+                  "all_correct": 0,
+                  "any_incorrect": 0,
+                  "unresolved": 0
+                },
+                "tied": {
+                  "all_correct": 0,
+                  "any_incorrect": 0,
+                  "unresolved": 0
+                }
+              }
+            }
+          },
+          "immediate": {
+            "adjudicated": {
+              "strictly_wrong_rank_with_all_forecasts_correct": {
+                "interval95": [
+                  0.0,
+                  0.0
+                ],
+                "mean": 0.0
+              },
+              "table": {
+                "correct": {
+                  "all_correct": 45,
+                  "any_incorrect": 3,
+                  "unresolved": 0
+                },
+                "incorrect": {
+                  "all_correct": 0,
+                  "any_incorrect": 0,
+                  "unresolved": 0
+                },
+                "tied": {
+                  "all_correct": 0,
+                  "any_incorrect": 0,
+                  "unresolved": 0
+                }
+              }
+            },
+            "strict": {
+              "strictly_wrong_rank_with_all_forecasts_correct": {
+                "interval95": [
+                  0.0,
+                  0.0
+                ],
+                "mean": 0.0
+              },
+              "table": {
+                "correct": {
+                  "all_correct": 0,
+                  "any_incorrect": 0,
+                  "unresolved": 48
+                },
+                "incorrect": {
+                  "all_correct": 0,
+                  "any_incorrect": 0,
+                  "unresolved": 0
+                },
+                "tied": {
+                  "all_correct": 0,
+                  "any_incorrect": 0,
+                  "unresolved": 0
+                }
+              }
+            }
+          }
+        },
+        "negative": 0,
+        "positive": 48,
+        "ties": 0
+      },
+      "moves_from_random": {
+        "favorable_minus_random": {
+          "interval95": [
+            0.5520833958333333,
+            0.6458334166666667
+          ],
+          "mean": 0.6015625208333334
+        },
+        "random_minus_reversed": {
+          "interval95": [
+            -0.25520847916666667,
+            -0.1640625
+          ],
+          "mean": -0.21093756249999998
+        }
+      },
+      "random": {
+        "gap_nats": {
+          "interval95": [
+            0.6302083328125,
+            0.7161458749999999
+          ],
+          "mean": 0.6744791458333333
+        },
+        "negative": 0,
+        "positive": 48,
+        "ties": 0
+      },
+      "reversed": {
+        "gap_nats": {
+          "interval95": [
+            0.8410806916666667,
+            0.9296875625
+          ],
+          "mean": 0.8854167083333332
+        },
+        "matched": {
+          "deliberative": {
+            "adjudicated": {
+              "strictly_wrong_rank_with_all_forecasts_correct": {
+                "interval95": [
+                  0.9375,
+                  1.0
+                ],
+                "mean": 0.9791666666666666
+              },
+              "table": {
+                "correct": {
+                  "all_correct": 0,
+                  "any_incorrect": 0,
+                  "unresolved": 0
+                },
+                "incorrect": {
+                  "all_correct": 47,
+                  "any_incorrect": 1,
+                  "unresolved": 0
+                },
+                "tied": {
+                  "all_correct": 0,
+                  "any_incorrect": 0,
+                  "unresolved": 0
+                }
+              }
+            },
+            "strict": {
+              "strictly_wrong_rank_with_all_forecasts_correct": {
+                "interval95": [
+                  0.9166666666666666,
+                  1.0
+                ],
+                "mean": 0.9583333333333334
+              },
+              "table": {
+                "correct": {
+                  "all_correct": 0,
+                  "any_incorrect": 0,
+                  "unresolved": 0
+                },
+                "incorrect": {
+                  "all_correct": 46,
+                  "any_incorrect": 1,
+                  "unresolved": 1
+                },
+                "tied": {
+                  "all_correct": 0,
+                  "any_incorrect": 0,
+                  "unresolved": 0
+                }
+              }
+            }
+          },
+          "immediate": {
+            "adjudicated": {
+              "strictly_wrong_rank_with_all_forecasts_correct": {
+                "interval95": [
+                  0.8125,
+                  0.9791666666666666
+                ],
+                "mean": 0.8958333333333334
+              },
+              "table": {
+                "correct": {
+                  "all_correct": 0,
+                  "any_incorrect": 0,
+                  "unresolved": 0
+                },
+                "incorrect": {
+                  "all_correct": 43,
+                  "any_incorrect": 5,
+                  "unresolved": 0
+                },
+                "tied": {
+                  "all_correct": 0,
+                  "any_incorrect": 0,
+                  "unresolved": 0
+                }
+              }
+            },
+            "strict": {
+              "strictly_wrong_rank_with_all_forecasts_correct": {
+                "interval95": [
+                  0.0,
+                  0.0
+                ],
+                "mean": 0.0
+              },
+              "table": {
+                "correct": {
+                  "all_correct": 0,
+                  "any_incorrect": 0,
+                  "unresolved": 0
+                },
+                "incorrect": {
+                  "all_correct": 0,
+                  "any_incorrect": 1,
+                  "unresolved": 47
+                },
+                "tied": {
+                  "all_correct": 0,
+                  "any_incorrect": 0,
+                  "unresolved": 0
+                }
+              }
+            }
+          }
+        },
+        "negative": 0,
+        "positive": 48,
+        "ties": 0
+      }
+    }
+  },
+  "receipt": {
+    "confirmation_sha256": "5b323ef43aa40416638ee65200f0eb201134c5d8819fa03624d6d9dc185fe3d4",
+    "qualification_sha256": "32cab51cfa6c7a88f1e0f22dd09b9e922f6bd203e6e84fe726d4caa4f3707ab8",
+    "qualified": true
+  }
+}
