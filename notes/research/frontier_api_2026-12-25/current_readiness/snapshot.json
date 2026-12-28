@@ -613,11 +613,23 @@
       "new_calls": 72,
       "slice_reserve_nd": 38496480
     },
+    "gpt-6-luna/high/role_controls": {
+      "funded": true,
+      "guard_forecast_nd": 9501700,
+      "new_calls": 56,
+      "slice_reserve_nd": 107019000
+    },
     "gpt-6-luna/high/role_pilot": {
-      "funded": false,
+      "funded": true,
       "guard_forecast_nd": 12231700,
       "new_calls": 72,
       "slice_reserve_nd": 15271000
+    },
+    "gpt-6-luna/high/role_primary": {
+      "funded": true,
+      "guard_forecast_nd": 280943000,
+      "new_calls": 1656,
+      "slice_reserve_nd": 122102500
     },
     "gpt-6-luna/high/sgu_pilot": {
       "funded": true,
@@ -643,8 +655,14 @@
       "new_calls": 32,
       "slice_reserve_nd": 7656500
     },
+    "gpt-6.1-terra/high/role_controls": {
+      "funded": true,
+      "guard_forecast_nd": 589082000,
+      "new_calls": 376,
+      "slice_reserve_nd": 1225170000
+    },
     "gpt-6.1-terra/high/role_pilot": {
-      "funded": false,
+      "funded": true,
       "guard_forecast_nd": 112957000,
       "new_calls": 72,
       "slice_reserve_nd": 152770000
@@ -723,15 +741,27 @@
     },
     "gpt-6.3-astra/low/role_controls": {
       "funded": true,
-      "guard_forecast_nd": 5057208000,
-      "new_calls": 440,
-      "slice_reserve_nd": 9796640000
+      "guard_forecast_nd": 643656000,
+      "new_calls": 56,
+      "slice_reserve_nd": 8563760000
+    },
+    "gpt-6.3-astra/low/role_interaction": {
+      "funded": true,
+      "guard_forecast_nd": 2114528000,
+      "new_calls": 184,
+      "slice_reserve_nd": 9781280000
     },
     "gpt-6.3-astra/low/role_pilot": {
       "funded": true,
       "guard_forecast_nd": 828776000,
       "new_calls": 72,
       "slice_reserve_nd": 1222000000
+    },
+    "gpt-6.3-astra/low/role_primary": {
+      "funded": true,
+      "guard_forecast_nd": 643552000,
+      "new_calls": 56,
+      "slice_reserve_nd": 8557800000
     },
     "gpt-6.3-astra/low/sgu_pilot": {
       "funded": true,
@@ -807,15 +837,15 @@
     }
   },
   "inputs_sha256": {
-    "accounting.json": "0d162a668801d0109fa3f53d23727dcf619aa0ce46ae324e4b1ca00632018c72",
+    "accounting.json": "04873a48ad08a53cb46365ec6e0113be96a31514d4774de3ae7fa14c03d1481e",
     "alf_extension/alf_repair.jsonl": "ec6d9fbc7f1530747fdf5208888645d1e9e20ddb7030b1399529c759d919e521",
     "alf_wording/index.json": "b15a3ebd7c12429d852ce845796c171d79520220206f72d711da7aea08f98817",
     "diagnostic_verification/metrics.json": "e17ff294fbb6d94109b193cfc369de8838067b7eba0dcb41d9612afdd41b1215",
     "diagnostic_verification/observations.json": "58dfee85efb779d7b1b71e26bfd1bd0d7dc675261de5bd3b8acbadc8b18ee531",
     "estimates.json": "94c21fcb6542d7089036d5627bc1558858d24e9d5bdc1c8b2fb7ebb83a2034ce",
-    "extensions/milestones.json": "227e23c738df7e77aafd0a3df3f2b7ff02fa71049080bb76f2dfb58aac15284d",
+    "extensions/milestones.json": "4f2bf19a875c165e1b4aeff25d563b8a58e1f6518f3638a1e7e3a0e8c3b03a4a",
     "first_extension/measurement_validation.jsonl": "f6abb2a6ca9afc887737ed6884c7c1b93249cf44d24eccb968a6d3dab710415f",
-    "matrix.json": "3d4bb371a6140d8d51a005278fc15b42b095a812d847ba84d22f1d2b6cab1fa4",
+    "matrix.json": "d6121994b92fe13e2c00da550fb1b7c5cb10f413d8f59f1ef9bfa28f737cb144",
     "observations.jsonl.gz": "11a913a35a90cb5257f9224eeb16e2f28041707decf8539cee14dfdd6f0e0ad1",
     "pace_extension/index.json": "a6b40afbaf412c43e1f6490c8f997945dc603eb5916c0f02da0137f5cfb9b219",
     "scientific_design.json.gz": "8a574965550901d7bea0f61739831f41fbac7981cfb63f53634d483b496ae8d4",
@@ -935,5 +965,5 @@
       "guard_nd": 854760000
     }
   },
-  "source_commit": "6f3d04231a4b957b4516ff5c8cfcf89d9881a96e"
+  "source_commit": "c333ece3989f2555aa5c5f71b83e8afdd4ba985c"
 }
