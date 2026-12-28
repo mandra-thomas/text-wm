@@ -1,0 +1,46 @@
+{
+  "data": {
+    "valid_seen": {
+      "files": 187,
+      "scenes": 76,
+      "solvable": 140
+    },
+    "valid_unseen": {
+      "files": 195,
+      "scenes": 4,
+      "solvable": 134
+    }
+  },
+  "engineering": {
+    "changed_cases": [
+      "pilot12"
+    ],
+    "initial_rejected_pairs": 1,
+    "same_full_receipts_for_unchanged_cases": 19
+  },
+  "pilot": {
+    "commands": 784,
+    "distinct_primary_location_types": 11,
+    "distinct_target_types": 16,
+    "maximum_commands": 13,
+    "minimum_commands": 11,
+    "runs": 64,
+    "scenes": 16,
+    "split_counts": {
+      "valid_seen": 12,
+      "valid_unseen": 4
+    }
+  },
+  "smoke": {
+    "commands": 204,
+    "distinct_primary_location_types": 4,
+    "distinct_target_types": 4,
+    "maximum_commands": 13,
+    "minimum_commands": 12,
+    "runs": 16,
+    "scenes": 4,
+    "split_counts": {
+      "valid_seen": 4
+    }
+  }
+}
