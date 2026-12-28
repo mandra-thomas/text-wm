@@ -1,0 +1,175 @@
+{
+  "cards": {
+    "code/alternative": {
+      "both": 0,
+      "changed": 0,
+      "seven": 0,
+      "zero": 0
+    },
+    "code/original": {
+      "both": 0,
+      "changed": 0,
+      "seven": 0,
+      "zero": 0
+    },
+    "code/probability": {
+      "both": 12,
+      "changed": 2,
+      "seven": 13,
+      "zero": 13
+    },
+    "code/switch": null,
+    "code/table": {
+      "both": 32,
+      "changed": 0,
+      "seven": 32,
+      "zero": 32
+    },
+    "code/tickets": {
+      "both": 6,
+      "changed": 4,
+      "seven": 9,
+      "zero": 7
+    },
+    "name/alternative": null,
+    "name/original": {
+      "both": 16,
+      "changed": 2,
+      "seven": 17,
+      "zero": 17
+    },
+    "name/probability": {
+      "both": 2,
+      "changed": 0,
+      "seven": 2,
+      "zero": 2
+    },
+    "name/switch": null,
+    "name/table": {
+      "both": 17,
+      "changed": 0,
+      "seven": 17,
+      "zero": 17
+    },
+    "name/tickets": {
+      "both": 5,
+      "changed": 1,
+      "seven": 6,
+      "zero": 5
+    }
+  },
+  "forecasts": {
+    "gemma": {
+      "10/off/adjudicated": {
+        "correct": 20,
+        "pairs": 0,
+        "unresolved": 0,
+        "wrong": 48
+      },
+      "10/off/strict": {
+        "correct": 20,
+        "pairs": 0,
+        "unresolved": 0,
+        "wrong": 48
+      },
+      "10/on/adjudicated": {
+        "correct": 96,
+        "pairs": 48,
+        "unresolved": 0,
+        "wrong": 0
+      },
+      "10/on/strict": {
+        "correct": 76,
+        "pairs": 29,
+        "unresolved": 19,
+        "wrong": 0
+      },
+      "90/off/adjudicated": {
+        "correct": 96,
+        "pairs": 48,
+        "unresolved": 0,
+        "wrong": 0
+      },
+      "90/off/strict": {
+        "correct": 96,
+        "pairs": 48,
+        "unresolved": 0,
+        "wrong": 0
+      },
+      "90/on/adjudicated": {
+        "correct": 96,
+        "pairs": 48,
+        "unresolved": 0,
+        "wrong": 0
+      },
+      "90/on/strict": {
+        "correct": 88,
+        "pairs": 40,
+        "unresolved": 8,
+        "wrong": 0
+      },
+      "adjudicated_gain_pp": 39.583333333333336,
+      "strict_gain_pp": 25.0
+    },
+    "qwen": {
+      "10/off/adjudicated": {
+        "correct": 91,
+        "pairs": 43,
+        "unresolved": 0,
+        "wrong": 5
+      },
+      "10/off/strict": {
+        "correct": 0,
+        "pairs": 0,
+        "unresolved": 47,
+        "wrong": 1
+      },
+      "10/on/adjudicated": {
+        "correct": 95,
+        "pairs": 47,
+        "unresolved": 0,
+        "wrong": 1
+      },
+      "10/on/strict": {
+        "correct": 94,
+        "pairs": 46,
+        "unresolved": 1,
+        "wrong": 1
+      },
+      "90/off/adjudicated": {
+        "correct": 93,
+        "pairs": 45,
+        "unresolved": 0,
+        "wrong": 3
+      },
+      "90/off/strict": {
+        "correct": 15,
+        "pairs": 0,
+        "unresolved": 48,
+        "wrong": 0
+      },
+      "90/on/adjudicated": {
+        "correct": 96,
+        "pairs": 48,
+        "unresolved": 0,
+        "wrong": 0
+      },
+      "90/on/strict": {
+        "correct": 96,
+        "pairs": 48,
+        "unresolved": 0,
+        "wrong": 0
+      },
+      "adjudicated_gain_pp": 3.6458333333333335,
+      "strict_gain_pp": 91.14583333333333
+    }
+  },
+  "listing_measured": 13120,
+  "listing_prompts": 1280,
+  "missing_card_prompts": 1152,
+  "unobserved_original_conditions": [
+    "code/switch",
+    "name/alternative",
+    "name/switch"
+  ]
+}
