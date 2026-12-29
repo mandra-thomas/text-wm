@@ -1,5 +1,7 @@
 # Paper A experiments on prediction, goal assignment and reasoning
 
+[Gemma dictionary exchange across formats and Qwen native forecasts for equivalent events](formats/report.md)
+
 [Matched dictionary reasoning](sensitivity/matched.md) · [Scale and ranking analysis](sensitivity/scale.md) · [Alternative predictions](sensitivity/readouts.md) · [Coverage and compute](sensitivity/coverage.md)
 
 [Native search, ordinary instruction reasoning and numerical checks](followup/report.md)

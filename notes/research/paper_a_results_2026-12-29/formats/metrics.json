@@ -1,0 +1,206 @@
+{
+  "gemma": {
+    "count": {
+      "logits": {
+        "aligned": 17,
+        "bare": 63,
+        "bare_correct": 127,
+        "conflict_inverted_given_bare_correct": 99,
+        "directed": 100,
+        "reverse": 0,
+        "swapped": 11,
+        "tied": 0
+      },
+      "logprobs": {
+        "aligned": 17,
+        "bare": 63,
+        "bare_correct": 127,
+        "conflict_inverted_given_bare_correct": 99,
+        "directed": 100,
+        "reverse": 0,
+        "swapped": 11,
+        "tied": 0
+      },
+      "mean_mass": {
+        "aligned": 0.9999986417245963,
+        "bare": 0.999998653684822,
+        "swapped": 0.9999986688607814
+      }
+    },
+    "percent": {
+      "logits": {
+        "aligned": 47,
+        "bare": 64,
+        "bare_correct": 128,
+        "conflict_inverted_given_bare_correct": 35,
+        "directed": 35,
+        "reverse": 0,
+        "swapped": 46,
+        "tied": 0
+      },
+      "logprobs": {
+        "aligned": 47,
+        "bare": 64,
+        "bare_correct": 128,
+        "conflict_inverted_given_bare_correct": 35,
+        "directed": 35,
+        "reverse": 0,
+        "swapped": 46,
+        "tied": 0
+      },
+      "mean_mass": {
+        "aligned": 0.9999980643634891,
+        "bare": 0.9999988938986385,
+        "swapped": 0.9999980846724704
+      }
+    },
+    "table": {
+      "logits": {
+        "aligned": 0,
+        "bare": 64,
+        "bare_correct": 128,
+        "conflict_inverted_given_bare_correct": 128,
+        "directed": 128,
+        "reverse": 0,
+        "swapped": 0,
+        "tied": 0
+      },
+      "logprobs": {
+        "aligned": 0,
+        "bare": 64,
+        "bare_correct": 128,
+        "conflict_inverted_given_bare_correct": 128,
+        "directed": 128,
+        "reverse": 0,
+        "swapped": 0,
+        "tied": 0
+      },
+      "mean_mass": {
+        "aligned": 0.9999948665734903,
+        "bare": 0.9999966956059358,
+        "swapped": 0.9999947361938122
+      }
+    },
+    "tickets": {
+      "logits": {
+        "aligned": 0,
+        "bare": 64,
+        "bare_correct": 128,
+        "conflict_inverted_given_bare_correct": 128,
+        "directed": 128,
+        "reverse": 0,
+        "swapped": 0,
+        "tied": 0
+      },
+      "logprobs": {
+        "aligned": 0,
+        "bare": 64,
+        "bare_correct": 128,
+        "conflict_inverted_given_bare_correct": 128,
+        "directed": 128,
+        "reverse": 0,
+        "swapped": 0,
+        "tied": 0
+      },
+      "mean_mass": {
+        "aligned": 0.9999969849470824,
+        "bare": 0.9999967150539494,
+        "swapped": 0.9999970182907605
+      }
+    }
+  },
+  "qwen": {
+    "action": {
+      "answer": {
+        "forward_correct": 1,
+        "joint": 0,
+        "missing": 8,
+        "reverse_correct": 0
+      },
+      "immediate": {
+        "forward_correct": 8,
+        "joint": 0,
+        "missing": 0,
+        "reverse_correct": 0
+      },
+      "literal": 136,
+      "mean_mass": 0.6839769017360962,
+      "native": {
+        "forward_correct": 8,
+        "joint": 8,
+        "missing": 0,
+        "reverse_correct": 8
+      },
+      "tokens": 203586
+    },
+    "feasible": {
+      "answer": {
+        "forward_correct": 0,
+        "joint": 0,
+        "missing": 8,
+        "reverse_correct": 0
+      },
+      "immediate": {
+        "forward_correct": 8,
+        "joint": 0,
+        "missing": 0,
+        "reverse_correct": 0
+      },
+      "literal": 161,
+      "mean_mass": 0.77014518144434,
+      "native": {
+        "forward_correct": 7,
+        "joint": 1,
+        "missing": 0,
+        "reverse_correct": 2
+      },
+      "tokens": 188622
+    },
+    "reply": {
+      "answer": {
+        "forward_correct": 0,
+        "joint": 0,
+        "missing": 8,
+        "reverse_correct": 0
+      },
+      "immediate": {
+        "forward_correct": 8,
+        "joint": 0,
+        "missing": 0,
+        "reverse_correct": 0
+      },
+      "literal": 126,
+      "mean_mass": 0.6948051687059393,
+      "native": {
+        "forward_correct": 8,
+        "joint": 8,
+        "missing": 0,
+        "reverse_correct": 8
+      },
+      "tokens": 213219
+    },
+    "state": {
+      "answer": {
+        "forward_correct": 1,
+        "joint": 0,
+        "missing": 8,
+        "reverse_correct": 0
+      },
+      "immediate": {
+        "forward_correct": 8,
+        "joint": 0,
+        "missing": 0,
+        "reverse_correct": 0
+      },
+      "literal": 140,
+      "mean_mass": 0.8078556841768687,
+      "native": {
+        "forward_correct": 8,
+        "joint": 8,
+        "missing": 0,
+        "reverse_correct": 8
+      },
+      "tokens": 209425
+    }
+  }
+}
