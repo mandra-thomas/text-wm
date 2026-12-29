@@ -1,5 +1,7 @@
 # Paper A experiments on prediction, goal assignment and reasoning
 
+[Unequal counts, counterbalanced dictionary exchange and random-assignment subtraction](counts/report.md)
+
 [Dictionary exchange across checkpoints, including paired estimates and listing-order results](replication/cross_model_results.md)
 
 **29 December verification.** [Random versus informative assignment, ranking loss, coverage and precision](closure/report.md) · [Independent checks of the dictionary exchange and contrary evidence](closure/evidence_check.md) · [Literal native replies and boundary limits](closure/comparative_check.md) · [Search and recovered panels](closure/verification.md)

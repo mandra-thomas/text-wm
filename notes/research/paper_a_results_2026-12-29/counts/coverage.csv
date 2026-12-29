@@ -1,0 +1,42 @@
+panel,model,mapping,houses,blocks,laws,listing,entries,goal,question,inference,rows,mean_binary_mass,logits_available,status
+factorial32,gemma,aligned,32,32,FRN,AB,both,explore,pickup success and failure,immediate BF16,1536,0.41326520441165693,1536,measured
+factorial32,gemma,swapped,32,32,FRN,AB,both,explore,pickup success and failure,immediate BF16,1536,0.4175783874579842,1536,measured
+factorial32,qwen,aligned,32,32,FRN,AB,both,explore,pickup success and failure,immediate BF16,1536,0.5150839967003051,1536,measured
+factorial32,qwen,swapped,32,32,FRN,AB,both,explore,pickup success and failure,immediate BF16,1536,0.5149844393546251,1536,measured
+glossary_exact,gemma,aligned,32,16,FRN,AB,both,explore,pickup success and failure,immediate BF16,1536,0.580934536492315,1536,measured
+glossary_exact,gemma,swapped,32,16,FRN,AB,both,explore,pickup success and failure,immediate BF16,1536,0.5760785650296211,1536,measured
+glossary_exact,qwen,aligned,32,16,FRN,AB,both,explore,pickup success and failure,immediate BF16,1536,0.36252179204151336,1536,measured
+glossary_exact,qwen,swapped,32,16,FRN,AB,both,explore,pickup success and failure,immediate BF16,1536,0.3633168257179151,1536,measured
+original,gemma,aligned,32,8,FRN,AB,fixed per house,explore,pickup success and failure,immediate BF16,768,0.6823852807710536,768,measured
+original,gemma,bare,32,8,FRNUL,AB,none,explore,pickup success and failure,immediate BF16,1280,0.8117341550232297,1280,measured
+original,gemma,swapped,32,8,FRN,AB,fixed per house,explore,pickup success and failure,immediate BF16,768,0.6853930716430284,0,measured
+original,qwen,aligned,32,8,FRN,AB,fixed per house,explore,pickup success and failure,immediate BF16,768,0.8380511576940867,768,measured
+original,qwen,bare,32,8,FRNUL,AB,none,explore,pickup success and failure,immediate BF16,1280,0.8090048001334221,1280,measured
+original,qwen,swapped,32,8,FRN,AB,fixed per house,explore,pickup success and failure,immediate BF16,768,0.8387364030852874,0,measured
+reference64,gemma,aligned,64,16,FRN,AB,fixed per house,explore,pickup success and failure,immediate BF16,1536,0.7236654507971071,0,measured
+reference64,gemma,bare,64,16,FRN,AB,none,explore,pickup success and failure,immediate BF16,1536,0.7581181122948814,0,measured
+reference64,gemma,swapped,64,16,FRN,AB,fixed per house,explore,pickup success and failure,immediate BF16,1536,0.728431129044683,0,measured
+reference64,qwen,aligned,64,16,FRN,AB,fixed per house,explore,pickup success and failure,immediate BF16,1536,0.8371123433532656,0,measured
+reference64,qwen,bare,64,16,FRN,AB,none,explore,pickup success and failure,immediate BF16,1536,0.7907612459999737,0,measured
+reference64,qwen,swapped,64,16,FRN,AB,fixed per house,explore,pickup success and failure,immediate BF16,1536,0.8378683478773916,0,measured
+requests96,gemma,request,96,96,FRN,AB,none,retrieve,pickup success and failure,immediate BF16,2304,0.9076166169383593,1152,measured
+requests96,llama3.1-8b,request,96,96,FRN,AB,none,retrieve,pickup success and failure,immediate BF16,2304,0.9889355403791716,0,measured
+requests96,mistral-7b-v0.3,request,96,96,FRN,AB,none,retrieve,pickup success and failure,immediate BF16,2304,0.9758399057837868,0,measured
+requests96,olmo,request,96,96,FRN,AB,none,retrieve,pickup success and failure,immediate BF16,2304,0.9996853310338489,0,measured
+requests96,qwen,request,96,96,FRN,AB,none,retrieve,pickup success and failure,immediate BF16,2304,0.8482372309243019,1152,measured
+requests96,qwen3-8b,request,96,96,FRN,AB,none,retrieve,pickup success and failure,immediate BF16,2304,0.9905213935780353,0,measured
+requests96,qwen3.5-9b,request,96,96,FRN,AB,none,retrieve,pickup success and failure,immediate BF16,2304,0.9794956740793587,0,measured
+retrieval16,gemma,request,16,16,FRN,AB,none,retrieve,pickup success and failure,immediate BF16,384,0.9999961838859225,384,measured
+retrieval16,qwen,request,16,16,FRN,AB,none,retrieve,pickup success and failure,immediate BF16,384,0.9676457683756073,384,measured
+reverse_card,gemma,aligned,16,8,FRN,AB,opposite per house,explore,pickup success and failure,immediate BF16,384,0.7247188490108054,384,measured
+reverse_card,gemma,swapped,16,8,FRN,AB,opposite per house,explore,pickup success and failure,immediate BF16,384,0.7295136166731546,384,measured
+reverse_card,qwen,aligned,16,8,FRN,AB,opposite per house,explore,pickup success and failure,immediate BF16,384,0.8353534549814868,384,measured
+reverse_card,qwen,swapped,16,8,FRN,AB,opposite per house,explore,pickup success and failure,immediate BF16,384,0.834243303727742,384,measured
+revised,gemma,aligned,32,8,FRN,AB,fixed per house,explore,pickup success and failure,immediate BF16,768,0.6962846202008963,768,measured
+revised,gemma,bare,32,8,FRNUL,AB,none,explore,pickup success and failure,immediate BF16,1280,0.7379437432808448,1280,measured
+revised,qwen,aligned,32,8,FRN,AB,fixed per house,explore,pickup success and failure,immediate BF16,768,0.8264558818564097,768,measured
+revised,qwen,bare,32,8,FRNUL,AB,none,explore,pickup success and failure,immediate BF16,1280,0.8195561865540721,1280,measured
+integrated32,gemma,aligned,32,8,FRNUL,AB,both,explore,pickup success and failure,immediate BF16,2560,,,queued
+integrated32,gemma,swapped,32,8,FRNUL,AB,both,explore,pickup success and failure,immediate BF16,2560,,,queued
+integrated32,qwen,aligned,32,8,FRNUL,AB,both,explore,pickup success and failure,immediate BF16,2560,,,queued
+integrated32,qwen,swapped,32,8,FRNUL,AB,both,explore,pickup success and failure,immediate BF16,2560,,,queued
