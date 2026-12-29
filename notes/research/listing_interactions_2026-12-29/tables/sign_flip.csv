@@ -1,0 +1,9 @@
+model,study,precision,entry,arm,metric,estimate,at_least_as_extreme,assignments,descriptive_p
+gemma,original,bf16,as_shown,aligned_minus_bare,random,0.34375,2,256,0.0078125
+gemma,original,bf16,as_shown,aligned_minus_bare,ensemble,-0.40625,4,256,0.015625
+gemma,revised,bf16,as_shown,aligned_minus_bare,random,-0.0625,144,256,0.5625
+gemma,revised,bf16,as_shown,aligned_minus_bare,ensemble,-0.78125,2,256,0.0078125
+qwen,original,bf16,as_shown,aligned_minus_bare,random,-0.828125,2,256,0.0078125
+qwen,original,bf16,as_shown,aligned_minus_bare,ensemble,-0.9375,2,256,0.0078125
+qwen,revised,bf16,as_shown,aligned_minus_bare,random,-0.78125,2,256,0.0078125
+qwen,revised,bf16,as_shown,aligned_minus_bare,ensemble,-1.0,2,256,0.0078125

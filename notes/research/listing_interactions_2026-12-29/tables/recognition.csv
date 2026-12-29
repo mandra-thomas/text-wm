@@ -1,0 +1,13 @@
+model,task,form,contexts,true_correct,false_correct,both,ties
+gemma,card_probe,description,1536,1501,1410,1387,2
+gemma,card_probe,exact,1536,1525,1487,1476,0
+gemma,card_probe,synonym,1536,1489,1447,1403,5
+gemma,ordinary_probe,description,384,384,384,384,0
+gemma,ordinary_probe,exact,384,384,383,383,0
+gemma,ordinary_probe,synonym,384,384,377,377,0
+qwen,card_probe,description,1536,408,1536,408,78
+qwen,card_probe,exact,1536,642,1536,642,77
+qwen,card_probe,synonym,1536,400,1536,400,96
+qwen,ordinary_probe,description,384,196,384,196,3
+qwen,ordinary_probe,exact,384,367,384,367,5
+qwen,ordinary_probe,synonym,384,188,379,188,5
