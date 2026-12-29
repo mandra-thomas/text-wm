@@ -1,9 +1,9 @@
 {
   "deepseek": {
-    "attempts": 21833,
+    "attempts": 21857,
     "authorization_usd": 60,
-    "charges_usd": 9.0699589,
-    "liability_usd": 22.85781186,
+    "charges_usd": 9.074067796,
+    "liability_usd": 22.87190946,
     "main_admission": {
       "evidence_sha256": "79ce64bcf8d7c08d7e80bf071f61c3a8a80ca1a09e5fe69db4f2e3d8d072b730",
       "forecast_usd": 27.70409649,
@@ -1249,10 +1249,10 @@
           }
         },
         "returned_model": "deepseek-v4-pro",
-        "unique_requests": 14648
+        "unique_requests": 14672
       }
     },
-    "remaining_usd": 37.14218814,
+    "remaining_usd": 37.12809054,
     "rollout_hold_usd": 0.7501026,
     "state": "review",
     "unknown": 8
