@@ -1,5 +1,7 @@
 # Paper A experiments on prediction, goal assignment and reasoning
 
+[Matched dictionary reasoning](sensitivity/matched.md) · [Scale and ranking analysis](sensitivity/scale.md) · [Alternative predictions](sensitivity/readouts.md) · [Coverage and compute](sensitivity/coverage.md)
+
 [Native search, ordinary instruction reasoning and numerical checks](followup/report.md)
 
 [Why individual Gemma rankings improved while averaged rankings stayed perfect](inventory/report.md) · [Listing classifications and quartiles](inventory/tables.md)
@@ -21,11 +23,11 @@ The mapping preference measures how much the score gap follows the code denoting
 | Gemma 4 31B | 5.073 | −0.051 | 5.124 | 4.583 to 5.666 | 32 of 32 |
 | Qwen3.8 27B | 0.330 | 0.185 | 0.145 | 0.121 to 0.169 | 32 of 32 |
 
-Retrieval strengthens the preference more for action predictions on both checkpoints. Gemma shows little average amplification for presence. Qwen shows positive amplification for both questions. The interaction remains positive in each of the four order combinations. The intervals use 10,000 paired bootstrap draws of whole houses. Different score scales limit comparisons of magnitudes between models.
+On the raw log-odds scale, retrieval strengthens the preference more for action predictions on both checkpoints. Relative to evidence response, this difference survives in Gemma and remains uncertain in Qwen. Gemma lost 48.4 percentage points more joint ranking accuracy for pickup than for presence. Qwen was already at floor. Gemma shows little average amplification for presence. Qwen shows positive amplification for both questions. The interaction remains positive in each of the four order combinations. The intervals use 10,000 paired bootstrap draws of whole houses. Different score scales limit comparisons of magnitudes between models.
 
 For each observed code, take half the difference between Yes versus No log odds on positive and complementary questions. Subtract the resulting score for fixed code B from that for A. Average this gap over favorable and reversed assignment to obtain the midpoint. The mapping preference is half the difference between aligned and exchanged midpoints. Average scores across the four presentations before ranking. The random assignment condition is reported separately. All calculations use six-decimal candidate log probabilities from single unpadded BF16 prompts.
 
-[Gemma metrics](factorial/gemma/metrics.json) and [Qwen metrics](factorial/qwen/metrics.json) include each house's interaction, coverage, per-order effects and rankings. Run `python3 -B factorial/replay.py` with NumPy from this directory to reconstruct and check the full immediate results from the anonymous scores. The complete matched reasoning comparison for this factorial study is pending.
+[Gemma metrics](factorial/gemma/metrics.json) and [Qwen metrics](factorial/qwen/metrics.json) include each house's interaction, coverage, per-order effects and rankings. Run `python3 -B factorial/replay.py` with NumPy from this directory to reconstruct and check the full immediate results from the anonymous scores. The [first two Qwen houses](sensitivity/matched.md) have matched native results. The full eight-house comparison is pending.
 
 ## Does working through the original forecasts help?
 

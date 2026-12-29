@@ -1,5 +1,21 @@
 {
  "gemma": {
+  "exchange": {
+   "averaged": {
+    "changed": 1,
+    "flips": 1,
+    "n": 64,
+    "ties_gained": 0,
+    "ties_resolved": 0
+   },
+   "individual": {
+    "changed": 2,
+    "flips": 2,
+    "n": 128,
+    "ties_gained": 0,
+    "ties_resolved": 0
+   }
+  },
   "external": {
    "immediate": {
     "actual_hit": 0.5,
@@ -30,6 +46,22 @@
     "n": 640,
     "ties_gained": 0,
     "ties_resolved": 2
+   }
+  },
+  "precision": {
+   "averaged": {
+    "changed": 0,
+    "flips": 0,
+    "n": 128,
+    "ties_gained": 0,
+    "ties_resolved": 0
+   },
+   "individual": {
+    "changed": 2,
+    "flips": 2,
+    "n": 512,
+    "ties_gained": 0,
+    "ties_resolved": 0
    }
   }
  },

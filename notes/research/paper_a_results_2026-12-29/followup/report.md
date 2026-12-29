@@ -20,10 +20,12 @@ The tests compare unpadded H200 BF16 computation and IEEE FP32 computation with 
 |---|---|---:|---:|---:|
 | Four houses, five goals, both questions | Gemma | 160 | 1 | 0 |
 | Four houses, five goals, both questions | Qwen | 160 | 4 | 1 |
+| Eight additional houses, exploration and retrieval | Gemma | 128 | 0 | 0 |
+| Sixteen replication houses, exchanged definitions | Gemma | 64 | 1 | 0 |
 | Eight additional houses, exploration and retrieval | Qwen | 128 | 0 | 0 |
 | Sixteen replication houses, exchanged definitions | Qwen | 64 | 0 | 0 |
 
-In the last two rows, before averaging orders, each panel had one resolved tie and no strict reversals. The four-house panel combines the earlier exploration and retrieval controls with identification, avoidance and retrieval of the other object. Its results differ from the earlier two-goal check because the additional goals contribute all changes. These small sensitivity panels cannot establish general numerical invariance.
+Before averaging orders, Gemma had two strict reversals in each additional panel, out of 512 individual gaps in the eight houses and 128 in the replication. Qwen had one resolved tie and no strict reversals in each additional panel. The four-house panel combines the earlier exploration and retrieval controls with identification, avoidance and retrieval of the other object. Its results differ from the earlier two-goal check because the additional goals contribute all changes. These small sensitivity panels cannot establish general numerical invariance.
 
 ## Separate ordinary-instruction result
 

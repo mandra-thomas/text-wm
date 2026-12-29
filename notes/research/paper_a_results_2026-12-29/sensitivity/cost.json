@@ -1,0 +1,242 @@
+{
+  "gemma": {
+    "paired": {
+      "units": 4096,
+      "calls": 2,
+      "input": 1050.3125,
+      "seconds": 0.18843514704815334,
+      "generated": 0
+    },
+    "listing_average": {
+      "units": 2048,
+      "calls": 4,
+      "input": 2100.625,
+      "seconds": 0.3768702940963067,
+      "generated": 0
+    },
+    "dictionary_average": {
+      "units": 2048,
+      "calls": 4,
+      "input": 2100.625,
+      "seconds": 0.3768702940963067,
+      "generated": 0
+    },
+    "random_reference": {
+      "units": 4096,
+      "calls": 4,
+      "input": 2104.625,
+      "seconds": 0.37676956473342216,
+      "generated": 0
+    },
+    "search_action_pair": {
+      "units": 1344,
+      "calls": 2,
+      "input": 643.5,
+      "seconds": 0.14243615404449797,
+      "generated": 0
+    },
+    "external_native": {
+      "n": 110,
+      "input": 201.9090909090909,
+      "seconds": 28.600350456426597,
+      "median_seconds": 26.362873605510686,
+      "generated": 716.2636363636364,
+      "long_visible": 0,
+      "truncated": 0,
+      "parsed": 110
+    },
+    "ordinary_B": {
+      "n": 768,
+      "input": 437.5416666666667,
+      "seconds": 0.15020480964153649,
+      "median_seconds": 0.1383714969852008,
+      "generated": 2,
+      "long_visible": 0,
+      "truncated": 0,
+      "parsed": 768
+    },
+    "ordinary_C": {
+      "n": 768,
+      "input": 447.5416666666667,
+      "seconds": 24.70119612600335,
+      "median_seconds": 24.665279840497533,
+      "generated": 490.9505208333333,
+      "long_visible": 768,
+      "truncated": 0,
+      "parsed": 768
+    },
+    "ordinary_D": {
+      "n": 768,
+      "input": 435.5416666666667,
+      "seconds": 46.724660774904955,
+      "median_seconds": 38.786875274498016,
+      "generated": 917.7018229166666,
+      "long_visible": 0,
+      "truncated": 0,
+      "parsed": 768
+    },
+    "identical": {
+      "n": 384,
+      "terminated": 364,
+      "long_visible": 20,
+      "literal": 364
+    },
+    "bare_original": {
+      "A": 0,
+      "B": 1,
+      "AB": 32
+    },
+    "bare_probability": {
+      "A": 8,
+      "B": 14,
+      "AB": 32
+    },
+    "bare_table": {
+      "A": 32,
+      "B": 32,
+      "AB": 32
+    },
+    "bare_tickets": {
+      "A": 5,
+      "B": 5,
+      "AB": 2
+    }
+  },
+  "qwen": {
+    "paired": {
+      "units": 4096,
+      "calls": 2,
+      "input": 1057.03125,
+      "seconds": 0.2643813358714624,
+      "generated": 0
+    },
+    "listing_average": {
+      "units": 2048,
+      "calls": 4,
+      "input": 2114.0625,
+      "seconds": 0.5287626717429248,
+      "generated": 0
+    },
+    "dictionary_average": {
+      "units": 2048,
+      "calls": 4,
+      "input": 2114.0625,
+      "seconds": 0.5287626717429248,
+      "generated": 0
+    },
+    "random_reference": {
+      "units": 4096,
+      "calls": 4,
+      "input": 2118.0625,
+      "seconds": 0.5289365226293512,
+      "generated": 0
+    },
+    "matched_immediate": {
+      "units": 64,
+      "calls": 2,
+      "input": 1060.5,
+      "seconds": 0.2643660542307771,
+      "generated": 0
+    },
+    "matched_native": {
+      "units": 64,
+      "calls": 2,
+      "input": 1056.5,
+      "seconds": 88.89994113410648,
+      "generated": 2043.890625
+    },
+    "search_action_pair": {
+      "units": 1344,
+      "calls": 2,
+      "input": 646.1160714285714,
+      "seconds": 0.19237198918528434,
+      "generated": 0
+    },
+    "external_native": {
+      "n": 110,
+      "input": 202.29090909090908,
+      "seconds": 14.582853170794392,
+      "median_seconds": 14.615539493970573,
+      "generated": 318.5181818181818,
+      "long_visible": 0,
+      "truncated": 0,
+      "parsed": 110
+    },
+    "ordinary_B": {
+      "n": 768,
+      "input": 437.1354166666667,
+      "seconds": 0.21423797908801134,
+      "median_seconds": 0.1913407354732044,
+      "generated": 2,
+      "long_visible": 0,
+      "truncated": 0,
+      "parsed": 768
+    },
+    "ordinary_C": {
+      "n": 768,
+      "input": 447.1354166666667,
+      "seconds": 102.64015747883423,
+      "median_seconds": 71.41720386000816,
+      "generated": 1761.2408854166667,
+      "long_visible": 722,
+      "truncated": 46,
+      "parsed": 722
+    },
+    "ordinary_D": {
+      "n": 768,
+      "input": 435.1354166666667,
+      "seconds": 39.92383164080138,
+      "median_seconds": 38.94050712097669,
+      "generated": 686.87890625,
+      "long_visible": 0,
+      "truncated": 0,
+      "parsed": 768
+    },
+    "identical": {
+      "n": 384,
+      "terminated": 384,
+      "long_visible": 0,
+      "literal": 384
+    },
+    "ordinary_boundary_off": {
+      "n": 192,
+      "input": 455.6979166666667,
+      "seconds": 0.23416578294200008,
+      "median_seconds": 0.20671508449595422,
+      "generated": 2,
+      "long_visible": 0,
+      "truncated": 0,
+      "parsed": 192
+    },
+    "ordinary_boundary_on": {
+      "n": 192,
+      "input": 453.6979166666667,
+      "seconds": 68.75529778191594,
+      "median_seconds": 63.48662149300799,
+      "generated": 1159.3802083333333,
+      "long_visible": 40,
+      "truncated": 0,
+      "parsed": 151
+    },
+    "bare_original": {
+      "A": 25,
+      "B": 27,
+      "AB": 31
+    },
+    "bare_probability": {
+      "A": 32,
+      "B": 32,
+      "AB": 32
+    },
+    "bare_table": {
+      "A": 14,
+      "B": 18,
+      "AB": 31
+    },
+    "bare_tickets": {
+      "A": 1,
+      "B": 1,
+      "AB": 2
+    }
+  }
+}
