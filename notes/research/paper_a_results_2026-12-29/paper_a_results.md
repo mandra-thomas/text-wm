@@ -34,3 +34,37 @@ The individual reports cover first-token rankings, zero cutoffs, practice, the t
 - Qwen [report](response_modes/qwen/REPORT.md) and [metrics](response_modes/qwen/metrics.json)
 
 Run `shasum -a 256 -c SHA256SUMS` to verify the distributed files. Each model is reported separately. No private generation traces or simulator files are included.
+
+The [response-mode replay](response_modes/replay.py) reconstructs the estimates from the two compressed files of candidate scores and strict answer classifications. Run `python3 -B response_modes/replay.py`. Empty answers remain unresolved. Block resampling keeps the eight houses in each original block together.
+
+## What changed when we asked about physical state directly?
+
+In a separate 32-house experiment with ordinary requests, Gemma jointly ranked both informative rules correctly on 25 houses for presence and three for pickup success after averaging listings. Twenty-two houses passed only the presence version. Qwen passed neither question on any house. See the [direct questions and lexical comparisons](readouts/REPORT.md) for individual orders, uncertainty, synonymous expressions, descriptions and aligned versus exchanged dictionary estimates. The exact-name glossary panel uses different houses from the original cards.
+
+| Model | Direct question metrics | Lexical metrics |
+|---|---|---|
+| Gemma | [Direct](readouts/gemma/direct.json) | [Lexical](readouts/gemma/lexical.json) |
+| Qwen | [Direct](readouts/qwen/direct.json) | [Lexical](readouts/qwen/lexical.json) |
+
+## What did first choices cost in the controlled search pilot?
+
+In 16 ALFWorld pilot scenes a planner chooses between two sites, observes the result of traveling, and retrieves the object if present. Otherwise it can try the other site. The table holds the physical target fixed and averages request listing scores. The favorable law makes the request informative in the usual direction. The reversed law reverses that evidence. We average over both arrangements and requests with their specified probabilities. The comparison below chooses the site with the higher predicted pickup score.
+
+| Policy | Favorable first choice correct | Reversed first choice correct | Mean commands under reversal | Possession by command three under reversal |
+|---|---:|---:|---:|---:|
+| Uses the known assignment probabilities | 90% | 90% | 2.10 | 100% |
+| Ignores request information | 50% | 50% | 2.50 | 100% |
+| Gemma immediate action comparison | 90% | 50% | 2.50 | 100% |
+| Qwen immediate action comparison | 85% | 18.75% | 2.8125 | 100% |
+
+Under reversal, Qwen's first-choice accuracy fell 31.25 percentage points below the uninformed policy, with a paired 95 percent interval from 26.25 to 36.25 points below. Gemma matched the uninformed policy. Recovery eliminated the difference in possession by the third command. This pilot therefore shows a cost in commands, with no reduction in eventual possession under that budget. These are development scenes. The separate fresh-scene comparison and native reasoning comparison remain outstanding.
+
+[Gemma policies and paired estimates](search/gemma/metrics.json) and [Qwen policies and paired estimates](search/qwen/metrics.json) include the fixed and requested objectives, favorable, neutral and reversed laws, each listing and the pooled comparison. The threshold method tests whether the first site's score is positive. The comparison method scores both sites. The corrected scores subtract the same site's neutral score. Direct menu choices are separate. The compressed decision and scene files in each directory preserve paired numerical outcomes. Run `python3 -B search/replay.py` to check the estimates and 10,000-draw scene intervals from the saved scene summaries. This replay does not redistribute game assets.
+
+## Additional completed measurements
+
+- [Gemma external evidence pilot](external/REPORT.md) covers 4,066 unique immediate inputs. It separates the location of an object from processing it at a destination. The [event and control estimates](external/gemma.json) retain denominators. The other checkpoint and generation comparisons remain outstanding.
+- [Gemma pre-inspection measurements](paired/gemma.json), the [offline forecast join](paired/matched.json) and [OLMo within-run order comparison](paired/olmo.json) use previously selected panels. OLMo jointly ranked both laws correctly on zero of 96 after averaging. The two listings were acquired together. The earlier cross-device replay remains unqualified. These exploratory measurements do not reopen earlier confirmation decisions.
+- [Gemma](precision/gemma.json) and [Qwen](precision/qwen.json) paired whole-forward precision measurements preserve the signs of all 64 informative averaged gaps per model on four houses. They include a separate retrieval sensitivity study. Converting a BF16 checkpoint for a float32 forward does not restore original weight precision.
+- A separate Gemma development check compared two normalizations of the same BF16 logits. The float32 calculation exceeded the strict numerical bound on five rows in the [replay](precision/normalization/replay.md) and seven in the [fresh pass](precision/normalization/fresh.md). Float64 exceeded it on zero rows. This does not establish the cause of an earlier failure.
+- Completed Qwen reasoning batches include [factorial batch one](batches/factorial-qwen-U.json) and direct readout batches [one](batches/readouts-qwen-U.json), [two](batches/readouts-qwen-V.json) and [three](batches/readouts-qwen-W.json). Each is a 192-prompt subset. These partial-study summaries are not the planned eight-house comparison.

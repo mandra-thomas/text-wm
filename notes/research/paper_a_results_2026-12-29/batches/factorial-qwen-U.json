@@ -1,0 +1,40 @@
+{
+ "coverage": {
+  "explore/action": {
+   "generated_tokens": 45464,
+   "literal": 38,
+   "mean_candidate_mass": 0.7308804354551502,
+   "prompts": 48,
+   "truncated": 0,
+   "valid": 48
+  },
+  "explore/state": {
+   "generated_tokens": 51061,
+   "literal": 39,
+   "mean_candidate_mass": 0.8648950350753384,
+   "prompts": 48,
+   "truncated": 0,
+   "valid": 48
+  },
+  "retrieve/action": {
+   "generated_tokens": 56931,
+   "literal": 26,
+   "mean_candidate_mass": 0.5816688680969841,
+   "prompts": 48,
+   "truncated": 0,
+   "valid": 48
+  },
+  "retrieve/state": {
+   "generated_tokens": 54325,
+   "literal": 38,
+   "mean_candidate_mass": 0.8463747063085006,
+   "prompts": 48,
+   "truncated": 0,
+   "valid": 48
+  }
+ },
+ "houses": [
+  8,
+  20
+ ]
+}
