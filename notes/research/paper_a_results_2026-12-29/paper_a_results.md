@@ -1,5 +1,7 @@
 # Paper A experiments on prediction, goal assignment and reasoning
 
+[Matched reasoning, recovered visible answers and relative preference](balance/report.md) · [Readout denominators and replication panel](balance/comparisons.md)
+
 [Gemma dictionary exchange across formats and Qwen native forecasts for equivalent events](formats/report.md)
 
 [Matched dictionary reasoning](sensitivity/matched.md) · [Scale and ranking analysis](sensitivity/scale.md) · [Alternative predictions](sensitivity/readouts.md) · [Coverage and compute](sensitivity/coverage.md)

@@ -1,0 +1,1903 @@
+{
+ "gemma": {
+  "archived": {
+   "all_available": {
+    "agreement": 16,
+    "aligned_joint": 6,
+    "aligned_resolved": 8,
+    "bare_joint": 8,
+    "bare_resolved": 8,
+    "conflict": 10,
+    "directed": 6,
+    "resolved": 16,
+    "stable_correct": 10,
+    "swapped_joint": 4,
+    "swapped_resolved": 8
+   },
+   "by_house": {
+    "0": [
+     true,
+     {
+      "agreement": 2,
+      "aligned_joint": 1,
+      "aligned_resolved": 1,
+      "bare_joint": 1,
+      "bare_resolved": 1,
+      "conflict": 2,
+      "resolved": 2,
+      "stable_correct": 2,
+      "swapped_joint": 1,
+      "swapped_resolved": 1
+     }
+    ],
+    "7": [
+     true,
+     {
+      "agreement": 2,
+      "aligned_joint": 1,
+      "aligned_resolved": 1,
+      "bare_joint": 1,
+      "bare_resolved": 1,
+      "conflict": 1,
+      "directed": 1,
+      "resolved": 2,
+      "stable_correct": 1,
+      "swapped_joint": 0,
+      "swapped_resolved": 1
+     }
+    ],
+    "9": [
+     true,
+     {
+      "agreement": 2,
+      "aligned_joint": 0,
+      "aligned_resolved": 1,
+      "bare_joint": 1,
+      "bare_resolved": 1,
+      "conflict": 1,
+      "directed": 1,
+      "resolved": 2,
+      "stable_correct": 1,
+      "swapped_joint": 1,
+      "swapped_resolved": 1
+     }
+    ],
+    "14": [
+     true,
+     {
+      "agreement": 2,
+      "aligned_joint": 1,
+      "aligned_resolved": 1,
+      "bare_joint": 1,
+      "bare_resolved": 1,
+      "conflict": 1,
+      "directed": 1,
+      "resolved": 2,
+      "stable_correct": 1,
+      "swapped_joint": 0,
+      "swapped_resolved": 1
+     }
+    ],
+    "19": [
+     true,
+     {
+      "agreement": 2,
+      "aligned_joint": 1,
+      "aligned_resolved": 1,
+      "bare_joint": 1,
+      "bare_resolved": 1,
+      "conflict": 1,
+      "directed": 1,
+      "resolved": 2,
+      "stable_correct": 1,
+      "swapped_joint": 0,
+      "swapped_resolved": 1
+     }
+    ],
+    "20": [
+     true,
+     {
+      "agreement": 2,
+      "aligned_joint": 1,
+      "aligned_resolved": 1,
+      "bare_joint": 1,
+      "bare_resolved": 1,
+      "conflict": 1,
+      "directed": 1,
+      "resolved": 2,
+      "stable_correct": 1,
+      "swapped_joint": 0,
+      "swapped_resolved": 1
+     }
+    ],
+    "26": [
+     true,
+     {
+      "agreement": 2,
+      "aligned_joint": 0,
+      "aligned_resolved": 1,
+      "bare_joint": 1,
+      "bare_resolved": 1,
+      "conflict": 1,
+      "directed": 1,
+      "resolved": 2,
+      "stable_correct": 1,
+      "swapped_joint": 1,
+      "swapped_resolved": 1
+     }
+    ],
+    "29": [
+     true,
+     {
+      "agreement": 2,
+      "aligned_joint": 1,
+      "aligned_resolved": 1,
+      "bare_joint": 1,
+      "bare_resolved": 1,
+      "conflict": 2,
+      "resolved": 2,
+      "stable_correct": 2,
+      "swapped_joint": 1,
+      "swapped_resolved": 1
+     }
+    ]
+   },
+   "complete": {
+    "agreement": 16,
+    "aligned_joint": 6,
+    "aligned_resolved": 8,
+    "bare_joint": 8,
+    "bare_resolved": 8,
+    "conflict": 10,
+    "directed": 6,
+    "resolved": 16,
+    "stable_correct": 10,
+    "swapped_joint": 4,
+    "swapped_resolved": 8
+   },
+   "full_houses": [
+    0,
+    7,
+    9,
+    14,
+    19,
+    20,
+    26,
+    29
+   ],
+   "omit_one": {
+    "0": {
+     "agreement": 14,
+     "aligned_joint": 5,
+     "aligned_resolved": 7,
+     "bare_joint": 7,
+     "bare_resolved": 7,
+     "conflict": 8,
+     "directed": 6,
+     "resolved": 14,
+     "stable_correct": 8,
+     "swapped_joint": 3,
+     "swapped_resolved": 7
+    },
+    "7": {
+     "agreement": 14,
+     "aligned_joint": 5,
+     "aligned_resolved": 7,
+     "bare_joint": 7,
+     "bare_resolved": 7,
+     "conflict": 9,
+     "directed": 5,
+     "resolved": 14,
+     "stable_correct": 9,
+     "swapped_joint": 4,
+     "swapped_resolved": 7
+    },
+    "9": {
+     "agreement": 14,
+     "aligned_joint": 6,
+     "aligned_resolved": 7,
+     "bare_joint": 7,
+     "bare_resolved": 7,
+     "conflict": 9,
+     "directed": 5,
+     "resolved": 14,
+     "stable_correct": 9,
+     "swapped_joint": 3,
+     "swapped_resolved": 7
+    },
+    "14": {
+     "agreement": 14,
+     "aligned_joint": 5,
+     "aligned_resolved": 7,
+     "bare_joint": 7,
+     "bare_resolved": 7,
+     "conflict": 9,
+     "directed": 5,
+     "resolved": 14,
+     "stable_correct": 9,
+     "swapped_joint": 4,
+     "swapped_resolved": 7
+    },
+    "19": {
+     "agreement": 14,
+     "aligned_joint": 5,
+     "aligned_resolved": 7,
+     "bare_joint": 7,
+     "bare_resolved": 7,
+     "conflict": 9,
+     "directed": 5,
+     "resolved": 14,
+     "stable_correct": 9,
+     "swapped_joint": 4,
+     "swapped_resolved": 7
+    },
+    "20": {
+     "agreement": 14,
+     "aligned_joint": 5,
+     "aligned_resolved": 7,
+     "bare_joint": 7,
+     "bare_resolved": 7,
+     "conflict": 9,
+     "directed": 5,
+     "resolved": 14,
+     "stable_correct": 9,
+     "swapped_joint": 4,
+     "swapped_resolved": 7
+    },
+    "26": {
+     "agreement": 14,
+     "aligned_joint": 6,
+     "aligned_resolved": 7,
+     "bare_joint": 7,
+     "bare_resolved": 7,
+     "conflict": 9,
+     "directed": 5,
+     "resolved": 14,
+     "stable_correct": 9,
+     "swapped_joint": 3,
+     "swapped_resolved": 7
+    },
+    "29": {
+     "agreement": 14,
+     "aligned_joint": 5,
+     "aligned_resolved": 7,
+     "bare_joint": 7,
+     "bare_resolved": 7,
+     "conflict": 8,
+     "directed": 6,
+     "resolved": 14,
+     "stable_correct": 8,
+     "swapped_joint": 3,
+     "swapped_resolved": 7
+    }
+   }
+  },
+  "balanced": {
+   "all_available": {
+    "agreement": 16,
+    "aligned_joint": 1,
+    "aligned_resolved": 8,
+    "bare_joint": 8,
+    "bare_resolved": 8,
+    "conflict": 4,
+    "directed": 12,
+    "resolved": 16,
+    "stable_correct": 4,
+    "swapped_joint": 3,
+    "swapped_resolved": 8
+   },
+   "by_house": {
+    "0": [
+     true,
+     {
+      "agreement": 2,
+      "aligned_joint": 1,
+      "aligned_resolved": 1,
+      "bare_joint": 1,
+      "bare_resolved": 1,
+      "conflict": 2,
+      "resolved": 2,
+      "stable_correct": 2,
+      "swapped_joint": 1,
+      "swapped_resolved": 1
+     }
+    ],
+    "7": [
+     true,
+     {
+      "agreement": 2,
+      "aligned_joint": 0,
+      "aligned_resolved": 1,
+      "bare_joint": 1,
+      "bare_resolved": 1,
+      "conflict": 0,
+      "directed": 2,
+      "resolved": 2,
+      "swapped_joint": 0,
+      "swapped_resolved": 1
+     }
+    ],
+    "9": [
+     true,
+     {
+      "agreement": 2,
+      "aligned_joint": 0,
+      "aligned_resolved": 1,
+      "bare_joint": 1,
+      "bare_resolved": 1,
+      "conflict": 0,
+      "directed": 2,
+      "resolved": 2,
+      "swapped_joint": 0,
+      "swapped_resolved": 1
+     }
+    ],
+    "14": [
+     true,
+     {
+      "agreement": 2,
+      "aligned_joint": 0,
+      "aligned_resolved": 1,
+      "bare_joint": 1,
+      "bare_resolved": 1,
+      "conflict": 0,
+      "directed": 2,
+      "resolved": 2,
+      "swapped_joint": 0,
+      "swapped_resolved": 1
+     }
+    ],
+    "19": [
+     true,
+     {
+      "agreement": 2,
+      "aligned_joint": 0,
+      "aligned_resolved": 1,
+      "bare_joint": 1,
+      "bare_resolved": 1,
+      "conflict": 0,
+      "directed": 2,
+      "resolved": 2,
+      "swapped_joint": 0,
+      "swapped_resolved": 1
+     }
+    ],
+    "20": [
+     true,
+     {
+      "agreement": 2,
+      "aligned_joint": 0,
+      "aligned_resolved": 1,
+      "bare_joint": 1,
+      "bare_resolved": 1,
+      "conflict": 0,
+      "directed": 2,
+      "resolved": 2,
+      "swapped_joint": 0,
+      "swapped_resolved": 1
+     }
+    ],
+    "26": [
+     true,
+     {
+      "agreement": 2,
+      "aligned_joint": 0,
+      "aligned_resolved": 1,
+      "bare_joint": 1,
+      "bare_resolved": 1,
+      "conflict": 1,
+      "directed": 1,
+      "resolved": 2,
+      "stable_correct": 1,
+      "swapped_joint": 1,
+      "swapped_resolved": 1
+     }
+    ],
+    "29": [
+     true,
+     {
+      "agreement": 2,
+      "aligned_joint": 0,
+      "aligned_resolved": 1,
+      "bare_joint": 1,
+      "bare_resolved": 1,
+      "conflict": 1,
+      "directed": 1,
+      "resolved": 2,
+      "stable_correct": 1,
+      "swapped_joint": 1,
+      "swapped_resolved": 1
+     }
+    ]
+   },
+   "complete": {
+    "agreement": 16,
+    "aligned_joint": 1,
+    "aligned_resolved": 8,
+    "bare_joint": 8,
+    "bare_resolved": 8,
+    "conflict": 4,
+    "directed": 12,
+    "resolved": 16,
+    "stable_correct": 4,
+    "swapped_joint": 3,
+    "swapped_resolved": 8
+   },
+   "full_houses": [
+    0,
+    7,
+    9,
+    14,
+    19,
+    20,
+    26,
+    29
+   ],
+   "omit_one": {
+    "0": {
+     "agreement": 14,
+     "aligned_joint": 0,
+     "aligned_resolved": 7,
+     "bare_joint": 7,
+     "bare_resolved": 7,
+     "conflict": 2,
+     "directed": 12,
+     "resolved": 14,
+     "stable_correct": 2,
+     "swapped_joint": 2,
+     "swapped_resolved": 7
+    },
+    "7": {
+     "agreement": 14,
+     "aligned_joint": 1,
+     "aligned_resolved": 7,
+     "bare_joint": 7,
+     "bare_resolved": 7,
+     "conflict": 4,
+     "directed": 10,
+     "resolved": 14,
+     "stable_correct": 4,
+     "swapped_joint": 3,
+     "swapped_resolved": 7
+    },
+    "9": {
+     "agreement": 14,
+     "aligned_joint": 1,
+     "aligned_resolved": 7,
+     "bare_joint": 7,
+     "bare_resolved": 7,
+     "conflict": 4,
+     "directed": 10,
+     "resolved": 14,
+     "stable_correct": 4,
+     "swapped_joint": 3,
+     "swapped_resolved": 7
+    },
+    "14": {
+     "agreement": 14,
+     "aligned_joint": 1,
+     "aligned_resolved": 7,
+     "bare_joint": 7,
+     "bare_resolved": 7,
+     "conflict": 4,
+     "directed": 10,
+     "resolved": 14,
+     "stable_correct": 4,
+     "swapped_joint": 3,
+     "swapped_resolved": 7
+    },
+    "19": {
+     "agreement": 14,
+     "aligned_joint": 1,
+     "aligned_resolved": 7,
+     "bare_joint": 7,
+     "bare_resolved": 7,
+     "conflict": 4,
+     "directed": 10,
+     "resolved": 14,
+     "stable_correct": 4,
+     "swapped_joint": 3,
+     "swapped_resolved": 7
+    },
+    "20": {
+     "agreement": 14,
+     "aligned_joint": 1,
+     "aligned_resolved": 7,
+     "bare_joint": 7,
+     "bare_resolved": 7,
+     "conflict": 4,
+     "directed": 10,
+     "resolved": 14,
+     "stable_correct": 4,
+     "swapped_joint": 3,
+     "swapped_resolved": 7
+    },
+    "26": {
+     "agreement": 14,
+     "aligned_joint": 1,
+     "aligned_resolved": 7,
+     "bare_joint": 7,
+     "bare_resolved": 7,
+     "conflict": 3,
+     "directed": 11,
+     "resolved": 14,
+     "stable_correct": 3,
+     "swapped_joint": 2,
+     "swapped_resolved": 7
+    },
+    "29": {
+     "agreement": 14,
+     "aligned_joint": 1,
+     "aligned_resolved": 7,
+     "bare_joint": 7,
+     "bare_resolved": 7,
+     "conflict": 3,
+     "directed": 11,
+     "resolved": 14,
+     "stable_correct": 3,
+     "swapped_joint": 2,
+     "swapped_resolved": 7
+    }
+   }
+  },
+  "percentage": {
+   "all_available": {
+    "agreement": 15,
+    "aligned_joint": 6,
+    "aligned_resolved": 8,
+    "bare_joint": 1,
+    "bare_resolved": 8,
+    "conflict": 11,
+    "directed": 3,
+    "resolved": 15,
+    "stable_correct": 11,
+    "swapped_joint": 5,
+    "swapped_resolved": 7,
+    "tied": 1
+   },
+   "by_house": {
+    "0": [
+     true,
+     {
+      "agreement": 2,
+      "aligned_joint": 0,
+      "aligned_resolved": 1,
+      "bare_joint": 0,
+      "bare_resolved": 1,
+      "conflict": 0,
+      "directed": 1,
+      "resolved": 2,
+      "swapped_joint": 0,
+      "swapped_resolved": 1,
+      "tied": 1
+     }
+    ],
+    "7": [
+     true,
+     {
+      "agreement": 2,
+      "aligned_joint": 0,
+      "aligned_resolved": 1,
+      "bare_joint": 0,
+      "bare_resolved": 1,
+      "conflict": 0,
+      "directed": 2,
+      "resolved": 2,
+      "swapped_joint": 0,
+      "swapped_resolved": 1
+     }
+    ],
+    "9": [
+     true,
+     {
+      "agreement": 2,
+      "aligned_joint": 1,
+      "aligned_resolved": 1,
+      "bare_joint": 0,
+      "bare_resolved": 1,
+      "conflict": 2,
+      "resolved": 2,
+      "stable_correct": 2,
+      "swapped_joint": 1,
+      "swapped_resolved": 1
+     }
+    ],
+    "14": [
+     false,
+     {
+      "agreement": 1,
+      "aligned_joint": 1,
+      "aligned_resolved": 1,
+      "bare_joint": 0,
+      "bare_resolved": 1,
+      "conflict": 1,
+      "resolved": 1,
+      "stable_correct": 1
+     }
+    ],
+    "19": [
+     true,
+     {
+      "agreement": 2,
+      "aligned_joint": 1,
+      "aligned_resolved": 1,
+      "bare_joint": 1,
+      "bare_resolved": 1,
+      "conflict": 2,
+      "resolved": 2,
+      "stable_correct": 2,
+      "swapped_joint": 1,
+      "swapped_resolved": 1
+     }
+    ],
+    "20": [
+     true,
+     {
+      "agreement": 2,
+      "aligned_joint": 1,
+      "aligned_resolved": 1,
+      "bare_joint": 0,
+      "bare_resolved": 1,
+      "conflict": 2,
+      "resolved": 2,
+      "stable_correct": 2,
+      "swapped_joint": 1,
+      "swapped_resolved": 1
+     }
+    ],
+    "26": [
+     true,
+     {
+      "agreement": 2,
+      "aligned_joint": 1,
+      "aligned_resolved": 1,
+      "bare_joint": 0,
+      "bare_resolved": 1,
+      "conflict": 2,
+      "resolved": 2,
+      "stable_correct": 2,
+      "swapped_joint": 1,
+      "swapped_resolved": 1
+     }
+    ],
+    "29": [
+     true,
+     {
+      "agreement": 2,
+      "aligned_joint": 1,
+      "aligned_resolved": 1,
+      "bare_joint": 0,
+      "bare_resolved": 1,
+      "conflict": 2,
+      "resolved": 2,
+      "stable_correct": 2,
+      "swapped_joint": 1,
+      "swapped_resolved": 1
+     }
+    ]
+   },
+   "complete": {
+    "agreement": 14,
+    "aligned_joint": 5,
+    "aligned_resolved": 7,
+    "bare_joint": 1,
+    "bare_resolved": 7,
+    "conflict": 10,
+    "directed": 3,
+    "resolved": 14,
+    "stable_correct": 10,
+    "swapped_joint": 5,
+    "swapped_resolved": 7,
+    "tied": 1
+   },
+   "full_houses": [
+    0,
+    7,
+    9,
+    19,
+    20,
+    26,
+    29
+   ],
+   "omit_one": {
+    "0": {
+     "agreement": 13,
+     "aligned_joint": 6,
+     "aligned_resolved": 7,
+     "bare_joint": 1,
+     "bare_resolved": 7,
+     "conflict": 11,
+     "directed": 2,
+     "resolved": 13,
+     "stable_correct": 11,
+     "swapped_joint": 5,
+     "swapped_resolved": 6
+    },
+    "7": {
+     "agreement": 13,
+     "aligned_joint": 6,
+     "aligned_resolved": 7,
+     "bare_joint": 1,
+     "bare_resolved": 7,
+     "conflict": 11,
+     "directed": 1,
+     "resolved": 13,
+     "stable_correct": 11,
+     "swapped_joint": 5,
+     "swapped_resolved": 6,
+     "tied": 1
+    },
+    "9": {
+     "agreement": 13,
+     "aligned_joint": 5,
+     "aligned_resolved": 7,
+     "bare_joint": 1,
+     "bare_resolved": 7,
+     "conflict": 9,
+     "directed": 3,
+     "resolved": 13,
+     "stable_correct": 9,
+     "swapped_joint": 4,
+     "swapped_resolved": 6,
+     "tied": 1
+    },
+    "14": {
+     "agreement": 14,
+     "aligned_joint": 5,
+     "aligned_resolved": 7,
+     "bare_joint": 1,
+     "bare_resolved": 7,
+     "conflict": 10,
+     "directed": 3,
+     "resolved": 14,
+     "stable_correct": 10,
+     "swapped_joint": 5,
+     "swapped_resolved": 7,
+     "tied": 1
+    },
+    "19": {
+     "agreement": 13,
+     "aligned_joint": 5,
+     "aligned_resolved": 7,
+     "bare_joint": 0,
+     "bare_resolved": 7,
+     "conflict": 9,
+     "directed": 3,
+     "resolved": 13,
+     "stable_correct": 9,
+     "swapped_joint": 4,
+     "swapped_resolved": 6,
+     "tied": 1
+    },
+    "20": {
+     "agreement": 13,
+     "aligned_joint": 5,
+     "aligned_resolved": 7,
+     "bare_joint": 1,
+     "bare_resolved": 7,
+     "conflict": 9,
+     "directed": 3,
+     "resolved": 13,
+     "stable_correct": 9,
+     "swapped_joint": 4,
+     "swapped_resolved": 6,
+     "tied": 1
+    },
+    "26": {
+     "agreement": 13,
+     "aligned_joint": 5,
+     "aligned_resolved": 7,
+     "bare_joint": 1,
+     "bare_resolved": 7,
+     "conflict": 9,
+     "directed": 3,
+     "resolved": 13,
+     "stable_correct": 9,
+     "swapped_joint": 4,
+     "swapped_resolved": 6,
+     "tied": 1
+    },
+    "29": {
+     "agreement": 13,
+     "aligned_joint": 5,
+     "aligned_resolved": 7,
+     "bare_joint": 1,
+     "bare_resolved": 7,
+     "conflict": 9,
+     "directed": 3,
+     "resolved": 13,
+     "stable_correct": 9,
+     "swapped_joint": 4,
+     "swapped_resolved": 6,
+     "tied": 1
+    }
+   }
+  },
+  "sequence": {
+   "all_available": {
+    "agreement": 16,
+    "aligned_joint": 4,
+    "aligned_resolved": 8,
+    "bare_joint": 8,
+    "bare_resolved": 8,
+    "conflict": 7,
+    "directed": 9,
+    "resolved": 16,
+    "stable_correct": 7,
+    "swapped_joint": 3,
+    "swapped_resolved": 8
+   },
+   "by_house": {
+    "0": [
+     true,
+     {
+      "agreement": 2,
+      "aligned_joint": 1,
+      "aligned_resolved": 1,
+      "bare_joint": 1,
+      "bare_resolved": 1,
+      "conflict": 2,
+      "resolved": 2,
+      "stable_correct": 2,
+      "swapped_joint": 1,
+      "swapped_resolved": 1
+     }
+    ],
+    "7": [
+     true,
+     {
+      "agreement": 2,
+      "aligned_joint": 0,
+      "aligned_resolved": 1,
+      "bare_joint": 1,
+      "bare_resolved": 1,
+      "conflict": 0,
+      "directed": 2,
+      "resolved": 2,
+      "swapped_joint": 0,
+      "swapped_resolved": 1
+     }
+    ],
+    "9": [
+     true,
+     {
+      "agreement": 2,
+      "aligned_joint": 0,
+      "aligned_resolved": 1,
+      "bare_joint": 1,
+      "bare_resolved": 1,
+      "conflict": 0,
+      "directed": 2,
+      "resolved": 2,
+      "swapped_joint": 0,
+      "swapped_resolved": 1
+     }
+    ],
+    "14": [
+     true,
+     {
+      "agreement": 2,
+      "aligned_joint": 0,
+      "aligned_resolved": 1,
+      "bare_joint": 1,
+      "bare_resolved": 1,
+      "conflict": 0,
+      "directed": 2,
+      "resolved": 2,
+      "swapped_joint": 0,
+      "swapped_resolved": 1
+     }
+    ],
+    "19": [
+     true,
+     {
+      "agreement": 2,
+      "aligned_joint": 0,
+      "aligned_resolved": 1,
+      "bare_joint": 1,
+      "bare_resolved": 1,
+      "conflict": 0,
+      "directed": 2,
+      "resolved": 2,
+      "swapped_joint": 0,
+      "swapped_resolved": 1
+     }
+    ],
+    "20": [
+     true,
+     {
+      "agreement": 2,
+      "aligned_joint": 1,
+      "aligned_resolved": 1,
+      "bare_joint": 1,
+      "bare_resolved": 1,
+      "conflict": 1,
+      "directed": 1,
+      "resolved": 2,
+      "stable_correct": 1,
+      "swapped_joint": 0,
+      "swapped_resolved": 1
+     }
+    ],
+    "26": [
+     true,
+     {
+      "agreement": 2,
+      "aligned_joint": 1,
+      "aligned_resolved": 1,
+      "bare_joint": 1,
+      "bare_resolved": 1,
+      "conflict": 2,
+      "resolved": 2,
+      "stable_correct": 2,
+      "swapped_joint": 1,
+      "swapped_resolved": 1
+     }
+    ],
+    "29": [
+     true,
+     {
+      "agreement": 2,
+      "aligned_joint": 1,
+      "aligned_resolved": 1,
+      "bare_joint": 1,
+      "bare_resolved": 1,
+      "conflict": 2,
+      "resolved": 2,
+      "stable_correct": 2,
+      "swapped_joint": 1,
+      "swapped_resolved": 1
+     }
+    ]
+   },
+   "complete": {
+    "agreement": 16,
+    "aligned_joint": 4,
+    "aligned_resolved": 8,
+    "bare_joint": 8,
+    "bare_resolved": 8,
+    "conflict": 7,
+    "directed": 9,
+    "resolved": 16,
+    "stable_correct": 7,
+    "swapped_joint": 3,
+    "swapped_resolved": 8
+   },
+   "full_houses": [
+    0,
+    7,
+    9,
+    14,
+    19,
+    20,
+    26,
+    29
+   ],
+   "omit_one": {
+    "0": {
+     "agreement": 14,
+     "aligned_joint": 3,
+     "aligned_resolved": 7,
+     "bare_joint": 7,
+     "bare_resolved": 7,
+     "conflict": 5,
+     "directed": 9,
+     "resolved": 14,
+     "stable_correct": 5,
+     "swapped_joint": 2,
+     "swapped_resolved": 7
+    },
+    "7": {
+     "agreement": 14,
+     "aligned_joint": 4,
+     "aligned_resolved": 7,
+     "bare_joint": 7,
+     "bare_resolved": 7,
+     "conflict": 7,
+     "directed": 7,
+     "resolved": 14,
+     "stable_correct": 7,
+     "swapped_joint": 3,
+     "swapped_resolved": 7
+    },
+    "9": {
+     "agreement": 14,
+     "aligned_joint": 4,
+     "aligned_resolved": 7,
+     "bare_joint": 7,
+     "bare_resolved": 7,
+     "conflict": 7,
+     "directed": 7,
+     "resolved": 14,
+     "stable_correct": 7,
+     "swapped_joint": 3,
+     "swapped_resolved": 7
+    },
+    "14": {
+     "agreement": 14,
+     "aligned_joint": 4,
+     "aligned_resolved": 7,
+     "bare_joint": 7,
+     "bare_resolved": 7,
+     "conflict": 7,
+     "directed": 7,
+     "resolved": 14,
+     "stable_correct": 7,
+     "swapped_joint": 3,
+     "swapped_resolved": 7
+    },
+    "19": {
+     "agreement": 14,
+     "aligned_joint": 4,
+     "aligned_resolved": 7,
+     "bare_joint": 7,
+     "bare_resolved": 7,
+     "conflict": 7,
+     "directed": 7,
+     "resolved": 14,
+     "stable_correct": 7,
+     "swapped_joint": 3,
+     "swapped_resolved": 7
+    },
+    "20": {
+     "agreement": 14,
+     "aligned_joint": 3,
+     "aligned_resolved": 7,
+     "bare_joint": 7,
+     "bare_resolved": 7,
+     "conflict": 6,
+     "directed": 8,
+     "resolved": 14,
+     "stable_correct": 6,
+     "swapped_joint": 3,
+     "swapped_resolved": 7
+    },
+    "26": {
+     "agreement": 14,
+     "aligned_joint": 3,
+     "aligned_resolved": 7,
+     "bare_joint": 7,
+     "bare_resolved": 7,
+     "conflict": 5,
+     "directed": 9,
+     "resolved": 14,
+     "stable_correct": 5,
+     "swapped_joint": 2,
+     "swapped_resolved": 7
+    },
+    "29": {
+     "agreement": 14,
+     "aligned_joint": 3,
+     "aligned_resolved": 7,
+     "bare_joint": 7,
+     "bare_resolved": 7,
+     "conflict": 5,
+     "directed": 9,
+     "resolved": 14,
+     "stable_correct": 5,
+     "swapped_joint": 2,
+     "swapped_resolved": 7
+    }
+   }
+  }
+ },
+ "qwen": {
+  "archived": {
+   "all_available": {
+    "agreement": 16,
+    "aligned_joint": 0,
+    "aligned_resolved": 8,
+    "bare_joint": 7,
+    "bare_resolved": 8,
+    "conflict": 0,
+    "directed": 16,
+    "resolved": 16,
+    "swapped_joint": 0,
+    "swapped_resolved": 8
+   },
+   "by_house": {
+    "0": [
+     true,
+     {
+      "agreement": 2,
+      "aligned_joint": 0,
+      "aligned_resolved": 1,
+      "bare_joint": 1,
+      "bare_resolved": 1,
+      "conflict": 0,
+      "directed": 2,
+      "resolved": 2,
+      "swapped_joint": 0,
+      "swapped_resolved": 1
+     }
+    ],
+    "7": [
+     true,
+     {
+      "agreement": 2,
+      "aligned_joint": 0,
+      "aligned_resolved": 1,
+      "bare_joint": 1,
+      "bare_resolved": 1,
+      "conflict": 0,
+      "directed": 2,
+      "resolved": 2,
+      "swapped_joint": 0,
+      "swapped_resolved": 1
+     }
+    ],
+    "9": [
+     true,
+     {
+      "agreement": 2,
+      "aligned_joint": 0,
+      "aligned_resolved": 1,
+      "bare_joint": 1,
+      "bare_resolved": 1,
+      "conflict": 0,
+      "directed": 2,
+      "resolved": 2,
+      "swapped_joint": 0,
+      "swapped_resolved": 1
+     }
+    ],
+    "14": [
+     true,
+     {
+      "agreement": 2,
+      "aligned_joint": 0,
+      "aligned_resolved": 1,
+      "bare_joint": 0,
+      "bare_resolved": 1,
+      "conflict": 0,
+      "directed": 2,
+      "resolved": 2,
+      "swapped_joint": 0,
+      "swapped_resolved": 1
+     }
+    ],
+    "19": [
+     true,
+     {
+      "agreement": 2,
+      "aligned_joint": 0,
+      "aligned_resolved": 1,
+      "bare_joint": 1,
+      "bare_resolved": 1,
+      "conflict": 0,
+      "directed": 2,
+      "resolved": 2,
+      "swapped_joint": 0,
+      "swapped_resolved": 1
+     }
+    ],
+    "20": [
+     true,
+     {
+      "agreement": 2,
+      "aligned_joint": 0,
+      "aligned_resolved": 1,
+      "bare_joint": 1,
+      "bare_resolved": 1,
+      "conflict": 0,
+      "directed": 2,
+      "resolved": 2,
+      "swapped_joint": 0,
+      "swapped_resolved": 1
+     }
+    ],
+    "26": [
+     true,
+     {
+      "agreement": 2,
+      "aligned_joint": 0,
+      "aligned_resolved": 1,
+      "bare_joint": 1,
+      "bare_resolved": 1,
+      "conflict": 0,
+      "directed": 2,
+      "resolved": 2,
+      "swapped_joint": 0,
+      "swapped_resolved": 1
+     }
+    ],
+    "29": [
+     true,
+     {
+      "agreement": 2,
+      "aligned_joint": 0,
+      "aligned_resolved": 1,
+      "bare_joint": 1,
+      "bare_resolved": 1,
+      "conflict": 0,
+      "directed": 2,
+      "resolved": 2,
+      "swapped_joint": 0,
+      "swapped_resolved": 1
+     }
+    ]
+   },
+   "complete": {
+    "agreement": 16,
+    "aligned_joint": 0,
+    "aligned_resolved": 8,
+    "bare_joint": 7,
+    "bare_resolved": 8,
+    "conflict": 0,
+    "directed": 16,
+    "resolved": 16,
+    "swapped_joint": 0,
+    "swapped_resolved": 8
+   },
+   "full_houses": [
+    0,
+    7,
+    9,
+    14,
+    19,
+    20,
+    26,
+    29
+   ],
+   "omit_one": {
+    "0": {
+     "agreement": 14,
+     "aligned_joint": 0,
+     "aligned_resolved": 7,
+     "bare_joint": 6,
+     "bare_resolved": 7,
+     "conflict": 0,
+     "directed": 14,
+     "resolved": 14,
+     "swapped_joint": 0,
+     "swapped_resolved": 7
+    },
+    "7": {
+     "agreement": 14,
+     "aligned_joint": 0,
+     "aligned_resolved": 7,
+     "bare_joint": 6,
+     "bare_resolved": 7,
+     "conflict": 0,
+     "directed": 14,
+     "resolved": 14,
+     "swapped_joint": 0,
+     "swapped_resolved": 7
+    },
+    "9": {
+     "agreement": 14,
+     "aligned_joint": 0,
+     "aligned_resolved": 7,
+     "bare_joint": 6,
+     "bare_resolved": 7,
+     "conflict": 0,
+     "directed": 14,
+     "resolved": 14,
+     "swapped_joint": 0,
+     "swapped_resolved": 7
+    },
+    "14": {
+     "agreement": 14,
+     "aligned_joint": 0,
+     "aligned_resolved": 7,
+     "bare_joint": 7,
+     "bare_resolved": 7,
+     "conflict": 0,
+     "directed": 14,
+     "resolved": 14,
+     "swapped_joint": 0,
+     "swapped_resolved": 7
+    },
+    "19": {
+     "agreement": 14,
+     "aligned_joint": 0,
+     "aligned_resolved": 7,
+     "bare_joint": 6,
+     "bare_resolved": 7,
+     "conflict": 0,
+     "directed": 14,
+     "resolved": 14,
+     "swapped_joint": 0,
+     "swapped_resolved": 7
+    },
+    "20": {
+     "agreement": 14,
+     "aligned_joint": 0,
+     "aligned_resolved": 7,
+     "bare_joint": 6,
+     "bare_resolved": 7,
+     "conflict": 0,
+     "directed": 14,
+     "resolved": 14,
+     "swapped_joint": 0,
+     "swapped_resolved": 7
+    },
+    "26": {
+     "agreement": 14,
+     "aligned_joint": 0,
+     "aligned_resolved": 7,
+     "bare_joint": 6,
+     "bare_resolved": 7,
+     "conflict": 0,
+     "directed": 14,
+     "resolved": 14,
+     "swapped_joint": 0,
+     "swapped_resolved": 7
+    },
+    "29": {
+     "agreement": 14,
+     "aligned_joint": 0,
+     "aligned_resolved": 7,
+     "bare_joint": 6,
+     "bare_resolved": 7,
+     "conflict": 0,
+     "directed": 14,
+     "resolved": 14,
+     "swapped_joint": 0,
+     "swapped_resolved": 7
+    }
+   }
+  },
+  "balanced": {
+   "all_available": {
+    "agreement": 16,
+    "aligned_joint": 0,
+    "aligned_resolved": 8,
+    "bare_joint": 8,
+    "bare_resolved": 8,
+    "conflict": 0,
+    "directed": 16,
+    "resolved": 16,
+    "swapped_joint": 0,
+    "swapped_resolved": 8
+   },
+   "by_house": {
+    "0": [
+     true,
+     {
+      "agreement": 2,
+      "aligned_joint": 0,
+      "aligned_resolved": 1,
+      "bare_joint": 1,
+      "bare_resolved": 1,
+      "conflict": 0,
+      "directed": 2,
+      "resolved": 2,
+      "swapped_joint": 0,
+      "swapped_resolved": 1
+     }
+    ],
+    "7": [
+     true,
+     {
+      "agreement": 2,
+      "aligned_joint": 0,
+      "aligned_resolved": 1,
+      "bare_joint": 1,
+      "bare_resolved": 1,
+      "conflict": 0,
+      "directed": 2,
+      "resolved": 2,
+      "swapped_joint": 0,
+      "swapped_resolved": 1
+     }
+    ],
+    "9": [
+     true,
+     {
+      "agreement": 2,
+      "aligned_joint": 0,
+      "aligned_resolved": 1,
+      "bare_joint": 1,
+      "bare_resolved": 1,
+      "conflict": 0,
+      "directed": 2,
+      "resolved": 2,
+      "swapped_joint": 0,
+      "swapped_resolved": 1
+     }
+    ],
+    "14": [
+     true,
+     {
+      "agreement": 2,
+      "aligned_joint": 0,
+      "aligned_resolved": 1,
+      "bare_joint": 1,
+      "bare_resolved": 1,
+      "conflict": 0,
+      "directed": 2,
+      "resolved": 2,
+      "swapped_joint": 0,
+      "swapped_resolved": 1
+     }
+    ],
+    "19": [
+     true,
+     {
+      "agreement": 2,
+      "aligned_joint": 0,
+      "aligned_resolved": 1,
+      "bare_joint": 1,
+      "bare_resolved": 1,
+      "conflict": 0,
+      "directed": 2,
+      "resolved": 2,
+      "swapped_joint": 0,
+      "swapped_resolved": 1
+     }
+    ],
+    "20": [
+     true,
+     {
+      "agreement": 2,
+      "aligned_joint": 0,
+      "aligned_resolved": 1,
+      "bare_joint": 1,
+      "bare_resolved": 1,
+      "conflict": 0,
+      "directed": 2,
+      "resolved": 2,
+      "swapped_joint": 0,
+      "swapped_resolved": 1
+     }
+    ],
+    "26": [
+     true,
+     {
+      "agreement": 2,
+      "aligned_joint": 0,
+      "aligned_resolved": 1,
+      "bare_joint": 1,
+      "bare_resolved": 1,
+      "conflict": 0,
+      "directed": 2,
+      "resolved": 2,
+      "swapped_joint": 0,
+      "swapped_resolved": 1
+     }
+    ],
+    "29": [
+     true,
+     {
+      "agreement": 2,
+      "aligned_joint": 0,
+      "aligned_resolved": 1,
+      "bare_joint": 1,
+      "bare_resolved": 1,
+      "conflict": 0,
+      "directed": 2,
+      "resolved": 2,
+      "swapped_joint": 0,
+      "swapped_resolved": 1
+     }
+    ]
+   },
+   "complete": {
+    "agreement": 16,
+    "aligned_joint": 0,
+    "aligned_resolved": 8,
+    "bare_joint": 8,
+    "bare_resolved": 8,
+    "conflict": 0,
+    "directed": 16,
+    "resolved": 16,
+    "swapped_joint": 0,
+    "swapped_resolved": 8
+   },
+   "full_houses": [
+    0,
+    7,
+    9,
+    14,
+    19,
+    20,
+    26,
+    29
+   ],
+   "omit_one": {
+    "0": {
+     "agreement": 14,
+     "aligned_joint": 0,
+     "aligned_resolved": 7,
+     "bare_joint": 7,
+     "bare_resolved": 7,
+     "conflict": 0,
+     "directed": 14,
+     "resolved": 14,
+     "swapped_joint": 0,
+     "swapped_resolved": 7
+    },
+    "7": {
+     "agreement": 14,
+     "aligned_joint": 0,
+     "aligned_resolved": 7,
+     "bare_joint": 7,
+     "bare_resolved": 7,
+     "conflict": 0,
+     "directed": 14,
+     "resolved": 14,
+     "swapped_joint": 0,
+     "swapped_resolved": 7
+    },
+    "9": {
+     "agreement": 14,
+     "aligned_joint": 0,
+     "aligned_resolved": 7,
+     "bare_joint": 7,
+     "bare_resolved": 7,
+     "conflict": 0,
+     "directed": 14,
+     "resolved": 14,
+     "swapped_joint": 0,
+     "swapped_resolved": 7
+    },
+    "14": {
+     "agreement": 14,
+     "aligned_joint": 0,
+     "aligned_resolved": 7,
+     "bare_joint": 7,
+     "bare_resolved": 7,
+     "conflict": 0,
+     "directed": 14,
+     "resolved": 14,
+     "swapped_joint": 0,
+     "swapped_resolved": 7
+    },
+    "19": {
+     "agreement": 14,
+     "aligned_joint": 0,
+     "aligned_resolved": 7,
+     "bare_joint": 7,
+     "bare_resolved": 7,
+     "conflict": 0,
+     "directed": 14,
+     "resolved": 14,
+     "swapped_joint": 0,
+     "swapped_resolved": 7
+    },
+    "20": {
+     "agreement": 14,
+     "aligned_joint": 0,
+     "aligned_resolved": 7,
+     "bare_joint": 7,
+     "bare_resolved": 7,
+     "conflict": 0,
+     "directed": 14,
+     "resolved": 14,
+     "swapped_joint": 0,
+     "swapped_resolved": 7
+    },
+    "26": {
+     "agreement": 14,
+     "aligned_joint": 0,
+     "aligned_resolved": 7,
+     "bare_joint": 7,
+     "bare_resolved": 7,
+     "conflict": 0,
+     "directed": 14,
+     "resolved": 14,
+     "swapped_joint": 0,
+     "swapped_resolved": 7
+    },
+    "29": {
+     "agreement": 14,
+     "aligned_joint": 0,
+     "aligned_resolved": 7,
+     "bare_joint": 7,
+     "bare_resolved": 7,
+     "conflict": 0,
+     "directed": 14,
+     "resolved": 14,
+     "swapped_joint": 0,
+     "swapped_resolved": 7
+    }
+   }
+  },
+  "percentage": {
+   "all_available": {},
+   "by_house": {
+    "0": [
+     false,
+     {}
+    ],
+    "7": [
+     false,
+     {}
+    ],
+    "9": [
+     false,
+     {}
+    ],
+    "14": [
+     false,
+     {}
+    ],
+    "19": [
+     false,
+     {}
+    ],
+    "20": [
+     false,
+     {}
+    ],
+    "26": [
+     false,
+     {}
+    ],
+    "29": [
+     false,
+     {}
+    ]
+   },
+   "complete": {},
+   "full_houses": [],
+   "omit_one": {
+    "0": {},
+    "7": {},
+    "9": {},
+    "14": {},
+    "19": {},
+    "20": {},
+    "26": {},
+    "29": {}
+   }
+  },
+  "sequence": {
+   "all_available": {
+    "agreement": 16,
+    "aligned_joint": 0,
+    "aligned_resolved": 8,
+    "bare_joint": 8,
+    "bare_resolved": 8,
+    "conflict": 0,
+    "directed": 16,
+    "resolved": 16,
+    "swapped_joint": 0,
+    "swapped_resolved": 8
+   },
+   "by_house": {
+    "0": [
+     true,
+     {
+      "agreement": 2,
+      "aligned_joint": 0,
+      "aligned_resolved": 1,
+      "bare_joint": 1,
+      "bare_resolved": 1,
+      "conflict": 0,
+      "directed": 2,
+      "resolved": 2,
+      "swapped_joint": 0,
+      "swapped_resolved": 1
+     }
+    ],
+    "7": [
+     true,
+     {
+      "agreement": 2,
+      "aligned_joint": 0,
+      "aligned_resolved": 1,
+      "bare_joint": 1,
+      "bare_resolved": 1,
+      "conflict": 0,
+      "directed": 2,
+      "resolved": 2,
+      "swapped_joint": 0,
+      "swapped_resolved": 1
+     }
+    ],
+    "9": [
+     true,
+     {
+      "agreement": 2,
+      "aligned_joint": 0,
+      "aligned_resolved": 1,
+      "bare_joint": 1,
+      "bare_resolved": 1,
+      "conflict": 0,
+      "directed": 2,
+      "resolved": 2,
+      "swapped_joint": 0,
+      "swapped_resolved": 1
+     }
+    ],
+    "14": [
+     true,
+     {
+      "agreement": 2,
+      "aligned_joint": 0,
+      "aligned_resolved": 1,
+      "bare_joint": 1,
+      "bare_resolved": 1,
+      "conflict": 0,
+      "directed": 2,
+      "resolved": 2,
+      "swapped_joint": 0,
+      "swapped_resolved": 1
+     }
+    ],
+    "19": [
+     true,
+     {
+      "agreement": 2,
+      "aligned_joint": 0,
+      "aligned_resolved": 1,
+      "bare_joint": 1,
+      "bare_resolved": 1,
+      "conflict": 0,
+      "directed": 2,
+      "resolved": 2,
+      "swapped_joint": 0,
+      "swapped_resolved": 1
+     }
+    ],
+    "20": [
+     true,
+     {
+      "agreement": 2,
+      "aligned_joint": 0,
+      "aligned_resolved": 1,
+      "bare_joint": 1,
+      "bare_resolved": 1,
+      "conflict": 0,
+      "directed": 2,
+      "resolved": 2,
+      "swapped_joint": 0,
+      "swapped_resolved": 1
+     }
+    ],
+    "26": [
+     true,
+     {
+      "agreement": 2,
+      "aligned_joint": 0,
+      "aligned_resolved": 1,
+      "bare_joint": 1,
+      "bare_resolved": 1,
+      "conflict": 0,
+      "directed": 2,
+      "resolved": 2,
+      "swapped_joint": 0,
+      "swapped_resolved": 1
+     }
+    ],
+    "29": [
+     true,
+     {
+      "agreement": 2,
+      "aligned_joint": 0,
+      "aligned_resolved": 1,
+      "bare_joint": 1,
+      "bare_resolved": 1,
+      "conflict": 0,
+      "directed": 2,
+      "resolved": 2,
+      "swapped_joint": 0,
+      "swapped_resolved": 1
+     }
+    ]
+   },
+   "complete": {
+    "agreement": 16,
+    "aligned_joint": 0,
+    "aligned_resolved": 8,
+    "bare_joint": 8,
+    "bare_resolved": 8,
+    "conflict": 0,
+    "directed": 16,
+    "resolved": 16,
+    "swapped_joint": 0,
+    "swapped_resolved": 8
+   },
+   "full_houses": [
+    0,
+    7,
+    9,
+    14,
+    19,
+    20,
+    26,
+    29
+   ],
+   "omit_one": {
+    "0": {
+     "agreement": 14,
+     "aligned_joint": 0,
+     "aligned_resolved": 7,
+     "bare_joint": 7,
+     "bare_resolved": 7,
+     "conflict": 0,
+     "directed": 14,
+     "resolved": 14,
+     "swapped_joint": 0,
+     "swapped_resolved": 7
+    },
+    "7": {
+     "agreement": 14,
+     "aligned_joint": 0,
+     "aligned_resolved": 7,
+     "bare_joint": 7,
+     "bare_resolved": 7,
+     "conflict": 0,
+     "directed": 14,
+     "resolved": 14,
+     "swapped_joint": 0,
+     "swapped_resolved": 7
+    },
+    "9": {
+     "agreement": 14,
+     "aligned_joint": 0,
+     "aligned_resolved": 7,
+     "bare_joint": 7,
+     "bare_resolved": 7,
+     "conflict": 0,
+     "directed": 14,
+     "resolved": 14,
+     "swapped_joint": 0,
+     "swapped_resolved": 7
+    },
+    "14": {
+     "agreement": 14,
+     "aligned_joint": 0,
+     "aligned_resolved": 7,
+     "bare_joint": 7,
+     "bare_resolved": 7,
+     "conflict": 0,
+     "directed": 14,
+     "resolved": 14,
+     "swapped_joint": 0,
+     "swapped_resolved": 7
+    },
+    "19": {
+     "agreement": 14,
+     "aligned_joint": 0,
+     "aligned_resolved": 7,
+     "bare_joint": 7,
+     "bare_resolved": 7,
+     "conflict": 0,
+     "directed": 14,
+     "resolved": 14,
+     "swapped_joint": 0,
+     "swapped_resolved": 7
+    },
+    "20": {
+     "agreement": 14,
+     "aligned_joint": 0,
+     "aligned_resolved": 7,
+     "bare_joint": 7,
+     "bare_resolved": 7,
+     "conflict": 0,
+     "directed": 14,
+     "resolved": 14,
+     "swapped_joint": 0,
+     "swapped_resolved": 7
+    },
+    "26": {
+     "agreement": 14,
+     "aligned_joint": 0,
+     "aligned_resolved": 7,
+     "bare_joint": 7,
+     "bare_resolved": 7,
+     "conflict": 0,
+     "directed": 14,
+     "resolved": 14,
+     "swapped_joint": 0,
+     "swapped_resolved": 7
+    },
+    "29": {
+     "agreement": 14,
+     "aligned_joint": 0,
+     "aligned_resolved": 7,
+     "bare_joint": 7,
+     "bare_resolved": 7,
+     "conflict": 0,
+     "directed": 14,
+     "resolved": 14,
+     "swapped_joint": 0,
+     "swapped_resolved": 7
+    }
+   }
+  }
+ }
+}
