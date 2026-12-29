@@ -1,5 +1,7 @@
 # Paper A experiments on prediction, goal assignment and reasoning
 
+[Paired short-answer failures](answers/report.md) · [Wording and generation costs](answers/procedure.md) · [Candidate support and rule-specific interactions](answers/dictionary.md)
+
 [Matched reasoning, recovered visible answers and relative preference](balance/report.md) · [Readout denominators and replication panel](balance/comparisons.md)
 
 [Gemma dictionary exchange across formats and Qwen native forecasts for equivalent events](formats/report.md)
