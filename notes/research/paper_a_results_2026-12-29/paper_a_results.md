@@ -1,5 +1,7 @@
 # Paper A experiments on prediction, goal assignment and reasoning
 
+[Why individual Gemma rankings improved while averaged rankings stayed perfect](inventory/report.md) · [Listing classifications and quartiles](inventory/tables.md)
+
 [Unequal counts, counterbalanced dictionary exchange and random-assignment subtraction](counts/report.md)
 
 [Dictionary exchange across checkpoints, including paired estimates and listing-order results](replication/cross_model_results.md)
@@ -69,7 +71,7 @@ Under reversal, Qwen's first-choice accuracy fell 31.25 percentage points below 
 
 ## Additional completed measurements
 
-- [Gemma external evidence pilot](external/REPORT.md) covers 4,066 unique immediate inputs. It separates the location of an object from processing it at a destination. The [event and control estimates](external/gemma.json) retain denominators. The other checkpoint and generation comparisons remain outstanding.
+- [External evidence pilot](external/REPORT.md) covers 4,066 immediate inputs each for [Gemma](external/gemma.json) and [Qwen3.8](external/qwen.json). It separates the location of an object from processing it at a destination. Deliberative comparisons remain outstanding.
 - [Gemma pre-inspection measurements](paired/gemma.json), the [offline forecast join](paired/matched.json) and [OLMo within-run order comparison](paired/olmo.json) use previously selected panels. OLMo jointly ranked both laws correctly on zero of 96 after averaging. The two listings were acquired together. The earlier cross-device replay remains unqualified. These exploratory measurements do not reopen earlier confirmation decisions.
 - [Gemma](precision/gemma.json) and [Qwen](precision/qwen.json) paired whole-forward precision measurements preserve the signs of all 64 informative averaged gaps per model on four houses. They include a separate retrieval sensitivity study. Converting a BF16 checkpoint for a float32 forward does not restore original weight precision.
 - A separate Gemma development check compared two normalizations of the same BF16 logits. The float32 calculation exceeded the strict numerical bound on five rows in the [replay](precision/normalization/replay.md) and seven in the [fresh pass](precision/normalization/fresh.md). Float64 exceeded it on zero rows. This does not establish the cause of an earlier failure.
