@@ -20,7 +20,7 @@ Each row is a separate model and reasoning setting. A provider authentication bl
 Provider accounting uses reported token usage. The conservative liability includes unresolved requests and can exceed the estimated charge.
 
 - OpenAI has 21475 unique requests, an estimated charge of $41.376925 and a reserved or charged liability of $97.049541.
-- DeepSeek has 24333 unique requests, an estimated charge of $9.500005 and a reserved or charged liability of $24.396454.
+- DeepSeek has 25293 unique requests, an estimated charge of $9.669924 and a reserved or charged liability of $24.971486.
 
 | Provider | Main-panel admission |
 |---|---|
