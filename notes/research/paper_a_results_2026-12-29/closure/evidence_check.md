@@ -36,3 +36,16 @@ All visible answers matched strict syntax and the parsed fields. No alternative 
 ## Integrity and limits
 
 Each model had 13,440 score records and 576 generated response records, matching all 14,016 unique messages and their metadata by sequence and digest. Each model had 14,016 distinct recorded prompt-token hashes. The audit checks snapshot hashes, model and stage bindings, journal digests, all row and payload hashes, expected cells, pairing, frequency wording, actions, histories, question polarity, candidate order and score reconstruction. No look concerns the target box. No assistant answer is present in the supplied messages. This verifies consistency of the saved records. Raw generated tokens are unavailable here, so the audit relies on the worker's termination flags and visible extraction. It cannot independently reproduce tokenization, model inference, or the absence of training contamination. No jobs or decisions are outstanding for this check.
+
+## How much do the counts vary across blocks?
+
+With both informative directions included, each dictionary block contains four houses and two rules. The 128 tests share 16 code pairs. We resampled 16 whole blocks 10,000 times for descriptive 95% intervals, retaining both rules for each house and the same draws for each listing. These tests reuse identical forecasts across summaries. The two separate presentations and the ensemble answer different questions.
+
+| Model | A first | B first | Averaged scores |
+|---|---|---|---|
+| Qwen | 127 of 128 [97.66%, 100%] | 127 of 128 [97.66%, 100%] | 128 of 128 [100%, 100%] |
+| Gemma | 61 of 128 [40.63%, 54.69%] | 67 of 128 [44.53%, 59.38%] | 31 of 128 [15.63%, 33.59%] |
+
+For the ordinary 48 houses, resampling the eight instruction verbs as blocks of six gives Gemma an interval of 62.5% to 91.7% for correct extreme rankings after averaging. The individual listings yield 8.3% to 29.2% and 93.8% to 100%. All Qwen resamples have zero correct extreme rankings. Gemma's fraction of inverted numerical pairs at the less extreme reversal has an interval of 77.1% to 93.8%. Only six Qwen pairs are complete, so missingness dominates the uncertainty there.
+
+When every observed block has the same result, every resample is identical. Such a degenerate interval describes this sample only. Generalization to new code pairs, lexicons or verbs remains uncertain. Run [block_check.py](block_check.py) without arguments to replay these intervals from [anonymous block counts](block_check.json). Passing the original archive directory additionally checks the counts against the study journals.
