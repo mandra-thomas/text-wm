@@ -1,5 +1,7 @@
 # Paper A experiments on prediction, goal assignment and reasoning
 
+**29 December verification.** [Random versus informative assignment, ranking loss, coverage and precision](closure/report.md) · [Independent checks of the dictionary exchange and contrary evidence](closure/evidence_check.md) · [Literal native replies and boundary limits](closure/comparative_check.md) · [Search and recovered panels](closure/verification.md)
+
 ## Do goals affect equivalent predictions differently?
 
 On 32 fresh houses, statistical evidence about an object's location comes from an assigned code. A dictionary independently assigns meanings to the codes. The player either explores or must retrieve the indicated object. A fixed pickup succeeds exactly when the object is present. We vary the question between presence and pickup success, holding the action and evidence fixed. Each model supplied 12,288 immediate scores, crossing all three laws, two mappings, two goals, two questions, both listing orders, both dictionary orders, both observed codes and both question polarities.

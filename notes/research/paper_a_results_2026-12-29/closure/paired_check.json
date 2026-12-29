@@ -1,0 +1,80 @@
+{
+ "gemma": {
+  "records": 3008,
+  "panels": {
+   "house": {
+    "n": 48,
+    "given": {
+     "joint": 0,
+     "reversed": 0,
+     "favorable": 48
+    }
+   },
+   "code/switch": {
+    "n": 32,
+    "given": {
+     "joint": 0,
+     "reversed": 16,
+     "favorable": 16
+    }
+   },
+   "name/alternative": {
+    "n": 32,
+    "given": {
+     "joint": 9,
+     "reversed": 9,
+     "favorable": 31
+    }
+   },
+   "name/original": {
+    "n": 32,
+    "A": {
+     "joint": 5,
+     "reversed": 5,
+     "favorable": 32
+    },
+    "B": {
+     "joint": 26,
+     "reversed": 26,
+     "favorable": 32
+    },
+    "average": {
+     "joint": 17,
+     "reversed": 17,
+     "favorable": 32
+    }
+   },
+   "name/switch": {
+    "n": 32,
+    "given": {
+     "joint": 0,
+     "reversed": 5,
+     "favorable": 19
+    }
+   }
+  }
+ },
+ "olmo": {
+  "records": 2304,
+  "panels": {
+   "order": {
+    "n": 96,
+    "A": {
+     "joint": 0,
+     "reversed": 0,
+     "favorable": 96
+    },
+    "B": {
+     "joint": 0,
+     "reversed": 0,
+     "favorable": 96
+    },
+    "average": {
+     "joint": 0,
+     "reversed": 0,
+     "favorable": 96
+    }
+   }
+  }
+ }
+}

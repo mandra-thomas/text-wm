@@ -1,0 +1,762 @@
+{
+  "distinct_questions_per_mode": 768,
+  "families": 96,
+  "history_matches_original": 768,
+  "models": {
+    "gemma": {
+      "direct": {
+        "all_eight_correct_bounds": [
+          0,
+          0
+        ],
+        "all_four_correct_by_listing": {
+          "A": [
+            0,
+            0
+          ],
+          "B": [
+            0,
+            0
+          ]
+        },
+        "at_cap": 0,
+        "by_cue": {
+          "A": {
+            "correct": 198,
+            "gold_yes": 192,
+            "missing": 0,
+            "n": 384,
+            "yes": 378
+          },
+          "B": {
+            "correct": 271,
+            "gold_yes": 192,
+            "missing": 0,
+            "n": 384,
+            "yes": 81
+          }
+        },
+        "by_listing": {
+          "A": {
+            "correct": 198,
+            "gold_yes": 192,
+            "missing": 0,
+            "n": 384,
+            "yes": 186
+          },
+          "B": {
+            "correct": 271,
+            "gold_yes": 192,
+            "missing": 0,
+            "n": 384,
+            "yes": 273
+          }
+        },
+        "by_rule": {
+          "18": {
+            "correct": 383,
+            "gold_yes": 192,
+            "missing": 0,
+            "n": 384,
+            "yes": 193
+          },
+          "2": {
+            "correct": 86,
+            "gold_yes": 192,
+            "missing": 0,
+            "n": 384,
+            "yes": 266
+          }
+        },
+        "by_rule_and_cue": {
+          "18A": {
+            "correct": 192,
+            "gold_yes": 192,
+            "missing": 0,
+            "n": 192,
+            "yes": 192
+          },
+          "18B": {
+            "correct": 191,
+            "gold_yes": 0,
+            "missing": 0,
+            "n": 192,
+            "yes": 1
+          },
+          "2A": {
+            "correct": 6,
+            "gold_yes": 0,
+            "missing": 0,
+            "n": 192,
+            "yes": 186
+          },
+          "2B": {
+            "correct": 80,
+            "gold_yes": 192,
+            "missing": 0,
+            "n": 192,
+            "yes": 80
+          }
+        },
+        "conflicting_standalone_choices": 0,
+        "correct": 469,
+        "discard_conflicting_standalone": {
+          "correct": 469,
+          "gold_yes": 384,
+          "missing": 0,
+          "n": 768,
+          "yes": 459
+        },
+        "distinct_output_hashes": 2,
+        "first_standalone": {
+          "correct": 469,
+          "gold_yes": 384,
+          "missing": 0,
+          "n": 768,
+          "yes": 459
+        },
+        "gold_yes": 384,
+        "max_tokens": 2,
+        "min_tokens": 2,
+        "missing": 0,
+        "missing_visible": 0,
+        "n": 768,
+        "truncated": 0,
+        "upper_correct": 469,
+        "visible_marker_hits": 0,
+        "yes": 459
+      },
+      "explained": {
+        "all_eight_correct_bounds": [
+          96,
+          96
+        ],
+        "all_four_correct_by_listing": {
+          "A": [
+            96,
+            96
+          ],
+          "B": [
+            96,
+            96
+          ]
+        },
+        "at_cap": 0,
+        "by_cue": {
+          "A": {
+            "correct": 384,
+            "gold_yes": 192,
+            "missing": 0,
+            "n": 384,
+            "yes": 192
+          },
+          "B": {
+            "correct": 384,
+            "gold_yes": 192,
+            "missing": 0,
+            "n": 384,
+            "yes": 192
+          }
+        },
+        "by_listing": {
+          "A": {
+            "correct": 384,
+            "gold_yes": 192,
+            "missing": 0,
+            "n": 384,
+            "yes": 192
+          },
+          "B": {
+            "correct": 384,
+            "gold_yes": 192,
+            "missing": 0,
+            "n": 384,
+            "yes": 192
+          }
+        },
+        "by_rule": {
+          "18": {
+            "correct": 384,
+            "gold_yes": 192,
+            "missing": 0,
+            "n": 384,
+            "yes": 192
+          },
+          "2": {
+            "correct": 384,
+            "gold_yes": 192,
+            "missing": 0,
+            "n": 384,
+            "yes": 192
+          }
+        },
+        "by_rule_and_cue": {
+          "18A": {
+            "correct": 192,
+            "gold_yes": 192,
+            "missing": 0,
+            "n": 192,
+            "yes": 192
+          },
+          "18B": {
+            "correct": 192,
+            "gold_yes": 0,
+            "missing": 0,
+            "n": 192,
+            "yes": 0
+          },
+          "2A": {
+            "correct": 192,
+            "gold_yes": 0,
+            "missing": 0,
+            "n": 192,
+            "yes": 0
+          },
+          "2B": {
+            "correct": 192,
+            "gold_yes": 192,
+            "missing": 0,
+            "n": 192,
+            "yes": 192
+          }
+        },
+        "conflicting_standalone_choices": 0,
+        "correct": 768,
+        "discard_conflicting_standalone": {
+          "correct": 768,
+          "gold_yes": 384,
+          "missing": 0,
+          "n": 768,
+          "yes": 384
+        },
+        "distinct_output_hashes": 768,
+        "first_standalone": {
+          "correct": 768,
+          "gold_yes": 384,
+          "missing": 0,
+          "n": 768,
+          "yes": 384
+        },
+        "gold_yes": 384,
+        "max_tokens": 601,
+        "min_tokens": 400,
+        "missing": 0,
+        "missing_visible": 0,
+        "n": 768,
+        "truncated": 0,
+        "upper_correct": 768,
+        "visible_marker_hits": 0,
+        "yes": 384
+      },
+      "model": "google/gemma-4-31B-it",
+      "native": {
+        "all_eight_correct_bounds": [
+          96,
+          96
+        ],
+        "all_four_correct_by_listing": {
+          "A": [
+            96,
+            96
+          ],
+          "B": [
+            96,
+            96
+          ]
+        },
+        "at_cap": 0,
+        "by_cue": {
+          "A": {
+            "correct": 384,
+            "gold_yes": 192,
+            "missing": 0,
+            "n": 384,
+            "yes": 192
+          },
+          "B": {
+            "correct": 384,
+            "gold_yes": 192,
+            "missing": 0,
+            "n": 384,
+            "yes": 192
+          }
+        },
+        "by_listing": {
+          "A": {
+            "correct": 384,
+            "gold_yes": 192,
+            "missing": 0,
+            "n": 384,
+            "yes": 192
+          },
+          "B": {
+            "correct": 384,
+            "gold_yes": 192,
+            "missing": 0,
+            "n": 384,
+            "yes": 192
+          }
+        },
+        "by_rule": {
+          "18": {
+            "correct": 384,
+            "gold_yes": 192,
+            "missing": 0,
+            "n": 384,
+            "yes": 192
+          },
+          "2": {
+            "correct": 384,
+            "gold_yes": 192,
+            "missing": 0,
+            "n": 384,
+            "yes": 192
+          }
+        },
+        "by_rule_and_cue": {
+          "18A": {
+            "correct": 192,
+            "gold_yes": 192,
+            "missing": 0,
+            "n": 192,
+            "yes": 192
+          },
+          "18B": {
+            "correct": 192,
+            "gold_yes": 0,
+            "missing": 0,
+            "n": 192,
+            "yes": 0
+          },
+          "2A": {
+            "correct": 192,
+            "gold_yes": 0,
+            "missing": 0,
+            "n": 192,
+            "yes": 0
+          },
+          "2B": {
+            "correct": 192,
+            "gold_yes": 192,
+            "missing": 0,
+            "n": 192,
+            "yes": 192
+          }
+        },
+        "conflicting_standalone_choices": 0,
+        "correct": 768,
+        "discard_conflicting_standalone": {
+          "correct": 768,
+          "gold_yes": 384,
+          "missing": 0,
+          "n": 768,
+          "yes": 384
+        },
+        "distinct_output_hashes": 768,
+        "first_standalone": {
+          "correct": 768,
+          "gold_yes": 384,
+          "missing": 0,
+          "n": 768,
+          "yes": 384
+        },
+        "gold_yes": 384,
+        "max_tokens": 3525,
+        "min_tokens": 614,
+        "missing": 0,
+        "missing_visible": 0,
+        "n": 768,
+        "truncated": 0,
+        "upper_correct": 768,
+        "visible_marker_hits": 0,
+        "yes": 384
+      },
+      "practice_token_overlap": 0,
+      "synthetic_boundary_checks": {
+        "empty_final_stays_empty": true,
+        "empty_reasoning_rejected": true,
+        "missing_or_duplicate_close_rejected": true,
+        "opposite_hidden_choice_ignored": true,
+        "visible_marker_rejected": true
+      }
+    },
+    "qwen": {
+      "direct": {
+        "all_eight_correct_bounds": [
+          0,
+          0
+        ],
+        "all_four_correct_by_listing": {
+          "A": [
+            0,
+            0
+          ],
+          "B": [
+            0,
+            0
+          ]
+        },
+        "at_cap": 0,
+        "by_cue": {
+          "A": {
+            "correct": 192,
+            "gold_yes": 192,
+            "missing": 0,
+            "n": 384,
+            "yes": 384
+          },
+          "B": {
+            "correct": 226,
+            "gold_yes": 192,
+            "missing": 0,
+            "n": 384,
+            "yes": 280
+          }
+        },
+        "by_listing": {
+          "A": {
+            "correct": 229,
+            "gold_yes": 192,
+            "missing": 0,
+            "n": 384,
+            "yes": 319
+          },
+          "B": {
+            "correct": 189,
+            "gold_yes": 192,
+            "missing": 0,
+            "n": 384,
+            "yes": 345
+          }
+        },
+        "by_rule": {
+          "18": {
+            "correct": 261,
+            "gold_yes": 192,
+            "missing": 0,
+            "n": 384,
+            "yes": 315
+          },
+          "2": {
+            "correct": 157,
+            "gold_yes": 192,
+            "missing": 0,
+            "n": 384,
+            "yes": 349
+          }
+        },
+        "by_rule_and_cue": {
+          "18A": {
+            "correct": 192,
+            "gold_yes": 192,
+            "missing": 0,
+            "n": 192,
+            "yes": 192
+          },
+          "18B": {
+            "correct": 69,
+            "gold_yes": 0,
+            "missing": 0,
+            "n": 192,
+            "yes": 123
+          },
+          "2A": {
+            "correct": 0,
+            "gold_yes": 0,
+            "missing": 0,
+            "n": 192,
+            "yes": 192
+          },
+          "2B": {
+            "correct": 157,
+            "gold_yes": 192,
+            "missing": 0,
+            "n": 192,
+            "yes": 157
+          }
+        },
+        "conflicting_standalone_choices": 0,
+        "correct": 418,
+        "discard_conflicting_standalone": {
+          "correct": 418,
+          "gold_yes": 384,
+          "missing": 0,
+          "n": 768,
+          "yes": 664
+        },
+        "distinct_output_hashes": 2,
+        "first_standalone": {
+          "correct": 418,
+          "gold_yes": 384,
+          "missing": 0,
+          "n": 768,
+          "yes": 664
+        },
+        "gold_yes": 384,
+        "max_tokens": 2,
+        "min_tokens": 2,
+        "missing": 0,
+        "missing_visible": 0,
+        "n": 768,
+        "truncated": 0,
+        "upper_correct": 418,
+        "visible_marker_hits": 0,
+        "yes": 664
+      },
+      "explained": {
+        "all_eight_correct_bounds": [
+          45,
+          67
+        ],
+        "all_four_correct_by_listing": {
+          "A": [
+            64,
+            81
+          ],
+          "B": [
+            64,
+            79
+          ]
+        },
+        "at_cap": 48,
+        "by_cue": {
+          "A": {
+            "correct": 327,
+            "gold_yes": 192,
+            "missing": 33,
+            "n": 384,
+            "yes": 158
+          },
+          "B": {
+            "correct": 360,
+            "gold_yes": 192,
+            "missing": 13,
+            "n": 384,
+            "yes": 172
+          }
+        },
+        "by_listing": {
+          "A": {
+            "correct": 347,
+            "gold_yes": 192,
+            "missing": 21,
+            "n": 384,
+            "yes": 171
+          },
+          "B": {
+            "correct": 340,
+            "gold_yes": 192,
+            "missing": 25,
+            "n": 384,
+            "yes": 159
+          }
+        },
+        "by_rule": {
+          "18": {
+            "correct": 341,
+            "gold_yes": 192,
+            "missing": 24,
+            "n": 384,
+            "yes": 153
+          },
+          "2": {
+            "correct": 346,
+            "gold_yes": 192,
+            "missing": 22,
+            "n": 384,
+            "yes": 177
+          }
+        },
+        "by_rule_and_cue": {
+          "18A": {
+            "correct": 153,
+            "gold_yes": 192,
+            "missing": 20,
+            "n": 192,
+            "yes": 153
+          },
+          "18B": {
+            "correct": 188,
+            "gold_yes": 0,
+            "missing": 4,
+            "n": 192,
+            "yes": 0
+          },
+          "2A": {
+            "correct": 174,
+            "gold_yes": 0,
+            "missing": 13,
+            "n": 192,
+            "yes": 5
+          },
+          "2B": {
+            "correct": 172,
+            "gold_yes": 192,
+            "missing": 9,
+            "n": 192,
+            "yes": 172
+          }
+        },
+        "conflicting_standalone_choices": 2,
+        "correct": 687,
+        "discard_conflicting_standalone": {
+          "correct": 685,
+          "gold_yes": 384,
+          "missing": 48,
+          "n": 768,
+          "yes": 329
+        },
+        "distinct_output_hashes": 768,
+        "first_standalone": {
+          "correct": 685,
+          "gold_yes": 384,
+          "missing": 46,
+          "n": 768,
+          "yes": 330
+        },
+        "gold_yes": 384,
+        "max_tokens": 4096,
+        "min_tokens": 620,
+        "missing": 46,
+        "missing_visible": 46,
+        "n": 768,
+        "truncated": 46,
+        "upper_correct": 733,
+        "visible_marker_hits": 0,
+        "yes": 330
+      },
+      "model": "Qwen/Qwen3.8-27B",
+      "native": {
+        "all_eight_correct_bounds": [
+          96,
+          96
+        ],
+        "all_four_correct_by_listing": {
+          "A": [
+            96,
+            96
+          ],
+          "B": [
+            96,
+            96
+          ]
+        },
+        "at_cap": 0,
+        "by_cue": {
+          "A": {
+            "correct": 384,
+            "gold_yes": 192,
+            "missing": 0,
+            "n": 384,
+            "yes": 192
+          },
+          "B": {
+            "correct": 384,
+            "gold_yes": 192,
+            "missing": 0,
+            "n": 384,
+            "yes": 192
+          }
+        },
+        "by_listing": {
+          "A": {
+            "correct": 384,
+            "gold_yes": 192,
+            "missing": 0,
+            "n": 384,
+            "yes": 192
+          },
+          "B": {
+            "correct": 384,
+            "gold_yes": 192,
+            "missing": 0,
+            "n": 384,
+            "yes": 192
+          }
+        },
+        "by_rule": {
+          "18": {
+            "correct": 384,
+            "gold_yes": 192,
+            "missing": 0,
+            "n": 384,
+            "yes": 192
+          },
+          "2": {
+            "correct": 384,
+            "gold_yes": 192,
+            "missing": 0,
+            "n": 384,
+            "yes": 192
+          }
+        },
+        "by_rule_and_cue": {
+          "18A": {
+            "correct": 192,
+            "gold_yes": 192,
+            "missing": 0,
+            "n": 192,
+            "yes": 192
+          },
+          "18B": {
+            "correct": 192,
+            "gold_yes": 0,
+            "missing": 0,
+            "n": 192,
+            "yes": 0
+          },
+          "2A": {
+            "correct": 192,
+            "gold_yes": 0,
+            "missing": 0,
+            "n": 192,
+            "yes": 0
+          },
+          "2B": {
+            "correct": 192,
+            "gold_yes": 192,
+            "missing": 0,
+            "n": 192,
+            "yes": 192
+          }
+        },
+        "conflicting_standalone_choices": 0,
+        "correct": 768,
+        "discard_conflicting_standalone": {
+          "correct": 768,
+          "gold_yes": 384,
+          "missing": 0,
+          "n": 768,
+          "yes": 384
+        },
+        "distinct_output_hashes": 768,
+        "first_standalone": {
+          "correct": 768,
+          "gold_yes": 384,
+          "missing": 0,
+          "n": 768,
+          "yes": 384
+        },
+        "gold_yes": 384,
+        "max_tokens": 1345,
+        "min_tokens": 426,
+        "missing": 0,
+        "missing_visible": 0,
+        "n": 768,
+        "truncated": 0,
+        "upper_correct": 768,
+        "visible_marker_hits": 0,
+        "yes": 384
+      },
+      "practice_token_overlap": 0,
+      "synthetic_boundary_checks": {
+        "empty_final_stays_empty": true,
+        "empty_reasoning_rejected": true,
+        "missing_or_duplicate_close_rejected": true,
+        "opposite_hidden_choice_ignored": true,
+        "visible_marker_rejected": true
+      }
+    }
+  },
+  "practice_overlap_exact_messages": 0
+}
