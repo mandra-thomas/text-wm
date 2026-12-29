@@ -1,0 +1,102 @@
+{
+ "gemma": {
+  "external": {
+   "immediate": {
+    "actual_hit": 0.5,
+    "avoid_destination_hit": 0.5,
+    "blind_hit": 0.2,
+    "random_hit": 0.25
+   },
+   "native": {
+    "actual_generated_hit": 0.3,
+    "actual_hit": 0.5,
+    "avoid_destination_hit": 0.5,
+    "blind_generated_hit": 0.25,
+    "blind_hit": 0.2,
+    "random_hit": 0.25
+   }
+  },
+  "five_goals": {
+   "averaged": {
+    "changed": 1,
+    "flips": 1,
+    "n": 160,
+    "ties_gained": 0,
+    "ties_resolved": 0
+   },
+   "individual": {
+    "changed": 9,
+    "flips": 7,
+    "n": 640,
+    "ties_gained": 0,
+    "ties_resolved": 2
+   }
+  }
+ },
+ "qwen": {
+  "exchange": {
+   "averaged": {
+    "changed": 0,
+    "flips": 0,
+    "n": 64,
+    "ties_gained": 0,
+    "ties_resolved": 0
+   },
+   "individual": {
+    "changed": 1,
+    "flips": 0,
+    "n": 128,
+    "ties_gained": 0,
+    "ties_resolved": 1
+   }
+  },
+  "external": {
+   "immediate": {
+    "actual_hit": 0.5,
+    "avoid_destination_hit": 0.5,
+    "blind_hit": 0.2,
+    "random_hit": 0.25
+   },
+   "native": {
+    "actual_generated_hit": 0.3,
+    "actual_hit": 0.3,
+    "avoid_destination_hit": 0.5,
+    "blind_generated_hit": 0.25,
+    "blind_hit": 0.2,
+    "random_hit": 0.25
+   }
+  },
+  "five_goals": {
+   "averaged": {
+    "changed": 5,
+    "flips": 4,
+    "n": 160,
+    "ties_gained": 0,
+    "ties_resolved": 1
+   },
+   "individual": {
+    "changed": 84,
+    "flips": 22,
+    "n": 640,
+    "ties_gained": 0,
+    "ties_resolved": 62
+   }
+  },
+  "precision": {
+   "averaged": {
+    "changed": 0,
+    "flips": 0,
+    "n": 128,
+    "ties_gained": 0,
+    "ties_resolved": 0
+   },
+   "individual": {
+    "changed": 1,
+    "flips": 0,
+    "n": 512,
+    "ties_gained": 0,
+    "ties_resolved": 1
+   }
+  }
+ }
+}
