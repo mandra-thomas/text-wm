@@ -1,0 +1,7 @@
+checkpoint,definitions,listing,alternative,largest_gap_drift,largest_K_drift,K_sign_changes,changes_F,changes_N,changes_R,bare_joint,aligned_joint,swapped_joint,directed,reverse,positive_both,negative_both,tie_either
+google/gemma-4-31B-it,original,A,unrounded,1.0281104927400975e-06,4.707451086716219e-07,0,0,2,0,38,12,55,61,0,55,12,0
+google/gemma-4-31B-it,original,B,unrounded,1.2492996044333182e-06,5.533490554654463e-07,0,0,0,0,43,51,10,67,0,10,51,0
+google/gemma-4-31B-it,original,mean,unrounded,8.489802230116084e-07,3.016697363023013e-07,0,0,1,0,64,47,50,31,0,50,47,0
+Qwen/Qwen3.8-27B,original,A,unrounded,5.298023224020731e-07,2.4254941943802066e-07,0,4,12,1,60,1,0,127,0,0,1,0
+Qwen/Qwen3.8-27B,original,B,unrounded,9.701976776133048e-07,2.3137354854263492e-07,0,3,11,1,59,0,0,128,0,0,0,0
+Qwen/Qwen3.8-27B,original,mean,unrounded,4.850988388205302e-07,2.369614839903278e-07,0,0,11,1,62,0,0,128,0,0,0,0
