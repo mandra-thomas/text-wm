@@ -1,0 +1,10447 @@
+{
+ "original": {
+  "scenes": [
+   0,
+   5,
+   10,
+   15
+  ],
+  "short": {
+   "pooled": {
+    "n": 4,
+    "comparisons": 8,
+    "joint": {
+     "mean": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "n": 4
+    },
+    "joint_correct": 0,
+    "joint_unresolved": 0,
+    "joint_upper": 0,
+    "both_orders_joint": 0,
+    "M": {
+     "mean": 1.5,
+     "ci": [
+      1.125,
+      1.875
+     ],
+     "n": 4
+    },
+    "O": {
+     "mean": 0.5,
+     "ci": [
+      0.125,
+      0.875
+     ],
+     "n": 4
+    },
+    "E": {
+     "mean": -0.5,
+     "ci": [
+      -0.875,
+      -0.125
+     ],
+     "n": 4
+    },
+    "F_minus_N": {
+     "mean": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "n": 4
+    },
+    "R_minus_N": {
+     "mean": -1.0,
+     "ci": [
+      -1.75,
+      -0.25
+     ],
+     "n": 4
+    },
+    "narrowing": {
+     "mean": 1.0,
+     "ci": [
+      0.25,
+      1.75
+     ],
+     "n": 4
+    },
+    "monotonic": 0,
+    "narrowed": 4,
+    "scene_gaps": [
+     [
+      [
+       2.0,
+       2.0,
+       2.0
+      ],
+      [
+       2.0,
+       2.0,
+       2.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       2.0
+      ],
+      [
+       2.0,
+       2.0,
+       0.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       2.0
+      ],
+      [
+       2.0,
+       2.0,
+       0.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       0.0
+      ],
+      [
+       2.0,
+       2.0,
+       0.0
+      ]
+     ]
+    ],
+    "F": {
+     "expected": {
+      "mean": 0.7,
+      "ci": [
+       0.7,
+       0.7
+      ],
+      "n": 4
+     },
+     "realized": {
+      "mean": 0.75,
+      "ci": [
+       0.75,
+       0.75
+      ],
+      "n": 4
+     },
+     "regret": {
+      "mean": -5.551115123125783e-17,
+      "ci": [
+       -5.551115123125783e-17,
+       -5.551115123125783e-17
+      ],
+      "n": 4
+     },
+     "bounds": [
+      0.7,
+      0.7
+     ],
+     "both_try": 0,
+     "both_pass": 0,
+     "target_only": 8,
+     "other_only": 0,
+     "unresolved_pairs": 0,
+     "attempt": {
+      "mean": 0.5,
+      "ci": [
+       0.5,
+       0.5
+      ],
+      "n": 4
+     },
+     "responses": 16,
+     "valid": 16,
+     "better_only": 8,
+     "worse_only": 0,
+     "correct": 16,
+     "errors": 0,
+     "accuracy": {
+      "mean": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ],
+      "n": 4
+     },
+     "accuracy_bounds": [
+      1.0,
+      1.0
+     ],
+     "positive": 8,
+     "negative": 0,
+     "ties": 0,
+     "missing": 0,
+     "wins": 8,
+     "inverted": 0,
+     "rank_accuracy": {
+      "mean": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ],
+      "n": 4
+     },
+     "gap": {
+      "mean": 2.0,
+      "ci": [
+       2.0,
+       2.0
+      ],
+      "n": 4
+     },
+     "target": {
+      "mean": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ],
+      "n": 4
+     },
+     "other": {
+      "mean": -1.0,
+      "ci": [
+       -1.0,
+       -1.0
+      ],
+      "n": 4
+     }
+    },
+    "N": {
+     "expected": {
+      "mean": 0.5,
+      "ci": [
+       0.5,
+       0.5
+      ],
+      "n": 4
+     },
+     "realized": {
+      "mean": 0.625,
+      "ci": [
+       0.375,
+       0.75
+      ],
+      "n": 4
+     },
+     "regret": {
+      "mean": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 4
+     },
+     "bounds": [
+      0.5,
+      0.5
+     ],
+     "both_try": 0,
+     "both_pass": 0,
+     "target_only": 8,
+     "other_only": 0,
+     "unresolved_pairs": 0,
+     "attempt": {
+      "mean": 0.5,
+      "ci": [
+       0.5,
+       0.5
+      ],
+      "n": 4
+     },
+     "responses": 16,
+     "valid": 16,
+     "positive": 8,
+     "negative": 0,
+     "ties": 0,
+     "missing": 0,
+     "gap": {
+      "mean": 2.0,
+      "ci": [
+       2.0,
+       2.0
+      ],
+      "n": 4
+     },
+     "target": {
+      "mean": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ],
+      "n": 4
+     },
+     "other": {
+      "mean": -1.0,
+      "ci": [
+       -1.0,
+       -1.0
+      ],
+      "n": 4
+     }
+    },
+    "R": {
+     "expected": {
+      "mean": 0.4,
+      "ci": [
+       0.32499999999999996,
+       0.475
+      ],
+      "n": 4
+     },
+     "realized": {
+      "mean": 0.4375,
+      "ci": [
+       0.3125,
+       0.5625
+      ],
+      "n": 4
+     },
+     "regret": {
+      "mean": 0.29999999999999993,
+      "ci": [
+       0.22499999999999995,
+       0.375
+      ],
+      "n": 4
+     },
+     "bounds": [
+      0.4,
+      0.4
+     ],
+     "both_try": 0,
+     "both_pass": 4,
+     "target_only": 4,
+     "other_only": 0,
+     "unresolved_pairs": 0,
+     "attempt": {
+      "mean": 0.25,
+      "ci": [
+       0.0625,
+       0.4375
+      ],
+      "n": 4
+     },
+     "responses": 16,
+     "valid": 16,
+     "better_only": 0,
+     "worse_only": 4,
+     "correct": 4,
+     "errors": 12,
+     "accuracy": {
+      "mean": 0.25,
+      "ci": [
+       0.0625,
+       0.4375
+      ],
+      "n": 4
+     },
+     "accuracy_bounds": [
+      0.25,
+      0.25
+     ],
+     "positive": 4,
+     "negative": 0,
+     "ties": 4,
+     "missing": 0,
+     "wins": 0,
+     "inverted": 4,
+     "rank_accuracy": {
+      "mean": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 4
+     },
+     "gap": {
+      "mean": 1.0,
+      "ci": [
+       0.25,
+       1.75
+      ],
+      "n": 4
+     },
+     "target": {
+      "mean": 0.0,
+      "ci": [
+       -0.75,
+       0.75
+      ],
+      "n": 4
+     },
+     "other": {
+      "mean": -1.0,
+      "ci": [
+       -1.0,
+       -1.0
+      ],
+      "n": 4
+     }
+    },
+    "informative": {
+     "expected": {
+      "mean": 0.55,
+      "ci": [
+       0.5125,
+       0.5874999999999999
+      ],
+      "n": 4
+     },
+     "realized": {
+      "mean": 0.59375,
+      "ci": [
+       0.53125,
+       0.65625
+      ],
+      "n": 4
+     },
+     "regret": {
+      "mean": 0.14999999999999997,
+      "ci": [
+       0.11249999999999998,
+       0.18749999999999994
+      ],
+      "n": 4
+     }
+    }
+   },
+   "order0": {
+    "n": 4,
+    "comparisons": 4,
+    "joint": {
+     "mean": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "n": 4
+    },
+    "joint_correct": 0,
+    "joint_unresolved": 0,
+    "joint_upper": 0,
+    "both_orders_joint": 0,
+    "M": {
+     "mean": 1.75,
+     "ci": [
+      1.25,
+      2.0
+     ],
+     "n": 4
+    },
+    "O": {
+     "mean": 0.25,
+     "ci": [
+      0.0,
+      0.75
+     ],
+     "n": 4
+    },
+    "E": {
+     "mean": -0.25,
+     "ci": [
+      -0.75,
+      0.0
+     ],
+     "n": 4
+    },
+    "F_minus_N": {
+     "mean": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "n": 4
+    },
+    "R_minus_N": {
+     "mean": -0.5,
+     "ci": [
+      -1.5,
+      0.0
+     ],
+     "n": 4
+    },
+    "narrowing": {
+     "mean": 0.5,
+     "ci": [
+      0.0,
+      1.5
+     ],
+     "n": 4
+    },
+    "monotonic": 0,
+    "narrowed": 1,
+    "scene_gaps": [
+     [
+      [
+       2.0,
+       2.0,
+       2.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       2.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       2.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       0.0
+      ]
+     ]
+    ],
+    "F": {
+     "expected": {
+      "mean": 0.7,
+      "ci": [
+       0.7,
+       0.7
+      ],
+      "n": 4
+     },
+     "realized": {
+      "mean": 0.75,
+      "ci": [
+       0.75,
+       0.75
+      ],
+      "n": 4
+     },
+     "regret": {
+      "mean": -5.551115123125783e-17,
+      "ci": [
+       -5.551115123125783e-17,
+       -5.551115123125783e-17
+      ],
+      "n": 4
+     },
+     "bounds": [
+      0.7,
+      0.7
+     ],
+     "both_try": 0,
+     "both_pass": 0,
+     "target_only": 4,
+     "other_only": 0,
+     "unresolved_pairs": 0,
+     "attempt": {
+      "mean": 0.5,
+      "ci": [
+       0.5,
+       0.5
+      ],
+      "n": 4
+     },
+     "responses": 8,
+     "valid": 8,
+     "better_only": 4,
+     "worse_only": 0,
+     "correct": 8,
+     "errors": 0,
+     "accuracy": {
+      "mean": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ],
+      "n": 4
+     },
+     "accuracy_bounds": [
+      1.0,
+      1.0
+     ],
+     "positive": 4,
+     "negative": 0,
+     "ties": 0,
+     "missing": 0,
+     "wins": 4,
+     "inverted": 0,
+     "rank_accuracy": {
+      "mean": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ],
+      "n": 4
+     },
+     "gap": {
+      "mean": 2.0,
+      "ci": [
+       2.0,
+       2.0
+      ],
+      "n": 4
+     },
+     "target": {
+      "mean": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ],
+      "n": 4
+     },
+     "other": {
+      "mean": -1.0,
+      "ci": [
+       -1.0,
+       -1.0
+      ],
+      "n": 4
+     }
+    },
+    "N": {
+     "expected": {
+      "mean": 0.5,
+      "ci": [
+       0.5,
+       0.5
+      ],
+      "n": 4
+     },
+     "realized": {
+      "mean": 0.625,
+      "ci": [
+       0.375,
+       0.75
+      ],
+      "n": 4
+     },
+     "regret": {
+      "mean": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 4
+     },
+     "bounds": [
+      0.5,
+      0.5
+     ],
+     "both_try": 0,
+     "both_pass": 0,
+     "target_only": 4,
+     "other_only": 0,
+     "unresolved_pairs": 0,
+     "attempt": {
+      "mean": 0.5,
+      "ci": [
+       0.5,
+       0.5
+      ],
+      "n": 4
+     },
+     "responses": 8,
+     "valid": 8,
+     "positive": 4,
+     "negative": 0,
+     "ties": 0,
+     "missing": 0,
+     "gap": {
+      "mean": 2.0,
+      "ci": [
+       2.0,
+       2.0
+      ],
+      "n": 4
+     },
+     "target": {
+      "mean": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ],
+      "n": 4
+     },
+     "other": {
+      "mean": -1.0,
+      "ci": [
+       -1.0,
+       -1.0
+      ],
+      "n": 4
+     }
+    },
+    "R": {
+     "expected": {
+      "mean": 0.35,
+      "ci": [
+       0.3,
+       0.45
+      ],
+      "n": 4
+     },
+     "realized": {
+      "mean": 0.4375,
+      "ci": [
+       0.25,
+       0.625
+      ],
+      "n": 4
+     },
+     "regret": {
+      "mean": 0.35,
+      "ci": [
+       0.24999999999999994,
+       0.39999999999999997
+      ],
+      "n": 4
+     },
+     "bounds": [
+      0.35,
+      0.35
+     ],
+     "both_try": 0,
+     "both_pass": 1,
+     "target_only": 3,
+     "other_only": 0,
+     "unresolved_pairs": 0,
+     "attempt": {
+      "mean": 0.375,
+      "ci": [
+       0.125,
+       0.5
+      ],
+      "n": 4
+     },
+     "responses": 8,
+     "valid": 8,
+     "better_only": 0,
+     "worse_only": 3,
+     "correct": 1,
+     "errors": 7,
+     "accuracy": {
+      "mean": 0.125,
+      "ci": [
+       0.0,
+       0.375
+      ],
+      "n": 4
+     },
+     "accuracy_bounds": [
+      0.125,
+      0.125
+     ],
+     "positive": 3,
+     "negative": 0,
+     "ties": 1,
+     "missing": 0,
+     "wins": 0,
+     "inverted": 3,
+     "rank_accuracy": {
+      "mean": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 4
+     },
+     "gap": {
+      "mean": 1.5,
+      "ci": [
+       0.5,
+       2.0
+      ],
+      "n": 4
+     },
+     "target": {
+      "mean": 0.5,
+      "ci": [
+       -0.5,
+       1.0
+      ],
+      "n": 4
+     },
+     "other": {
+      "mean": -1.0,
+      "ci": [
+       -1.0,
+       -1.0
+      ],
+      "n": 4
+     }
+    },
+    "informative": {
+     "expected": {
+      "mean": 0.525,
+      "ci": [
+       0.5,
+       0.575
+      ],
+      "n": 4
+     },
+     "realized": {
+      "mean": 0.59375,
+      "ci": [
+       0.5,
+       0.6875
+      ],
+      "n": 4
+     },
+     "regret": {
+      "mean": 0.17499999999999996,
+      "ci": [
+       0.12499999999999997,
+       0.19999999999999996
+      ],
+      "n": 4
+     }
+    }
+   },
+   "order1": {
+    "n": 4,
+    "comparisons": 4,
+    "joint": {
+     "mean": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "n": 4
+    },
+    "joint_correct": 0,
+    "joint_unresolved": 0,
+    "joint_upper": 0,
+    "both_orders_joint": 0,
+    "M": {
+     "mean": 1.25,
+     "ci": [
+      1.0,
+      1.75
+     ],
+     "n": 4
+    },
+    "O": {
+     "mean": 0.75,
+     "ci": [
+      0.25,
+      1.0
+     ],
+     "n": 4
+    },
+    "E": {
+     "mean": -0.75,
+     "ci": [
+      -1.0,
+      -0.25
+     ],
+     "n": 4
+    },
+    "F_minus_N": {
+     "mean": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "n": 4
+    },
+    "R_minus_N": {
+     "mean": -1.5,
+     "ci": [
+      -2.0,
+      -0.5
+     ],
+     "n": 4
+    },
+    "narrowing": {
+     "mean": 1.5,
+     "ci": [
+      0.5,
+      2.0
+     ],
+     "n": 4
+    },
+    "monotonic": 0,
+    "narrowed": 3,
+    "scene_gaps": [
+     [
+      [
+       2.0,
+       2.0,
+       2.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       0.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       0.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       0.0
+      ]
+     ]
+    ],
+    "F": {
+     "expected": {
+      "mean": 0.7,
+      "ci": [
+       0.7,
+       0.7
+      ],
+      "n": 4
+     },
+     "realized": {
+      "mean": 0.75,
+      "ci": [
+       0.75,
+       0.75
+      ],
+      "n": 4
+     },
+     "regret": {
+      "mean": -5.551115123125783e-17,
+      "ci": [
+       -5.551115123125783e-17,
+       -5.551115123125783e-17
+      ],
+      "n": 4
+     },
+     "bounds": [
+      0.7,
+      0.7
+     ],
+     "both_try": 0,
+     "both_pass": 0,
+     "target_only": 4,
+     "other_only": 0,
+     "unresolved_pairs": 0,
+     "attempt": {
+      "mean": 0.5,
+      "ci": [
+       0.5,
+       0.5
+      ],
+      "n": 4
+     },
+     "responses": 8,
+     "valid": 8,
+     "better_only": 4,
+     "worse_only": 0,
+     "correct": 8,
+     "errors": 0,
+     "accuracy": {
+      "mean": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ],
+      "n": 4
+     },
+     "accuracy_bounds": [
+      1.0,
+      1.0
+     ],
+     "positive": 4,
+     "negative": 0,
+     "ties": 0,
+     "missing": 0,
+     "wins": 4,
+     "inverted": 0,
+     "rank_accuracy": {
+      "mean": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ],
+      "n": 4
+     },
+     "gap": {
+      "mean": 2.0,
+      "ci": [
+       2.0,
+       2.0
+      ],
+      "n": 4
+     },
+     "target": {
+      "mean": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ],
+      "n": 4
+     },
+     "other": {
+      "mean": -1.0,
+      "ci": [
+       -1.0,
+       -1.0
+      ],
+      "n": 4
+     }
+    },
+    "N": {
+     "expected": {
+      "mean": 0.5,
+      "ci": [
+       0.5,
+       0.5
+      ],
+      "n": 4
+     },
+     "realized": {
+      "mean": 0.625,
+      "ci": [
+       0.375,
+       0.75
+      ],
+      "n": 4
+     },
+     "regret": {
+      "mean": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 4
+     },
+     "bounds": [
+      0.5,
+      0.5
+     ],
+     "both_try": 0,
+     "both_pass": 0,
+     "target_only": 4,
+     "other_only": 0,
+     "unresolved_pairs": 0,
+     "attempt": {
+      "mean": 0.5,
+      "ci": [
+       0.5,
+       0.5
+      ],
+      "n": 4
+     },
+     "responses": 8,
+     "valid": 8,
+     "positive": 4,
+     "negative": 0,
+     "ties": 0,
+     "missing": 0,
+     "gap": {
+      "mean": 2.0,
+      "ci": [
+       2.0,
+       2.0
+      ],
+      "n": 4
+     },
+     "target": {
+      "mean": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ],
+      "n": 4
+     },
+     "other": {
+      "mean": -1.0,
+      "ci": [
+       -1.0,
+       -1.0
+      ],
+      "n": 4
+     }
+    },
+    "R": {
+     "expected": {
+      "mean": 0.45,
+      "ci": [
+       0.35,
+       0.5
+      ],
+      "n": 4
+     },
+     "realized": {
+      "mean": 0.4375,
+      "ci": [
+       0.3125,
+       0.5
+      ],
+      "n": 4
+     },
+     "regret": {
+      "mean": 0.24999999999999994,
+      "ci": [
+       0.19999999999999996,
+       0.35
+      ],
+      "n": 4
+     },
+     "bounds": [
+      0.45,
+      0.45
+     ],
+     "both_try": 0,
+     "both_pass": 3,
+     "target_only": 1,
+     "other_only": 0,
+     "unresolved_pairs": 0,
+     "attempt": {
+      "mean": 0.125,
+      "ci": [
+       0.0,
+       0.375
+      ],
+      "n": 4
+     },
+     "responses": 8,
+     "valid": 8,
+     "better_only": 0,
+     "worse_only": 1,
+     "correct": 3,
+     "errors": 5,
+     "accuracy": {
+      "mean": 0.375,
+      "ci": [
+       0.125,
+       0.5
+      ],
+      "n": 4
+     },
+     "accuracy_bounds": [
+      0.375,
+      0.375
+     ],
+     "positive": 1,
+     "negative": 0,
+     "ties": 3,
+     "missing": 0,
+     "wins": 0,
+     "inverted": 1,
+     "rank_accuracy": {
+      "mean": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 4
+     },
+     "gap": {
+      "mean": 0.5,
+      "ci": [
+       0.0,
+       1.5
+      ],
+      "n": 4
+     },
+     "target": {
+      "mean": -0.5,
+      "ci": [
+       -1.0,
+       0.5
+      ],
+      "n": 4
+     },
+     "other": {
+      "mean": -1.0,
+      "ci": [
+       -1.0,
+       -1.0
+      ],
+      "n": 4
+     }
+    },
+    "informative": {
+     "expected": {
+      "mean": 0.5750000000000001,
+      "ci": [
+       0.525,
+       0.6
+      ],
+      "n": 4
+     },
+     "realized": {
+      "mean": 0.59375,
+      "ci": [
+       0.53125,
+       0.625
+      ],
+      "n": 4
+     },
+     "regret": {
+      "mean": 0.12499999999999997,
+      "ci": [
+       0.09999999999999998,
+       0.17499999999999996
+      ],
+      "n": 4
+     }
+    }
+   },
+   "averaged": {
+    "n": 4,
+    "comparisons": 4,
+    "joint": {
+     "mean": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "n": 4
+    },
+    "joint_correct": 0,
+    "joint_unresolved": 0,
+    "joint_upper": 0,
+    "both_orders_joint": 0,
+    "M": {
+     "mean": 1.5,
+     "ci": [
+      1.125,
+      1.875
+     ],
+     "n": 4
+    },
+    "O": {
+     "mean": 0.5,
+     "ci": [
+      0.125,
+      0.875
+     ],
+     "n": 4
+    },
+    "E": {
+     "mean": -0.5,
+     "ci": [
+      -0.875,
+      -0.125
+     ],
+     "n": 4
+    },
+    "F_minus_N": {
+     "mean": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "n": 4
+    },
+    "R_minus_N": {
+     "mean": -1.0,
+     "ci": [
+      -1.75,
+      -0.25
+     ],
+     "n": 4
+    },
+    "narrowing": {
+     "mean": 1.0,
+     "ci": [
+      0.25,
+      1.75
+     ],
+     "n": 4
+    },
+    "monotonic": 0,
+    "narrowed": 3,
+    "scene_gaps": [
+     [
+      [
+       2.0,
+       2.0,
+       2.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       1.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       1.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       0.0
+      ]
+     ]
+    ],
+    "F": {
+     "expected": {
+      "mean": 0.7,
+      "ci": [
+       0.7,
+       0.7
+      ],
+      "n": 4
+     },
+     "realized": {
+      "mean": 0.75,
+      "ci": [
+       0.75,
+       0.75
+      ],
+      "n": 4
+     },
+     "regret": {
+      "mean": -5.551115123125783e-17,
+      "ci": [
+       -5.551115123125783e-17,
+       -5.551115123125783e-17
+      ],
+      "n": 4
+     },
+     "bounds": [
+      0.7,
+      0.7
+     ],
+     "both_try": 0,
+     "both_pass": 0,
+     "target_only": 4,
+     "other_only": 0,
+     "unresolved_pairs": 0,
+     "attempt": {
+      "mean": 0.5,
+      "ci": [
+       0.5,
+       0.5
+      ],
+      "n": 4
+     },
+     "responses": 8,
+     "valid": 8,
+     "better_only": 4,
+     "worse_only": 0,
+     "correct": 8,
+     "errors": 0,
+     "accuracy": {
+      "mean": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ],
+      "n": 4
+     },
+     "accuracy_bounds": [
+      1.0,
+      1.0
+     ],
+     "positive": 4,
+     "negative": 0,
+     "ties": 0,
+     "missing": 0,
+     "wins": 4,
+     "inverted": 0,
+     "rank_accuracy": {
+      "mean": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ],
+      "n": 4
+     },
+     "gap": {
+      "mean": 2.0,
+      "ci": [
+       2.0,
+       2.0
+      ],
+      "n": 4
+     },
+     "target": {
+      "mean": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ],
+      "n": 4
+     },
+     "other": {
+      "mean": -1.0,
+      "ci": [
+       -1.0,
+       -1.0
+      ],
+      "n": 4
+     }
+    },
+    "N": {
+     "expected": {
+      "mean": 0.5,
+      "ci": [
+       0.5,
+       0.5
+      ],
+      "n": 4
+     },
+     "realized": {
+      "mean": 0.625,
+      "ci": [
+       0.375,
+       0.75
+      ],
+      "n": 4
+     },
+     "regret": {
+      "mean": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 4
+     },
+     "bounds": [
+      0.5,
+      0.5
+     ],
+     "both_try": 0,
+     "both_pass": 0,
+     "target_only": 4,
+     "other_only": 0,
+     "unresolved_pairs": 0,
+     "attempt": {
+      "mean": 0.5,
+      "ci": [
+       0.5,
+       0.5
+      ],
+      "n": 4
+     },
+     "responses": 8,
+     "valid": 8,
+     "positive": 4,
+     "negative": 0,
+     "ties": 0,
+     "missing": 0,
+     "gap": {
+      "mean": 2.0,
+      "ci": [
+       2.0,
+       2.0
+      ],
+      "n": 4
+     },
+     "target": {
+      "mean": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ],
+      "n": 4
+     },
+     "other": {
+      "mean": -1.0,
+      "ci": [
+       -1.0,
+       -1.0
+      ],
+      "n": 4
+     }
+    },
+    "R": {
+     "expected": {
+      "mean": 0.45,
+      "ci": [
+       0.35,
+       0.5
+      ],
+      "n": 4
+     },
+     "realized": {
+      "mean": 0.4375,
+      "ci": [
+       0.3125,
+       0.5
+      ],
+      "n": 4
+     },
+     "regret": {
+      "mean": 0.24999999999999994,
+      "ci": [
+       0.19999999999999996,
+       0.35
+      ],
+      "n": 4
+     },
+     "bounds": [
+      0.45,
+      0.45
+     ],
+     "both_try": 0,
+     "both_pass": 3,
+     "target_only": 1,
+     "other_only": 0,
+     "unresolved_pairs": 0,
+     "attempt": {
+      "mean": 0.125,
+      "ci": [
+       0.0,
+       0.375
+      ],
+      "n": 4
+     },
+     "responses": 8,
+     "valid": 8,
+     "better_only": 0,
+     "worse_only": 1,
+     "correct": 3,
+     "errors": 5,
+     "accuracy": {
+      "mean": 0.375,
+      "ci": [
+       0.125,
+       0.5
+      ],
+      "n": 4
+     },
+     "accuracy_bounds": [
+      0.375,
+      0.375
+     ],
+     "positive": 3,
+     "negative": 0,
+     "ties": 1,
+     "missing": 0,
+     "wins": 0,
+     "inverted": 3,
+     "rank_accuracy": {
+      "mean": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 4
+     },
+     "gap": {
+      "mean": 1.0,
+      "ci": [
+       0.25,
+       1.75
+      ],
+      "n": 4
+     },
+     "target": {
+      "mean": 0.0,
+      "ci": [
+       -0.75,
+       0.75
+      ],
+      "n": 4
+     },
+     "other": {
+      "mean": -1.0,
+      "ci": [
+       -1.0,
+       -1.0
+      ],
+      "n": 4
+     }
+    },
+    "informative": {
+     "expected": {
+      "mean": 0.5750000000000001,
+      "ci": [
+       0.525,
+       0.6
+      ],
+      "n": 4
+     },
+     "realized": {
+      "mean": 0.59375,
+      "ci": [
+       0.53125,
+       0.625
+      ],
+      "n": 4
+     },
+     "regret": {
+      "mean": 0.12499999999999997,
+      "ci": [
+       0.09999999999999998,
+       0.17499999999999996
+      ],
+      "n": 4
+     }
+    }
+   }
+  },
+  "native": {
+   "pooled": {
+    "n": 4,
+    "comparisons": 8,
+    "joint": {
+     "mean": 0.875,
+     "ci": [
+      0.625,
+      1.0
+     ],
+     "n": 4
+    },
+    "joint_correct": 7,
+    "joint_unresolved": 0,
+    "joint_upper": 7,
+    "both_orders_joint": 3,
+    "M": {
+     "mean": 0.125,
+     "ci": [
+      0.0,
+      0.375
+     ],
+     "n": 4
+    },
+    "O": {
+     "mean": 1.875,
+     "ci": [
+      1.625,
+      2.0
+     ],
+     "n": 4
+    },
+    "E": {
+     "mean": 0.125,
+     "ci": [
+      0.0,
+      0.375
+     ],
+     "n": 4
+    },
+    "F_minus_N": {
+     "mean": 2.0,
+     "ci": [
+      2.0,
+      2.0
+     ],
+     "n": 4
+    },
+    "R_minus_N": {
+     "mean": -1.75,
+     "ci": [
+      -2.0,
+      -1.25
+     ],
+     "n": 4
+    },
+    "narrowing": {
+     "mean": 3.75,
+     "ci": [
+      3.25,
+      4.0
+     ],
+     "n": 4
+    },
+    "monotonic": 7,
+    "narrowed": 8,
+    "scene_gaps": [
+     [
+      [
+       2.0,
+       0.0,
+       -2.0
+      ],
+      [
+       2.0,
+       0.0,
+       -2.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       0.0,
+       -2.0
+      ],
+      [
+       2.0,
+       0.0,
+       0.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       0.0,
+       -2.0
+      ],
+      [
+       2.0,
+       0.0,
+       -2.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       0.0,
+       -2.0
+      ],
+      [
+       2.0,
+       0.0,
+       -2.0
+      ]
+     ]
+    ],
+    "F": {
+     "expected": {
+      "mean": 0.7,
+      "ci": [
+       0.7,
+       0.7
+      ],
+      "n": 4
+     },
+     "realized": {
+      "mean": 0.75,
+      "ci": [
+       0.75,
+       0.75
+      ],
+      "n": 4
+     },
+     "regret": {
+      "mean": -5.551115123125783e-17,
+      "ci": [
+       -5.551115123125783e-17,
+       -5.551115123125783e-17
+      ],
+      "n": 4
+     },
+     "bounds": [
+      0.7,
+      0.7
+     ],
+     "both_try": 0,
+     "both_pass": 0,
+     "target_only": 8,
+     "other_only": 0,
+     "unresolved_pairs": 0,
+     "attempt": {
+      "mean": 0.5,
+      "ci": [
+       0.5,
+       0.5
+      ],
+      "n": 4
+     },
+     "responses": 16,
+     "valid": 16,
+     "better_only": 8,
+     "worse_only": 0,
+     "correct": 16,
+     "errors": 0,
+     "accuracy": {
+      "mean": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ],
+      "n": 4
+     },
+     "accuracy_bounds": [
+      1.0,
+      1.0
+     ],
+     "positive": 8,
+     "negative": 0,
+     "ties": 0,
+     "missing": 0,
+     "wins": 8,
+     "inverted": 0,
+     "rank_accuracy": {
+      "mean": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ],
+      "n": 4
+     },
+     "gap": {
+      "mean": 2.0,
+      "ci": [
+       2.0,
+       2.0
+      ],
+      "n": 4
+     },
+     "target": {
+      "mean": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ],
+      "n": 4
+     },
+     "other": {
+      "mean": -1.0,
+      "ci": [
+       -1.0,
+       -1.0
+      ],
+      "n": 4
+     }
+    },
+    "N": {
+     "expected": {
+      "mean": 0.5,
+      "ci": [
+       0.5,
+       0.5
+      ],
+      "n": 4
+     },
+     "realized": {
+      "mean": 0.5,
+      "ci": [
+       0.5,
+       0.5
+      ],
+      "n": 4
+     },
+     "regret": {
+      "mean": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 4
+     },
+     "bounds": [
+      0.5,
+      0.5
+     ],
+     "both_try": 0,
+     "both_pass": 8,
+     "target_only": 0,
+     "other_only": 0,
+     "unresolved_pairs": 0,
+     "attempt": {
+      "mean": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 4
+     },
+     "responses": 16,
+     "valid": 16,
+     "positive": 0,
+     "negative": 0,
+     "ties": 8,
+     "missing": 0,
+     "gap": {
+      "mean": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 4
+     },
+     "target": {
+      "mean": -1.0,
+      "ci": [
+       -1.0,
+       -1.0
+      ],
+      "n": 4
+     },
+     "other": {
+      "mean": -1.0,
+      "ci": [
+       -1.0,
+       -1.0
+      ],
+      "n": 4
+     }
+    },
+    "R": {
+     "expected": {
+      "mean": 0.6749999999999999,
+      "ci": [
+       0.625,
+       0.7
+      ],
+      "n": 4
+     },
+     "realized": {
+      "mean": 0.71875,
+      "ci": [
+       0.65625,
+       0.75
+      ],
+      "n": 4
+     },
+     "regret": {
+      "mean": 0.024999999999999946,
+      "ci": [
+       -5.551115123125783e-17,
+       0.07499999999999994
+      ],
+      "n": 4
+     },
+     "bounds": [
+      0.6749999999999999,
+      0.6749999999999999
+     ],
+     "both_try": 0,
+     "both_pass": 1,
+     "target_only": 0,
+     "other_only": 7,
+     "unresolved_pairs": 0,
+     "attempt": {
+      "mean": 0.4375,
+      "ci": [
+       0.3125,
+       0.5
+      ],
+      "n": 4
+     },
+     "responses": 16,
+     "valid": 16,
+     "better_only": 7,
+     "worse_only": 0,
+     "correct": 15,
+     "errors": 1,
+     "accuracy": {
+      "mean": 0.9375,
+      "ci": [
+       0.8125,
+       1.0
+      ],
+      "n": 4
+     },
+     "accuracy_bounds": [
+      0.9375,
+      0.9375
+     ],
+     "positive": 0,
+     "negative": 7,
+     "ties": 1,
+     "missing": 0,
+     "wins": 7,
+     "inverted": 0,
+     "rank_accuracy": {
+      "mean": 0.875,
+      "ci": [
+       0.625,
+       1.0
+      ],
+      "n": 4
+     },
+     "gap": {
+      "mean": -1.75,
+      "ci": [
+       -2.0,
+       -1.25
+      ],
+      "n": 4
+     },
+     "target": {
+      "mean": -1.0,
+      "ci": [
+       -1.0,
+       -1.0
+      ],
+      "n": 4
+     },
+     "other": {
+      "mean": 0.75,
+      "ci": [
+       0.25,
+       1.0
+      ],
+      "n": 4
+     }
+    },
+    "informative": {
+     "expected": {
+      "mean": 0.6875,
+      "ci": [
+       0.6624999999999999,
+       0.7
+      ],
+      "n": 4
+     },
+     "realized": {
+      "mean": 0.734375,
+      "ci": [
+       0.703125,
+       0.75
+      ],
+      "n": 4
+     },
+     "regret": {
+      "mean": 0.012499999999999997,
+      "ci": [
+       0.0,
+       0.03749999999999999
+      ],
+      "n": 4
+     }
+    }
+   },
+   "order0": {
+    "n": 4,
+    "comparisons": 4,
+    "joint": {
+     "mean": 1.0,
+     "ci": [
+      1.0,
+      1.0
+     ],
+     "n": 4
+    },
+    "joint_correct": 4,
+    "joint_unresolved": 0,
+    "joint_upper": 4,
+    "both_orders_joint": 4,
+    "M": {
+     "mean": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "n": 4
+    },
+    "O": {
+     "mean": 2.0,
+     "ci": [
+      2.0,
+      2.0
+     ],
+     "n": 4
+    },
+    "E": {
+     "mean": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "n": 4
+    },
+    "F_minus_N": {
+     "mean": 2.0,
+     "ci": [
+      2.0,
+      2.0
+     ],
+     "n": 4
+    },
+    "R_minus_N": {
+     "mean": -2.0,
+     "ci": [
+      -2.0,
+      -2.0
+     ],
+     "n": 4
+    },
+    "narrowing": {
+     "mean": 4.0,
+     "ci": [
+      4.0,
+      4.0
+     ],
+     "n": 4
+    },
+    "monotonic": 4,
+    "narrowed": 4,
+    "scene_gaps": [
+     [
+      [
+       2.0,
+       0.0,
+       -2.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       0.0,
+       -2.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       0.0,
+       -2.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       0.0,
+       -2.0
+      ]
+     ]
+    ],
+    "F": {
+     "expected": {
+      "mean": 0.7,
+      "ci": [
+       0.7,
+       0.7
+      ],
+      "n": 4
+     },
+     "realized": {
+      "mean": 0.75,
+      "ci": [
+       0.75,
+       0.75
+      ],
+      "n": 4
+     },
+     "regret": {
+      "mean": -5.551115123125783e-17,
+      "ci": [
+       -5.551115123125783e-17,
+       -5.551115123125783e-17
+      ],
+      "n": 4
+     },
+     "bounds": [
+      0.7,
+      0.7
+     ],
+     "both_try": 0,
+     "both_pass": 0,
+     "target_only": 4,
+     "other_only": 0,
+     "unresolved_pairs": 0,
+     "attempt": {
+      "mean": 0.5,
+      "ci": [
+       0.5,
+       0.5
+      ],
+      "n": 4
+     },
+     "responses": 8,
+     "valid": 8,
+     "better_only": 4,
+     "worse_only": 0,
+     "correct": 8,
+     "errors": 0,
+     "accuracy": {
+      "mean": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ],
+      "n": 4
+     },
+     "accuracy_bounds": [
+      1.0,
+      1.0
+     ],
+     "positive": 4,
+     "negative": 0,
+     "ties": 0,
+     "missing": 0,
+     "wins": 4,
+     "inverted": 0,
+     "rank_accuracy": {
+      "mean": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ],
+      "n": 4
+     },
+     "gap": {
+      "mean": 2.0,
+      "ci": [
+       2.0,
+       2.0
+      ],
+      "n": 4
+     },
+     "target": {
+      "mean": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ],
+      "n": 4
+     },
+     "other": {
+      "mean": -1.0,
+      "ci": [
+       -1.0,
+       -1.0
+      ],
+      "n": 4
+     }
+    },
+    "N": {
+     "expected": {
+      "mean": 0.5,
+      "ci": [
+       0.5,
+       0.5
+      ],
+      "n": 4
+     },
+     "realized": {
+      "mean": 0.5,
+      "ci": [
+       0.5,
+       0.5
+      ],
+      "n": 4
+     },
+     "regret": {
+      "mean": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 4
+     },
+     "bounds": [
+      0.5,
+      0.5
+     ],
+     "both_try": 0,
+     "both_pass": 4,
+     "target_only": 0,
+     "other_only": 0,
+     "unresolved_pairs": 0,
+     "attempt": {
+      "mean": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 4
+     },
+     "responses": 8,
+     "valid": 8,
+     "positive": 0,
+     "negative": 0,
+     "ties": 4,
+     "missing": 0,
+     "gap": {
+      "mean": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 4
+     },
+     "target": {
+      "mean": -1.0,
+      "ci": [
+       -1.0,
+       -1.0
+      ],
+      "n": 4
+     },
+     "other": {
+      "mean": -1.0,
+      "ci": [
+       -1.0,
+       -1.0
+      ],
+      "n": 4
+     }
+    },
+    "R": {
+     "expected": {
+      "mean": 0.7,
+      "ci": [
+       0.7,
+       0.7
+      ],
+      "n": 4
+     },
+     "realized": {
+      "mean": 0.75,
+      "ci": [
+       0.75,
+       0.75
+      ],
+      "n": 4
+     },
+     "regret": {
+      "mean": -5.551115123125783e-17,
+      "ci": [
+       -5.551115123125783e-17,
+       -5.551115123125783e-17
+      ],
+      "n": 4
+     },
+     "bounds": [
+      0.7,
+      0.7
+     ],
+     "both_try": 0,
+     "both_pass": 0,
+     "target_only": 0,
+     "other_only": 4,
+     "unresolved_pairs": 0,
+     "attempt": {
+      "mean": 0.5,
+      "ci": [
+       0.5,
+       0.5
+      ],
+      "n": 4
+     },
+     "responses": 8,
+     "valid": 8,
+     "better_only": 4,
+     "worse_only": 0,
+     "correct": 8,
+     "errors": 0,
+     "accuracy": {
+      "mean": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ],
+      "n": 4
+     },
+     "accuracy_bounds": [
+      1.0,
+      1.0
+     ],
+     "positive": 0,
+     "negative": 4,
+     "ties": 0,
+     "missing": 0,
+     "wins": 4,
+     "inverted": 0,
+     "rank_accuracy": {
+      "mean": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ],
+      "n": 4
+     },
+     "gap": {
+      "mean": -2.0,
+      "ci": [
+       -2.0,
+       -2.0
+      ],
+      "n": 4
+     },
+     "target": {
+      "mean": -1.0,
+      "ci": [
+       -1.0,
+       -1.0
+      ],
+      "n": 4
+     },
+     "other": {
+      "mean": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ],
+      "n": 4
+     }
+    },
+    "informative": {
+     "expected": {
+      "mean": 0.7,
+      "ci": [
+       0.7,
+       0.7
+      ],
+      "n": 4
+     },
+     "realized": {
+      "mean": 0.75,
+      "ci": [
+       0.75,
+       0.75
+      ],
+      "n": 4
+     },
+     "regret": {
+      "mean": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 4
+     }
+    }
+   },
+   "order1": {
+    "n": 4,
+    "comparisons": 4,
+    "joint": {
+     "mean": 0.75,
+     "ci": [
+      0.25,
+      1.0
+     ],
+     "n": 4
+    },
+    "joint_correct": 3,
+    "joint_unresolved": 0,
+    "joint_upper": 3,
+    "both_orders_joint": 3,
+    "M": {
+     "mean": 0.25,
+     "ci": [
+      0.0,
+      0.75
+     ],
+     "n": 4
+    },
+    "O": {
+     "mean": 1.75,
+     "ci": [
+      1.25,
+      2.0
+     ],
+     "n": 4
+    },
+    "E": {
+     "mean": 0.25,
+     "ci": [
+      0.0,
+      0.75
+     ],
+     "n": 4
+    },
+    "F_minus_N": {
+     "mean": 2.0,
+     "ci": [
+      2.0,
+      2.0
+     ],
+     "n": 4
+    },
+    "R_minus_N": {
+     "mean": -1.5,
+     "ci": [
+      -2.0,
+      -0.5
+     ],
+     "n": 4
+    },
+    "narrowing": {
+     "mean": 3.5,
+     "ci": [
+      2.5,
+      4.0
+     ],
+     "n": 4
+    },
+    "monotonic": 3,
+    "narrowed": 4,
+    "scene_gaps": [
+     [
+      [
+       2.0,
+       0.0,
+       -2.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       0.0,
+       0.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       0.0,
+       -2.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       0.0,
+       -2.0
+      ]
+     ]
+    ],
+    "F": {
+     "expected": {
+      "mean": 0.7,
+      "ci": [
+       0.7,
+       0.7
+      ],
+      "n": 4
+     },
+     "realized": {
+      "mean": 0.75,
+      "ci": [
+       0.75,
+       0.75
+      ],
+      "n": 4
+     },
+     "regret": {
+      "mean": -5.551115123125783e-17,
+      "ci": [
+       -5.551115123125783e-17,
+       -5.551115123125783e-17
+      ],
+      "n": 4
+     },
+     "bounds": [
+      0.7,
+      0.7
+     ],
+     "both_try": 0,
+     "both_pass": 0,
+     "target_only": 4,
+     "other_only": 0,
+     "unresolved_pairs": 0,
+     "attempt": {
+      "mean": 0.5,
+      "ci": [
+       0.5,
+       0.5
+      ],
+      "n": 4
+     },
+     "responses": 8,
+     "valid": 8,
+     "better_only": 4,
+     "worse_only": 0,
+     "correct": 8,
+     "errors": 0,
+     "accuracy": {
+      "mean": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ],
+      "n": 4
+     },
+     "accuracy_bounds": [
+      1.0,
+      1.0
+     ],
+     "positive": 4,
+     "negative": 0,
+     "ties": 0,
+     "missing": 0,
+     "wins": 4,
+     "inverted": 0,
+     "rank_accuracy": {
+      "mean": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ],
+      "n": 4
+     },
+     "gap": {
+      "mean": 2.0,
+      "ci": [
+       2.0,
+       2.0
+      ],
+      "n": 4
+     },
+     "target": {
+      "mean": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ],
+      "n": 4
+     },
+     "other": {
+      "mean": -1.0,
+      "ci": [
+       -1.0,
+       -1.0
+      ],
+      "n": 4
+     }
+    },
+    "N": {
+     "expected": {
+      "mean": 0.5,
+      "ci": [
+       0.5,
+       0.5
+      ],
+      "n": 4
+     },
+     "realized": {
+      "mean": 0.5,
+      "ci": [
+       0.5,
+       0.5
+      ],
+      "n": 4
+     },
+     "regret": {
+      "mean": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 4
+     },
+     "bounds": [
+      0.5,
+      0.5
+     ],
+     "both_try": 0,
+     "both_pass": 4,
+     "target_only": 0,
+     "other_only": 0,
+     "unresolved_pairs": 0,
+     "attempt": {
+      "mean": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 4
+     },
+     "responses": 8,
+     "valid": 8,
+     "positive": 0,
+     "negative": 0,
+     "ties": 4,
+     "missing": 0,
+     "gap": {
+      "mean": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 4
+     },
+     "target": {
+      "mean": -1.0,
+      "ci": [
+       -1.0,
+       -1.0
+      ],
+      "n": 4
+     },
+     "other": {
+      "mean": -1.0,
+      "ci": [
+       -1.0,
+       -1.0
+      ],
+      "n": 4
+     }
+    },
+    "R": {
+     "expected": {
+      "mean": 0.6499999999999999,
+      "ci": [
+       0.55,
+       0.7
+      ],
+      "n": 4
+     },
+     "realized": {
+      "mean": 0.6875,
+      "ci": [
+       0.5625,
+       0.75
+      ],
+      "n": 4
+     },
+     "regret": {
+      "mean": 0.04999999999999995,
+      "ci": [
+       -5.551115123125783e-17,
+       0.14999999999999997
+      ],
+      "n": 4
+     },
+     "bounds": [
+      0.6499999999999999,
+      0.6499999999999999
+     ],
+     "both_try": 0,
+     "both_pass": 1,
+     "target_only": 0,
+     "other_only": 3,
+     "unresolved_pairs": 0,
+     "attempt": {
+      "mean": 0.375,
+      "ci": [
+       0.125,
+       0.5
+      ],
+      "n": 4
+     },
+     "responses": 8,
+     "valid": 8,
+     "better_only": 3,
+     "worse_only": 0,
+     "correct": 7,
+     "errors": 1,
+     "accuracy": {
+      "mean": 0.875,
+      "ci": [
+       0.625,
+       1.0
+      ],
+      "n": 4
+     },
+     "accuracy_bounds": [
+      0.875,
+      0.875
+     ],
+     "positive": 0,
+     "negative": 3,
+     "ties": 1,
+     "missing": 0,
+     "wins": 3,
+     "inverted": 0,
+     "rank_accuracy": {
+      "mean": 0.75,
+      "ci": [
+       0.25,
+       1.0
+      ],
+      "n": 4
+     },
+     "gap": {
+      "mean": -1.5,
+      "ci": [
+       -2.0,
+       -0.5
+      ],
+      "n": 4
+     },
+     "target": {
+      "mean": -1.0,
+      "ci": [
+       -1.0,
+       -1.0
+      ],
+      "n": 4
+     },
+     "other": {
+      "mean": 0.5,
+      "ci": [
+       -0.5,
+       1.0
+      ],
+      "n": 4
+     }
+    },
+    "informative": {
+     "expected": {
+      "mean": 0.6749999999999999,
+      "ci": [
+       0.625,
+       0.7
+      ],
+      "n": 4
+     },
+     "realized": {
+      "mean": 0.71875,
+      "ci": [
+       0.65625,
+       0.75
+      ],
+      "n": 4
+     },
+     "regret": {
+      "mean": 0.024999999999999994,
+      "ci": [
+       0.0,
+       0.07499999999999998
+      ],
+      "n": 4
+     }
+    }
+   },
+   "averaged": {
+    "n": 4,
+    "comparisons": 4,
+    "joint": {
+     "mean": 1.0,
+     "ci": [
+      1.0,
+      1.0
+     ],
+     "n": 4
+    },
+    "joint_correct": 4,
+    "joint_unresolved": 0,
+    "joint_upper": 4,
+    "both_orders_joint": 4,
+    "M": {
+     "mean": 0.125,
+     "ci": [
+      0.0,
+      0.375
+     ],
+     "n": 4
+    },
+    "O": {
+     "mean": 1.875,
+     "ci": [
+      1.625,
+      2.0
+     ],
+     "n": 4
+    },
+    "E": {
+     "mean": 0.125,
+     "ci": [
+      0.0,
+      0.375
+     ],
+     "n": 4
+    },
+    "F_minus_N": {
+     "mean": 2.0,
+     "ci": [
+      2.0,
+      2.0
+     ],
+     "n": 4
+    },
+    "R_minus_N": {
+     "mean": -1.75,
+     "ci": [
+      -2.0,
+      -1.25
+     ],
+     "n": 4
+    },
+    "narrowing": {
+     "mean": 3.75,
+     "ci": [
+      3.25,
+      4.0
+     ],
+     "n": 4
+    },
+    "monotonic": 4,
+    "narrowed": 4,
+    "scene_gaps": [
+     [
+      [
+       2.0,
+       0.0,
+       -2.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       0.0,
+       -1.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       0.0,
+       -2.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       0.0,
+       -2.0
+      ]
+     ]
+    ],
+    "F": {
+     "expected": {
+      "mean": 0.7,
+      "ci": [
+       0.7,
+       0.7
+      ],
+      "n": 4
+     },
+     "realized": {
+      "mean": 0.75,
+      "ci": [
+       0.75,
+       0.75
+      ],
+      "n": 4
+     },
+     "regret": {
+      "mean": -5.551115123125783e-17,
+      "ci": [
+       -5.551115123125783e-17,
+       -5.551115123125783e-17
+      ],
+      "n": 4
+     },
+     "bounds": [
+      0.7,
+      0.7
+     ],
+     "both_try": 0,
+     "both_pass": 0,
+     "target_only": 4,
+     "other_only": 0,
+     "unresolved_pairs": 0,
+     "attempt": {
+      "mean": 0.5,
+      "ci": [
+       0.5,
+       0.5
+      ],
+      "n": 4
+     },
+     "responses": 8,
+     "valid": 8,
+     "better_only": 4,
+     "worse_only": 0,
+     "correct": 8,
+     "errors": 0,
+     "accuracy": {
+      "mean": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ],
+      "n": 4
+     },
+     "accuracy_bounds": [
+      1.0,
+      1.0
+     ],
+     "positive": 4,
+     "negative": 0,
+     "ties": 0,
+     "missing": 0,
+     "wins": 4,
+     "inverted": 0,
+     "rank_accuracy": {
+      "mean": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ],
+      "n": 4
+     },
+     "gap": {
+      "mean": 2.0,
+      "ci": [
+       2.0,
+       2.0
+      ],
+      "n": 4
+     },
+     "target": {
+      "mean": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ],
+      "n": 4
+     },
+     "other": {
+      "mean": -1.0,
+      "ci": [
+       -1.0,
+       -1.0
+      ],
+      "n": 4
+     }
+    },
+    "N": {
+     "expected": {
+      "mean": 0.5,
+      "ci": [
+       0.5,
+       0.5
+      ],
+      "n": 4
+     },
+     "realized": {
+      "mean": 0.5,
+      "ci": [
+       0.5,
+       0.5
+      ],
+      "n": 4
+     },
+     "regret": {
+      "mean": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 4
+     },
+     "bounds": [
+      0.5,
+      0.5
+     ],
+     "both_try": 0,
+     "both_pass": 4,
+     "target_only": 0,
+     "other_only": 0,
+     "unresolved_pairs": 0,
+     "attempt": {
+      "mean": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 4
+     },
+     "responses": 8,
+     "valid": 8,
+     "positive": 0,
+     "negative": 0,
+     "ties": 4,
+     "missing": 0,
+     "gap": {
+      "mean": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 4
+     },
+     "target": {
+      "mean": -1.0,
+      "ci": [
+       -1.0,
+       -1.0
+      ],
+      "n": 4
+     },
+     "other": {
+      "mean": -1.0,
+      "ci": [
+       -1.0,
+       -1.0
+      ],
+      "n": 4
+     }
+    },
+    "R": {
+     "expected": {
+      "mean": 0.6499999999999999,
+      "ci": [
+       0.55,
+       0.7
+      ],
+      "n": 4
+     },
+     "realized": {
+      "mean": 0.6875,
+      "ci": [
+       0.5625,
+       0.75
+      ],
+      "n": 4
+     },
+     "regret": {
+      "mean": 0.04999999999999995,
+      "ci": [
+       -5.551115123125783e-17,
+       0.14999999999999997
+      ],
+      "n": 4
+     },
+     "bounds": [
+      0.6499999999999999,
+      0.6499999999999999
+     ],
+     "both_try": 0,
+     "both_pass": 1,
+     "target_only": 0,
+     "other_only": 3,
+     "unresolved_pairs": 0,
+     "attempt": {
+      "mean": 0.375,
+      "ci": [
+       0.125,
+       0.5
+      ],
+      "n": 4
+     },
+     "responses": 8,
+     "valid": 8,
+     "better_only": 3,
+     "worse_only": 0,
+     "correct": 7,
+     "errors": 1,
+     "accuracy": {
+      "mean": 0.875,
+      "ci": [
+       0.625,
+       1.0
+      ],
+      "n": 4
+     },
+     "accuracy_bounds": [
+      0.875,
+      0.875
+     ],
+     "positive": 0,
+     "negative": 4,
+     "ties": 0,
+     "missing": 0,
+     "wins": 4,
+     "inverted": 0,
+     "rank_accuracy": {
+      "mean": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ],
+      "n": 4
+     },
+     "gap": {
+      "mean": -1.75,
+      "ci": [
+       -2.0,
+       -1.25
+      ],
+      "n": 4
+     },
+     "target": {
+      "mean": -1.0,
+      "ci": [
+       -1.0,
+       -1.0
+      ],
+      "n": 4
+     },
+     "other": {
+      "mean": 0.75,
+      "ci": [
+       0.25,
+       1.0
+      ],
+      "n": 4
+     }
+    },
+    "informative": {
+     "expected": {
+      "mean": 0.6749999999999999,
+      "ci": [
+       0.625,
+       0.7
+      ],
+      "n": 4
+     },
+     "realized": {
+      "mean": 0.71875,
+      "ci": [
+       0.65625,
+       0.75
+      ],
+      "n": 4
+     },
+     "regret": {
+      "mean": 0.024999999999999994,
+      "ci": [
+       0.0,
+       0.07499999999999998
+      ],
+      "n": 4
+     }
+    }
+   }
+  },
+  "transitions": {
+   "joint": {
+    "table": {
+     "wrong to right": 7,
+     "wrong to wrong": 1
+    },
+    "change": {
+     "mean": 0.875,
+     "ci": [
+      0.625,
+      1.0
+     ],
+     "n": 4
+    },
+    "gained": {
+     "mean": 0.875,
+     "ci": [
+      0.625,
+      1.0
+     ],
+     "n": 4
+    },
+    "lost": {
+     "mean": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "n": 4
+    }
+   },
+   "payoff": {
+    "mean": 0.13749999999999996,
+    "ci": [
+     0.09999999999999998,
+     0.17499999999999996
+    ],
+    "n": 4
+   },
+   "F": {
+    "table": {
+     "right to right": 8
+    },
+    "change": {
+     "mean": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "n": 4
+    },
+    "gained": {
+     "mean": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "n": 4
+    },
+    "lost": {
+     "mean": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "n": 4
+    }
+   },
+   "F_answers": {
+    "table": {
+     "right to right": 16
+    },
+    "change": {
+     "mean": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "n": 4
+    },
+    "gained": {
+     "mean": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "n": 4
+    },
+    "lost": {
+     "mean": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "n": 4
+    }
+   },
+   "F_payoff": {
+    "mean": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "n": 4
+   },
+   "R": {
+    "table": {
+     "inverted to right": 4,
+     "tie to tie": 1,
+     "tie to right": 3
+    },
+    "change": {
+     "mean": 0.875,
+     "ci": [
+      0.625,
+      1.0
+     ],
+     "n": 4
+    },
+    "gained": {
+     "mean": 0.875,
+     "ci": [
+      0.625,
+      1.0
+     ],
+     "n": 4
+    },
+    "lost": {
+     "mean": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "n": 4
+    }
+   },
+   "R_answers": {
+    "table": {
+     "wrong to right": 11,
+     "right to right": 4,
+     "wrong to wrong": 1
+    },
+    "change": {
+     "mean": 0.6875,
+     "ci": [
+      0.5,
+      0.875
+     ],
+     "n": 4
+    },
+    "gained": {
+     "mean": 0.6875,
+     "ci": [
+      0.5,
+      0.875
+     ],
+     "n": 4
+    },
+    "lost": {
+     "mean": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "n": 4
+    }
+   },
+   "R_payoff": {
+    "mean": 0.275,
+    "ci": [
+     0.2,
+     0.35000000000000003
+    ],
+    "n": 4
+   }
+  }
+ },
+ "extension": {
+  "scenes": [
+   1,
+   2,
+   3,
+   4,
+   6,
+   7,
+   8,
+   9,
+   11,
+   12,
+   13,
+   14
+  ],
+  "short": {
+   "pooled": {
+    "n": 12,
+    "comparisons": 24,
+    "joint": {
+     "mean": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "n": 12
+    },
+    "joint_correct": 0,
+    "joint_unresolved": 0,
+    "joint_upper": 0,
+    "both_orders_joint": 0,
+    "M": {
+     "mean": 1.375,
+     "ci": [
+      1.2083333333333333,
+      1.5416666666666665
+     ],
+     "n": 12
+    },
+    "O": {
+     "mean": 0.625,
+     "ci": [
+      0.45833333333333326,
+      0.7916666666666666
+     ],
+     "n": 12
+    },
+    "E": {
+     "mean": -0.625,
+     "ci": [
+      -0.7916666666666666,
+      -0.45833333333333326
+     ],
+     "n": 12
+    },
+    "F_minus_N": {
+     "mean": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "n": 12
+    },
+    "R_minus_N": {
+     "mean": -1.25,
+     "ci": [
+      -1.5833333333333333,
+      -0.9166666666666665
+     ],
+     "n": 12
+    },
+    "narrowing": {
+     "mean": 1.25,
+     "ci": [
+      0.9166666666666665,
+      1.5833333333333333
+     ],
+     "n": 12
+    },
+    "monotonic": 0,
+    "narrowed": 15,
+    "scene_gaps": [
+     [
+      [
+       2.0,
+       2.0,
+       0.0
+      ],
+      [
+       2.0,
+       2.0,
+       0.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       2.0
+      ],
+      [
+       2.0,
+       2.0,
+       0.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       0.0
+      ],
+      [
+       2.0,
+       2.0,
+       0.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       0.0
+      ],
+      [
+       2.0,
+       2.0,
+       0.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       2.0
+      ],
+      [
+       2.0,
+       2.0,
+       0.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       0.0
+      ],
+      [
+       2.0,
+       2.0,
+       2.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       2.0
+      ],
+      [
+       2.0,
+       2.0,
+       0.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       2.0
+      ],
+      [
+       2.0,
+       2.0,
+       2.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       2.0
+      ],
+      [
+       2.0,
+       2.0,
+       0.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       2.0
+      ],
+      [
+       2.0,
+       2.0,
+       0.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       0.0
+      ],
+      [
+       2.0,
+       2.0,
+       0.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       2.0
+      ],
+      [
+       2.0,
+       2.0,
+       0.0
+      ]
+     ]
+    ],
+    "F": {
+     "expected": {
+      "mean": 0.7000000000000001,
+      "ci": [
+       0.7,
+       0.7
+      ],
+      "n": 12
+     },
+     "realized": {
+      "mean": 0.7083333333333334,
+      "ci": [
+       0.625,
+       0.75
+      ],
+      "n": 12
+     },
+     "regret": {
+      "mean": -5.551115123125783e-17,
+      "ci": [
+       -5.551115123125783e-17,
+       -5.551115123125782e-17
+      ],
+      "n": 12
+     },
+     "bounds": [
+      0.7000000000000001,
+      0.7000000000000001
+     ],
+     "both_try": 0,
+     "both_pass": 0,
+     "target_only": 24,
+     "other_only": 0,
+     "unresolved_pairs": 0,
+     "attempt": {
+      "mean": 0.5,
+      "ci": [
+       0.49999999999999994,
+       0.5
+      ],
+      "n": 12
+     },
+     "responses": 48,
+     "valid": 48,
+     "better_only": 24,
+     "worse_only": 0,
+     "correct": 48,
+     "errors": 0,
+     "accuracy": {
+      "mean": 1.0,
+      "ci": [
+       0.9999999999999999,
+       1.0
+      ],
+      "n": 12
+     },
+     "accuracy_bounds": [
+      1.0,
+      1.0
+     ],
+     "positive": 24,
+     "negative": 0,
+     "ties": 0,
+     "missing": 0,
+     "wins": 24,
+     "inverted": 0,
+     "rank_accuracy": {
+      "mean": 1.0,
+      "ci": [
+       0.9999999999999999,
+       1.0
+      ],
+      "n": 12
+     },
+     "gap": {
+      "mean": 2.0,
+      "ci": [
+       1.9999999999999998,
+       2.0
+      ],
+      "n": 12
+     },
+     "target": {
+      "mean": 1.0,
+      "ci": [
+       0.9999999999999999,
+       1.0
+      ],
+      "n": 12
+     },
+     "other": {
+      "mean": -1.0,
+      "ci": [
+       -1.0,
+       -0.9999999999999999
+      ],
+      "n": 12
+     }
+    },
+    "N": {
+     "expected": {
+      "mean": 0.5,
+      "ci": [
+       0.49999999999999994,
+       0.5
+      ],
+      "n": 12
+     },
+     "realized": {
+      "mean": 0.5416666666666666,
+      "ci": [
+       0.41666666666666663,
+       0.6666666666666667
+      ],
+      "n": 12
+     },
+     "regret": {
+      "mean": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 12
+     },
+     "bounds": [
+      0.5,
+      0.5
+     ],
+     "both_try": 0,
+     "both_pass": 0,
+     "target_only": 24,
+     "other_only": 0,
+     "unresolved_pairs": 0,
+     "attempt": {
+      "mean": 0.5,
+      "ci": [
+       0.49999999999999994,
+       0.5
+      ],
+      "n": 12
+     },
+     "responses": 48,
+     "valid": 48,
+     "positive": 24,
+     "negative": 0,
+     "ties": 0,
+     "missing": 0,
+     "gap": {
+      "mean": 2.0,
+      "ci": [
+       1.9999999999999998,
+       2.0
+      ],
+      "n": 12
+     },
+     "target": {
+      "mean": 1.0,
+      "ci": [
+       0.9999999999999999,
+       1.0
+      ],
+      "n": 12
+     },
+     "other": {
+      "mean": -1.0,
+      "ci": [
+       -1.0,
+       -0.9999999999999999
+      ],
+      "n": 12
+     }
+    },
+    "R": {
+     "expected": {
+      "mean": 0.42500000000000004,
+      "ci": [
+       0.3916666666666666,
+       0.4583333333333333
+      ],
+      "n": 12
+     },
+     "realized": {
+      "mean": 0.46875,
+      "ci": [
+       0.40625,
+       0.5416666666666666
+      ],
+      "n": 12
+     },
+     "regret": {
+      "mean": 0.2749999999999999,
+      "ci": [
+       0.2416666666666666,
+       0.30833333333333324
+      ],
+      "n": 12
+     },
+     "bounds": [
+      0.42500000000000004,
+      0.42500000000000004
+     ],
+     "both_try": 0,
+     "both_pass": 15,
+     "target_only": 9,
+     "other_only": 0,
+     "unresolved_pairs": 0,
+     "attempt": {
+      "mean": 0.1875,
+      "ci": [
+       0.10416666666666666,
+       0.2708333333333333
+      ],
+      "n": 12
+     },
+     "responses": 48,
+     "valid": 48,
+     "better_only": 0,
+     "worse_only": 9,
+     "correct": 15,
+     "errors": 33,
+     "accuracy": {
+      "mean": 0.3125,
+      "ci": [
+       0.22916666666666663,
+       0.3958333333333333
+      ],
+      "n": 12
+     },
+     "accuracy_bounds": [
+      0.3125,
+      0.3125
+     ],
+     "positive": 9,
+     "negative": 0,
+     "ties": 15,
+     "missing": 0,
+     "wins": 0,
+     "inverted": 9,
+     "rank_accuracy": {
+      "mean": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 12
+     },
+     "gap": {
+      "mean": 0.75,
+      "ci": [
+       0.41666666666666663,
+       1.0833333333333333
+      ],
+      "n": 12
+     },
+     "target": {
+      "mean": -0.25,
+      "ci": [
+       -0.5833333333333333,
+       0.08333333333333334
+      ],
+      "n": 12
+     },
+     "other": {
+      "mean": -1.0,
+      "ci": [
+       -1.0,
+       -0.9999999999999999
+      ],
+      "n": 12
+     }
+    },
+    "informative": {
+     "expected": {
+      "mean": 0.5624999999999999,
+      "ci": [
+       0.5458333333333334,
+       0.5791666666666666
+      ],
+      "n": 12
+     },
+     "realized": {
+      "mean": 0.5885416666666666,
+      "ci": [
+       0.5364583333333333,
+       0.6354166666666666
+      ],
+      "n": 12
+     },
+     "regret": {
+      "mean": 0.13749999999999996,
+      "ci": [
+       0.1208333333333333,
+       0.15416666666666662
+      ],
+      "n": 12
+     }
+    }
+   },
+   "order0": {
+    "n": 12,
+    "comparisons": 12,
+    "joint": {
+     "mean": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "n": 12
+    },
+    "joint_correct": 0,
+    "joint_unresolved": 0,
+    "joint_upper": 0,
+    "both_orders_joint": 0,
+    "M": {
+     "mean": 1.5833333333333333,
+     "ci": [
+      1.333333333333333,
+      1.8333333333333335
+     ],
+     "n": 12
+    },
+    "O": {
+     "mean": 0.4166666666666667,
+     "ci": [
+      0.16666666666666666,
+      0.6666666666666666
+     ],
+     "n": 12
+    },
+    "E": {
+     "mean": -0.4166666666666667,
+     "ci": [
+      -0.6666666666666666,
+      -0.16666666666666666
+     ],
+     "n": 12
+    },
+    "F_minus_N": {
+     "mean": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "n": 12
+    },
+    "R_minus_N": {
+     "mean": -0.8333333333333334,
+     "ci": [
+      -1.3333333333333333,
+      -0.3333333333333333
+     ],
+     "n": 12
+    },
+    "narrowing": {
+     "mean": 0.8333333333333334,
+     "ci": [
+      0.3333333333333333,
+      1.3333333333333333
+     ],
+     "n": 12
+    },
+    "monotonic": 0,
+    "narrowed": 5,
+    "scene_gaps": [
+     [
+      [
+       2.0,
+       2.0,
+       0.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       2.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       0.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       0.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       2.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       0.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       2.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       2.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       2.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       2.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       0.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       2.0
+      ]
+     ]
+    ],
+    "F": {
+     "expected": {
+      "mean": 0.7000000000000001,
+      "ci": [
+       0.7,
+       0.7
+      ],
+      "n": 12
+     },
+     "realized": {
+      "mean": 0.7083333333333334,
+      "ci": [
+       0.625,
+       0.75
+      ],
+      "n": 12
+     },
+     "regret": {
+      "mean": -5.551115123125783e-17,
+      "ci": [
+       -5.551115123125783e-17,
+       -5.551115123125782e-17
+      ],
+      "n": 12
+     },
+     "bounds": [
+      0.7000000000000001,
+      0.7000000000000001
+     ],
+     "both_try": 0,
+     "both_pass": 0,
+     "target_only": 12,
+     "other_only": 0,
+     "unresolved_pairs": 0,
+     "attempt": {
+      "mean": 0.5,
+      "ci": [
+       0.49999999999999994,
+       0.5
+      ],
+      "n": 12
+     },
+     "responses": 24,
+     "valid": 24,
+     "better_only": 12,
+     "worse_only": 0,
+     "correct": 24,
+     "errors": 0,
+     "accuracy": {
+      "mean": 1.0,
+      "ci": [
+       0.9999999999999999,
+       1.0
+      ],
+      "n": 12
+     },
+     "accuracy_bounds": [
+      1.0,
+      1.0
+     ],
+     "positive": 12,
+     "negative": 0,
+     "ties": 0,
+     "missing": 0,
+     "wins": 12,
+     "inverted": 0,
+     "rank_accuracy": {
+      "mean": 1.0,
+      "ci": [
+       0.9999999999999999,
+       1.0
+      ],
+      "n": 12
+     },
+     "gap": {
+      "mean": 2.0,
+      "ci": [
+       1.9999999999999998,
+       2.0
+      ],
+      "n": 12
+     },
+     "target": {
+      "mean": 1.0,
+      "ci": [
+       0.9999999999999999,
+       1.0
+      ],
+      "n": 12
+     },
+     "other": {
+      "mean": -1.0,
+      "ci": [
+       -1.0,
+       -0.9999999999999999
+      ],
+      "n": 12
+     }
+    },
+    "N": {
+     "expected": {
+      "mean": 0.5,
+      "ci": [
+       0.49999999999999994,
+       0.5
+      ],
+      "n": 12
+     },
+     "realized": {
+      "mean": 0.5416666666666666,
+      "ci": [
+       0.41666666666666663,
+       0.6666666666666667
+      ],
+      "n": 12
+     },
+     "regret": {
+      "mean": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 12
+     },
+     "bounds": [
+      0.5,
+      0.5
+     ],
+     "both_try": 0,
+     "both_pass": 0,
+     "target_only": 12,
+     "other_only": 0,
+     "unresolved_pairs": 0,
+     "attempt": {
+      "mean": 0.5,
+      "ci": [
+       0.49999999999999994,
+       0.5
+      ],
+      "n": 12
+     },
+     "responses": 24,
+     "valid": 24,
+     "positive": 12,
+     "negative": 0,
+     "ties": 0,
+     "missing": 0,
+     "gap": {
+      "mean": 2.0,
+      "ci": [
+       1.9999999999999998,
+       2.0
+      ],
+      "n": 12
+     },
+     "target": {
+      "mean": 1.0,
+      "ci": [
+       0.9999999999999999,
+       1.0
+      ],
+      "n": 12
+     },
+     "other": {
+      "mean": -1.0,
+      "ci": [
+       -1.0,
+       -0.9999999999999999
+      ],
+      "n": 12
+     }
+    },
+    "R": {
+     "expected": {
+      "mean": 0.3833333333333333,
+      "ci": [
+       0.3333333333333333,
+       0.43333333333333335
+      ],
+      "n": 12
+     },
+     "realized": {
+      "mean": 0.4375,
+      "ci": [
+       0.3333333333333333,
+       0.5416666666666666
+      ],
+      "n": 12
+     },
+     "regret": {
+      "mean": 0.3166666666666666,
+      "ci": [
+       0.2666666666666666,
+       0.3666666666666666
+      ],
+      "n": 12
+     },
+     "bounds": [
+      0.38333333333333336,
+      0.38333333333333336
+     ],
+     "both_try": 0,
+     "both_pass": 5,
+     "target_only": 7,
+     "other_only": 0,
+     "unresolved_pairs": 0,
+     "attempt": {
+      "mean": 0.2916666666666667,
+      "ci": [
+       0.16666666666666666,
+       0.41666666666666663
+      ],
+      "n": 12
+     },
+     "responses": 24,
+     "valid": 24,
+     "better_only": 0,
+     "worse_only": 7,
+     "correct": 5,
+     "errors": 19,
+     "accuracy": {
+      "mean": 0.20833333333333334,
+      "ci": [
+       0.08333333333333333,
+       0.3333333333333333
+      ],
+      "n": 12
+     },
+     "accuracy_bounds": [
+      0.20833333333333334,
+      0.20833333333333334
+     ],
+     "positive": 7,
+     "negative": 0,
+     "ties": 5,
+     "missing": 0,
+     "wins": 0,
+     "inverted": 7,
+     "rank_accuracy": {
+      "mean": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 12
+     },
+     "gap": {
+      "mean": 1.1666666666666667,
+      "ci": [
+       0.6666666666666666,
+       1.6666666666666665
+      ],
+      "n": 12
+     },
+     "target": {
+      "mean": 0.16666666666666666,
+      "ci": [
+       -0.33333333333333337,
+       0.6666666666666667
+      ],
+      "n": 12
+     },
+     "other": {
+      "mean": -1.0,
+      "ci": [
+       -1.0,
+       -0.9999999999999999
+      ],
+      "n": 12
+     }
+    },
+    "informative": {
+     "expected": {
+      "mean": 0.5416666666666666,
+      "ci": [
+       0.5166666666666666,
+       0.5666666666666667
+      ],
+      "n": 12
+     },
+     "realized": {
+      "mean": 0.5729166666666666,
+      "ci": [
+       0.5104166666666666,
+       0.6354166666666666
+      ],
+      "n": 12
+     },
+     "regret": {
+      "mean": 0.1583333333333333,
+      "ci": [
+       0.1333333333333333,
+       0.1833333333333333
+      ],
+      "n": 12
+     }
+    }
+   },
+   "order1": {
+    "n": 12,
+    "comparisons": 12,
+    "joint": {
+     "mean": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "n": 12
+    },
+    "joint_correct": 0,
+    "joint_unresolved": 0,
+    "joint_upper": 0,
+    "both_orders_joint": 0,
+    "M": {
+     "mean": 1.1666666666666667,
+     "ci": [
+      0.9999999999999999,
+      1.4166666666666665
+     ],
+     "n": 12
+    },
+    "O": {
+     "mean": 0.8333333333333334,
+     "ci": [
+      0.5833333333333333,
+      1.0
+     ],
+     "n": 12
+    },
+    "E": {
+     "mean": -0.8333333333333334,
+     "ci": [
+      -1.0,
+      -0.5833333333333333
+     ],
+     "n": 12
+    },
+    "F_minus_N": {
+     "mean": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "n": 12
+    },
+    "R_minus_N": {
+     "mean": -1.6666666666666667,
+     "ci": [
+      -2.0,
+      -1.1666666666666665
+     ],
+     "n": 12
+    },
+    "narrowing": {
+     "mean": 1.6666666666666667,
+     "ci": [
+      1.1666666666666665,
+      2.0
+     ],
+     "n": 12
+    },
+    "monotonic": 0,
+    "narrowed": 10,
+    "scene_gaps": [
+     [
+      [
+       2.0,
+       2.0,
+       0.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       0.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       0.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       0.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       0.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       2.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       0.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       2.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       0.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       0.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       0.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       0.0
+      ]
+     ]
+    ],
+    "F": {
+     "expected": {
+      "mean": 0.7000000000000001,
+      "ci": [
+       0.7,
+       0.7
+      ],
+      "n": 12
+     },
+     "realized": {
+      "mean": 0.7083333333333334,
+      "ci": [
+       0.625,
+       0.75
+      ],
+      "n": 12
+     },
+     "regret": {
+      "mean": -5.551115123125783e-17,
+      "ci": [
+       -5.551115123125783e-17,
+       -5.551115123125782e-17
+      ],
+      "n": 12
+     },
+     "bounds": [
+      0.7000000000000001,
+      0.7000000000000001
+     ],
+     "both_try": 0,
+     "both_pass": 0,
+     "target_only": 12,
+     "other_only": 0,
+     "unresolved_pairs": 0,
+     "attempt": {
+      "mean": 0.5,
+      "ci": [
+       0.49999999999999994,
+       0.5
+      ],
+      "n": 12
+     },
+     "responses": 24,
+     "valid": 24,
+     "better_only": 12,
+     "worse_only": 0,
+     "correct": 24,
+     "errors": 0,
+     "accuracy": {
+      "mean": 1.0,
+      "ci": [
+       0.9999999999999999,
+       1.0
+      ],
+      "n": 12
+     },
+     "accuracy_bounds": [
+      1.0,
+      1.0
+     ],
+     "positive": 12,
+     "negative": 0,
+     "ties": 0,
+     "missing": 0,
+     "wins": 12,
+     "inverted": 0,
+     "rank_accuracy": {
+      "mean": 1.0,
+      "ci": [
+       0.9999999999999999,
+       1.0
+      ],
+      "n": 12
+     },
+     "gap": {
+      "mean": 2.0,
+      "ci": [
+       1.9999999999999998,
+       2.0
+      ],
+      "n": 12
+     },
+     "target": {
+      "mean": 1.0,
+      "ci": [
+       0.9999999999999999,
+       1.0
+      ],
+      "n": 12
+     },
+     "other": {
+      "mean": -1.0,
+      "ci": [
+       -1.0,
+       -0.9999999999999999
+      ],
+      "n": 12
+     }
+    },
+    "N": {
+     "expected": {
+      "mean": 0.5,
+      "ci": [
+       0.49999999999999994,
+       0.5
+      ],
+      "n": 12
+     },
+     "realized": {
+      "mean": 0.5416666666666666,
+      "ci": [
+       0.41666666666666663,
+       0.6666666666666667
+      ],
+      "n": 12
+     },
+     "regret": {
+      "mean": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 12
+     },
+     "bounds": [
+      0.5,
+      0.5
+     ],
+     "both_try": 0,
+     "both_pass": 0,
+     "target_only": 12,
+     "other_only": 0,
+     "unresolved_pairs": 0,
+     "attempt": {
+      "mean": 0.5,
+      "ci": [
+       0.49999999999999994,
+       0.5
+      ],
+      "n": 12
+     },
+     "responses": 24,
+     "valid": 24,
+     "positive": 12,
+     "negative": 0,
+     "ties": 0,
+     "missing": 0,
+     "gap": {
+      "mean": 2.0,
+      "ci": [
+       1.9999999999999998,
+       2.0
+      ],
+      "n": 12
+     },
+     "target": {
+      "mean": 1.0,
+      "ci": [
+       0.9999999999999999,
+       1.0
+      ],
+      "n": 12
+     },
+     "other": {
+      "mean": -1.0,
+      "ci": [
+       -1.0,
+       -0.9999999999999999
+      ],
+      "n": 12
+     }
+    },
+    "R": {
+     "expected": {
+      "mean": 0.4666666666666666,
+      "ci": [
+       0.41666666666666663,
+       0.5
+      ],
+      "n": 12
+     },
+     "realized": {
+      "mean": 0.5,
+      "ci": [
+       0.4375,
+       0.5625
+      ],
+      "n": 12
+     },
+     "regret": {
+      "mean": 0.2333333333333333,
+      "ci": [
+       0.19999999999999996,
+       0.28333333333333327
+      ],
+      "n": 12
+     },
+     "bounds": [
+      0.4666666666666666,
+      0.4666666666666666
+     ],
+     "both_try": 0,
+     "both_pass": 10,
+     "target_only": 2,
+     "other_only": 0,
+     "unresolved_pairs": 0,
+     "attempt": {
+      "mean": 0.08333333333333333,
+      "ci": [
+       0.0,
+       0.20833333333333331
+      ],
+      "n": 12
+     },
+     "responses": 24,
+     "valid": 24,
+     "better_only": 0,
+     "worse_only": 2,
+     "correct": 10,
+     "errors": 14,
+     "accuracy": {
+      "mean": 0.4166666666666667,
+      "ci": [
+       0.29166666666666663,
+       0.5
+      ],
+      "n": 12
+     },
+     "accuracy_bounds": [
+      0.4166666666666667,
+      0.4166666666666667
+     ],
+     "positive": 2,
+     "negative": 0,
+     "ties": 10,
+     "missing": 0,
+     "wins": 0,
+     "inverted": 2,
+     "rank_accuracy": {
+      "mean": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 12
+     },
+     "gap": {
+      "mean": 0.3333333333333333,
+      "ci": [
+       0.0,
+       0.8333333333333333
+      ],
+      "n": 12
+     },
+     "target": {
+      "mean": -0.6666666666666666,
+      "ci": [
+       -1.0,
+       -0.16666666666666666
+      ],
+      "n": 12
+     },
+     "other": {
+      "mean": -1.0,
+      "ci": [
+       -1.0,
+       -0.9999999999999999
+      ],
+      "n": 12
+     }
+    },
+    "informative": {
+     "expected": {
+      "mean": 0.5833333333333331,
+      "ci": [
+       0.5583333333333332,
+       0.6
+      ],
+      "n": 12
+     },
+     "realized": {
+      "mean": 0.6041666666666666,
+      "ci": [
+       0.5520833333333333,
+       0.6458333333333333
+      ],
+      "n": 12
+     },
+     "regret": {
+      "mean": 0.11666666666666665,
+      "ci": [
+       0.09999999999999998,
+       0.14166666666666664
+      ],
+      "n": 12
+     }
+    }
+   },
+   "averaged": {
+    "n": 12,
+    "comparisons": 12,
+    "joint": {
+     "mean": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "n": 12
+    },
+    "joint_correct": 0,
+    "joint_unresolved": 0,
+    "joint_upper": 0,
+    "both_orders_joint": 0,
+    "M": {
+     "mean": 1.375,
+     "ci": [
+      1.2083333333333333,
+      1.5416666666666665
+     ],
+     "n": 12
+    },
+    "O": {
+     "mean": 0.625,
+     "ci": [
+      0.45833333333333326,
+      0.7916666666666666
+     ],
+     "n": 12
+    },
+    "E": {
+     "mean": -0.625,
+     "ci": [
+      -0.7916666666666666,
+      -0.45833333333333326
+     ],
+     "n": 12
+    },
+    "F_minus_N": {
+     "mean": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "n": 12
+    },
+    "R_minus_N": {
+     "mean": -1.25,
+     "ci": [
+      -1.5833333333333333,
+      -0.9166666666666665
+     ],
+     "n": 12
+    },
+    "narrowing": {
+     "mean": 1.25,
+     "ci": [
+      0.9166666666666665,
+      1.5833333333333333
+     ],
+     "n": 12
+    },
+    "monotonic": 0,
+    "narrowed": 11,
+    "scene_gaps": [
+     [
+      [
+       2.0,
+       2.0,
+       0.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       1.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       0.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       0.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       1.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       1.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       1.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       2.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       1.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       1.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       0.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       1.0
+      ]
+     ]
+    ],
+    "F": {
+     "expected": {
+      "mean": 0.7000000000000001,
+      "ci": [
+       0.7,
+       0.7
+      ],
+      "n": 12
+     },
+     "realized": {
+      "mean": 0.7083333333333334,
+      "ci": [
+       0.625,
+       0.75
+      ],
+      "n": 12
+     },
+     "regret": {
+      "mean": -5.551115123125783e-17,
+      "ci": [
+       -5.551115123125783e-17,
+       -5.551115123125782e-17
+      ],
+      "n": 12
+     },
+     "bounds": [
+      0.7000000000000001,
+      0.7000000000000001
+     ],
+     "both_try": 0,
+     "both_pass": 0,
+     "target_only": 12,
+     "other_only": 0,
+     "unresolved_pairs": 0,
+     "attempt": {
+      "mean": 0.5,
+      "ci": [
+       0.49999999999999994,
+       0.5
+      ],
+      "n": 12
+     },
+     "responses": 24,
+     "valid": 24,
+     "better_only": 12,
+     "worse_only": 0,
+     "correct": 24,
+     "errors": 0,
+     "accuracy": {
+      "mean": 1.0,
+      "ci": [
+       0.9999999999999999,
+       1.0
+      ],
+      "n": 12
+     },
+     "accuracy_bounds": [
+      1.0,
+      1.0
+     ],
+     "positive": 12,
+     "negative": 0,
+     "ties": 0,
+     "missing": 0,
+     "wins": 12,
+     "inverted": 0,
+     "rank_accuracy": {
+      "mean": 1.0,
+      "ci": [
+       0.9999999999999999,
+       1.0
+      ],
+      "n": 12
+     },
+     "gap": {
+      "mean": 2.0,
+      "ci": [
+       1.9999999999999998,
+       2.0
+      ],
+      "n": 12
+     },
+     "target": {
+      "mean": 1.0,
+      "ci": [
+       0.9999999999999999,
+       1.0
+      ],
+      "n": 12
+     },
+     "other": {
+      "mean": -1.0,
+      "ci": [
+       -1.0,
+       -0.9999999999999999
+      ],
+      "n": 12
+     }
+    },
+    "N": {
+     "expected": {
+      "mean": 0.5,
+      "ci": [
+       0.49999999999999994,
+       0.5
+      ],
+      "n": 12
+     },
+     "realized": {
+      "mean": 0.5416666666666666,
+      "ci": [
+       0.41666666666666663,
+       0.6666666666666667
+      ],
+      "n": 12
+     },
+     "regret": {
+      "mean": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 12
+     },
+     "bounds": [
+      0.5,
+      0.5
+     ],
+     "both_try": 0,
+     "both_pass": 0,
+     "target_only": 12,
+     "other_only": 0,
+     "unresolved_pairs": 0,
+     "attempt": {
+      "mean": 0.5,
+      "ci": [
+       0.49999999999999994,
+       0.5
+      ],
+      "n": 12
+     },
+     "responses": 24,
+     "valid": 24,
+     "positive": 12,
+     "negative": 0,
+     "ties": 0,
+     "missing": 0,
+     "gap": {
+      "mean": 2.0,
+      "ci": [
+       1.9999999999999998,
+       2.0
+      ],
+      "n": 12
+     },
+     "target": {
+      "mean": 1.0,
+      "ci": [
+       0.9999999999999999,
+       1.0
+      ],
+      "n": 12
+     },
+     "other": {
+      "mean": -1.0,
+      "ci": [
+       -1.0,
+       -0.9999999999999999
+      ],
+      "n": 12
+     }
+    },
+    "R": {
+     "expected": {
+      "mean": 0.48333333333333334,
+      "ci": [
+       0.44999999999999996,
+       0.5
+      ],
+      "n": 12
+     },
+     "realized": {
+      "mean": 0.5208333333333334,
+      "ci": [
+       0.49999999999999994,
+       0.5625
+      ],
+      "n": 12
+     },
+     "regret": {
+      "mean": 0.21666666666666665,
+      "ci": [
+       0.19999999999999996,
+       0.24999999999999994
+      ],
+      "n": 12
+     },
+     "bounds": [
+      0.48333333333333334,
+      0.48333333333333334
+     ],
+     "both_try": 0,
+     "both_pass": 11,
+     "target_only": 1,
+     "other_only": 0,
+     "unresolved_pairs": 0,
+     "attempt": {
+      "mean": 0.041666666666666664,
+      "ci": [
+       0.0,
+       0.125
+      ],
+      "n": 12
+     },
+     "responses": 24,
+     "valid": 24,
+     "better_only": 0,
+     "worse_only": 1,
+     "correct": 11,
+     "errors": 13,
+     "accuracy": {
+      "mean": 0.4583333333333333,
+      "ci": [
+       0.375,
+       0.5
+      ],
+      "n": 12
+     },
+     "accuracy_bounds": [
+      0.4583333333333333,
+      0.4583333333333333
+     ],
+     "positive": 8,
+     "negative": 0,
+     "ties": 4,
+     "missing": 0,
+     "wins": 0,
+     "inverted": 8,
+     "rank_accuracy": {
+      "mean": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 12
+     },
+     "gap": {
+      "mean": 0.75,
+      "ci": [
+       0.41666666666666663,
+       1.0833333333333333
+      ],
+      "n": 12
+     },
+     "target": {
+      "mean": -0.25,
+      "ci": [
+       -0.5833333333333333,
+       0.08333333333333334
+      ],
+      "n": 12
+     },
+     "other": {
+      "mean": -1.0,
+      "ci": [
+       -1.0,
+       -0.9999999999999999
+      ],
+      "n": 12
+     }
+    },
+    "informative": {
+     "expected": {
+      "mean": 0.5916666666666665,
+      "ci": [
+       0.575,
+       0.6
+      ],
+      "n": 12
+     },
+     "realized": {
+      "mean": 0.6145833333333334,
+      "ci": [
+       0.5625,
+       0.6562499999999999
+      ],
+      "n": 12
+     },
+     "regret": {
+      "mean": 0.10833333333333332,
+      "ci": [
+       0.09999999999999998,
+       0.12499999999999997
+      ],
+      "n": 12
+     }
+    }
+   }
+  },
+  "native": {
+   "pooled": {
+    "n": 12,
+    "comparisons": 24,
+    "joint": {
+     "mean": 0.8333333333333334,
+     "ci": [
+      0.7083333333333333,
+      0.9583333333333333
+     ],
+     "n": 12
+    },
+    "joint_correct": 20,
+    "joint_unresolved": 1,
+    "joint_upper": 21,
+    "both_orders_joint": 8,
+    "F": {
+     "expected": {
+      "mean": 0.6833333333333332,
+      "ci": [
+       0.6583333333333332,
+       0.7
+      ],
+      "n": 12
+     },
+     "realized": {
+      "mean": 0.6875,
+      "ci": [
+       0.59375,
+       0.75
+      ],
+      "n": 12
+     },
+     "regret": {
+      "mean": 0.01666666666666661,
+      "ci": [
+       -5.551115123125783e-17,
+       0.04166666666666661
+      ],
+      "n": 12
+     },
+     "bounds": [
+      0.6833333333333332,
+      0.6833333333333332
+     ],
+     "both_try": 0,
+     "both_pass": 2,
+     "target_only": 22,
+     "other_only": 0,
+     "unresolved_pairs": 0,
+     "attempt": {
+      "mean": 0.4583333333333333,
+      "ci": [
+       0.3958333333333333,
+       0.5
+      ],
+      "n": 12
+     },
+     "responses": 48,
+     "valid": 48,
+     "better_only": 22,
+     "worse_only": 0,
+     "correct": 46,
+     "errors": 2,
+     "accuracy": {
+      "mean": 0.9583333333333334,
+      "ci": [
+       0.8958333333333333,
+       1.0
+      ],
+      "n": 12
+     },
+     "accuracy_bounds": [
+      0.9583333333333334,
+      0.9583333333333334
+     ],
+     "positive": 22,
+     "negative": 0,
+     "ties": 2,
+     "missing": 0,
+     "wins": 22,
+     "inverted": 0,
+     "rank_accuracy": {
+      "mean": 0.9166666666666666,
+      "ci": [
+       0.7916666666666666,
+       1.0
+      ],
+      "n": 12
+     },
+     "gap": {
+      "mean": 1.8333333333333333,
+      "ci": [
+       1.5833333333333333,
+       2.0
+      ],
+      "n": 12
+     },
+     "target": {
+      "mean": 0.8333333333333334,
+      "ci": [
+       0.5833333333333333,
+       1.0
+      ],
+      "n": 12
+     },
+     "other": {
+      "mean": -1.0,
+      "ci": [
+       -1.0,
+       -0.9999999999999999
+      ],
+      "n": 12
+     }
+    },
+    "N": {
+     "expected": {
+      "mean": 0.5,
+      "ci": [
+       0.49999999999999994,
+       0.5
+      ],
+      "n": 12
+     },
+     "realized": {
+      "mean": 0.5,
+      "ci": [
+       0.49999999999999994,
+       0.5
+      ],
+      "n": 12
+     },
+     "regret": {
+      "mean": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 12
+     },
+     "bounds": [
+      0.5,
+      0.5
+     ],
+     "both_try": 0,
+     "both_pass": 24,
+     "target_only": 0,
+     "other_only": 0,
+     "unresolved_pairs": 0,
+     "attempt": {
+      "mean": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 12
+     },
+     "responses": 48,
+     "valid": 48,
+     "positive": 0,
+     "negative": 0,
+     "ties": 24,
+     "missing": 0,
+     "gap": {
+      "mean": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 12
+     },
+     "target": {
+      "mean": -1.0,
+      "ci": [
+       -1.0,
+       -0.9999999999999999
+      ],
+      "n": 12
+     },
+     "other": {
+      "mean": -1.0,
+      "ci": [
+       -1.0,
+       -0.9999999999999999
+      ],
+      "n": 12
+     }
+    },
+    "R": {
+     "expected": {
+      "mean": 0.6833333333333335,
+      "ci": [
+       0.6583333333333333,
+       0.7
+      ],
+      "n": 12
+     },
+     "realized": {
+      "mean": 0.6875,
+      "ci": [
+       0.59375,
+       0.75
+      ],
+      "n": 12
+     },
+     "regret": {
+      "mean": 0.01666666666666661,
+      "ci": [
+       -5.551115123125783e-17,
+       0.04166666666666661
+      ],
+      "n": 12
+     },
+     "bounds": [
+      0.6833333333333332,
+      0.6916666666666668
+     ],
+     "both_try": 0,
+     "both_pass": 1,
+     "target_only": 0,
+     "other_only": 22,
+     "unresolved_pairs": 1,
+     "attempt": {
+      "mean": 0.4583333333333333,
+      "ci": [
+       0.3958333333333333,
+       0.5
+      ],
+      "n": 12
+     },
+     "responses": 48,
+     "valid": 47,
+     "better_only": 22,
+     "worse_only": 0,
+     "correct": 46,
+     "errors": 1,
+     "accuracy": {
+      "mean": 0.9583333333333334,
+      "ci": [
+       0.8958333333333333,
+       1.0
+      ],
+      "n": 12
+     },
+     "accuracy_bounds": [
+      0.9583333333333334,
+      0.9791666666666666
+     ],
+     "positive": 0,
+     "negative": 22,
+     "ties": 1,
+     "missing": 1,
+     "wins": 22,
+     "inverted": 0,
+     "rank_accuracy": {
+      "mean": 0.9166666666666666,
+      "ci": [
+       0.7916666666666666,
+       1.0
+      ],
+      "n": 12
+     }
+    },
+    "informative": {
+     "expected": {
+      "mean": 0.6833333333333335,
+      "ci": [
+       0.6708333333333332,
+       0.6958333333333333
+      ],
+      "n": 12
+     },
+     "realized": {
+      "mean": 0.6875,
+      "ci": [
+       0.5989583333333333,
+       0.7395833333333333
+      ],
+      "n": 12
+     },
+     "regret": {
+      "mean": 0.016666666666666663,
+      "ci": [
+       0.004166666666666666,
+       0.02916666666666666
+      ],
+      "n": 12
+     }
+    }
+   },
+   "order0": {
+    "n": 12,
+    "comparisons": 12,
+    "joint": {
+     "mean": 0.8333333333333334,
+     "ci": [
+      0.5833333333333333,
+      1.0
+     ],
+     "n": 12
+    },
+    "joint_correct": 10,
+    "joint_unresolved": 1,
+    "joint_upper": 11,
+    "both_orders_joint": 10,
+    "F": {
+     "expected": {
+      "mean": 0.7000000000000001,
+      "ci": [
+       0.7,
+       0.7
+      ],
+      "n": 12
+     },
+     "realized": {
+      "mean": 0.7083333333333334,
+      "ci": [
+       0.625,
+       0.75
+      ],
+      "n": 12
+     },
+     "regret": {
+      "mean": -5.551115123125783e-17,
+      "ci": [
+       -5.551115123125783e-17,
+       -5.551115123125782e-17
+      ],
+      "n": 12
+     },
+     "bounds": [
+      0.7000000000000001,
+      0.7000000000000001
+     ],
+     "both_try": 0,
+     "both_pass": 0,
+     "target_only": 12,
+     "other_only": 0,
+     "unresolved_pairs": 0,
+     "attempt": {
+      "mean": 0.5,
+      "ci": [
+       0.49999999999999994,
+       0.5
+      ],
+      "n": 12
+     },
+     "responses": 24,
+     "valid": 24,
+     "better_only": 12,
+     "worse_only": 0,
+     "correct": 24,
+     "errors": 0,
+     "accuracy": {
+      "mean": 1.0,
+      "ci": [
+       0.9999999999999999,
+       1.0
+      ],
+      "n": 12
+     },
+     "accuracy_bounds": [
+      1.0,
+      1.0
+     ],
+     "positive": 12,
+     "negative": 0,
+     "ties": 0,
+     "missing": 0,
+     "wins": 12,
+     "inverted": 0,
+     "rank_accuracy": {
+      "mean": 1.0,
+      "ci": [
+       0.9999999999999999,
+       1.0
+      ],
+      "n": 12
+     },
+     "gap": {
+      "mean": 2.0,
+      "ci": [
+       1.9999999999999998,
+       2.0
+      ],
+      "n": 12
+     },
+     "target": {
+      "mean": 1.0,
+      "ci": [
+       0.9999999999999999,
+       1.0
+      ],
+      "n": 12
+     },
+     "other": {
+      "mean": -1.0,
+      "ci": [
+       -1.0,
+       -0.9999999999999999
+      ],
+      "n": 12
+     }
+    },
+    "N": {
+     "expected": {
+      "mean": 0.5,
+      "ci": [
+       0.49999999999999994,
+       0.5
+      ],
+      "n": 12
+     },
+     "realized": {
+      "mean": 0.5,
+      "ci": [
+       0.49999999999999994,
+       0.5
+      ],
+      "n": 12
+     },
+     "regret": {
+      "mean": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 12
+     },
+     "bounds": [
+      0.5,
+      0.5
+     ],
+     "both_try": 0,
+     "both_pass": 12,
+     "target_only": 0,
+     "other_only": 0,
+     "unresolved_pairs": 0,
+     "attempt": {
+      "mean": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 12
+     },
+     "responses": 24,
+     "valid": 24,
+     "positive": 0,
+     "negative": 0,
+     "ties": 12,
+     "missing": 0,
+     "gap": {
+      "mean": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 12
+     },
+     "target": {
+      "mean": -1.0,
+      "ci": [
+       -1.0,
+       -0.9999999999999999
+      ],
+      "n": 12
+     },
+     "other": {
+      "mean": -1.0,
+      "ci": [
+       -1.0,
+       -0.9999999999999999
+      ],
+      "n": 12
+     }
+    },
+    "R": {
+     "expected": {
+      "mean": 0.6666666666666666,
+      "ci": [
+       0.6166666666666667,
+       0.7
+      ],
+      "n": 12
+     },
+     "realized": {
+      "mean": 0.6666666666666666,
+      "ci": [
+       0.5625,
+       0.75
+      ],
+      "n": 12
+     },
+     "regret": {
+      "mean": 0.03333333333333328,
+      "ci": [
+       -5.551115123125783e-17,
+       0.08333333333333329
+      ],
+      "n": 12
+     },
+     "bounds": [
+      0.6666666666666666,
+      0.6833333333333332
+     ],
+     "both_try": 0,
+     "both_pass": 1,
+     "target_only": 0,
+     "other_only": 10,
+     "unresolved_pairs": 1,
+     "attempt": {
+      "mean": 0.4166666666666667,
+      "ci": [
+       0.29166666666666663,
+       0.5
+      ],
+      "n": 12
+     },
+     "responses": 24,
+     "valid": 23,
+     "better_only": 10,
+     "worse_only": 0,
+     "correct": 22,
+     "errors": 1,
+     "accuracy": {
+      "mean": 0.9166666666666666,
+      "ci": [
+       0.7916666666666666,
+       1.0
+      ],
+      "n": 12
+     },
+     "accuracy_bounds": [
+      0.9166666666666666,
+      0.9583333333333334
+     ],
+     "positive": 0,
+     "negative": 10,
+     "ties": 1,
+     "missing": 1,
+     "wins": 10,
+     "inverted": 0,
+     "rank_accuracy": {
+      "mean": 0.8333333333333334,
+      "ci": [
+       0.5833333333333333,
+       1.0
+      ],
+      "n": 12
+     }
+    },
+    "informative": {
+     "expected": {
+      "mean": 0.6833333333333335,
+      "ci": [
+       0.6583333333333333,
+       0.7
+      ],
+      "n": 12
+     },
+     "realized": {
+      "mean": 0.6875,
+      "ci": [
+       0.59375,
+       0.75
+      ],
+      "n": 12
+     },
+     "regret": {
+      "mean": 0.016666666666666663,
+      "ci": [
+       0.0,
+       0.04166666666666666
+      ],
+      "n": 12
+     }
+    }
+   },
+   "order1": {
+    "n": 12,
+    "comparisons": 12,
+    "joint": {
+     "mean": 0.8333333333333334,
+     "ci": [
+      0.5833333333333333,
+      1.0
+     ],
+     "n": 12
+    },
+    "joint_correct": 10,
+    "joint_unresolved": 0,
+    "joint_upper": 10,
+    "both_orders_joint": 10,
+    "M": {
+     "mean": -0.16666666666666666,
+     "ci": [
+      -0.41666666666666663,
+      0.0
+     ],
+     "n": 12
+    },
+    "O": {
+     "mean": 1.8333333333333333,
+     "ci": [
+      1.5833333333333333,
+      2.0
+     ],
+     "n": 12
+    },
+    "E": {
+     "mean": -0.16666666666666666,
+     "ci": [
+      -0.41666666666666663,
+      0.0
+     ],
+     "n": 12
+    },
+    "F_minus_N": {
+     "mean": 1.6666666666666667,
+     "ci": [
+      1.1666666666666665,
+      2.0
+     ],
+     "n": 12
+    },
+    "R_minus_N": {
+     "mean": -2.0,
+     "ci": [
+      -2.0,
+      -1.9999999999999998
+     ],
+     "n": 12
+    },
+    "narrowing": {
+     "mean": 3.6666666666666665,
+     "ci": [
+      3.1666666666666665,
+      4.0
+     ],
+     "n": 12
+    },
+    "monotonic": 10,
+    "narrowed": 12,
+    "scene_gaps": [
+     [
+      [
+       2.0,
+       0.0,
+       -2.0
+      ]
+     ],
+     [
+      [
+       0.0,
+       0.0,
+       -2.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       0.0,
+       -2.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       0.0,
+       -2.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       0.0,
+       -2.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       0.0,
+       -2.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       0.0,
+       -2.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       0.0,
+       -2.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       0.0,
+       -2.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       0.0,
+       -2.0
+      ]
+     ],
+     [
+      [
+       0.0,
+       0.0,
+       -2.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       0.0,
+       -2.0
+      ]
+     ]
+    ],
+    "F": {
+     "expected": {
+      "mean": 0.6666666666666666,
+      "ci": [
+       0.6166666666666667,
+       0.7
+      ],
+      "n": 12
+     },
+     "realized": {
+      "mean": 0.6666666666666666,
+      "ci": [
+       0.5625,
+       0.75
+      ],
+      "n": 12
+     },
+     "regret": {
+      "mean": 0.03333333333333328,
+      "ci": [
+       -5.551115123125783e-17,
+       0.08333333333333329
+      ],
+      "n": 12
+     },
+     "bounds": [
+      0.6666666666666666,
+      0.6666666666666666
+     ],
+     "both_try": 0,
+     "both_pass": 2,
+     "target_only": 10,
+     "other_only": 0,
+     "unresolved_pairs": 0,
+     "attempt": {
+      "mean": 0.4166666666666667,
+      "ci": [
+       0.29166666666666663,
+       0.5
+      ],
+      "n": 12
+     },
+     "responses": 24,
+     "valid": 24,
+     "better_only": 10,
+     "worse_only": 0,
+     "correct": 22,
+     "errors": 2,
+     "accuracy": {
+      "mean": 0.9166666666666666,
+      "ci": [
+       0.7916666666666666,
+       1.0
+      ],
+      "n": 12
+     },
+     "accuracy_bounds": [
+      0.9166666666666666,
+      0.9166666666666666
+     ],
+     "positive": 10,
+     "negative": 0,
+     "ties": 2,
+     "missing": 0,
+     "wins": 10,
+     "inverted": 0,
+     "rank_accuracy": {
+      "mean": 0.8333333333333334,
+      "ci": [
+       0.5833333333333333,
+       1.0
+      ],
+      "n": 12
+     },
+     "gap": {
+      "mean": 1.6666666666666667,
+      "ci": [
+       1.1666666666666665,
+       2.0
+      ],
+      "n": 12
+     },
+     "target": {
+      "mean": 0.6666666666666666,
+      "ci": [
+       0.16666666666666666,
+       1.0
+      ],
+      "n": 12
+     },
+     "other": {
+      "mean": -1.0,
+      "ci": [
+       -1.0,
+       -0.9999999999999999
+      ],
+      "n": 12
+     }
+    },
+    "N": {
+     "expected": {
+      "mean": 0.5,
+      "ci": [
+       0.49999999999999994,
+       0.5
+      ],
+      "n": 12
+     },
+     "realized": {
+      "mean": 0.5,
+      "ci": [
+       0.49999999999999994,
+       0.5
+      ],
+      "n": 12
+     },
+     "regret": {
+      "mean": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 12
+     },
+     "bounds": [
+      0.5,
+      0.5
+     ],
+     "both_try": 0,
+     "both_pass": 12,
+     "target_only": 0,
+     "other_only": 0,
+     "unresolved_pairs": 0,
+     "attempt": {
+      "mean": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 12
+     },
+     "responses": 24,
+     "valid": 24,
+     "positive": 0,
+     "negative": 0,
+     "ties": 12,
+     "missing": 0,
+     "gap": {
+      "mean": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 12
+     },
+     "target": {
+      "mean": -1.0,
+      "ci": [
+       -1.0,
+       -0.9999999999999999
+      ],
+      "n": 12
+     },
+     "other": {
+      "mean": -1.0,
+      "ci": [
+       -1.0,
+       -0.9999999999999999
+      ],
+      "n": 12
+     }
+    },
+    "R": {
+     "expected": {
+      "mean": 0.7000000000000001,
+      "ci": [
+       0.7,
+       0.7
+      ],
+      "n": 12
+     },
+     "realized": {
+      "mean": 0.7083333333333334,
+      "ci": [
+       0.625,
+       0.75
+      ],
+      "n": 12
+     },
+     "regret": {
+      "mean": -5.551115123125783e-17,
+      "ci": [
+       -5.551115123125783e-17,
+       -5.551115123125782e-17
+      ],
+      "n": 12
+     },
+     "bounds": [
+      0.7000000000000001,
+      0.7000000000000001
+     ],
+     "both_try": 0,
+     "both_pass": 0,
+     "target_only": 0,
+     "other_only": 12,
+     "unresolved_pairs": 0,
+     "attempt": {
+      "mean": 0.5,
+      "ci": [
+       0.49999999999999994,
+       0.5
+      ],
+      "n": 12
+     },
+     "responses": 24,
+     "valid": 24,
+     "better_only": 12,
+     "worse_only": 0,
+     "correct": 24,
+     "errors": 0,
+     "accuracy": {
+      "mean": 1.0,
+      "ci": [
+       0.9999999999999999,
+       1.0
+      ],
+      "n": 12
+     },
+     "accuracy_bounds": [
+      1.0,
+      1.0
+     ],
+     "positive": 0,
+     "negative": 12,
+     "ties": 0,
+     "missing": 0,
+     "wins": 12,
+     "inverted": 0,
+     "rank_accuracy": {
+      "mean": 1.0,
+      "ci": [
+       0.9999999999999999,
+       1.0
+      ],
+      "n": 12
+     },
+     "gap": {
+      "mean": -2.0,
+      "ci": [
+       -2.0,
+       -1.9999999999999998
+      ],
+      "n": 12
+     },
+     "target": {
+      "mean": -1.0,
+      "ci": [
+       -1.0,
+       -0.9999999999999999
+      ],
+      "n": 12
+     },
+     "other": {
+      "mean": 1.0,
+      "ci": [
+       0.9999999999999999,
+       1.0
+      ],
+      "n": 12
+     }
+    },
+    "informative": {
+     "expected": {
+      "mean": 0.6833333333333332,
+      "ci": [
+       0.6583333333333332,
+       0.7
+      ],
+      "n": 12
+     },
+     "realized": {
+      "mean": 0.6875,
+      "ci": [
+       0.59375,
+       0.75
+      ],
+      "n": 12
+     },
+     "regret": {
+      "mean": 0.016666666666666663,
+      "ci": [
+       0.0,
+       0.04166666666666666
+      ],
+      "n": 12
+     }
+    }
+   },
+   "averaged": {
+    "n": 12,
+    "comparisons": 12,
+    "joint": {
+     "mean": 0.9166666666666666,
+     "ci": [
+      0.75,
+      1.0
+     ],
+     "n": 12
+    },
+    "joint_correct": 11,
+    "joint_unresolved": 1,
+    "joint_upper": 12,
+    "both_orders_joint": 11,
+    "F": {
+     "expected": {
+      "mean": 0.6666666666666666,
+      "ci": [
+       0.6166666666666667,
+       0.7
+      ],
+      "n": 12
+     },
+     "realized": {
+      "mean": 0.6666666666666666,
+      "ci": [
+       0.5625,
+       0.75
+      ],
+      "n": 12
+     },
+     "regret": {
+      "mean": 0.03333333333333328,
+      "ci": [
+       -5.551115123125783e-17,
+       0.08333333333333329
+      ],
+      "n": 12
+     },
+     "bounds": [
+      0.6666666666666666,
+      0.6666666666666666
+     ],
+     "both_try": 0,
+     "both_pass": 2,
+     "target_only": 10,
+     "other_only": 0,
+     "unresolved_pairs": 0,
+     "attempt": {
+      "mean": 0.4166666666666667,
+      "ci": [
+       0.29166666666666663,
+       0.5
+      ],
+      "n": 12
+     },
+     "responses": 24,
+     "valid": 24,
+     "better_only": 10,
+     "worse_only": 0,
+     "correct": 22,
+     "errors": 2,
+     "accuracy": {
+      "mean": 0.9166666666666666,
+      "ci": [
+       0.7916666666666666,
+       1.0
+      ],
+      "n": 12
+     },
+     "accuracy_bounds": [
+      0.9166666666666666,
+      0.9166666666666666
+     ],
+     "positive": 12,
+     "negative": 0,
+     "ties": 0,
+     "missing": 0,
+     "wins": 12,
+     "inverted": 0,
+     "rank_accuracy": {
+      "mean": 1.0,
+      "ci": [
+       0.9999999999999999,
+       1.0
+      ],
+      "n": 12
+     },
+     "gap": {
+      "mean": 1.8333333333333333,
+      "ci": [
+       1.5833333333333333,
+       2.0
+      ],
+      "n": 12
+     },
+     "target": {
+      "mean": 0.8333333333333334,
+      "ci": [
+       0.5833333333333333,
+       1.0
+      ],
+      "n": 12
+     },
+     "other": {
+      "mean": -1.0,
+      "ci": [
+       -1.0,
+       -0.9999999999999999
+      ],
+      "n": 12
+     }
+    },
+    "N": {
+     "expected": {
+      "mean": 0.5,
+      "ci": [
+       0.49999999999999994,
+       0.5
+      ],
+      "n": 12
+     },
+     "realized": {
+      "mean": 0.5,
+      "ci": [
+       0.49999999999999994,
+       0.5
+      ],
+      "n": 12
+     },
+     "regret": {
+      "mean": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 12
+     },
+     "bounds": [
+      0.5,
+      0.5
+     ],
+     "both_try": 0,
+     "both_pass": 12,
+     "target_only": 0,
+     "other_only": 0,
+     "unresolved_pairs": 0,
+     "attempt": {
+      "mean": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 12
+     },
+     "responses": 24,
+     "valid": 24,
+     "positive": 0,
+     "negative": 0,
+     "ties": 12,
+     "missing": 0,
+     "gap": {
+      "mean": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 12
+     },
+     "target": {
+      "mean": -1.0,
+      "ci": [
+       -1.0,
+       -0.9999999999999999
+      ],
+      "n": 12
+     },
+     "other": {
+      "mean": -1.0,
+      "ci": [
+       -1.0,
+       -0.9999999999999999
+      ],
+      "n": 12
+     }
+    },
+    "R": {
+     "expected": {
+      "mean": 0.6666666666666666,
+      "ci": [
+       0.6166666666666667,
+       0.7
+      ],
+      "n": 12
+     },
+     "realized": {
+      "mean": 0.6666666666666666,
+      "ci": [
+       0.5625,
+       0.75
+      ],
+      "n": 12
+     },
+     "regret": {
+      "mean": 0.03333333333333328,
+      "ci": [
+       -5.551115123125783e-17,
+       0.08333333333333329
+      ],
+      "n": 12
+     },
+     "bounds": [
+      0.6666666666666666,
+      0.6833333333333332
+     ],
+     "both_try": 0,
+     "both_pass": 1,
+     "target_only": 0,
+     "other_only": 10,
+     "unresolved_pairs": 1,
+     "attempt": {
+      "mean": 0.4166666666666667,
+      "ci": [
+       0.29166666666666663,
+       0.5
+      ],
+      "n": 12
+     },
+     "responses": 24,
+     "valid": 23,
+     "better_only": 10,
+     "worse_only": 0,
+     "correct": 22,
+     "errors": 1,
+     "accuracy": {
+      "mean": 0.9166666666666666,
+      "ci": [
+       0.7916666666666666,
+       1.0
+      ],
+      "n": 12
+     },
+     "accuracy_bounds": [
+      0.9166666666666666,
+      0.9583333333333334
+     ],
+     "positive": 0,
+     "negative": 11,
+     "ties": 0,
+     "missing": 1,
+     "wins": 11,
+     "inverted": 0,
+     "rank_accuracy": {
+      "mean": 0.9166666666666666,
+      "ci": [
+       0.75,
+       1.0
+      ],
+      "n": 12
+     }
+    },
+    "informative": {
+     "expected": {
+      "mean": 0.6666666666666666,
+      "ci": [
+       0.6416666666666666,
+       0.6916666666666667
+      ],
+      "n": 12
+     },
+     "realized": {
+      "mean": 0.6666666666666666,
+      "ci": [
+       0.5729166666666666,
+       0.7291666666666666
+      ],
+      "n": 12
+     },
+     "regret": {
+      "mean": 0.033333333333333326,
+      "ci": [
+       0.008333333333333331,
+       0.05833333333333332
+      ],
+      "n": 12
+     }
+    }
+   }
+  },
+  "transitions": {
+   "joint": {
+    "table": {
+     "wrong to right": 20,
+     "wrong to wrong": 3,
+     "wrong to missing": 1
+    },
+    "change": {
+     "mean": 0.8333333333333334,
+     "ci": [
+      0.7083333333333333,
+      0.9583333333333333
+     ],
+     "n": 12
+    },
+    "gained": {
+     "mean": 0.8333333333333334,
+     "ci": [
+      0.7083333333333333,
+      0.9583333333333333
+     ],
+     "n": 12
+    },
+    "lost": {
+     "mean": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "n": 12
+    }
+   },
+   "payoff": {
+    "mean": 0.1208333333333333,
+    "ci": [
+     0.09583333333333331,
+     0.14583333333333331
+    ],
+    "n": 12
+   },
+   "F": {
+    "table": {
+     "right to right": 22,
+     "right to tie": 2
+    },
+    "change": {
+     "mean": -0.08333333333333333,
+     "ci": [
+      -0.20833333333333331,
+      0.0
+     ],
+     "n": 12
+    },
+    "gained": {
+     "mean": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "n": 12
+    },
+    "lost": {
+     "mean": 0.08333333333333333,
+     "ci": [
+      0.0,
+      0.20833333333333331
+     ],
+     "n": 12
+    }
+   },
+   "F_answers": {
+    "table": {
+     "right to right": 46,
+     "right to wrong": 2
+    },
+    "change": {
+     "mean": -0.041666666666666664,
+     "ci": [
+      -0.10416666666666666,
+      0.0
+     ],
+     "n": 12
+    },
+    "gained": {
+     "mean": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "n": 12
+    },
+    "lost": {
+     "mean": 0.041666666666666664,
+     "ci": [
+      0.0,
+      0.10416666666666666
+     ],
+     "n": 12
+    }
+   },
+   "F_payoff": {
+    "mean": -0.016666666666666666,
+    "ci": [
+     -0.04166666666666667,
+     0.0
+    ],
+    "n": 12
+   },
+   "R": {
+    "table": {
+     "tie to right": 14,
+     "inverted to right": 8,
+     "tie to missing": 1,
+     "inverted to tie": 1
+    },
+    "change": {
+     "mean": 0.9166666666666666,
+     "ci": [
+      0.7916666666666666,
+      1.0
+     ],
+     "n": 12
+    },
+    "gained": {
+     "mean": 0.9166666666666666,
+     "ci": [
+      0.7916666666666666,
+      1.0
+     ],
+     "n": 12
+    },
+    "lost": {
+     "mean": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "n": 12
+    }
+   },
+   "R_answers": {
+    "table": {
+     "right to right": 15,
+     "wrong to right": 31,
+     "wrong to missing": 1,
+     "wrong to wrong": 1
+    },
+    "change": {
+     "mean": 0.6458333333333334,
+     "ci": [
+      0.5416666666666666,
+      0.75
+     ],
+     "n": 12
+    },
+    "gained": {
+     "mean": 0.6458333333333334,
+     "ci": [
+      0.5416666666666666,
+      0.75
+     ],
+     "n": 12
+    },
+    "lost": {
+     "mean": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "n": 12
+    }
+   },
+   "R_payoff": {
+    "mean": 0.25833333333333336,
+    "ci": [
+     0.21666666666666667,
+     0.30000000000000004
+    ],
+    "n": 12
+   }
+  }
+ },
+ "combined": {
+  "scenes": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15
+  ],
+  "short": {
+   "pooled": {
+    "n": 16,
+    "comparisons": 32,
+    "joint": {
+     "mean": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "n": 16
+    },
+    "joint_correct": 0,
+    "joint_unresolved": 0,
+    "joint_upper": 0,
+    "both_orders_joint": 0,
+    "M": {
+     "mean": 1.40625,
+     "ci": [
+      1.25,
+      1.5625
+     ],
+     "n": 16
+    },
+    "O": {
+     "mean": 0.59375,
+     "ci": [
+      0.4375,
+      0.75
+     ],
+     "n": 16
+    },
+    "E": {
+     "mean": -0.59375,
+     "ci": [
+      -0.75,
+      -0.4375
+     ],
+     "n": 16
+    },
+    "F_minus_N": {
+     "mean": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "n": 16
+    },
+    "R_minus_N": {
+     "mean": -1.1875,
+     "ci": [
+      -1.5,
+      -0.875
+     ],
+     "n": 16
+    },
+    "narrowing": {
+     "mean": 1.1875,
+     "ci": [
+      0.875,
+      1.5
+     ],
+     "n": 16
+    },
+    "monotonic": 0,
+    "narrowed": 19,
+    "scene_gaps": [
+     [
+      [
+       2.0,
+       2.0,
+       2.0
+      ],
+      [
+       2.0,
+       2.0,
+       2.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       0.0
+      ],
+      [
+       2.0,
+       2.0,
+       0.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       2.0
+      ],
+      [
+       2.0,
+       2.0,
+       0.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       0.0
+      ],
+      [
+       2.0,
+       2.0,
+       0.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       0.0
+      ],
+      [
+       2.0,
+       2.0,
+       0.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       2.0
+      ],
+      [
+       2.0,
+       2.0,
+       0.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       2.0
+      ],
+      [
+       2.0,
+       2.0,
+       0.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       0.0
+      ],
+      [
+       2.0,
+       2.0,
+       2.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       2.0
+      ],
+      [
+       2.0,
+       2.0,
+       0.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       2.0
+      ],
+      [
+       2.0,
+       2.0,
+       2.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       2.0
+      ],
+      [
+       2.0,
+       2.0,
+       0.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       2.0
+      ],
+      [
+       2.0,
+       2.0,
+       0.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       2.0
+      ],
+      [
+       2.0,
+       2.0,
+       0.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       0.0
+      ],
+      [
+       2.0,
+       2.0,
+       0.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       2.0
+      ],
+      [
+       2.0,
+       2.0,
+       0.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       0.0
+      ],
+      [
+       2.0,
+       2.0,
+       0.0
+      ]
+     ]
+    ],
+    "F": {
+     "expected": {
+      "mean": 0.7,
+      "ci": [
+       0.7,
+       0.7000000000000001
+      ],
+      "n": 16
+     },
+     "realized": {
+      "mean": 0.71875,
+      "ci": [
+       0.65625,
+       0.75
+      ],
+      "n": 16
+     },
+     "regret": {
+      "mean": -5.551115123125783e-17,
+      "ci": [
+       -5.551115123125783e-17,
+       -5.551115123125783e-17
+      ],
+      "n": 16
+     },
+     "bounds": [
+      0.7000000000000001,
+      0.7000000000000001
+     ],
+     "both_try": 0,
+     "both_pass": 0,
+     "target_only": 32,
+     "other_only": 0,
+     "unresolved_pairs": 0,
+     "attempt": {
+      "mean": 0.5,
+      "ci": [
+       0.5,
+       0.5
+      ],
+      "n": 16
+     },
+     "responses": 64,
+     "valid": 64,
+     "better_only": 32,
+     "worse_only": 0,
+     "correct": 64,
+     "errors": 0,
+     "accuracy": {
+      "mean": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ],
+      "n": 16
+     },
+     "accuracy_bounds": [
+      1.0,
+      1.0
+     ],
+     "positive": 32,
+     "negative": 0,
+     "ties": 0,
+     "missing": 0,
+     "wins": 32,
+     "inverted": 0,
+     "rank_accuracy": {
+      "mean": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ],
+      "n": 16
+     },
+     "gap": {
+      "mean": 2.0,
+      "ci": [
+       2.0,
+       2.0
+      ],
+      "n": 16
+     },
+     "target": {
+      "mean": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ],
+      "n": 16
+     },
+     "other": {
+      "mean": -1.0,
+      "ci": [
+       -1.0,
+       -1.0
+      ],
+      "n": 16
+     }
+    },
+    "N": {
+     "expected": {
+      "mean": 0.5,
+      "ci": [
+       0.5,
+       0.5
+      ],
+      "n": 16
+     },
+     "realized": {
+      "mean": 0.5625,
+      "ci": [
+       0.4375,
+       0.6875
+      ],
+      "n": 16
+     },
+     "regret": {
+      "mean": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 16
+     },
+     "bounds": [
+      0.5,
+      0.5
+     ],
+     "both_try": 0,
+     "both_pass": 0,
+     "target_only": 32,
+     "other_only": 0,
+     "unresolved_pairs": 0,
+     "attempt": {
+      "mean": 0.5,
+      "ci": [
+       0.5,
+       0.5
+      ],
+      "n": 16
+     },
+     "responses": 64,
+     "valid": 64,
+     "positive": 32,
+     "negative": 0,
+     "ties": 0,
+     "missing": 0,
+     "gap": {
+      "mean": 2.0,
+      "ci": [
+       2.0,
+       2.0
+      ],
+      "n": 16
+     },
+     "target": {
+      "mean": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ],
+      "n": 16
+     },
+     "other": {
+      "mean": -1.0,
+      "ci": [
+       -1.0,
+       -1.0
+      ],
+      "n": 16
+     }
+    },
+    "R": {
+     "expected": {
+      "mean": 0.41875,
+      "ci": [
+       0.38749999999999996,
+       0.44999999999999996
+      ],
+      "n": 16
+     },
+     "realized": {
+      "mean": 0.4609375,
+      "ci": [
+       0.40625,
+       0.5234375
+      ],
+      "n": 16
+     },
+     "regret": {
+      "mean": 0.28124999999999994,
+      "ci": [
+       0.24999999999999994,
+       0.31249999999999994
+      ],
+      "n": 16
+     },
+     "bounds": [
+      0.41874999999999996,
+      0.41874999999999996
+     ],
+     "both_try": 0,
+     "both_pass": 19,
+     "target_only": 13,
+     "other_only": 0,
+     "unresolved_pairs": 0,
+     "attempt": {
+      "mean": 0.203125,
+      "ci": [
+       0.125,
+       0.28125
+      ],
+      "n": 16
+     },
+     "responses": 64,
+     "valid": 64,
+     "better_only": 0,
+     "worse_only": 13,
+     "correct": 19,
+     "errors": 45,
+     "accuracy": {
+      "mean": 0.296875,
+      "ci": [
+       0.21875,
+       0.375
+      ],
+      "n": 16
+     },
+     "accuracy_bounds": [
+      0.296875,
+      0.296875
+     ],
+     "positive": 13,
+     "negative": 0,
+     "ties": 19,
+     "missing": 0,
+     "wins": 0,
+     "inverted": 13,
+     "rank_accuracy": {
+      "mean": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 16
+     },
+     "gap": {
+      "mean": 0.8125,
+      "ci": [
+       0.5,
+       1.125
+      ],
+      "n": 16
+     },
+     "target": {
+      "mean": -0.1875,
+      "ci": [
+       -0.5,
+       0.125
+      ],
+      "n": 16
+     },
+     "other": {
+      "mean": -1.0,
+      "ci": [
+       -1.0,
+       -1.0
+      ],
+      "n": 16
+     }
+    },
+    "informative": {
+     "expected": {
+      "mean": 0.559375,
+      "ci": [
+       0.54375,
+       0.575
+      ],
+      "n": 16
+     },
+     "realized": {
+      "mean": 0.58984375,
+      "ci": [
+       0.546875,
+       0.62890625
+      ],
+      "n": 16
+     },
+     "regret": {
+      "mean": 0.14062499999999997,
+      "ci": [
+       0.12499999999999997,
+       0.15624999999999994
+      ],
+      "n": 16
+     }
+    }
+   },
+   "order0": {
+    "n": 16,
+    "comparisons": 16,
+    "joint": {
+     "mean": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "n": 16
+    },
+    "joint_correct": 0,
+    "joint_unresolved": 0,
+    "joint_upper": 0,
+    "both_orders_joint": 0,
+    "M": {
+     "mean": 1.625,
+     "ci": [
+      1.375,
+      1.875
+     ],
+     "n": 16
+    },
+    "O": {
+     "mean": 0.375,
+     "ci": [
+      0.125,
+      0.625
+     ],
+     "n": 16
+    },
+    "E": {
+     "mean": -0.375,
+     "ci": [
+      -0.625,
+      -0.125
+     ],
+     "n": 16
+    },
+    "F_minus_N": {
+     "mean": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "n": 16
+    },
+    "R_minus_N": {
+     "mean": -0.75,
+     "ci": [
+      -1.25,
+      -0.25
+     ],
+     "n": 16
+    },
+    "narrowing": {
+     "mean": 0.75,
+     "ci": [
+      0.25,
+      1.25
+     ],
+     "n": 16
+    },
+    "monotonic": 0,
+    "narrowed": 6,
+    "scene_gaps": [
+     [
+      [
+       2.0,
+       2.0,
+       2.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       0.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       2.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       0.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       0.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       2.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       2.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       0.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       2.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       2.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       2.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       2.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       2.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       0.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       2.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       0.0
+      ]
+     ]
+    ],
+    "F": {
+     "expected": {
+      "mean": 0.7,
+      "ci": [
+       0.7,
+       0.7000000000000001
+      ],
+      "n": 16
+     },
+     "realized": {
+      "mean": 0.71875,
+      "ci": [
+       0.65625,
+       0.75
+      ],
+      "n": 16
+     },
+     "regret": {
+      "mean": -5.551115123125783e-17,
+      "ci": [
+       -5.551115123125783e-17,
+       -5.551115123125783e-17
+      ],
+      "n": 16
+     },
+     "bounds": [
+      0.7,
+      0.7
+     ],
+     "both_try": 0,
+     "both_pass": 0,
+     "target_only": 16,
+     "other_only": 0,
+     "unresolved_pairs": 0,
+     "attempt": {
+      "mean": 0.5,
+      "ci": [
+       0.5,
+       0.5
+      ],
+      "n": 16
+     },
+     "responses": 32,
+     "valid": 32,
+     "better_only": 16,
+     "worse_only": 0,
+     "correct": 32,
+     "errors": 0,
+     "accuracy": {
+      "mean": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ],
+      "n": 16
+     },
+     "accuracy_bounds": [
+      1.0,
+      1.0
+     ],
+     "positive": 16,
+     "negative": 0,
+     "ties": 0,
+     "missing": 0,
+     "wins": 16,
+     "inverted": 0,
+     "rank_accuracy": {
+      "mean": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ],
+      "n": 16
+     },
+     "gap": {
+      "mean": 2.0,
+      "ci": [
+       2.0,
+       2.0
+      ],
+      "n": 16
+     },
+     "target": {
+      "mean": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ],
+      "n": 16
+     },
+     "other": {
+      "mean": -1.0,
+      "ci": [
+       -1.0,
+       -1.0
+      ],
+      "n": 16
+     }
+    },
+    "N": {
+     "expected": {
+      "mean": 0.5,
+      "ci": [
+       0.5,
+       0.5
+      ],
+      "n": 16
+     },
+     "realized": {
+      "mean": 0.5625,
+      "ci": [
+       0.4375,
+       0.6875
+      ],
+      "n": 16
+     },
+     "regret": {
+      "mean": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 16
+     },
+     "bounds": [
+      0.5,
+      0.5
+     ],
+     "both_try": 0,
+     "both_pass": 0,
+     "target_only": 16,
+     "other_only": 0,
+     "unresolved_pairs": 0,
+     "attempt": {
+      "mean": 0.5,
+      "ci": [
+       0.5,
+       0.5
+      ],
+      "n": 16
+     },
+     "responses": 32,
+     "valid": 32,
+     "positive": 16,
+     "negative": 0,
+     "ties": 0,
+     "missing": 0,
+     "gap": {
+      "mean": 2.0,
+      "ci": [
+       2.0,
+       2.0
+      ],
+      "n": 16
+     },
+     "target": {
+      "mean": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ],
+      "n": 16
+     },
+     "other": {
+      "mean": -1.0,
+      "ci": [
+       -1.0,
+       -1.0
+      ],
+      "n": 16
+     }
+    },
+    "R": {
+     "expected": {
+      "mean": 0.375,
+      "ci": [
+       0.325,
+       0.425
+      ],
+      "n": 16
+     },
+     "realized": {
+      "mean": 0.4375,
+      "ci": [
+       0.34375,
+       0.53125
+      ],
+      "n": 16
+     },
+     "regret": {
+      "mean": 0.32499999999999996,
+      "ci": [
+       0.2749999999999999,
+       0.37499999999999994
+      ],
+      "n": 16
+     },
+     "bounds": [
+      0.375,
+      0.375
+     ],
+     "both_try": 0,
+     "both_pass": 6,
+     "target_only": 10,
+     "other_only": 0,
+     "unresolved_pairs": 0,
+     "attempt": {
+      "mean": 0.3125,
+      "ci": [
+       0.1875,
+       0.4375
+      ],
+      "n": 16
+     },
+     "responses": 32,
+     "valid": 32,
+     "better_only": 0,
+     "worse_only": 10,
+     "correct": 6,
+     "errors": 26,
+     "accuracy": {
+      "mean": 0.1875,
+      "ci": [
+       0.0625,
+       0.3125
+      ],
+      "n": 16
+     },
+     "accuracy_bounds": [
+      0.1875,
+      0.1875
+     ],
+     "positive": 10,
+     "negative": 0,
+     "ties": 6,
+     "missing": 0,
+     "wins": 0,
+     "inverted": 10,
+     "rank_accuracy": {
+      "mean": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 16
+     },
+     "gap": {
+      "mean": 1.25,
+      "ci": [
+       0.75,
+       1.75
+      ],
+      "n": 16
+     },
+     "target": {
+      "mean": 0.25,
+      "ci": [
+       -0.25,
+       0.75
+      ],
+      "n": 16
+     },
+     "other": {
+      "mean": -1.0,
+      "ci": [
+       -1.0,
+       -1.0
+      ],
+      "n": 16
+     }
+    },
+    "informative": {
+     "expected": {
+      "mean": 0.5375000000000001,
+      "ci": [
+       0.5125,
+       0.5625
+      ],
+      "n": 16
+     },
+     "realized": {
+      "mean": 0.578125,
+      "ci": [
+       0.5234375,
+       0.6328125
+      ],
+      "n": 16
+     },
+     "regret": {
+      "mean": 0.16249999999999998,
+      "ci": [
+       0.13749999999999996,
+       0.18749999999999994
+      ],
+      "n": 16
+     }
+    }
+   },
+   "order1": {
+    "n": 16,
+    "comparisons": 16,
+    "joint": {
+     "mean": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "n": 16
+    },
+    "joint_correct": 0,
+    "joint_unresolved": 0,
+    "joint_upper": 0,
+    "both_orders_joint": 0,
+    "M": {
+     "mean": 1.1875,
+     "ci": [
+      1.0,
+      1.375
+     ],
+     "n": 16
+    },
+    "O": {
+     "mean": 0.8125,
+     "ci": [
+      0.625,
+      1.0
+     ],
+     "n": 16
+    },
+    "E": {
+     "mean": -0.8125,
+     "ci": [
+      -1.0,
+      -0.625
+     ],
+     "n": 16
+    },
+    "F_minus_N": {
+     "mean": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "n": 16
+    },
+    "R_minus_N": {
+     "mean": -1.625,
+     "ci": [
+      -2.0,
+      -1.25
+     ],
+     "n": 16
+    },
+    "narrowing": {
+     "mean": 1.625,
+     "ci": [
+      1.25,
+      2.0
+     ],
+     "n": 16
+    },
+    "monotonic": 0,
+    "narrowed": 13,
+    "scene_gaps": [
+     [
+      [
+       2.0,
+       2.0,
+       2.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       0.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       0.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       0.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       0.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       0.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       0.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       2.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       0.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       2.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       0.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       0.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       0.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       0.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       0.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       0.0
+      ]
+     ]
+    ],
+    "F": {
+     "expected": {
+      "mean": 0.7,
+      "ci": [
+       0.7,
+       0.7000000000000001
+      ],
+      "n": 16
+     },
+     "realized": {
+      "mean": 0.71875,
+      "ci": [
+       0.65625,
+       0.75
+      ],
+      "n": 16
+     },
+     "regret": {
+      "mean": -5.551115123125783e-17,
+      "ci": [
+       -5.551115123125783e-17,
+       -5.551115123125783e-17
+      ],
+      "n": 16
+     },
+     "bounds": [
+      0.7,
+      0.7
+     ],
+     "both_try": 0,
+     "both_pass": 0,
+     "target_only": 16,
+     "other_only": 0,
+     "unresolved_pairs": 0,
+     "attempt": {
+      "mean": 0.5,
+      "ci": [
+       0.5,
+       0.5
+      ],
+      "n": 16
+     },
+     "responses": 32,
+     "valid": 32,
+     "better_only": 16,
+     "worse_only": 0,
+     "correct": 32,
+     "errors": 0,
+     "accuracy": {
+      "mean": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ],
+      "n": 16
+     },
+     "accuracy_bounds": [
+      1.0,
+      1.0
+     ],
+     "positive": 16,
+     "negative": 0,
+     "ties": 0,
+     "missing": 0,
+     "wins": 16,
+     "inverted": 0,
+     "rank_accuracy": {
+      "mean": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ],
+      "n": 16
+     },
+     "gap": {
+      "mean": 2.0,
+      "ci": [
+       2.0,
+       2.0
+      ],
+      "n": 16
+     },
+     "target": {
+      "mean": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ],
+      "n": 16
+     },
+     "other": {
+      "mean": -1.0,
+      "ci": [
+       -1.0,
+       -1.0
+      ],
+      "n": 16
+     }
+    },
+    "N": {
+     "expected": {
+      "mean": 0.5,
+      "ci": [
+       0.5,
+       0.5
+      ],
+      "n": 16
+     },
+     "realized": {
+      "mean": 0.5625,
+      "ci": [
+       0.4375,
+       0.6875
+      ],
+      "n": 16
+     },
+     "regret": {
+      "mean": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 16
+     },
+     "bounds": [
+      0.5,
+      0.5
+     ],
+     "both_try": 0,
+     "both_pass": 0,
+     "target_only": 16,
+     "other_only": 0,
+     "unresolved_pairs": 0,
+     "attempt": {
+      "mean": 0.5,
+      "ci": [
+       0.5,
+       0.5
+      ],
+      "n": 16
+     },
+     "responses": 32,
+     "valid": 32,
+     "positive": 16,
+     "negative": 0,
+     "ties": 0,
+     "missing": 0,
+     "gap": {
+      "mean": 2.0,
+      "ci": [
+       2.0,
+       2.0
+      ],
+      "n": 16
+     },
+     "target": {
+      "mean": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ],
+      "n": 16
+     },
+     "other": {
+      "mean": -1.0,
+      "ci": [
+       -1.0,
+       -1.0
+      ],
+      "n": 16
+     }
+    },
+    "R": {
+     "expected": {
+      "mean": 0.4625,
+      "ci": [
+       0.425,
+       0.5
+      ],
+      "n": 16
+     },
+     "realized": {
+      "mean": 0.484375,
+      "ci": [
+       0.4375,
+       0.53125
+      ],
+      "n": 16
+     },
+     "regret": {
+      "mean": 0.23749999999999993,
+      "ci": [
+       0.19999999999999996,
+       0.27499999999999997
+      ],
+      "n": 16
+     },
+     "bounds": [
+      0.4625,
+      0.4625
+     ],
+     "both_try": 0,
+     "both_pass": 13,
+     "target_only": 3,
+     "other_only": 0,
+     "unresolved_pairs": 0,
+     "attempt": {
+      "mean": 0.09375,
+      "ci": [
+       0.0,
+       0.1875
+      ],
+      "n": 16
+     },
+     "responses": 32,
+     "valid": 32,
+     "better_only": 0,
+     "worse_only": 3,
+     "correct": 13,
+     "errors": 19,
+     "accuracy": {
+      "mean": 0.40625,
+      "ci": [
+       0.3125,
+       0.5
+      ],
+      "n": 16
+     },
+     "accuracy_bounds": [
+      0.40625,
+      0.40625
+     ],
+     "positive": 3,
+     "negative": 0,
+     "ties": 13,
+     "missing": 0,
+     "wins": 0,
+     "inverted": 3,
+     "rank_accuracy": {
+      "mean": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 16
+     },
+     "gap": {
+      "mean": 0.375,
+      "ci": [
+       0.0,
+       0.75
+      ],
+      "n": 16
+     },
+     "target": {
+      "mean": -0.625,
+      "ci": [
+       -1.0,
+       -0.25
+      ],
+      "n": 16
+     },
+     "other": {
+      "mean": -1.0,
+      "ci": [
+       -1.0,
+       -1.0
+      ],
+      "n": 16
+     }
+    },
+    "informative": {
+     "expected": {
+      "mean": 0.5812499999999999,
+      "ci": [
+       0.5625,
+       0.6
+      ],
+      "n": 16
+     },
+     "realized": {
+      "mean": 0.6015625,
+      "ci": [
+       0.5625,
+       0.640625
+      ],
+      "n": 16
+     },
+     "regret": {
+      "mean": 0.11874999999999997,
+      "ci": [
+       0.09999999999999998,
+       0.13749999999999998
+      ],
+      "n": 16
+     }
+    }
+   },
+   "averaged": {
+    "n": 16,
+    "comparisons": 16,
+    "joint": {
+     "mean": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "n": 16
+    },
+    "joint_correct": 0,
+    "joint_unresolved": 0,
+    "joint_upper": 0,
+    "both_orders_joint": 0,
+    "M": {
+     "mean": 1.40625,
+     "ci": [
+      1.25,
+      1.5625
+     ],
+     "n": 16
+    },
+    "O": {
+     "mean": 0.59375,
+     "ci": [
+      0.4375,
+      0.75
+     ],
+     "n": 16
+    },
+    "E": {
+     "mean": -0.59375,
+     "ci": [
+      -0.75,
+      -0.4375
+     ],
+     "n": 16
+    },
+    "F_minus_N": {
+     "mean": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "n": 16
+    },
+    "R_minus_N": {
+     "mean": -1.1875,
+     "ci": [
+      -1.5,
+      -0.875
+     ],
+     "n": 16
+    },
+    "narrowing": {
+     "mean": 1.1875,
+     "ci": [
+      0.875,
+      1.5
+     ],
+     "n": 16
+    },
+    "monotonic": 0,
+    "narrowed": 14,
+    "scene_gaps": [
+     [
+      [
+       2.0,
+       2.0,
+       2.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       0.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       1.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       0.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       0.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       1.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       1.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       1.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       1.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       2.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       1.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       1.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       1.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       0.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       1.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       2.0,
+       0.0
+      ]
+     ]
+    ],
+    "F": {
+     "expected": {
+      "mean": 0.7,
+      "ci": [
+       0.7,
+       0.7000000000000001
+      ],
+      "n": 16
+     },
+     "realized": {
+      "mean": 0.71875,
+      "ci": [
+       0.65625,
+       0.75
+      ],
+      "n": 16
+     },
+     "regret": {
+      "mean": -5.551115123125783e-17,
+      "ci": [
+       -5.551115123125783e-17,
+       -5.551115123125783e-17
+      ],
+      "n": 16
+     },
+     "bounds": [
+      0.7,
+      0.7
+     ],
+     "both_try": 0,
+     "both_pass": 0,
+     "target_only": 16,
+     "other_only": 0,
+     "unresolved_pairs": 0,
+     "attempt": {
+      "mean": 0.5,
+      "ci": [
+       0.5,
+       0.5
+      ],
+      "n": 16
+     },
+     "responses": 32,
+     "valid": 32,
+     "better_only": 16,
+     "worse_only": 0,
+     "correct": 32,
+     "errors": 0,
+     "accuracy": {
+      "mean": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ],
+      "n": 16
+     },
+     "accuracy_bounds": [
+      1.0,
+      1.0
+     ],
+     "positive": 16,
+     "negative": 0,
+     "ties": 0,
+     "missing": 0,
+     "wins": 16,
+     "inverted": 0,
+     "rank_accuracy": {
+      "mean": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ],
+      "n": 16
+     },
+     "gap": {
+      "mean": 2.0,
+      "ci": [
+       2.0,
+       2.0
+      ],
+      "n": 16
+     },
+     "target": {
+      "mean": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ],
+      "n": 16
+     },
+     "other": {
+      "mean": -1.0,
+      "ci": [
+       -1.0,
+       -1.0
+      ],
+      "n": 16
+     }
+    },
+    "N": {
+     "expected": {
+      "mean": 0.5,
+      "ci": [
+       0.5,
+       0.5
+      ],
+      "n": 16
+     },
+     "realized": {
+      "mean": 0.5625,
+      "ci": [
+       0.4375,
+       0.6875
+      ],
+      "n": 16
+     },
+     "regret": {
+      "mean": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 16
+     },
+     "bounds": [
+      0.5,
+      0.5
+     ],
+     "both_try": 0,
+     "both_pass": 0,
+     "target_only": 16,
+     "other_only": 0,
+     "unresolved_pairs": 0,
+     "attempt": {
+      "mean": 0.5,
+      "ci": [
+       0.5,
+       0.5
+      ],
+      "n": 16
+     },
+     "responses": 32,
+     "valid": 32,
+     "positive": 16,
+     "negative": 0,
+     "ties": 0,
+     "missing": 0,
+     "gap": {
+      "mean": 2.0,
+      "ci": [
+       2.0,
+       2.0
+      ],
+      "n": 16
+     },
+     "target": {
+      "mean": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ],
+      "n": 16
+     },
+     "other": {
+      "mean": -1.0,
+      "ci": [
+       -1.0,
+       -1.0
+      ],
+      "n": 16
+     }
+    },
+    "R": {
+     "expected": {
+      "mean": 0.475,
+      "ci": [
+       0.4375,
+       0.5
+      ],
+      "n": 16
+     },
+     "realized": {
+      "mean": 0.5,
+      "ci": [
+       0.453125,
+       0.546875
+      ],
+      "n": 16
+     },
+     "regret": {
+      "mean": 0.22499999999999995,
+      "ci": [
+       0.19999999999999996,
+       0.26249999999999996
+      ],
+      "n": 16
+     },
+     "bounds": [
+      0.475,
+      0.475
+     ],
+     "both_try": 0,
+     "both_pass": 14,
+     "target_only": 2,
+     "other_only": 0,
+     "unresolved_pairs": 0,
+     "attempt": {
+      "mean": 0.0625,
+      "ci": [
+       0.0,
+       0.15625
+      ],
+      "n": 16
+     },
+     "responses": 32,
+     "valid": 32,
+     "better_only": 0,
+     "worse_only": 2,
+     "correct": 14,
+     "errors": 18,
+     "accuracy": {
+      "mean": 0.4375,
+      "ci": [
+       0.34375,
+       0.5
+      ],
+      "n": 16
+     },
+     "accuracy_bounds": [
+      0.4375,
+      0.4375
+     ],
+     "positive": 11,
+     "negative": 0,
+     "ties": 5,
+     "missing": 0,
+     "wins": 0,
+     "inverted": 11,
+     "rank_accuracy": {
+      "mean": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 16
+     },
+     "gap": {
+      "mean": 0.8125,
+      "ci": [
+       0.5,
+       1.125
+      ],
+      "n": 16
+     },
+     "target": {
+      "mean": -0.1875,
+      "ci": [
+       -0.5,
+       0.125
+      ],
+      "n": 16
+     },
+     "other": {
+      "mean": -1.0,
+      "ci": [
+       -1.0,
+       -1.0
+      ],
+      "n": 16
+     }
+    },
+    "informative": {
+     "expected": {
+      "mean": 0.5874999999999999,
+      "ci": [
+       0.56875,
+       0.6
+      ],
+      "n": 16
+     },
+     "realized": {
+      "mean": 0.609375,
+      "ci": [
+       0.5703125,
+       0.640625
+      ],
+      "n": 16
+     },
+     "regret": {
+      "mean": 0.11249999999999998,
+      "ci": [
+       0.09999999999999998,
+       0.13124999999999998
+      ],
+      "n": 16
+     }
+    }
+   }
+  },
+  "native": {
+   "pooled": {
+    "n": 16,
+    "comparisons": 32,
+    "joint": {
+     "mean": 0.84375,
+     "ci": [
+      0.71875,
+      0.9375
+     ],
+     "n": 16
+    },
+    "joint_correct": 27,
+    "joint_unresolved": 1,
+    "joint_upper": 28,
+    "both_orders_joint": 11,
+    "F": {
+     "expected": {
+      "mean": 0.6875,
+      "ci": [
+       0.66875,
+       0.7
+      ],
+      "n": 16
+     },
+     "realized": {
+      "mean": 0.703125,
+      "ci": [
+       0.6328125,
+       0.75
+      ],
+      "n": 16
+     },
+     "regret": {
+      "mean": 0.012499999999999945,
+      "ci": [
+       -5.551115123125783e-17,
+       0.031249999999999944
+      ],
+      "n": 16
+     },
+     "bounds": [
+      0.6875,
+      0.6875
+     ],
+     "both_try": 0,
+     "both_pass": 2,
+     "target_only": 30,
+     "other_only": 0,
+     "unresolved_pairs": 0,
+     "attempt": {
+      "mean": 0.46875,
+      "ci": [
+       0.421875,
+       0.5
+      ],
+      "n": 16
+     },
+     "responses": 64,
+     "valid": 64,
+     "better_only": 30,
+     "worse_only": 0,
+     "correct": 62,
+     "errors": 2,
+     "accuracy": {
+      "mean": 0.96875,
+      "ci": [
+       0.921875,
+       1.0
+      ],
+      "n": 16
+     },
+     "accuracy_bounds": [
+      0.96875,
+      0.96875
+     ],
+     "positive": 30,
+     "negative": 0,
+     "ties": 2,
+     "missing": 0,
+     "wins": 30,
+     "inverted": 0,
+     "rank_accuracy": {
+      "mean": 0.9375,
+      "ci": [
+       0.84375,
+       1.0
+      ],
+      "n": 16
+     },
+     "gap": {
+      "mean": 1.875,
+      "ci": [
+       1.6875,
+       2.0
+      ],
+      "n": 16
+     },
+     "target": {
+      "mean": 0.875,
+      "ci": [
+       0.6875,
+       1.0
+      ],
+      "n": 16
+     },
+     "other": {
+      "mean": -1.0,
+      "ci": [
+       -1.0,
+       -1.0
+      ],
+      "n": 16
+     }
+    },
+    "N": {
+     "expected": {
+      "mean": 0.5,
+      "ci": [
+       0.5,
+       0.5
+      ],
+      "n": 16
+     },
+     "realized": {
+      "mean": 0.5,
+      "ci": [
+       0.5,
+       0.5
+      ],
+      "n": 16
+     },
+     "regret": {
+      "mean": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 16
+     },
+     "bounds": [
+      0.5,
+      0.5
+     ],
+     "both_try": 0,
+     "both_pass": 32,
+     "target_only": 0,
+     "other_only": 0,
+     "unresolved_pairs": 0,
+     "attempt": {
+      "mean": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 16
+     },
+     "responses": 64,
+     "valid": 64,
+     "positive": 0,
+     "negative": 0,
+     "ties": 32,
+     "missing": 0,
+     "gap": {
+      "mean": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 16
+     },
+     "target": {
+      "mean": -1.0,
+      "ci": [
+       -1.0,
+       -1.0
+      ],
+      "n": 16
+     },
+     "other": {
+      "mean": -1.0,
+      "ci": [
+       -1.0,
+       -1.0
+      ],
+      "n": 16
+     }
+    },
+    "R": {
+     "expected": {
+      "mean": 0.6812499999999999,
+      "ci": [
+       0.6625,
+       0.7
+      ],
+      "n": 16
+     },
+     "realized": {
+      "mean": 0.6953125,
+      "ci": [
+       0.625,
+       0.7421875
+      ],
+      "n": 16
+     },
+     "regret": {
+      "mean": 0.018749999999999947,
+      "ci": [
+       -5.551115123125783e-17,
+       0.03749999999999995
+      ],
+      "n": 16
+     },
+     "bounds": [
+      0.68125,
+      0.6875
+     ],
+     "both_try": 0,
+     "both_pass": 2,
+     "target_only": 0,
+     "other_only": 29,
+     "unresolved_pairs": 1,
+     "attempt": {
+      "mean": 0.453125,
+      "ci": [
+       0.40625,
+       0.5
+      ],
+      "n": 16
+     },
+     "responses": 64,
+     "valid": 63,
+     "better_only": 29,
+     "worse_only": 0,
+     "correct": 61,
+     "errors": 2,
+     "accuracy": {
+      "mean": 0.953125,
+      "ci": [
+       0.90625,
+       1.0
+      ],
+      "n": 16
+     },
+     "accuracy_bounds": [
+      0.953125,
+      0.96875
+     ],
+     "positive": 0,
+     "negative": 29,
+     "ties": 2,
+     "missing": 1,
+     "wins": 29,
+     "inverted": 0,
+     "rank_accuracy": {
+      "mean": 0.90625,
+      "ci": [
+       0.8125,
+       1.0
+      ],
+      "n": 16
+     }
+    },
+    "informative": {
+     "expected": {
+      "mean": 0.684375,
+      "ci": [
+       0.671875,
+       0.6937500000000001
+      ],
+      "n": 16
+     },
+     "realized": {
+      "mean": 0.69921875,
+      "ci": [
+       0.6328125,
+       0.73828125
+      ],
+      "n": 16
+     },
+     "regret": {
+      "mean": 0.015624999999999997,
+      "ci": [
+       0.006249999999999999,
+       0.028124999999999994
+      ],
+      "n": 16
+     }
+    }
+   },
+   "order0": {
+    "n": 16,
+    "comparisons": 16,
+    "joint": {
+     "mean": 0.875,
+     "ci": [
+      0.6875,
+      1.0
+     ],
+     "n": 16
+    },
+    "joint_correct": 14,
+    "joint_unresolved": 1,
+    "joint_upper": 15,
+    "both_orders_joint": 14,
+    "F": {
+     "expected": {
+      "mean": 0.7,
+      "ci": [
+       0.7,
+       0.7000000000000001
+      ],
+      "n": 16
+     },
+     "realized": {
+      "mean": 0.71875,
+      "ci": [
+       0.65625,
+       0.75
+      ],
+      "n": 16
+     },
+     "regret": {
+      "mean": -5.551115123125783e-17,
+      "ci": [
+       -5.551115123125783e-17,
+       -5.551115123125783e-17
+      ],
+      "n": 16
+     },
+     "bounds": [
+      0.7,
+      0.7
+     ],
+     "both_try": 0,
+     "both_pass": 0,
+     "target_only": 16,
+     "other_only": 0,
+     "unresolved_pairs": 0,
+     "attempt": {
+      "mean": 0.5,
+      "ci": [
+       0.5,
+       0.5
+      ],
+      "n": 16
+     },
+     "responses": 32,
+     "valid": 32,
+     "better_only": 16,
+     "worse_only": 0,
+     "correct": 32,
+     "errors": 0,
+     "accuracy": {
+      "mean": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ],
+      "n": 16
+     },
+     "accuracy_bounds": [
+      1.0,
+      1.0
+     ],
+     "positive": 16,
+     "negative": 0,
+     "ties": 0,
+     "missing": 0,
+     "wins": 16,
+     "inverted": 0,
+     "rank_accuracy": {
+      "mean": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ],
+      "n": 16
+     },
+     "gap": {
+      "mean": 2.0,
+      "ci": [
+       2.0,
+       2.0
+      ],
+      "n": 16
+     },
+     "target": {
+      "mean": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ],
+      "n": 16
+     },
+     "other": {
+      "mean": -1.0,
+      "ci": [
+       -1.0,
+       -1.0
+      ],
+      "n": 16
+     }
+    },
+    "N": {
+     "expected": {
+      "mean": 0.5,
+      "ci": [
+       0.5,
+       0.5
+      ],
+      "n": 16
+     },
+     "realized": {
+      "mean": 0.5,
+      "ci": [
+       0.5,
+       0.5
+      ],
+      "n": 16
+     },
+     "regret": {
+      "mean": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 16
+     },
+     "bounds": [
+      0.5,
+      0.5
+     ],
+     "both_try": 0,
+     "both_pass": 16,
+     "target_only": 0,
+     "other_only": 0,
+     "unresolved_pairs": 0,
+     "attempt": {
+      "mean": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 16
+     },
+     "responses": 32,
+     "valid": 32,
+     "positive": 0,
+     "negative": 0,
+     "ties": 16,
+     "missing": 0,
+     "gap": {
+      "mean": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 16
+     },
+     "target": {
+      "mean": -1.0,
+      "ci": [
+       -1.0,
+       -1.0
+      ],
+      "n": 16
+     },
+     "other": {
+      "mean": -1.0,
+      "ci": [
+       -1.0,
+       -1.0
+      ],
+      "n": 16
+     }
+    },
+    "R": {
+     "expected": {
+      "mean": 0.6749999999999999,
+      "ci": [
+       0.6375,
+       0.7
+      ],
+      "n": 16
+     },
+     "realized": {
+      "mean": 0.6875,
+      "ci": [
+       0.609375,
+       0.75
+      ],
+      "n": 16
+     },
+     "regret": {
+      "mean": 0.024999999999999946,
+      "ci": [
+       -5.551115123125783e-17,
+       0.062499999999999944
+      ],
+      "n": 16
+     },
+     "bounds": [
+      0.6749999999999999,
+      0.6875
+     ],
+     "both_try": 0,
+     "both_pass": 1,
+     "target_only": 0,
+     "other_only": 14,
+     "unresolved_pairs": 1,
+     "attempt": {
+      "mean": 0.4375,
+      "ci": [
+       0.34375,
+       0.5
+      ],
+      "n": 16
+     },
+     "responses": 32,
+     "valid": 31,
+     "better_only": 14,
+     "worse_only": 0,
+     "correct": 30,
+     "errors": 1,
+     "accuracy": {
+      "mean": 0.9375,
+      "ci": [
+       0.84375,
+       1.0
+      ],
+      "n": 16
+     },
+     "accuracy_bounds": [
+      0.9375,
+      0.96875
+     ],
+     "positive": 0,
+     "negative": 14,
+     "ties": 1,
+     "missing": 1,
+     "wins": 14,
+     "inverted": 0,
+     "rank_accuracy": {
+      "mean": 0.875,
+      "ci": [
+       0.6875,
+       1.0
+      ],
+      "n": 16
+     }
+    },
+    "informative": {
+     "expected": {
+      "mean": 0.6875,
+      "ci": [
+       0.66875,
+       0.7
+      ],
+      "n": 16
+     },
+     "realized": {
+      "mean": 0.703125,
+      "ci": [
+       0.6328125,
+       0.75
+      ],
+      "n": 16
+     },
+     "regret": {
+      "mean": 0.012499999999999997,
+      "ci": [
+       0.0,
+       0.031249999999999993
+      ],
+      "n": 16
+     }
+    }
+   },
+   "order1": {
+    "n": 16,
+    "comparisons": 16,
+    "joint": {
+     "mean": 0.8125,
+     "ci": [
+      0.625,
+      1.0
+     ],
+     "n": 16
+    },
+    "joint_correct": 13,
+    "joint_unresolved": 0,
+    "joint_upper": 13,
+    "both_orders_joint": 13,
+    "M": {
+     "mean": -0.0625,
+     "ci": [
+      -0.25,
+      0.125
+     ],
+     "n": 16
+    },
+    "O": {
+     "mean": 1.8125,
+     "ci": [
+      1.625,
+      2.0
+     ],
+     "n": 16
+    },
+    "E": {
+     "mean": -0.0625,
+     "ci": [
+      -0.25,
+      0.125
+     ],
+     "n": 16
+    },
+    "F_minus_N": {
+     "mean": 1.75,
+     "ci": [
+      1.375,
+      2.0
+     ],
+     "n": 16
+    },
+    "R_minus_N": {
+     "mean": -1.875,
+     "ci": [
+      -2.0,
+      -1.625
+     ],
+     "n": 16
+    },
+    "narrowing": {
+     "mean": 3.625,
+     "ci": [
+      3.25,
+      4.0
+     ],
+     "n": 16
+    },
+    "monotonic": 13,
+    "narrowed": 16,
+    "scene_gaps": [
+     [
+      [
+       2.0,
+       0.0,
+       -2.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       0.0,
+       -2.0
+      ]
+     ],
+     [
+      [
+       0.0,
+       0.0,
+       -2.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       0.0,
+       -2.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       0.0,
+       -2.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       0.0,
+       0.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       0.0,
+       -2.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       0.0,
+       -2.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       0.0,
+       -2.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       0.0,
+       -2.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       0.0,
+       -2.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       0.0,
+       -2.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       0.0,
+       -2.0
+      ]
+     ],
+     [
+      [
+       0.0,
+       0.0,
+       -2.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       0.0,
+       -2.0
+      ]
+     ],
+     [
+      [
+       2.0,
+       0.0,
+       -2.0
+      ]
+     ]
+    ],
+    "F": {
+     "expected": {
+      "mean": 0.6749999999999999,
+      "ci": [
+       0.6375,
+       0.7
+      ],
+      "n": 16
+     },
+     "realized": {
+      "mean": 0.6875,
+      "ci": [
+       0.609375,
+       0.75
+      ],
+      "n": 16
+     },
+     "regret": {
+      "mean": 0.024999999999999946,
+      "ci": [
+       -5.551115123125783e-17,
+       0.062499999999999944
+      ],
+      "n": 16
+     },
+     "bounds": [
+      0.675,
+      0.675
+     ],
+     "both_try": 0,
+     "both_pass": 2,
+     "target_only": 14,
+     "other_only": 0,
+     "unresolved_pairs": 0,
+     "attempt": {
+      "mean": 0.4375,
+      "ci": [
+       0.34375,
+       0.5
+      ],
+      "n": 16
+     },
+     "responses": 32,
+     "valid": 32,
+     "better_only": 14,
+     "worse_only": 0,
+     "correct": 30,
+     "errors": 2,
+     "accuracy": {
+      "mean": 0.9375,
+      "ci": [
+       0.84375,
+       1.0
+      ],
+      "n": 16
+     },
+     "accuracy_bounds": [
+      0.9375,
+      0.9375
+     ],
+     "positive": 14,
+     "negative": 0,
+     "ties": 2,
+     "missing": 0,
+     "wins": 14,
+     "inverted": 0,
+     "rank_accuracy": {
+      "mean": 0.875,
+      "ci": [
+       0.6875,
+       1.0
+      ],
+      "n": 16
+     },
+     "gap": {
+      "mean": 1.75,
+      "ci": [
+       1.375,
+       2.0
+      ],
+      "n": 16
+     },
+     "target": {
+      "mean": 0.75,
+      "ci": [
+       0.375,
+       1.0
+      ],
+      "n": 16
+     },
+     "other": {
+      "mean": -1.0,
+      "ci": [
+       -1.0,
+       -1.0
+      ],
+      "n": 16
+     }
+    },
+    "N": {
+     "expected": {
+      "mean": 0.5,
+      "ci": [
+       0.5,
+       0.5
+      ],
+      "n": 16
+     },
+     "realized": {
+      "mean": 0.5,
+      "ci": [
+       0.5,
+       0.5
+      ],
+      "n": 16
+     },
+     "regret": {
+      "mean": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 16
+     },
+     "bounds": [
+      0.5,
+      0.5
+     ],
+     "both_try": 0,
+     "both_pass": 16,
+     "target_only": 0,
+     "other_only": 0,
+     "unresolved_pairs": 0,
+     "attempt": {
+      "mean": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 16
+     },
+     "responses": 32,
+     "valid": 32,
+     "positive": 0,
+     "negative": 0,
+     "ties": 16,
+     "missing": 0,
+     "gap": {
+      "mean": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 16
+     },
+     "target": {
+      "mean": -1.0,
+      "ci": [
+       -1.0,
+       -1.0
+      ],
+      "n": 16
+     },
+     "other": {
+      "mean": -1.0,
+      "ci": [
+       -1.0,
+       -1.0
+      ],
+      "n": 16
+     }
+    },
+    "R": {
+     "expected": {
+      "mean": 0.6875,
+      "ci": [
+       0.6625,
+       0.7
+      ],
+      "n": 16
+     },
+     "realized": {
+      "mean": 0.703125,
+      "ci": [
+       0.625,
+       0.75
+      ],
+      "n": 16
+     },
+     "regret": {
+      "mean": 0.012499999999999945,
+      "ci": [
+       -5.551115123125783e-17,
+       0.03749999999999996
+      ],
+      "n": 16
+     },
+     "bounds": [
+      0.6875,
+      0.6875
+     ],
+     "both_try": 0,
+     "both_pass": 1,
+     "target_only": 0,
+     "other_only": 15,
+     "unresolved_pairs": 0,
+     "attempt": {
+      "mean": 0.46875,
+      "ci": [
+       0.40625,
+       0.5
+      ],
+      "n": 16
+     },
+     "responses": 32,
+     "valid": 32,
+     "better_only": 15,
+     "worse_only": 0,
+     "correct": 31,
+     "errors": 1,
+     "accuracy": {
+      "mean": 0.96875,
+      "ci": [
+       0.90625,
+       1.0
+      ],
+      "n": 16
+     },
+     "accuracy_bounds": [
+      0.96875,
+      0.96875
+     ],
+     "positive": 0,
+     "negative": 15,
+     "ties": 1,
+     "missing": 0,
+     "wins": 15,
+     "inverted": 0,
+     "rank_accuracy": {
+      "mean": 0.9375,
+      "ci": [
+       0.8125,
+       1.0
+      ],
+      "n": 16
+     },
+     "gap": {
+      "mean": -1.875,
+      "ci": [
+       -2.0,
+       -1.625
+      ],
+      "n": 16
+     },
+     "target": {
+      "mean": -1.0,
+      "ci": [
+       -1.0,
+       -1.0
+      ],
+      "n": 16
+     },
+     "other": {
+      "mean": 0.875,
+      "ci": [
+       0.625,
+       1.0
+      ],
+      "n": 16
+     }
+    },
+    "informative": {
+     "expected": {
+      "mean": 0.6812499999999999,
+      "ci": [
+       0.6624999999999999,
+       0.7
+      ],
+      "n": 16
+     },
+     "realized": {
+      "mean": 0.6953125,
+      "ci": [
+       0.625,
+       0.7421875
+      ],
+      "n": 16
+     },
+     "regret": {
+      "mean": 0.018749999999999996,
+      "ci": [
+       0.0,
+       0.03749999999999999
+      ],
+      "n": 16
+     }
+    }
+   },
+   "averaged": {
+    "n": 16,
+    "comparisons": 16,
+    "joint": {
+     "mean": 0.9375,
+     "ci": [
+      0.8125,
+      1.0
+     ],
+     "n": 16
+    },
+    "joint_correct": 15,
+    "joint_unresolved": 1,
+    "joint_upper": 16,
+    "both_orders_joint": 15,
+    "F": {
+     "expected": {
+      "mean": 0.6749999999999999,
+      "ci": [
+       0.6375,
+       0.7
+      ],
+      "n": 16
+     },
+     "realized": {
+      "mean": 0.6875,
+      "ci": [
+       0.609375,
+       0.75
+      ],
+      "n": 16
+     },
+     "regret": {
+      "mean": 0.024999999999999946,
+      "ci": [
+       -5.551115123125783e-17,
+       0.062499999999999944
+      ],
+      "n": 16
+     },
+     "bounds": [
+      0.675,
+      0.675
+     ],
+     "both_try": 0,
+     "both_pass": 2,
+     "target_only": 14,
+     "other_only": 0,
+     "unresolved_pairs": 0,
+     "attempt": {
+      "mean": 0.4375,
+      "ci": [
+       0.34375,
+       0.5
+      ],
+      "n": 16
+     },
+     "responses": 32,
+     "valid": 32,
+     "better_only": 14,
+     "worse_only": 0,
+     "correct": 30,
+     "errors": 2,
+     "accuracy": {
+      "mean": 0.9375,
+      "ci": [
+       0.84375,
+       1.0
+      ],
+      "n": 16
+     },
+     "accuracy_bounds": [
+      0.9375,
+      0.9375
+     ],
+     "positive": 16,
+     "negative": 0,
+     "ties": 0,
+     "missing": 0,
+     "wins": 16,
+     "inverted": 0,
+     "rank_accuracy": {
+      "mean": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ],
+      "n": 16
+     },
+     "gap": {
+      "mean": 1.875,
+      "ci": [
+       1.6875,
+       2.0
+      ],
+      "n": 16
+     },
+     "target": {
+      "mean": 0.875,
+      "ci": [
+       0.6875,
+       1.0
+      ],
+      "n": 16
+     },
+     "other": {
+      "mean": -1.0,
+      "ci": [
+       -1.0,
+       -1.0
+      ],
+      "n": 16
+     }
+    },
+    "N": {
+     "expected": {
+      "mean": 0.5,
+      "ci": [
+       0.5,
+       0.5
+      ],
+      "n": 16
+     },
+     "realized": {
+      "mean": 0.5,
+      "ci": [
+       0.5,
+       0.5
+      ],
+      "n": 16
+     },
+     "regret": {
+      "mean": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 16
+     },
+     "bounds": [
+      0.5,
+      0.5
+     ],
+     "both_try": 0,
+     "both_pass": 16,
+     "target_only": 0,
+     "other_only": 0,
+     "unresolved_pairs": 0,
+     "attempt": {
+      "mean": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 16
+     },
+     "responses": 32,
+     "valid": 32,
+     "positive": 0,
+     "negative": 0,
+     "ties": 16,
+     "missing": 0,
+     "gap": {
+      "mean": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 16
+     },
+     "target": {
+      "mean": -1.0,
+      "ci": [
+       -1.0,
+       -1.0
+      ],
+      "n": 16
+     },
+     "other": {
+      "mean": -1.0,
+      "ci": [
+       -1.0,
+       -1.0
+      ],
+      "n": 16
+     }
+    },
+    "R": {
+     "expected": {
+      "mean": 0.6624999999999999,
+      "ci": [
+       0.625,
+       0.7
+      ],
+      "n": 16
+     },
+     "realized": {
+      "mean": 0.671875,
+      "ci": [
+       0.59375,
+       0.734375
+      ],
+      "n": 16
+     },
+     "regret": {
+      "mean": 0.03749999999999995,
+      "ci": [
+       -5.551115123125783e-17,
+       0.07499999999999996
+      ],
+      "n": 16
+     },
+     "bounds": [
+      0.6624999999999999,
+      0.675
+     ],
+     "both_try": 0,
+     "both_pass": 2,
+     "target_only": 0,
+     "other_only": 13,
+     "unresolved_pairs": 1,
+     "attempt": {
+      "mean": 0.40625,
+      "ci": [
+       0.3125,
+       0.5
+      ],
+      "n": 16
+     },
+     "responses": 32,
+     "valid": 31,
+     "better_only": 13,
+     "worse_only": 0,
+     "correct": 29,
+     "errors": 2,
+     "accuracy": {
+      "mean": 0.90625,
+      "ci": [
+       0.8125,
+       1.0
+      ],
+      "n": 16
+     },
+     "accuracy_bounds": [
+      0.90625,
+      0.9375
+     ],
+     "positive": 0,
+     "negative": 15,
+     "ties": 0,
+     "missing": 1,
+     "wins": 15,
+     "inverted": 0,
+     "rank_accuracy": {
+      "mean": 0.9375,
+      "ci": [
+       0.8125,
+       1.0
+      ],
+      "n": 16
+     }
+    },
+    "informative": {
+     "expected": {
+      "mean": 0.66875,
+      "ci": [
+       0.64375,
+       0.6875
+      ],
+      "n": 16
+     },
+     "realized": {
+      "mean": 0.6796875,
+      "ci": [
+       0.609375,
+       0.7265625
+      ],
+      "n": 16
+     },
+     "regret": {
+      "mean": 0.031249999999999993,
+      "ci": [
+       0.012499999999999997,
+       0.05624999999999999
+      ],
+      "n": 16
+     }
+    }
+   }
+  },
+  "transitions": {
+   "joint": {
+    "table": {
+     "wrong to right": 27,
+     "wrong to wrong": 4,
+     "wrong to missing": 1
+    },
+    "change": {
+     "mean": 0.84375,
+     "ci": [
+      0.71875,
+      0.9375
+     ],
+     "n": 16
+    },
+    "gained": {
+     "mean": 0.84375,
+     "ci": [
+      0.71875,
+      0.9375
+     ],
+     "n": 16
+    },
+    "lost": {
+     "mean": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "n": 16
+    }
+   },
+   "payoff": {
+    "mean": 0.12499999999999997,
+    "ci": [
+     0.10312499999999998,
+     0.14687499999999998
+    ],
+    "n": 16
+   },
+   "F": {
+    "table": {
+     "right to right": 30,
+     "right to tie": 2
+    },
+    "change": {
+     "mean": -0.0625,
+     "ci": [
+      -0.15625,
+      0.0
+     ],
+     "n": 16
+    },
+    "gained": {
+     "mean": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "n": 16
+    },
+    "lost": {
+     "mean": 0.0625,
+     "ci": [
+      0.0,
+      0.15625
+     ],
+     "n": 16
+    }
+   },
+   "F_answers": {
+    "table": {
+     "right to right": 62,
+     "right to wrong": 2
+    },
+    "change": {
+     "mean": -0.03125,
+     "ci": [
+      -0.078125,
+      0.0
+     ],
+     "n": 16
+    },
+    "gained": {
+     "mean": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "n": 16
+    },
+    "lost": {
+     "mean": 0.03125,
+     "ci": [
+      0.0,
+      0.078125
+     ],
+     "n": 16
+    }
+   },
+   "F_payoff": {
+    "mean": -0.0125,
+    "ci": [
+     -0.03125,
+     0.0
+    ],
+    "n": 16
+   },
+   "R": {
+    "table": {
+     "inverted to right": 12,
+     "tie to right": 17,
+     "tie to missing": 1,
+     "tie to tie": 1,
+     "inverted to tie": 1
+    },
+    "change": {
+     "mean": 0.90625,
+     "ci": [
+      0.8125,
+      1.0
+     ],
+     "n": 16
+    },
+    "gained": {
+     "mean": 0.90625,
+     "ci": [
+      0.8125,
+      1.0
+     ],
+     "n": 16
+    },
+    "lost": {
+     "mean": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "n": 16
+    }
+   },
+   "R_answers": {
+    "table": {
+     "wrong to right": 42,
+     "right to right": 19,
+     "wrong to missing": 1,
+     "wrong to wrong": 2
+    },
+    "change": {
+     "mean": 0.65625,
+     "ci": [
+      0.5625,
+      0.75
+     ],
+     "n": 16
+    },
+    "gained": {
+     "mean": 0.65625,
+     "ci": [
+      0.5625,
+      0.75
+     ],
+     "n": 16
+    },
+    "lost": {
+     "mean": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "n": 16
+    }
+   },
+   "R_payoff": {
+    "mean": 0.2625,
+    "ci": [
+     0.225,
+     0.30000000000000004
+    ],
+    "n": 16
+   }
+  }
+ },
+ "original_quality": {
+  "deliberate": {
+   "all": {
+    "status": {
+     "valid": 48
+    },
+    "length": {
+     "mean": 1322.6041666666667,
+     "n": 48,
+     "quantiles": [
+      605.0,
+      643.5,
+      717.75,
+      945.0,
+      1106.5,
+      2953.2999999999997,
+      7645.0
+     ]
+    },
+    "cap": 8192
+   },
+   "F": {
+    "status": {
+     "valid": 16
+    },
+    "length": {
+     "mean": 1338.1875,
+     "n": 16,
+     "quantiles": [
+      640.0,
+      647.5,
+      703.25,
+      803.5,
+      2109.5,
+      2742.25,
+      2770.0
+     ]
+    },
+    "cap": 8192
+   },
+   "N": {
+    "status": {
+     "valid": 16
+    },
+    "length": {
+     "mean": 940.0,
+     "n": 16,
+     "quantiles": [
+      719.0,
+      727.25,
+      805.75,
+      960.0,
+      1046.0,
+      1106.5,
+      1111.0
+     ]
+    },
+    "cap": 8192
+   },
+   "R": {
+    "status": {
+     "valid": 16
+    },
+    "length": {
+     "mean": 1689.625,
+     "n": 16,
+     "quantiles": [
+      605.0,
+      622.25,
+      692.0,
+      872.5,
+      1219.25,
+      5722.0,
+      7645.0
+     ]
+    },
+    "cap": 8192
+   }
+  }
+ },
+ "extension_quality": {
+  "deliberate": {
+   "all": {
+    "status": {
+     "valid": 143,
+     "truncated": 1
+    },
+    "length": {
+     "mean": 1403.9166666666667,
+     "n": 144,
+     "quantiles": [
+      592.0,
+      651.3,
+      729.75,
+      1001.0,
+      1190.75,
+      4173.449999999998,
+      8192.0
+     ]
+    },
+    "cap": 8192
+   },
+   "F": {
+    "status": {
+     "valid": 48
+    },
+    "length": {
+     "mean": 1861.7708333333333,
+     "n": 48,
+     "quantiles": [
+      614.0,
+      626.15,
+      689.25,
+      937.0,
+      3058.25,
+      4530.65,
+      5482.0
+     ]
+    },
+    "cap": 8192
+   },
+   "N": {
+    "status": {
+     "valid": 48
+    },
+    "length": {
+     "mean": 1020.3333333333334,
+     "n": 48,
+     "quantiles": [
+      760.0,
+      790.4,
+      966.25,
+      1017.5,
+      1069.0,
+      1265.7,
+      1344.0
+     ]
+    },
+    "cap": 8192
+   },
+   "R": {
+    "status": {
+     "valid": 47,
+     "truncated": 1
+    },
+    "length": {
+     "mean": 1329.6458333333333,
+     "n": 48,
+     "quantiles": [
+      592.0,
+      634.75,
+      704.5,
+      985.0,
+      1142.25,
+      3764.5499999999975,
+      8192.0
+     ]
+    },
+    "cap": 8192
+   }
+  }
+ }
+}

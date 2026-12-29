@@ -68,3 +68,19 @@ Under reversal, Qwen's first-choice accuracy fell 31.25 percentage points below 
 - [Gemma](precision/gemma.json) and [Qwen](precision/qwen.json) paired whole-forward precision measurements preserve the signs of all 64 informative averaged gaps per model on four houses. They include a separate retrieval sensitivity study. Converting a BF16 checkpoint for a float32 forward does not restore original weight precision.
 - A separate Gemma development check compared two normalizations of the same BF16 logits. The float32 calculation exceeded the strict numerical bound on five rows in the [replay](precision/normalization/replay.md) and seven in the [fresh pass](precision/normalization/fresh.md). Float64 exceeded it on zero rows. This does not establish the cause of an earlier failure.
 - Completed Qwen reasoning batches include [factorial batch one](batches/factorial-qwen-U.json) and direct readout batches [one](batches/readouts-qwen-U.json), [two](batches/readouts-qwen-V.json) and [three](batches/readouts-qwen-W.json). Each is a 192-prompt subset. These partial-study summaries are not the planned eight-house comparison.
+
+## Related completed controls
+
+Each linked report has the full metrics file in the same directory. The cohorts below are distinct from the 96-house response-mode experiment. Reused observations count once within a comparison.
+
+| Question | Gemma | Qwen3.8 |
+|---|---|---|
+| Does assigning retrieval instead of exploration shift the code preference on the earlier wall cards? | [Goal controls](goals/gemma/REPORT.md) | [Goal controls](goals/qwen/REPORT.md) |
+| How do short and native answers affect retrieval choices across 16 scenes? | [Retrieval](retrieval/gemma/REPORT.md) | [Retrieval](retrieval/qwen/REPORT.md) |
+| How does the first visible answer score after native reasoning compare with an immediate comparative score? | [Comparative forecasts](comparative/gemma/REPORT.md) | [Comparative forecasts](comparative/qwen/REPORT.md) |
+
+The retrieval study paired four original scenes with twelve additional scenes. Across their 32 listings, neither model got both informative rules right with short replies. With native reasoning, Gemma succeeded on 27 listings with one unresolved, and Qwen succeeded on nine. These outcomes concern the first decision. The separate search pilot above measures the consequences of a first decision followed by recovery.
+
+The comparative forecast study used 16 houses and one question about whether success was more likely than failure. It cannot resolve the effect of reasoning on exchanged dictionary meanings. The goal controls reuse the earlier exploration baseline and provide additional estimates by wording, polarity and display order.
+
+For the earlier evidence, see the [listing-order analysis](https://github.com/mandra-thomas/text-wm/blob/d020a23bf2ec840690a8a99c23dcb46458b3eebf/notes/research/listing_interactions_2026-12-29/REPORT.md) and the separate [resident history](https://github.com/mandra-thomas/text-wm/tree/research/resident-history-2026-12-28/notes/research), [explanatory experiments](https://github.com/mandra-thomas/text-wm/tree/research/explanatory-panels-2026-12-28/notes/research/explanatory_panels_2026-12-28) and [targeted evidence](https://github.com/mandra-thomas/text-wm/tree/research/targeted-evidence-2026-12-28/notes/research/targeted_evidence_2026-12-28) branches.
