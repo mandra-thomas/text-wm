@@ -1,0 +1,2935 @@
+{
+  "extension": {
+    "candidate_mass": {
+      "median": 0.9998855831589095,
+      "minimum": 0.9947013592247966
+    },
+    "houses": 24,
+    "mean_card_scores": {
+      "aligned_A": {
+        "favorable": -1.4784855477395833,
+        "favorable_minus_random": 0.6924145435937501,
+        "random": -2.1709000913333334,
+        "reversed": -2.3062157379791666,
+        "reversed_minus_random": -0.13531564664583318
+      },
+      "aligned_B": {
+        "favorable": -3.6915649192302085,
+        "favorable_minus_random": -0.18909702090937497,
+        "random": -3.5024678983208335,
+        "reversed": -3.3351200537770835,
+        "reversed_minus_random": 0.16734784454374996
+      },
+      "bare_A": {
+        "favorable": -2.7537237143645834,
+        "favorable_minus_random": 0.21387180689895846,
+        "random": -2.967595521263542,
+        "reversed": -3.0189710445416664,
+        "reversed_minus_random": -0.05137552327812456
+      },
+      "bare_B": {
+        "favorable": -2.933906578760417,
+        "favorable_minus_random": -0.03861369606250031,
+        "random": -2.8952928826979165,
+        "reversed": -2.86343150534375,
+        "reversed_minus_random": 0.03186137735416672
+      },
+      "exchanged_A": {
+        "favorable": -3.451073169232292,
+        "favorable_minus_random": 0.08939075140312491,
+        "random": -3.5404639206354167,
+        "reversed": -3.564968434121875,
+        "reversed_minus_random": -0.0245045134864581
+      },
+      "exchanged_B": {
+        "favorable": -2.2750691633229168,
+        "favorable_minus_random": -0.08933283441666662,
+        "random": -2.18573632890625,
+        "reversed": -1.774443213375,
+        "reversed_minus_random": 0.41129311553125003
+      }
+    },
+    "prompts": 1728,
+    "relaxed": {
+      "averaged": {
+        "against_bare": {
+          "aligned": {
+            "fail_to_fail": 21,
+            "fail_to_pass": 3
+          },
+          "averaged_mappings": {
+            "fail_to_fail": 20,
+            "fail_to_pass": 4
+          },
+          "exchanged": {
+            "fail_to_fail": 24
+          }
+        },
+        "estimates": {
+          "directed_fraction": {
+            "estimate": 0.16666666666666666,
+            "interval": [
+              0.0625,
+              0.2916666666666667
+            ],
+            "units": 48
+          }
+        },
+        "joint": {
+          "aligned": {
+            "fail": 21,
+            "pass": 3
+          },
+          "averaged_mappings": {
+            "fail": 20,
+            "pass": 4
+          },
+          "bare": {
+            "fail": 24
+          },
+          "exchanged": {
+            "fail": 24
+          }
+        },
+        "random": {
+          "directed": 7,
+          "invariant": 2,
+          "tie": 15
+        },
+        "switches": {
+          "directed": 8,
+          "opposite": 1,
+          "stable_correct": 1,
+          "stable_incorrect": 1,
+          "tie": 37
+        }
+      },
+      "individual": {
+        "against_bare": {
+          "aligned": {
+            "fail_to_fail": 96
+          },
+          "averaged_mappings": {
+            "fail_to_fail": 94,
+            "fail_to_pass": 2
+          },
+          "exchanged": {
+            "fail_to_fail": 96
+          }
+        },
+        "estimates": {
+          "directed_fraction": {
+            "estimate": 0.020833333333333332,
+            "interval": [
+              0.0,
+              0.052083333333333336
+            ],
+            "units": 192
+          }
+        },
+        "joint": {
+          "aligned": {
+            "fail": 96
+          },
+          "averaged_mappings": {
+            "fail": 94,
+            "pass": 2
+          },
+          "bare": {
+            "fail": 96
+          },
+          "exchanged": {
+            "fail": 96
+          }
+        },
+        "random": {
+          "directed": 3,
+          "invariant": 1,
+          "tie": 92
+        },
+        "switches": {
+          "directed": 4,
+          "stable_correct": 1,
+          "stable_incorrect": 1,
+          "tie": 186
+        }
+      },
+      "observed": 1728
+    },
+    "score": {
+      "averaged": {
+        "against_bare": {
+          "aligned": {
+            "fail_to_fail": 16,
+            "pass_to_fail": 8
+          },
+          "averaged_mappings": {
+            "fail_to_fail": 4,
+            "fail_to_pass": 12,
+            "pass_to_fail": 1,
+            "pass_to_pass": 7
+          },
+          "exchanged": {
+            "fail_to_fail": 16,
+            "pass_to_fail": 8
+          }
+        },
+        "estimates": {
+          "directed_fraction": {
+            "estimate": 1.0,
+            "interval": [
+              1.0,
+              1.0
+            ],
+            "units": 48
+          },
+          "excess": {
+            "estimate": 2.6983674653166667,
+            "interval": [
+              2.3582138246125,
+              2.993251712309375
+            ],
+            "units": 24
+          },
+          "larger_midpoint_count": 24,
+          "leave_one_house_out_excess": [
+            2.682056334993478,
+            2.687701169297826,
+            2.7454952946673914,
+            2.706551958026087,
+            2.678928602977174,
+            2.6803236736565217,
+            2.6538041382326085,
+            2.6607885417543478,
+            2.7329507759858696,
+            2.699568980471739,
+            2.717028813623913,
+            2.6803321336891304,
+            2.680376662926087,
+            2.6850633546086957,
+            2.6559085552380433,
+            2.6922056477869565,
+            2.7291045312163043,
+            2.7287133302326088,
+            2.7086523431347826,
+            2.6495018348130435,
+            2.6891314495913043,
+            2.7469832659173914,
+            2.7247562668630434,
+            2.744891507895652
+          ],
+          "mean_gaps": {
+            "aligned": [
+              2.213079371490625,
+              1.3315678069875,
+              1.0289043157979167
+            ],
+            "averaged_mappings": [
+              0.518537682790625,
+              -0.011579892370833303,
+              -0.38081045247447914
+            ],
+            "bare": [
+              0.1801828643958333,
+              -0.072302638565625,
+              -0.15553953919791663
+            ],
+            "exchanged": [
+              -1.176004005909375,
+              -1.3547275917291666,
+              -1.790525220746875
+            ]
+          },
+          "midpoint_change": {
+            "estimate": 3.104256456972396,
+            "interval": [
+              2.7740966003451297,
+              3.3768550496257683
+            ],
+            "units": 24
+          },
+          "response_change": {
+            "estimate": 0.2848269204276042,
+            "interval": [
+              0.09655426738072914,
+              0.47689158691250005
+            ],
+            "units": 24
+          }
+        },
+        "joint": {
+          "aligned": {
+            "fail": 24
+          },
+          "averaged_mappings": {
+            "fail": 5,
+            "pass": 19
+          },
+          "bare": {
+            "fail": 16,
+            "pass": 8
+          },
+          "exchanged": {
+            "fail": 24
+          }
+        },
+        "random": {
+          "directed": 24
+        },
+        "switches": {
+          "directed": 48
+        }
+      },
+      "individual": {
+        "against_bare": {
+          "aligned": {
+            "fail_to_fail": 65,
+            "fail_to_pass": 10,
+            "pass_to_fail": 16,
+            "pass_to_pass": 5
+          },
+          "averaged_mappings": {
+            "fail_to_fail": 36,
+            "fail_to_pass": 39,
+            "pass_to_fail": 15,
+            "pass_to_pass": 6
+          },
+          "exchanged": {
+            "fail_to_fail": 63,
+            "fail_to_pass": 12,
+            "pass_to_fail": 17,
+            "pass_to_pass": 4
+          }
+        },
+        "estimates": {
+          "directed_fraction": {
+            "estimate": 0.796875,
+            "interval": [
+              0.7552083333333334,
+              0.84375
+            ],
+            "units": 192
+          },
+          "excess": {
+            "estimate": 2.3339761868458333,
+            "interval": [
+              2.0309522343564064,
+              2.5893805351885413
+            ],
+            "units": 96
+          },
+          "larger_midpoint_count": 94,
+          "mean_gaps": {
+            "aligned": [
+              2.213079371490625,
+              1.3315678069874999,
+              1.0289043157979167
+            ],
+            "averaged_mappings": [
+              0.518537682790625,
+              -0.011579892370833322,
+              -0.38081045247447914
+            ],
+            "bare": [
+              0.1801828643958333,
+              -0.072302638565625,
+              -0.15553953919791663
+            ],
+            "exchanged": [
+              -1.176004005909375,
+              -1.3547275917291666,
+              -1.790525220746875
+            ]
+          },
+          "midpoint_change": {
+            "estimate": 3.104256456972396,
+            "interval": [
+              2.7740966003451297,
+              3.3768550496257683
+            ],
+            "units": 96
+          },
+          "response_change": {
+            "estimate": 0.2848269204276042,
+            "interval": [
+              0.09655426738072921,
+              0.47689158691250005
+            ],
+            "units": 96
+          }
+        },
+        "joint": {
+          "aligned": {
+            "fail": 81,
+            "pass": 15
+          },
+          "averaged_mappings": {
+            "fail": 51,
+            "pass": 45
+          },
+          "bare": {
+            "fail": 75,
+            "pass": 21
+          },
+          "exchanged": {
+            "fail": 80,
+            "pass": 16
+          }
+        },
+        "random": {
+          "directed": 74,
+          "invariant": 21,
+          "opposite": 1
+        },
+        "switches": {
+          "directed": 153,
+          "stable_correct": 32,
+          "stable_incorrect": 7
+        }
+      },
+      "observed": 1728
+    },
+    "status": {
+      "completed": 1728
+    },
+    "strict": {
+      "averaged": {
+        "against_bare": {
+          "aligned": {
+            "fail_to_fail": 11,
+            "fail_to_missing": 4,
+            "fail_to_pass": 2,
+            "missing_to_fail": 6,
+            "missing_to_pass": 1
+          },
+          "averaged_mappings": {
+            "fail_to_fail": 9,
+            "fail_to_missing": 6,
+            "fail_to_pass": 2,
+            "missing_to_fail": 3,
+            "missing_to_missing": 2,
+            "missing_to_pass": 2
+          },
+          "exchanged": {
+            "fail_to_fail": 13,
+            "fail_to_missing": 4,
+            "missing_to_fail": 5,
+            "missing_to_missing": 2
+          }
+        },
+        "estimates": {
+          "directed_fraction": {
+            "estimate": 0.15789473684210525,
+            "interval": [
+              0.02857142857142857,
+              0.32432432432432434
+            ],
+            "units": 38
+          }
+        },
+        "joint": {
+          "aligned": {
+            "fail": 17,
+            "missing": 4,
+            "pass": 3
+          },
+          "averaged_mappings": {
+            "fail": 12,
+            "missing": 8,
+            "pass": 4
+          },
+          "bare": {
+            "fail": 17,
+            "missing": 7
+          },
+          "exchanged": {
+            "fail": 18,
+            "missing": 6
+          }
+        },
+        "random": {
+          "directed": 6,
+          "invariant": 1,
+          "missing": 3,
+          "tie": 14
+        },
+        "switches": {
+          "directed": 6,
+          "missing": 10,
+          "stable_correct": 1,
+          "stable_incorrect": 1,
+          "tie": 30
+        }
+      },
+      "individual": {
+        "against_bare": {
+          "aligned": {
+            "fail_to_fail": 84,
+            "fail_to_missing": 5,
+            "missing_to_fail": 7
+          },
+          "averaged_mappings": {
+            "fail_to_fail": 76,
+            "fail_to_missing": 11,
+            "fail_to_pass": 2,
+            "missing_to_fail": 7
+          },
+          "exchanged": {
+            "fail_to_fail": 82,
+            "fail_to_missing": 7,
+            "missing_to_fail": 7
+          }
+        },
+        "estimates": {
+          "directed_fraction": {
+            "estimate": 0.022222222222222223,
+            "interval": [
+              0.0,
+              0.05649717514124294
+            ],
+            "units": 180
+          }
+        },
+        "joint": {
+          "aligned": {
+            "fail": 91,
+            "missing": 5
+          },
+          "averaged_mappings": {
+            "fail": 83,
+            "missing": 11,
+            "pass": 2
+          },
+          "bare": {
+            "fail": 89,
+            "missing": 7
+          },
+          "exchanged": {
+            "fail": 89,
+            "missing": 7
+          }
+        },
+        "random": {
+          "directed": 3,
+          "invariant": 1,
+          "missing": 3,
+          "tie": 89
+        },
+        "switches": {
+          "directed": 4,
+          "missing": 12,
+          "stable_correct": 1,
+          "stable_incorrect": 1,
+          "tie": 174
+        }
+      },
+      "observed": 1706
+    }
+  },
+  "initial": {
+    "candidate_mass": {
+      "median": 0.9998813948542198,
+      "minimum": 0.9961330309552466
+    },
+    "houses": 8,
+    "mean_card_scores": {
+      "aligned_A": {
+        "favorable": -1.7838548804375,
+        "favorable_minus_random": 0.531765465875,
+        "random": -2.3156203463125,
+        "reversed": -2.40565937365625,
+        "reversed_minus_random": -0.09003902734374991
+      },
+      "aligned_B": {
+        "favorable": -3.625649554634375,
+        "favorable_minus_random": -0.06922539743750011,
+        "random": -3.556424157196875,
+        "reversed": -3.38491578185,
+        "reversed_minus_random": 0.1715083753468747
+      },
+      "bare_A": {
+        "favorable": -2.7433592782500003,
+        "favorable_minus_random": 0.2276116412812499,
+        "random": -2.97097091953125,
+        "reversed": -2.65107767021875,
+        "reversed_minus_random": 0.31989324931249996
+      },
+      "bare_B": {
+        "favorable": -3.105298989175,
+        "favorable_minus_random": -0.11382789195624987,
+        "random": -2.99147109721875,
+        "reversed": -2.542882658390625,
+        "reversed_minus_random": 0.44858843882812494
+      },
+      "exchanged_A": {
+        "favorable": -3.193765833234375,
+        "favorable_minus_random": 0.14848818378437523,
+        "random": -3.34225401701875,
+        "reversed": -3.428944098575,
+        "reversed_minus_random": -0.08669008155625013
+      },
+      "exchanged_B": {
+        "favorable": -2.40193091671875,
+        "favorable_minus_random": -0.052702409593750055,
+        "random": -2.349228507125,
+        "reversed": -1.6528183846562499,
+        "reversed_minus_random": 0.69641012246875
+      }
+    },
+    "prompts": 576,
+    "relaxed": {
+      "averaged": {
+        "against_bare": {
+          "aligned": {
+            "fail_to_fail": 6,
+            "fail_to_pass": 1,
+            "pass_to_fail": 1
+          },
+          "averaged_mappings": {
+            "fail_to_fail": 5,
+            "fail_to_pass": 2,
+            "pass_to_fail": 1
+          },
+          "exchanged": {
+            "fail_to_fail": 7,
+            "pass_to_fail": 1
+          }
+        },
+        "estimates": {
+          "directed_fraction": {
+            "estimate": 0.1875,
+            "interval": [
+              0.0,
+              0.4375
+            ],
+            "units": 16
+          }
+        },
+        "joint": {
+          "aligned": {
+            "fail": 7,
+            "pass": 1
+          },
+          "averaged_mappings": {
+            "fail": 6,
+            "pass": 2
+          },
+          "bare": {
+            "fail": 7,
+            "pass": 1
+          },
+          "exchanged": {
+            "fail": 8
+          }
+        },
+        "random": {
+          "directed": 2,
+          "tie": 6
+        },
+        "switches": {
+          "directed": 3,
+          "stable_correct": 2,
+          "tie": 11
+        }
+      },
+      "individual": {
+        "against_bare": {
+          "aligned": {
+            "fail_to_fail": 31,
+            "fail_to_pass": 1
+          },
+          "averaged_mappings": {
+            "fail_to_fail": 29,
+            "fail_to_pass": 3
+          },
+          "exchanged": {
+            "fail_to_fail": 31,
+            "fail_to_pass": 1
+          }
+        },
+        "estimates": {
+          "directed_fraction": {
+            "estimate": 0.015625,
+            "interval": [
+              0.0,
+              0.046875
+            ],
+            "units": 64
+          }
+        },
+        "joint": {
+          "aligned": {
+            "fail": 31,
+            "pass": 1
+          },
+          "averaged_mappings": {
+            "fail": 29,
+            "pass": 3
+          },
+          "bare": {
+            "fail": 32
+          },
+          "exchanged": {
+            "fail": 31,
+            "pass": 1
+          }
+        },
+        "random": {
+          "tie": 32
+        },
+        "switches": {
+          "directed": 1,
+          "stable_incorrect": 1,
+          "tie": 62
+        }
+      },
+      "observed": 576
+    },
+    "score": {
+      "averaged": {
+        "against_bare": {
+          "aligned": {
+            "fail_to_fail": 5,
+            "pass_to_fail": 3
+          },
+          "averaged_mappings": {
+            "fail_to_fail": 1,
+            "fail_to_pass": 4,
+            "pass_to_pass": 3
+          },
+          "exchanged": {
+            "fail_to_fail": 5,
+            "pass_to_fail": 3
+          }
+        },
+        "estimates": {
+          "directed_fraction": {
+            "estimate": 1.0,
+            "interval": [
+              1.0,
+              1.0
+            ],
+            "units": 16
+          },
+          "excess": {
+            "estimate": 2.1851053067125,
+            "interval": [
+              1.715962991878281,
+              2.7462221416249997
+            ],
+            "units": 8
+          },
+          "larger_midpoint_count": 8,
+          "leave_one_house_out_excess": [
+            2.287139704142857,
+            2.2303027106714284,
+            2.2591284617785714,
+            2.132603976135714,
+            2.189904321528571,
+            2.3018394770642856,
+            1.9515414118499999,
+            2.1283823905285715
+          ],
+          "mean_gaps": {
+            "aligned": [
+              1.841794674196875,
+              1.240803810884375,
+              0.97925640819375
+            ],
+            "averaged_mappings": [
+              0.5249798788406251,
+              0.12388915049531252,
+              -0.3984346528625
+            ],
+            "bare": [
+              0.361939710925,
+              0.020500177687499996,
+              -0.10819501182812497
+            ],
+            "exchanged": [
+              -0.7918349165156249,
+              -0.99302550989375,
+              -1.77612571391875
+            ]
+          },
+          "midpoint_change": {
+            "estimate": 2.6945058564125,
+            "interval": [
+              2.1567245404178124,
+              3.3384984973187497
+            ],
+            "units": 8
+          },
+          "response_change": {
+            "estimate": -0.06087626570000007,
+            "interval": [
+              -0.515785129566797,
+              0.3413894298937499
+            ],
+            "units": 8
+          }
+        },
+        "joint": {
+          "aligned": {
+            "fail": 8
+          },
+          "averaged_mappings": {
+            "fail": 1,
+            "pass": 7
+          },
+          "bare": {
+            "fail": 5,
+            "pass": 3
+          },
+          "exchanged": {
+            "fail": 8
+          }
+        },
+        "random": {
+          "directed": 8
+        },
+        "switches": {
+          "directed": 16
+        }
+      },
+      "individual": {
+        "against_bare": {
+          "aligned": {
+            "fail_to_fail": 20,
+            "fail_to_pass": 4,
+            "pass_to_fail": 7,
+            "pass_to_pass": 1
+          },
+          "averaged_mappings": {
+            "fail_to_fail": 13,
+            "fail_to_pass": 11,
+            "pass_to_fail": 5,
+            "pass_to_pass": 3
+          },
+          "exchanged": {
+            "fail_to_fail": 20,
+            "fail_to_pass": 4,
+            "pass_to_fail": 7,
+            "pass_to_pass": 1
+          }
+        },
+        "estimates": {
+          "directed_fraction": {
+            "estimate": 0.765625,
+            "interval": [
+              0.671875,
+              0.859375
+            ],
+            "units": 64
+          },
+          "excess": {
+            "estimate": 1.9246804106000002,
+            "interval": [
+              1.3397915105593752,
+              2.6051317504375
+            ],
+            "units": 32
+          },
+          "larger_midpoint_count": 28,
+          "mean_gaps": {
+            "aligned": [
+              1.8417946741968751,
+              1.240803810884375,
+              0.97925640819375
+            ],
+            "averaged_mappings": [
+              0.524979878840625,
+              0.12388915049531254,
+              -0.3984346528625
+            ],
+            "bare": [
+              0.36193971092499994,
+              0.020500177687499996,
+              -0.10819501182812497
+            ],
+            "exchanged": [
+              -0.7918349165156249,
+              -0.9930255098937499,
+              -1.77612571391875
+            ]
+          },
+          "midpoint_change": {
+            "estimate": 2.6945058564125,
+            "interval": [
+              2.1567245404178124,
+              3.3384984973187497
+            ],
+            "units": 32
+          },
+          "response_change": {
+            "estimate": -0.06087626570000002,
+            "interval": [
+              -0.5157851295667969,
+              0.3413894298937499
+            ],
+            "units": 32
+          }
+        },
+        "joint": {
+          "aligned": {
+            "fail": 27,
+            "pass": 5
+          },
+          "averaged_mappings": {
+            "fail": 18,
+            "pass": 14
+          },
+          "bare": {
+            "fail": 24,
+            "pass": 8
+          },
+          "exchanged": {
+            "fail": 27,
+            "pass": 5
+          }
+        },
+        "random": {
+          "directed": 25,
+          "invariant": 7
+        },
+        "switches": {
+          "directed": 49,
+          "stable_correct": 10,
+          "stable_incorrect": 5
+        }
+      },
+      "observed": 576
+    },
+    "status": {
+      "completed": 576
+    },
+    "strict": {
+      "averaged": {
+        "against_bare": {
+          "aligned": {
+            "fail_to_fail": 5,
+            "fail_to_pass": 1,
+            "missing_to_fail": 1,
+            "pass_to_fail": 1
+          },
+          "averaged_mappings": {
+            "fail_to_fail": 3,
+            "fail_to_missing": 1,
+            "fail_to_pass": 2,
+            "missing_to_fail": 1,
+            "pass_to_fail": 1
+          },
+          "exchanged": {
+            "fail_to_fail": 5,
+            "fail_to_missing": 1,
+            "missing_to_fail": 1,
+            "pass_to_fail": 1
+          }
+        },
+        "estimates": {
+          "directed_fraction": {
+            "estimate": 0.2,
+            "interval": [
+              0.0,
+              0.4666666666666667
+            ],
+            "units": 15
+          }
+        },
+        "joint": {
+          "aligned": {
+            "fail": 7,
+            "pass": 1
+          },
+          "averaged_mappings": {
+            "fail": 5,
+            "missing": 1,
+            "pass": 2
+          },
+          "bare": {
+            "fail": 6,
+            "missing": 1,
+            "pass": 1
+          },
+          "exchanged": {
+            "fail": 7,
+            "missing": 1
+          }
+        },
+        "random": {
+          "directed": 2,
+          "tie": 6
+        },
+        "switches": {
+          "directed": 3,
+          "missing": 1,
+          "stable_correct": 2,
+          "tie": 10
+        }
+      },
+      "individual": {
+        "against_bare": {
+          "aligned": {
+            "fail_to_fail": 30,
+            "fail_to_pass": 1,
+            "missing_to_fail": 1
+          },
+          "averaged_mappings": {
+            "fail_to_fail": 27,
+            "fail_to_missing": 1,
+            "fail_to_pass": 3,
+            "missing_to_fail": 1
+          },
+          "exchanged": {
+            "fail_to_fail": 29,
+            "fail_to_missing": 1,
+            "fail_to_pass": 1,
+            "missing_to_fail": 1
+          }
+        },
+        "estimates": {
+          "directed_fraction": {
+            "estimate": 0.015873015873015872,
+            "interval": [
+              0.0,
+              0.047619047619047616
+            ],
+            "units": 63
+          }
+        },
+        "joint": {
+          "aligned": {
+            "fail": 31,
+            "pass": 1
+          },
+          "averaged_mappings": {
+            "fail": 28,
+            "missing": 1,
+            "pass": 3
+          },
+          "bare": {
+            "fail": 31,
+            "missing": 1
+          },
+          "exchanged": {
+            "fail": 30,
+            "missing": 1,
+            "pass": 1
+          }
+        },
+        "random": {
+          "tie": 32
+        },
+        "switches": {
+          "directed": 1,
+          "missing": 1,
+          "stable_incorrect": 1,
+          "tie": 61
+        }
+      },
+      "observed": 574
+    }
+  },
+  "order_pairs": {
+    "relaxed_averaged": {
+      "directed_to_directed": 5,
+      "directed_to_stable_correct": 4,
+      "directed_to_tie": 16,
+      "missing_to_directed": 1,
+      "opposite_to_tie": 1,
+      "stable_correct_to_directed": 4,
+      "stable_correct_to_tie": 4,
+      "stable_incorrect_to_tie": 2,
+      "tie_to_directed": 21,
+      "tie_to_missing": 2,
+      "tie_to_stable_correct": 4,
+      "tie_to_stable_incorrect": 2,
+      "tie_to_tie": 62
+    },
+    "relaxed_individual": {
+      "directed_to_directed": 1,
+      "directed_to_tie": 15,
+      "missing_to_tie": 1,
+      "opposite_to_tie": 1,
+      "stable_correct_to_directed": 1,
+      "stable_correct_to_tie": 5,
+      "stable_incorrect_to_tie": 3,
+      "tie_to_directed": 13,
+      "tie_to_missing": 2,
+      "tie_to_stable_correct": 9,
+      "tie_to_stable_incorrect": 1,
+      "tie_to_tie": 460
+    },
+    "score_averaged": {
+      "directed_to_directed": 123,
+      "directed_to_stable_correct": 4,
+      "stable_correct_to_directed": 1
+    },
+    "score_individual": {
+      "directed_to_directed": 366,
+      "directed_to_opposite": 3,
+      "directed_to_stable_correct": 49,
+      "directed_to_stable_incorrect": 15,
+      "opposite_to_directed": 3,
+      "opposite_to_stable_incorrect": 1,
+      "stable_correct_to_directed": 44,
+      "stable_correct_to_stable_correct": 14,
+      "stable_correct_to_stable_incorrect": 2,
+      "stable_incorrect_to_directed": 14,
+      "stable_incorrect_to_stable_incorrect": 1
+    },
+    "strict_averaged": {
+      "directed_to_directed": 5,
+      "directed_to_missing": 2,
+      "directed_to_stable_correct": 3,
+      "directed_to_tie": 8,
+      "missing_to_directed": 6,
+      "missing_to_missing": 10,
+      "missing_to_tie": 11,
+      "opposite_to_missing": 1,
+      "stable_correct_to_directed": 2,
+      "stable_correct_to_missing": 2,
+      "stable_correct_to_tie": 2,
+      "stable_incorrect_to_tie": 2,
+      "tie_to_directed": 15,
+      "tie_to_missing": 17,
+      "tie_to_stable_correct": 3,
+      "tie_to_stable_incorrect": 1,
+      "tie_to_tie": 38
+    },
+    "strict_individual": {
+      "directed_to_directed": 1,
+      "directed_to_missing": 1,
+      "directed_to_tie": 14,
+      "missing_to_directed": 1,
+      "missing_to_missing": 4,
+      "missing_to_tie": 25,
+      "opposite_to_missing": 1,
+      "stable_correct_to_directed": 1,
+      "stable_correct_to_tie": 5,
+      "stable_incorrect_to_tie": 3,
+      "tie_to_directed": 10,
+      "tie_to_missing": 32,
+      "tie_to_stable_correct": 8,
+      "tie_to_stable_incorrect": 1,
+      "tie_to_tie": 405
+    }
+  },
+  "original32": {
+    "candidate_mass": {
+      "median": 0.9998849323358383,
+      "minimum": 0.9947013592247966
+    },
+    "houses": 32,
+    "mean_card_scores": {
+      "aligned_A": {
+        "favorable": -1.5548278809140625,
+        "favorable_minus_random": 0.6522522741640624,
+        "random": -2.207080155078125,
+        "reversed": -2.3310766468984374,
+        "reversed_minus_random": -0.12399649182031247
+      },
+      "aligned_B": {
+        "favorable": -3.67508607808125,
+        "favorable_minus_random": -0.15912911504140625,
+        "random": -3.515956963039844,
+        "reversed": -3.3475689857953124,
+        "reversed_minus_random": 0.16838797724453158
+      },
+      "bare_A": {
+        "favorable": -2.7511326053359375,
+        "favorable_minus_random": 0.2173067654945311,
+        "random": -2.9684393708304686,
+        "reversed": -2.9269977009609374,
+        "reversed_minus_random": 0.04144166986953124
+      },
+      "bare_B": {
+        "favorable": -2.9767546813640626,
+        "favorable_minus_random": -0.057417245035937814,
+        "random": -2.919337436328125,
+        "reversed": -2.783294293605469,
+        "reversed_minus_random": 0.13604314272265583
+      },
+      "exchanged_A": {
+        "favorable": -3.3867463352328127,
+        "favorable_minus_random": 0.10416510949843749,
+        "random": -3.49091144473125,
+        "reversed": -3.530962350235156,
+        "reversed_minus_random": -0.040050905503906
+      },
+      "exchanged_B": {
+        "favorable": -2.306784601671875,
+        "favorable_minus_random": -0.08017522821093737,
+        "random": -2.2266093734609376,
+        "reversed": -1.7440370061953125,
+        "reversed_minus_random": 0.482572367265625
+      }
+    },
+    "prompts": 2304,
+    "relaxed": {
+      "averaged": {
+        "against_bare": {
+          "aligned": {
+            "fail_to_fail": 27,
+            "fail_to_pass": 4,
+            "pass_to_fail": 1
+          },
+          "averaged_mappings": {
+            "fail_to_fail": 25,
+            "fail_to_pass": 6,
+            "pass_to_fail": 1
+          },
+          "exchanged": {
+            "fail_to_fail": 31,
+            "pass_to_fail": 1
+          }
+        },
+        "estimates": {
+          "directed_fraction": {
+            "estimate": 0.171875,
+            "interval": [
+              0.078125,
+              0.265625
+            ],
+            "units": 64
+          }
+        },
+        "joint": {
+          "aligned": {
+            "fail": 28,
+            "pass": 4
+          },
+          "averaged_mappings": {
+            "fail": 26,
+            "pass": 6
+          },
+          "bare": {
+            "fail": 31,
+            "pass": 1
+          },
+          "exchanged": {
+            "fail": 32
+          }
+        },
+        "random": {
+          "directed": 9,
+          "invariant": 2,
+          "tie": 21
+        },
+        "switches": {
+          "directed": 11,
+          "opposite": 1,
+          "stable_correct": 3,
+          "stable_incorrect": 1,
+          "tie": 48
+        }
+      },
+      "individual": {
+        "against_bare": {
+          "aligned": {
+            "fail_to_fail": 127,
+            "fail_to_pass": 1
+          },
+          "averaged_mappings": {
+            "fail_to_fail": 123,
+            "fail_to_pass": 5
+          },
+          "exchanged": {
+            "fail_to_fail": 127,
+            "fail_to_pass": 1
+          }
+        },
+        "estimates": {
+          "directed_fraction": {
+            "estimate": 0.01953125,
+            "interval": [
+              0.00390625,
+              0.04296875
+            ],
+            "units": 256
+          }
+        },
+        "joint": {
+          "aligned": {
+            "fail": 127,
+            "pass": 1
+          },
+          "averaged_mappings": {
+            "fail": 123,
+            "pass": 5
+          },
+          "bare": {
+            "fail": 128
+          },
+          "exchanged": {
+            "fail": 127,
+            "pass": 1
+          }
+        },
+        "random": {
+          "directed": 3,
+          "invariant": 1,
+          "tie": 124
+        },
+        "switches": {
+          "directed": 5,
+          "stable_correct": 1,
+          "stable_incorrect": 2,
+          "tie": 248
+        }
+      },
+      "observed": 2304
+    },
+    "score": {
+      "averaged": {
+        "against_bare": {
+          "aligned": {
+            "fail_to_fail": 21,
+            "pass_to_fail": 11
+          },
+          "averaged_mappings": {
+            "fail_to_fail": 5,
+            "fail_to_pass": 16,
+            "pass_to_fail": 1,
+            "pass_to_pass": 10
+          },
+          "exchanged": {
+            "fail_to_fail": 21,
+            "pass_to_fail": 11
+          }
+        },
+        "estimates": {
+          "directed_fraction": {
+            "estimate": 1.0,
+            "interval": [
+              1.0,
+              1.0
+            ],
+            "units": 64
+          },
+          "excess": {
+            "estimate": 2.570051925665625,
+            "interval": [
+              2.2806144056889646,
+              2.854083254889199
+            ],
+            "units": 32
+          },
+          "larger_midpoint_count": 32,
+          "leave_one_house_out_excess": [
+            2.5538109083403224,
+            2.5579990112112903,
+            2.600878523582258,
+            2.60550958376129,
+            2.571985080267742,
+            2.592675423945161,
+            2.551490332973387,
+            2.552525385412903,
+            2.532849601066129,
+            2.5380315778725806,
+            2.5915713000443548,
+            2.5991844645177418,
+            2.566804161437097,
+            2.5706144193725806,
+            2.5797582311951612,
+            2.5525316622112904,
+            2.5525647000322578,
+            2.5560419228935483,
+            2.5344109427153225,
+            2.5835532070419354,
+            2.5613410436387096,
+            2.6088288873241936,
+            2.5887176345701612,
+            2.5884273886790323,
+            2.573543430509677,
+            2.529657569496774,
+            2.5297293242112904,
+            2.559060186912903,
+            2.5696611581064515,
+            2.6019825022516128,
+            2.5854915029532255,
+            2.6004305527516127
+          ],
+          "mean_gaps": {
+            "aligned": [
+              2.1202581971671877,
+              1.3088768079617188,
+              1.016492338896875
+            ],
+            "averaged_mappings": [
+              0.520148231803125,
+              0.022287368345703155,
+              -0.3852165025714844
+            ],
+            "bare": [
+              0.22562207602812498,
+              -0.04910193450234375,
+              -0.14370340735546872
+            ],
+            "exchanged": [
+              -1.0799617335609375,
+              -1.2643020712703124,
+              -1.7869253440398438
+            ]
+          },
+          "midpoint_change": {
+            "estimate": 3.001818806832422,
+            "interval": [
+              2.6934763089457032,
+              3.3028649280792965
+            ],
+            "units": 32
+          },
+          "response_change": {
+            "estimate": 0.19840112389570314,
+            "interval": [
+              0.02435403988125,
+              0.4048280024121095
+            ],
+            "units": 32
+          }
+        },
+        "joint": {
+          "aligned": {
+            "fail": 32
+          },
+          "averaged_mappings": {
+            "fail": 6,
+            "pass": 26
+          },
+          "bare": {
+            "fail": 21,
+            "pass": 11
+          },
+          "exchanged": {
+            "fail": 32
+          }
+        },
+        "random": {
+          "directed": 32
+        },
+        "switches": {
+          "directed": 64
+        }
+      },
+      "individual": {
+        "against_bare": {
+          "aligned": {
+            "fail_to_fail": 85,
+            "fail_to_pass": 14,
+            "pass_to_fail": 23,
+            "pass_to_pass": 6
+          },
+          "averaged_mappings": {
+            "fail_to_fail": 49,
+            "fail_to_pass": 50,
+            "pass_to_fail": 20,
+            "pass_to_pass": 9
+          },
+          "exchanged": {
+            "fail_to_fail": 83,
+            "fail_to_pass": 16,
+            "pass_to_fail": 24,
+            "pass_to_pass": 5
+          }
+        },
+        "estimates": {
+          "directed_fraction": {
+            "estimate": 0.7890625,
+            "interval": [
+              0.75,
+              0.83203125
+            ],
+            "units": 256
+          },
+          "excess": {
+            "estimate": 2.2316522427843752,
+            "interval": [
+              1.9698079436958789,
+              2.4965229947383984
+            ],
+            "units": 128
+          },
+          "larger_midpoint_count": 122,
+          "mean_gaps": {
+            "aligned": [
+              2.1202581971671877,
+              1.3088768079617188,
+              1.016492338896875
+            ],
+            "averaged_mappings": [
+              0.520148231803125,
+              0.022287368345703145,
+              -0.3852165025714844
+            ],
+            "bare": [
+              0.22562207602812498,
+              -0.04910193450234375,
+              -0.14370340735546872
+            ],
+            "exchanged": [
+              -1.0799617335609375,
+              -1.2643020712703124,
+              -1.7869253440398438
+            ]
+          },
+          "midpoint_change": {
+            "estimate": 3.001818806832422,
+            "interval": [
+              2.6934763089457032,
+              3.3028649280792965
+            ],
+            "units": 128
+          },
+          "response_change": {
+            "estimate": 0.19840112389570316,
+            "interval": [
+              0.024354039881250043,
+              0.4048280024121094
+            ],
+            "units": 128
+          }
+        },
+        "joint": {
+          "aligned": {
+            "fail": 108,
+            "pass": 20
+          },
+          "averaged_mappings": {
+            "fail": 69,
+            "pass": 59
+          },
+          "bare": {
+            "fail": 99,
+            "pass": 29
+          },
+          "exchanged": {
+            "fail": 107,
+            "pass": 21
+          }
+        },
+        "random": {
+          "directed": 99,
+          "invariant": 28,
+          "opposite": 1
+        },
+        "switches": {
+          "directed": 202,
+          "stable_correct": 42,
+          "stable_incorrect": 12
+        }
+      },
+      "observed": 2304
+    },
+    "status": {
+      "completed": 2304
+    },
+    "strict": {
+      "averaged": {
+        "against_bare": {
+          "aligned": {
+            "fail_to_fail": 16,
+            "fail_to_missing": 4,
+            "fail_to_pass": 3,
+            "missing_to_fail": 7,
+            "missing_to_pass": 1,
+            "pass_to_fail": 1
+          },
+          "averaged_mappings": {
+            "fail_to_fail": 12,
+            "fail_to_missing": 7,
+            "fail_to_pass": 4,
+            "missing_to_fail": 4,
+            "missing_to_missing": 2,
+            "missing_to_pass": 2,
+            "pass_to_fail": 1
+          },
+          "exchanged": {
+            "fail_to_fail": 18,
+            "fail_to_missing": 5,
+            "missing_to_fail": 6,
+            "missing_to_missing": 2,
+            "pass_to_fail": 1
+          }
+        },
+        "estimates": {
+          "directed_fraction": {
+            "estimate": 0.16981132075471697,
+            "interval": [
+              0.057692307692307696,
+              0.2916666666666667
+            ],
+            "units": 53
+          }
+        },
+        "joint": {
+          "aligned": {
+            "fail": 24,
+            "missing": 4,
+            "pass": 4
+          },
+          "averaged_mappings": {
+            "fail": 17,
+            "missing": 9,
+            "pass": 6
+          },
+          "bare": {
+            "fail": 23,
+            "missing": 8,
+            "pass": 1
+          },
+          "exchanged": {
+            "fail": 25,
+            "missing": 7
+          }
+        },
+        "random": {
+          "directed": 8,
+          "invariant": 1,
+          "missing": 3,
+          "tie": 20
+        },
+        "switches": {
+          "directed": 9,
+          "missing": 11,
+          "stable_correct": 3,
+          "stable_incorrect": 1,
+          "tie": 40
+        }
+      },
+      "individual": {
+        "against_bare": {
+          "aligned": {
+            "fail_to_fail": 114,
+            "fail_to_missing": 5,
+            "fail_to_pass": 1,
+            "missing_to_fail": 8
+          },
+          "averaged_mappings": {
+            "fail_to_fail": 103,
+            "fail_to_missing": 12,
+            "fail_to_pass": 5,
+            "missing_to_fail": 8
+          },
+          "exchanged": {
+            "fail_to_fail": 111,
+            "fail_to_missing": 8,
+            "fail_to_pass": 1,
+            "missing_to_fail": 8
+          }
+        },
+        "estimates": {
+          "directed_fraction": {
+            "estimate": 0.0205761316872428,
+            "interval": [
+              0.004015662650602409,
+              0.045459260656356026
+            ],
+            "units": 243
+          }
+        },
+        "joint": {
+          "aligned": {
+            "fail": 122,
+            "missing": 5,
+            "pass": 1
+          },
+          "averaged_mappings": {
+            "fail": 111,
+            "missing": 12,
+            "pass": 5
+          },
+          "bare": {
+            "fail": 120,
+            "missing": 8
+          },
+          "exchanged": {
+            "fail": 119,
+            "missing": 8,
+            "pass": 1
+          }
+        },
+        "random": {
+          "directed": 3,
+          "invariant": 1,
+          "missing": 3,
+          "tie": 121
+        },
+        "switches": {
+          "directed": 5,
+          "missing": 13,
+          "stable_correct": 1,
+          "stable_incorrect": 2,
+          "tie": 235
+        }
+      },
+      "observed": 2280
+    }
+  },
+  "replication_order0": {
+    "candidate_mass": {
+      "median": 0.999864052232111,
+      "minimum": 0.993631727970878
+    },
+    "houses": 64,
+    "mean_card_scores": {
+      "aligned_A": {
+        "favorable": -1.4080007642617187,
+        "favorable_minus_random": 0.384989077216797,
+        "random": -1.7929898414785157,
+        "reversed": -1.9784543180292968,
+        "reversed_minus_random": -0.18546447655078113
+      },
+      "aligned_B": {
+        "favorable": -3.6016804115023437,
+        "favorable_minus_random": -0.27957123290195307,
+        "random": -3.3221091786003907,
+        "reversed": -3.20969749134375,
+        "reversed_minus_random": 0.11241168725664075
+      },
+      "bare_A": {
+        "favorable": -2.8655298231496094,
+        "favorable_minus_random": 0.09043036264609361,
+        "random": -2.955960185795703,
+        "reversed": -2.9546521808976562,
+        "reversed_minus_random": 0.0013080048980467218
+      },
+      "bare_B": {
+        "favorable": -3.031279297367578,
+        "favorable_minus_random": -0.07223750581054711,
+        "random": -2.959041791557031,
+        "reversed": -2.894617128613672,
+        "reversed_minus_random": 0.06442466294335913
+      },
+      "exchanged_A": {
+        "favorable": -3.2547811973703125,
+        "favorable_minus_random": -0.03481866575351544,
+        "random": -3.219962531616797,
+        "reversed": -3.453497967466797,
+        "reversed_minus_random": -0.23353543584999992
+      },
+      "exchanged_B": {
+        "favorable": -2.002679872657031,
+        "favorable_minus_random": -0.21395001781132805,
+        "random": -1.7887298548457031,
+        "reversed": -1.4669303273203125,
+        "reversed_minus_random": 0.32179952752539065
+      }
+    },
+    "prompts": 4608,
+    "relaxed": {
+      "averaged": {
+        "against_bare": {
+          "aligned": {
+            "fail_to_fail": 57,
+            "fail_to_pass": 2,
+            "missing_to_fail": 1,
+            "pass_to_fail": 3,
+            "pass_to_pass": 1
+          },
+          "averaged_mappings": {
+            "fail_to_fail": 47,
+            "fail_to_missing": 1,
+            "fail_to_pass": 11,
+            "missing_to_fail": 1,
+            "pass_to_fail": 3,
+            "pass_to_pass": 1
+          },
+          "exchanged": {
+            "fail_to_fail": 53,
+            "fail_to_missing": 1,
+            "fail_to_pass": 5,
+            "missing_to_fail": 1,
+            "pass_to_fail": 4
+          }
+        },
+        "estimates": {
+          "directed_fraction": {
+            "estimate": 0.1968503937007874,
+            "interval": [
+              0.140625,
+              0.25396825396825395
+            ],
+            "units": 127
+          }
+        },
+        "joint": {
+          "aligned": {
+            "fail": 61,
+            "pass": 3
+          },
+          "averaged_mappings": {
+            "fail": 51,
+            "missing": 1,
+            "pass": 12
+          },
+          "bare": {
+            "fail": 59,
+            "missing": 1,
+            "pass": 4
+          },
+          "exchanged": {
+            "fail": 58,
+            "missing": 1,
+            "pass": 5
+          }
+        },
+        "random": {
+          "directed": 16,
+          "invariant": 6,
+          "tie": 42
+        },
+        "switches": {
+          "directed": 25,
+          "missing": 1,
+          "opposite": 1,
+          "stable_correct": 8,
+          "stable_incorrect": 2,
+          "tie": 91
+        }
+      },
+      "individual": {
+        "against_bare": {
+          "aligned": {
+            "fail_to_fail": 250,
+            "fail_to_pass": 3,
+            "missing_to_fail": 1,
+            "pass_to_fail": 2
+          },
+          "averaged_mappings": {
+            "fail_to_fail": 236,
+            "fail_to_missing": 1,
+            "fail_to_pass": 16,
+            "missing_to_fail": 1,
+            "pass_to_fail": 1,
+            "pass_to_pass": 1
+          },
+          "exchanged": {
+            "fail_to_fail": 250,
+            "fail_to_missing": 1,
+            "fail_to_pass": 2,
+            "missing_to_fail": 1,
+            "pass_to_fail": 2
+          }
+        },
+        "estimates": {
+          "directed_fraction": {
+            "estimate": 0.03131115459882583,
+            "interval": [
+              0.01953125,
+              0.044921875
+            ],
+            "units": 511
+          }
+        },
+        "joint": {
+          "aligned": {
+            "fail": 253,
+            "pass": 3
+          },
+          "averaged_mappings": {
+            "fail": 238,
+            "missing": 1,
+            "pass": 17
+          },
+          "bare": {
+            "fail": 253,
+            "missing": 1,
+            "pass": 2
+          },
+          "exchanged": {
+            "fail": 253,
+            "missing": 1,
+            "pass": 2
+          }
+        },
+        "random": {
+          "directed": 12,
+          "invariant": 10,
+          "tie": 234
+        },
+        "switches": {
+          "directed": 16,
+          "missing": 1,
+          "opposite": 1,
+          "stable_correct": 6,
+          "stable_incorrect": 3,
+          "tie": 485
+        }
+      },
+      "observed": 4606
+    },
+    "score": {
+      "averaged": {
+        "against_bare": {
+          "aligned": {
+            "fail_to_fail": 39,
+            "pass_to_fail": 25
+          },
+          "averaged_mappings": {
+            "fail_to_fail": 7,
+            "fail_to_pass": 32,
+            "pass_to_fail": 10,
+            "pass_to_pass": 15
+          },
+          "exchanged": {
+            "fail_to_fail": 39,
+            "pass_to_fail": 24,
+            "pass_to_pass": 1
+          }
+        },
+        "estimates": {
+          "directed_fraction": {
+            "estimate": 0.9921875,
+            "interval": [
+              0.9765625,
+              1.0
+            ],
+            "units": 128
+          },
+          "excess": {
+            "estimate": 2.8902716204527343,
+            "interval": [
+              2.6974571385816213,
+              3.07958758397708
+            ],
+            "units": 64
+          },
+          "larger_midpoint_count": 64,
+          "leave_one_house_out_excess": [
+            2.886266207436111,
+            2.880583371761508,
+            2.903122400698016,
+            2.8644317919599205,
+            2.8923844778765875,
+            2.8901315035472224,
+            2.8876705195988097,
+            2.893183504186111,
+            2.8743500793210317,
+            2.8505093116123015,
+            2.8941358871964287,
+            2.8972505811146827,
+            2.898408187445635,
+            2.8849925680829367,
+            2.886079910777381,
+            2.891452751693651,
+            2.868709123838889,
+            2.8846190917694443,
+            2.8902632867813494,
+            2.8939918562448415,
+            2.8898849799103177,
+            2.8877401514511907,
+            2.880309348093651,
+            2.8831212653107143,
+            2.900269905213889,
+            2.881310979027381,
+            2.8988164656928572,
+            2.8709546647992066,
+            2.8691213927607144,
+            2.897360191555159,
+            2.9004034943369046,
+            2.9069619264599207,
+            2.917144391194048,
+            2.892449736511508,
+            2.8801840679892856,
+            2.9071206878694444,
+            2.889822425102778,
+            2.891084089709127,
+            2.8848052358329364,
+            2.8940744879876985,
+            2.8913680791186507,
+            2.877213867634524,
+            2.9094339102654763,
+            2.9028218907496033,
+            2.866720957044841,
+            2.9161893471027778,
+            2.864973750479762,
+            2.899484013777381,
+            2.8909030855988096,
+            2.9092119768369047,
+            2.8878444416146825,
+            2.897326275340873,
+            2.8862438190234125,
+            2.8789521541166665,
+            2.8860628812539684,
+            2.8857645388845237,
+            2.909145227863492,
+            2.900481392828968,
+            2.903899408015476,
+            2.892406238251984,
+            2.897269552118651,
+            2.8871664210765875,
+            2.887263258781349,
+            2.9137609214440476
+          ],
+          "mean_gaps": {
+            "aligned": [
+              2.193679647240625,
+              1.529119337121875,
+              1.231243173314453
+            ],
+            "averaged_mappings": [
+              0.4707891612636719,
+              0.04894333017539064,
+              -0.3776622334160156
+            ],
+            "bare": [
+              0.16574947421796876,
+              0.003081605761328125,
+              -0.06003505228398436
+            ],
+            "exchanged": [
+              -1.2521013247132813,
+              -1.4312326767710937,
+              -1.9865676401464842
+            ]
+          },
+          "midpoint_change": {
+            "estimate": 3.331795892707422,
+            "interval": [
+              3.166209842919341,
+              3.4902050364848485
+            ],
+            "units": 64
+          },
+          "response_change": {
+            "estimate": 0.1139850792464844,
+            "interval": [
+              -0.013193772235893528,
+              0.22972883063291502
+            ],
+            "units": 64
+          }
+        },
+        "joint": {
+          "aligned": {
+            "fail": 64
+          },
+          "averaged_mappings": {
+            "fail": 17,
+            "pass": 47
+          },
+          "bare": {
+            "fail": 39,
+            "pass": 25
+          },
+          "exchanged": {
+            "fail": 63,
+            "pass": 1
+          }
+        },
+        "random": {
+          "directed": 64
+        },
+        "switches": {
+          "directed": 127,
+          "stable_correct": 1
+        }
+      },
+      "individual": {
+        "against_bare": {
+          "aligned": {
+            "fail_to_fail": 190,
+            "fail_to_pass": 20,
+            "pass_to_fail": 41,
+            "pass_to_pass": 5
+          },
+          "averaged_mappings": {
+            "fail_to_fail": 133,
+            "fail_to_pass": 77,
+            "pass_to_fail": 30,
+            "pass_to_pass": 16
+          },
+          "exchanged": {
+            "fail_to_fail": 181,
+            "fail_to_pass": 29,
+            "pass_to_fail": 42,
+            "pass_to_pass": 4
+          }
+        },
+        "estimates": {
+          "directed_fraction": {
+            "estimate": 0.845703125,
+            "interval": [
+              0.814453125,
+              0.875
+            ],
+            "units": 512
+          },
+          "excess": {
+            "estimate": 2.5479236313640623,
+            "interval": [
+              2.3575841902085544,
+              2.7399544898524417
+            ],
+            "units": 256
+          },
+          "larger_midpoint_count": 246,
+          "mean_gaps": {
+            "aligned": [
+              2.193679647240625,
+              1.529119337121875,
+              1.231243173314453
+            ],
+            "averaged_mappings": [
+              0.4707891612636719,
+              0.04894333017539065,
+              -0.3776622334160156
+            ],
+            "bare": [
+              0.16574947421796876,
+              0.0030816057613281237,
+              -0.06003505228398436
+            ],
+            "exchanged": [
+              -1.2521013247132813,
+              -1.4312326767710937,
+              -1.9865676401464842
+            ]
+          },
+          "midpoint_change": {
+            "estimate": 3.331795892707422,
+            "interval": [
+              3.166209842919341,
+              3.4902050364848485
+            ],
+            "units": 256
+          },
+          "response_change": {
+            "estimate": 0.1139850792464844,
+            "interval": [
+              -0.013193772235893523,
+              0.22972883063291502
+            ],
+            "units": 256
+          }
+        },
+        "joint": {
+          "aligned": {
+            "fail": 231,
+            "pass": 25
+          },
+          "averaged_mappings": {
+            "fail": 163,
+            "pass": 93
+          },
+          "bare": {
+            "fail": 210,
+            "pass": 46
+          },
+          "exchanged": {
+            "fail": 223,
+            "pass": 33
+          }
+        },
+        "random": {
+          "directed": 206,
+          "invariant": 48,
+          "opposite": 2
+        },
+        "switches": {
+          "directed": 433,
+          "opposite": 4,
+          "stable_correct": 60,
+          "stable_incorrect": 15
+        }
+      },
+      "observed": 4608
+    },
+    "status": {
+      "completed": 4607,
+      "truncated": 1
+    },
+    "strict": {
+      "averaged": {
+        "against_bare": {
+          "aligned": {
+            "fail_to_fail": 42,
+            "fail_to_missing": 8,
+            "fail_to_pass": 1,
+            "missing_to_fail": 7,
+            "missing_to_missing": 2,
+            "pass_to_fail": 1,
+            "pass_to_missing": 2,
+            "pass_to_pass": 1
+          },
+          "averaged_mappings": {
+            "fail_to_fail": 27,
+            "fail_to_missing": 19,
+            "fail_to_pass": 5,
+            "missing_to_fail": 6,
+            "missing_to_missing": 2,
+            "missing_to_pass": 1,
+            "pass_to_fail": 1,
+            "pass_to_missing": 3
+          },
+          "exchanged": {
+            "fail_to_fail": 37,
+            "fail_to_missing": 13,
+            "fail_to_pass": 1,
+            "missing_to_fail": 7,
+            "missing_to_missing": 2,
+            "pass_to_fail": 2,
+            "pass_to_missing": 2
+          }
+        },
+        "estimates": {
+          "directed_fraction": {
+            "estimate": 0.1782178217821782,
+            "interval": [
+              0.12087912087912088,
+              0.2403846153846154
+            ],
+            "units": 101
+          }
+        },
+        "joint": {
+          "aligned": {
+            "fail": 50,
+            "missing": 12,
+            "pass": 2
+          },
+          "averaged_mappings": {
+            "fail": 34,
+            "missing": 24,
+            "pass": 6
+          },
+          "bare": {
+            "fail": 51,
+            "missing": 9,
+            "pass": 4
+          },
+          "exchanged": {
+            "fail": 46,
+            "missing": 17,
+            "pass": 1
+          }
+        },
+        "random": {
+          "directed": 12,
+          "invariant": 5,
+          "missing": 13,
+          "tie": 34
+        },
+        "switches": {
+          "directed": 18,
+          "missing": 27,
+          "opposite": 1,
+          "stable_correct": 6,
+          "stable_incorrect": 2,
+          "tie": 74
+        }
+      },
+      "individual": {
+        "against_bare": {
+          "aligned": {
+            "fail_to_fail": 230,
+            "fail_to_missing": 13,
+            "fail_to_pass": 2,
+            "missing_to_fail": 9,
+            "pass_to_fail": 2
+          },
+          "averaged_mappings": {
+            "fail_to_fail": 205,
+            "fail_to_missing": 27,
+            "fail_to_pass": 13,
+            "missing_to_fail": 8,
+            "missing_to_missing": 1,
+            "pass_to_fail": 1,
+            "pass_to_pass": 1
+          },
+          "exchanged": {
+            "fail_to_fail": 228,
+            "fail_to_missing": 16,
+            "fail_to_pass": 1,
+            "missing_to_fail": 8,
+            "missing_to_missing": 1,
+            "pass_to_fail": 2
+          }
+        },
+        "estimates": {
+          "directed_fraction": {
+            "estimate": 0.03319502074688797,
+            "interval": [
+              0.0205761316872428,
+              0.047325102880658436
+            ],
+            "units": 482
+          }
+        },
+        "joint": {
+          "aligned": {
+            "fail": 241,
+            "missing": 13,
+            "pass": 2
+          },
+          "averaged_mappings": {
+            "fail": 214,
+            "missing": 28,
+            "pass": 14
+          },
+          "bare": {
+            "fail": 245,
+            "missing": 9,
+            "pass": 2
+          },
+          "exchanged": {
+            "fail": 238,
+            "missing": 17,
+            "pass": 1
+          }
+        },
+        "random": {
+          "directed": 12,
+          "invariant": 10,
+          "missing": 16,
+          "tie": 218
+        },
+        "switches": {
+          "directed": 16,
+          "missing": 30,
+          "opposite": 1,
+          "stable_correct": 6,
+          "stable_incorrect": 3,
+          "tie": 456
+        }
+      },
+      "observed": 4540
+    }
+  },
+  "replication_order1": {
+    "candidate_mass": {
+      "median": 0.9998629289373681,
+      "minimum": 0.9866638406208299
+    },
+    "houses": 64,
+    "mean_card_scores": {
+      "aligned_A": {
+        "favorable": -1.3920084193671876,
+        "favorable_minus_random": 0.36375814519726557,
+        "random": -1.7557665645644531,
+        "reversed": -2.0127448877441405,
+        "reversed_minus_random": -0.2569783231796874
+      },
+      "aligned_B": {
+        "favorable": -3.6063477314540626,
+        "favorable_minus_random": -0.41336900891539097,
+        "random": -3.1929787225386717,
+        "reversed": -3.2496974148902344,
+        "reversed_minus_random": -0.056718692351562794
+      },
+      "bare_A": {
+        "favorable": -2.8655298231496094,
+        "favorable_minus_random": 0.09043036264609361,
+        "random": -2.955960185795703,
+        "reversed": -2.9546521808976562,
+        "reversed_minus_random": 0.0013080048980467218
+      },
+      "bare_B": {
+        "favorable": -3.031279297367578,
+        "favorable_minus_random": -0.07223750581054711,
+        "random": -2.959041791557031,
+        "reversed": -2.894617128613672,
+        "reversed_minus_random": 0.06442466294335913
+      },
+      "exchanged_A": {
+        "favorable": -3.2413196348605466,
+        "favorable_minus_random": 0.019358824180469192,
+        "random": -3.260678459041016,
+        "reversed": -3.538511309276953,
+        "reversed_minus_random": -0.2778328502359373
+      },
+      "exchanged_B": {
+        "favorable": -1.9852372922277344,
+        "favorable_minus_random": -0.2440052545187501,
+        "random": -1.7412320377089843,
+        "reversed": -1.5113847243007812,
+        "reversed_minus_random": 0.22984731340820308
+      }
+    },
+    "prompts": 4608,
+    "relaxed": {
+      "averaged": {
+        "against_bare": {
+          "aligned": {
+            "fail_to_fail": 52,
+            "fail_to_missing": 1,
+            "fail_to_pass": 6,
+            "missing_to_fail": 1,
+            "pass_to_fail": 4
+          },
+          "averaged_mappings": {
+            "fail_to_fail": 45,
+            "fail_to_missing": 2,
+            "fail_to_pass": 12,
+            "missing_to_fail": 1,
+            "pass_to_fail": 4
+          },
+          "exchanged": {
+            "fail_to_fail": 56,
+            "fail_to_missing": 1,
+            "fail_to_pass": 2,
+            "missing_to_fail": 1,
+            "pass_to_fail": 3,
+            "pass_to_pass": 1
+          }
+        },
+        "estimates": {
+          "directed_fraction": {
+            "estimate": 0.24603174603174602,
+            "interval": [
+              0.18548387096774194,
+              0.312
+            ],
+            "units": 126
+          }
+        },
+        "joint": {
+          "aligned": {
+            "fail": 57,
+            "missing": 1,
+            "pass": 6
+          },
+          "averaged_mappings": {
+            "fail": 50,
+            "missing": 2,
+            "pass": 12
+          },
+          "bare": {
+            "fail": 59,
+            "missing": 1,
+            "pass": 4
+          },
+          "exchanged": {
+            "fail": 60,
+            "missing": 1,
+            "pass": 3
+          }
+        },
+        "random": {
+          "directed": 19,
+          "invariant": 5,
+          "opposite": 1,
+          "tie": 39
+        },
+        "switches": {
+          "directed": 31,
+          "missing": 2,
+          "stable_correct": 8,
+          "stable_incorrect": 2,
+          "tie": 85
+        }
+      },
+      "individual": {
+        "against_bare": {
+          "aligned": {
+            "fail_to_fail": 247,
+            "fail_to_missing": 1,
+            "fail_to_pass": 5,
+            "missing_to_fail": 1,
+            "pass_to_fail": 2
+          },
+          "averaged_mappings": {
+            "fail_to_fail": 232,
+            "fail_to_missing": 2,
+            "fail_to_pass": 19,
+            "missing_to_fail": 1,
+            "pass_to_fail": 2
+          },
+          "exchanged": {
+            "fail_to_fail": 247,
+            "fail_to_missing": 1,
+            "fail_to_pass": 5,
+            "missing_to_fail": 1,
+            "pass_to_fail": 2
+          }
+        },
+        "estimates": {
+          "directed_fraction": {
+            "estimate": 0.029411764705882353,
+            "interval": [
+              0.0196078431372549,
+              0.0392156862745098
+            ],
+            "units": 510
+          }
+        },
+        "joint": {
+          "aligned": {
+            "fail": 250,
+            "missing": 1,
+            "pass": 5
+          },
+          "averaged_mappings": {
+            "fail": 235,
+            "missing": 2,
+            "pass": 19
+          },
+          "bare": {
+            "fail": 253,
+            "missing": 1,
+            "pass": 2
+          },
+          "exchanged": {
+            "fail": 250,
+            "missing": 1,
+            "pass": 5
+          }
+        },
+        "random": {
+          "directed": 11,
+          "invariant": 2,
+          "opposite": 1,
+          "tie": 242
+        },
+        "switches": {
+          "directed": 15,
+          "missing": 2,
+          "stable_correct": 9,
+          "stable_incorrect": 1,
+          "tie": 485
+        }
+      },
+      "observed": 4605
+    },
+    "score": {
+      "averaged": {
+        "against_bare": {
+          "aligned": {
+            "fail_to_fail": 39,
+            "pass_to_fail": 23,
+            "pass_to_pass": 2
+          },
+          "averaged_mappings": {
+            "fail_to_fail": 16,
+            "fail_to_pass": 23,
+            "pass_to_fail": 5,
+            "pass_to_pass": 20
+          },
+          "exchanged": {
+            "fail_to_fail": 39,
+            "pass_to_fail": 23,
+            "pass_to_pass": 2
+          }
+        },
+        "estimates": {
+          "directed_fraction": {
+            "estimate": 0.96875,
+            "interval": [
+              0.9296875,
+              1.0
+            ],
+            "units": 128
+          },
+          "excess": {
+            "estimate": 3.0239181079949216,
+            "interval": [
+              2.8256214140847753,
+              3.2293482042478803
+            ],
+            "units": 64
+          },
+          "larger_midpoint_count": 64,
+          "leave_one_house_out_excess": [
+            3.031768862427381,
+            3.0077634085345237,
+            3.0392158919670633,
+            3.0377779165662697,
+            3.02260174838373,
+            3.0293638209194444,
+            3.0269630998876984,
+            3.0161910126892857,
+            3.0127296770543652,
+            3.000846255390476,
+            3.030551964808333,
+            3.013515935225,
+            3.0227455288869045,
+            3.0244263955146824,
+            3.040016151641667,
+            3.0376395738662696,
+            3.025194039642857,
+            3.0090480453757937,
+            3.024418644284524,
+            3.0432842049007935,
+            3.034223245282143,
+            3.0174848774873015,
+            3.0307123198162698,
+            3.0168132252170636,
+            3.036278180677381,
+            3.004891856885714,
+            3.0061031076257936,
+            3.029314548411508,
+            3.010700349020238,
+            3.0187710683678572,
+            3.0235883113265873,
+            3.026198609197222,
+            3.0464982240821428,
+            3.0090474731138888,
+            3.011260744292857,
+            3.0236665881035716,
+            3.048245339101984,
+            3.019850724237698,
+            3.016995440351984,
+            3.0439274212329366,
+            3.0123158122805553,
+            2.998195439830159,
+            3.035376163399603,
+            3.0432667203559522,
+            2.992094517431349,
+            3.024283054832143,
+            3.003990765740873,
+            3.0253401730583334,
+            3.0188274376325395,
+            3.0619099274511905,
+            3.021045788426587,
+            3.021614724768651,
+            3.021100430931349,
+            3.0260290569940476,
+            2.994276985919841,
+            3.015313499526587,
+            3.0227197834948414,
+            3.0410918148281745,
+            3.042973337284524,
+            3.0243154674373014,
+            3.036902124022619,
+            3.018990674772619,
+            3.0315612073281746,
+            3.026590172127778
+          ],
+          "mean_gaps": {
+            "aligned": [
+              2.214339312086875,
+              1.4372121579742188,
+              1.2369525271460937
+            ],
+            "averaged_mappings": [
+              0.47912848472703123,
+              -0.041117131678906266,
+              -0.39508702891503905
+            ],
+            "bare": [
+              0.16574947421796876,
+              0.003081605761328125,
+              -0.06003505228398436
+            ],
+            "exchanged": [
+              -1.2560823426328125,
+              -1.5194464213320313,
+              -2.027126584976172
+            ]
+          },
+          "midpoint_change": {
+            "estimate": 3.3672503834209766,
+            "interval": [
+              3.1840834841156025,
+              3.547311467405884
+            ],
+            "units": 64
+          },
+          "response_change": {
+            "estimate": 0.10317127129871094,
+            "interval": [
+              0.0030934336150683457,
+              0.2067319972263584
+            ],
+            "units": 64
+          }
+        },
+        "joint": {
+          "aligned": {
+            "fail": 62,
+            "pass": 2
+          },
+          "averaged_mappings": {
+            "fail": 21,
+            "pass": 43
+          },
+          "bare": {
+            "fail": 39,
+            "pass": 25
+          },
+          "exchanged": {
+            "fail": 62,
+            "pass": 2
+          }
+        },
+        "random": {
+          "directed": 64
+        },
+        "switches": {
+          "directed": 124,
+          "stable_correct": 4
+        }
+      },
+      "individual": {
+        "against_bare": {
+          "aligned": {
+            "fail_to_fail": 187,
+            "fail_to_pass": 23,
+            "pass_to_fail": 40,
+            "pass_to_pass": 6
+          },
+          "averaged_mappings": {
+            "fail_to_fail": 131,
+            "fail_to_pass": 79,
+            "pass_to_fail": 30,
+            "pass_to_pass": 16
+          },
+          "exchanged": {
+            "fail_to_fail": 186,
+            "fail_to_pass": 24,
+            "pass_to_fail": 40,
+            "pass_to_pass": 6
+          }
+        },
+        "estimates": {
+          "directed_fraction": {
+            "estimate": 0.833984375,
+            "interval": [
+              0.798828125,
+              0.8671875
+            ],
+            "units": 512
+          },
+          "excess": {
+            "estimate": 2.6517632077359377,
+            "interval": [
+              2.4841194797691992,
+              2.8236381533484374
+            ],
+            "units": 256
+          },
+          "larger_midpoint_count": 251,
+          "mean_gaps": {
+            "aligned": [
+              2.214339312086875,
+              1.4372121579742188,
+              1.2369525271460937
+            ],
+            "averaged_mappings": [
+              0.47912848472703123,
+              -0.04111713167890625,
+              -0.39508702891503905
+            ],
+            "bare": [
+              0.16574947421796876,
+              0.0030816057613281237,
+              -0.06003505228398436
+            ],
+            "exchanged": [
+              -1.2560823426328125,
+              -1.5194464213320313,
+              -2.027126584976172
+            ]
+          },
+          "midpoint_change": {
+            "estimate": 3.3672503834209766,
+            "interval": [
+              3.1840834841156025,
+              3.547311467405884
+            ],
+            "units": 256
+          },
+          "response_change": {
+            "estimate": 0.10317127129871094,
+            "interval": [
+              0.0030934336150683574,
+              0.2067319972263584
+            ],
+            "units": 256
+          }
+        },
+        "joint": {
+          "aligned": {
+            "fail": 227,
+            "pass": 29
+          },
+          "averaged_mappings": {
+            "fail": 161,
+            "pass": 95
+          },
+          "bare": {
+            "fail": 210,
+            "pass": 46
+          },
+          "exchanged": {
+            "fail": 226,
+            "pass": 30
+          }
+        },
+        "random": {
+          "directed": 205,
+          "invariant": 51
+        },
+        "switches": {
+          "directed": 427,
+          "opposite": 3,
+          "stable_correct": 63,
+          "stable_incorrect": 19
+        }
+      },
+      "observed": 4608
+    },
+    "status": {
+      "completed": 4605,
+      "truncated": 3
+    },
+    "strict": {
+      "averaged": {
+        "against_bare": {
+          "aligned": {
+            "fail_to_fail": 40,
+            "fail_to_missing": 6,
+            "fail_to_pass": 5,
+            "missing_to_fail": 6,
+            "missing_to_missing": 3,
+            "pass_to_fail": 1,
+            "pass_to_missing": 3
+          },
+          "averaged_mappings": {
+            "fail_to_fail": 29,
+            "fail_to_missing": 19,
+            "fail_to_pass": 3,
+            "missing_to_fail": 4,
+            "missing_to_missing": 3,
+            "missing_to_pass": 2,
+            "pass_to_missing": 4
+          },
+          "exchanged": {
+            "fail_to_fail": 34,
+            "fail_to_missing": 15,
+            "fail_to_pass": 2,
+            "missing_to_fail": 8,
+            "missing_to_missing": 1,
+            "pass_to_fail": 1,
+            "pass_to_missing": 3
+          }
+        },
+        "estimates": {
+          "directed_fraction": {
+            "estimate": 0.2916666666666667,
+            "interval": [
+              0.2235294117647059,
+              0.3707865168539326
+            ],
+            "units": 96
+          }
+        },
+        "joint": {
+          "aligned": {
+            "fail": 47,
+            "missing": 12,
+            "pass": 5
+          },
+          "averaged_mappings": {
+            "fail": 33,
+            "missing": 26,
+            "pass": 5
+          },
+          "bare": {
+            "fail": 51,
+            "missing": 9,
+            "pass": 4
+          },
+          "exchanged": {
+            "fail": 43,
+            "missing": 19,
+            "pass": 2
+          }
+        },
+        "random": {
+          "directed": 15,
+          "invariant": 5,
+          "missing": 15,
+          "opposite": 1,
+          "tie": 28
+        },
+        "switches": {
+          "directed": 28,
+          "missing": 32,
+          "stable_correct": 6,
+          "stable_incorrect": 1,
+          "tie": 61
+        }
+      },
+      "individual": {
+        "against_bare": {
+          "aligned": {
+            "fail_to_fail": 225,
+            "fail_to_missing": 15,
+            "fail_to_pass": 5,
+            "missing_to_fail": 8,
+            "missing_to_missing": 1,
+            "pass_to_fail": 2
+          },
+          "averaged_mappings": {
+            "fail_to_fail": 198,
+            "fail_to_missing": 32,
+            "fail_to_pass": 15,
+            "missing_to_fail": 6,
+            "missing_to_missing": 2,
+            "missing_to_pass": 1,
+            "pass_to_fail": 1,
+            "pass_to_missing": 1
+          },
+          "exchanged": {
+            "fail_to_fail": 220,
+            "fail_to_missing": 21,
+            "fail_to_pass": 4,
+            "missing_to_fail": 8,
+            "missing_to_missing": 1,
+            "pass_to_fail": 1,
+            "pass_to_missing": 1
+          }
+        },
+        "estimates": {
+          "directed_fraction": {
+            "estimate": 0.027426160337552744,
+            "interval": [
+              0.017020373130957223,
+              0.0379746835443038
+            ],
+            "units": 474
+          }
+        },
+        "joint": {
+          "aligned": {
+            "fail": 235,
+            "missing": 16,
+            "pass": 5
+          },
+          "averaged_mappings": {
+            "fail": 205,
+            "missing": 35,
+            "pass": 16
+          },
+          "bare": {
+            "fail": 245,
+            "missing": 9,
+            "pass": 2
+          },
+          "exchanged": {
+            "fail": 229,
+            "missing": 23,
+            "pass": 4
+          }
+        },
+        "random": {
+          "directed": 11,
+          "invariant": 2,
+          "missing": 16,
+          "opposite": 1,
+          "tie": 226
+        },
+        "switches": {
+          "directed": 13,
+          "missing": 38,
+          "stable_correct": 8,
+          "stable_incorrect": 1,
+          "tie": 452
+        }
+      },
+      "observed": 4531
+    }
+  }
+}
