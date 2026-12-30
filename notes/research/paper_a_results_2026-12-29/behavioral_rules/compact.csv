@@ -1,0 +1,13 @@
+sample,form,subset,changed,toward,away,one,same,joint,back,conflict_correct,listings,houses,blocks,correct,name,agreement,cells
+original,table,all,853,0,0,117,27,368,0,0,128,64,16,1019,1141,1877,"[503, 447, 79, 18]"
+original,table,one,334,0,0,50,8,142,0,0,50,37,15,,,,
+original,table,both,179,0,0,23,3,78,0,0,26,13,9,,,,
+original,tickets,all,953,441,0,71,0,0,0,0,128,64,16,1093,1977,965,"[511, 0, 506, 64]"
+original,tickets,one,61,29,0,3,0,0,0,0,8,6,5,,,,
+original,tickets,both,31,15,0,1,0,0,0,0,4,2,2,,,,
+fresh,table,all,857,0,0,129,19,364,0,0,128,64,16,1007,1153,1881,"[503, 447, 83, 10]"
+fresh,table,one,307,0,0,57,10,125,0,0,48,35,15,,,,
+fresh,table,both,164,0,0,28,8,68,0,0,26,13,7,,,,
+fresh,tickets,all,965,453,0,59,0,0,0,0,128,64,16,1083,1989,967,"[512, 0, 511, 58]"
+fresh,tickets,one,62,30,0,2,0,0,0,0,8,6,5,,,,
+fresh,tickets,both,31,15,0,1,0,0,0,0,4,2,2,,,,

@@ -1,5 +1,7 @@
 # Paper A experiments on prediction, goal assignment and reasoning
 
+**[How a dictionary changes individual forecasts and pair rankings](behavioral_rules/report.md)**
+
 **[DeepSeek on tables and tickets, five complete houses and a partial sixth](deepseek_formats_1236/report.md)**
 
 **[Gemma both-rule baseline, listing preference and matched deliberation](strict_baseline/report.md)**

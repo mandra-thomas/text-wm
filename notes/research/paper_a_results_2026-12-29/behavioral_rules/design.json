@@ -1,0 +1,36 @@
+{
+  "houses": [
+    0,
+    7,
+    10,
+    13,
+    18,
+    21,
+    27,
+    28,
+    33,
+    39,
+    40,
+    46,
+    49,
+    52,
+    58,
+    63
+  ],
+  "groups": {
+    "prose": 2560,
+    "empty_first": 640,
+    "transpose": 640,
+    "unrelated": 1024,
+    "forced": 1280,
+    "blue_first": 640
+  },
+  "prompts": 6784,
+  "prose_houses": 64,
+  "unrelated_token_delta": {
+    "0": 1024
+  },
+  "ordered_digest": "f649ab56567f687bd619cbbff17c58c5eb12c99c7e73ef966eaea52d5d5425af",
+  "earlier_messages": 162568,
+  "duplicates": 0
+}
