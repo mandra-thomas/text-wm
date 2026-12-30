@@ -1,0 +1,39 @@
+{
+ "batches": {
+  "short-gemma-00": {
+   "attempts": {
+    "0": {
+     "gpu": "NVIDIA H200",
+     "manifest": "b70c49e3a66a4b7cae278d9d51b4bcc0b9ac6aeb4f3c47a357ebd438e5bda4fe",
+     "model": [
+      "google/gemma-4-31B-it",
+      "842da3794eaa0b77d5f08bae87a17459d91ff475"
+     ],
+     "precision": "fp32",
+     "torch": "2.14.1+cu126",
+     "transformers": "5.23.0"
+    }
+   },
+   "checked": 5120,
+   "sealed": true,
+   "total": 5120
+  }
+ },
+ "boundary": "eb66817bb47b72ed313105268202ef487cedb9d913ab742e4fef597093fcb3b2",
+ "candidates": [
+  10784,
+  3771
+ ],
+ "encoding": "2b6bc9c05d4149f5874b9d5f6f7c769b06ec14b01bc39dc3fafb998f6430c362",
+ "generation": {
+  "native": 16384,
+  "short": 128,
+  "worked": 1536
+ },
+ "greedy": true,
+ "incomplete_house_prompts": 0,
+ "question": "Is success more likely than failure?",
+ "seed": 261226,
+ "sha256": "8071149c411adf6059704aaa1711731f673ad77f23e0ed42680058840ffb02e5",
+ "template": "842da3794eaa0b77d5f08bae87a17459d91ff475"
+}

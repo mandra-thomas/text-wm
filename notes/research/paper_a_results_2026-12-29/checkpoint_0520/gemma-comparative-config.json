@@ -1,0 +1,75 @@
+{
+ "batches": {
+  "native-gemma-00": {
+   "attempts": {
+    "0": {
+     "gpu": "NVIDIA H100 80GB HBM3",
+     "manifest": "b70c49e3a66a4b7cae278d9d51b4bcc0b9ac6aeb4f3c47a357ebd438e5bda4fe",
+     "model": [
+      "google/gemma-4-31B-it",
+      "842da3794eaa0b77d5f08bae87a17459d91ff475"
+     ],
+     "precision": "bf16",
+     "torch": "2.14.1+cu126",
+     "transformers": "5.23.0"
+    }
+   },
+   "checked": 160,
+   "sealed": true,
+   "total": 160
+  },
+  "short-gemma-00": {
+   "attempts": {
+    "0": {
+     "gpu": "NVIDIA H100 80GB HBM3",
+     "manifest": "b70c49e3a66a4b7cae278d9d51b4bcc0b9ac6aeb4f3c47a357ebd438e5bda4fe",
+     "model": [
+      "google/gemma-4-31B-it",
+      "842da3794eaa0b77d5f08bae87a17459d91ff475"
+     ],
+     "precision": "bf16",
+     "torch": "2.14.1+cu126",
+     "transformers": "5.23.0"
+    }
+   },
+   "checked": 2560,
+   "sealed": true,
+   "total": 2560
+  },
+  "worked-gemma-00": {
+   "attempts": {
+    "0": {
+     "gpu": "NVIDIA H100 80GB HBM3",
+     "manifest": "b70c49e3a66a4b7cae278d9d51b4bcc0b9ac6aeb4f3c47a357ebd438e5bda4fe",
+     "model": [
+      "google/gemma-4-31B-it",
+      "842da3794eaa0b77d5f08bae87a17459d91ff475"
+     ],
+     "precision": "bf16",
+     "torch": "2.14.1+cu126",
+     "transformers": "5.23.0"
+    }
+   },
+   "checked": 640,
+   "sealed": true,
+   "total": 640
+  }
+ },
+ "boundary": "eb66817bb47b72ed313105268202ef487cedb9d913ab742e4fef597093fcb3b2",
+ "candidates": [
+  10784,
+  3771
+ ],
+ "encoding": "2b6bc9c05d4149f5874b9d5f6f7c769b06ec14b01bc39dc3fafb998f6430c362",
+ "generation": {
+  "native": 16384,
+  "short": 128,
+  "worked": 1536
+ },
+ "greedy": true,
+ "incomplete_house_prompts": 0,
+ "question": "Is success more likely than failure?",
+ "seed": 261226,
+ "sha256": "a99e4844d445b36c193182f0f8184f198924743f4d7c3f93dcaf366b2393ad06",
+ "template": "842da3794eaa0b77d5f08bae87a17459d91ff475"
+}
