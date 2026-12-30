@@ -1,5 +1,7 @@
 # Paper A experiments on prediction, goal assignment and reasoning
 
+**[Gemma both-rule baseline, listing preference and matched deliberation](strict_baseline/report.md)**
+
 **[DeepSeek native reasoning, interim answer coverage in one house](deepseek/native_2026-12-30_1009/report.md)**
 
 **[Independent Gemma replication and Qwen native reasoning on 56 houses](replication_2026-12-30/report.md)**

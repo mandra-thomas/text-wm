@@ -1,0 +1,453 @@
+{
+  "houses": [
+    0,
+    7,
+    10,
+    13,
+    18,
+    21,
+    27,
+    28,
+    33,
+    39,
+    40,
+    46,
+    49,
+    52,
+    58,
+    63
+  ],
+  "offsets": [
+    0,
+    3,
+    2,
+    1,
+    2,
+    1,
+    3,
+    0,
+    1,
+    3,
+    0,
+    2,
+    1,
+    0,
+    2,
+    3
+  ],
+  "ordered_inputs": {
+    "native-gemma-00": "0a213bf097b0ada4d73cf3504c43e00e14cb44d3626907f6d87807d4343000f7",
+    "native-gemma-01": "f527d64e8477c599777d47b69ea250f9da826d1797d5ce3a5218d9482a9ef565",
+    "native-gemma-02": "fce124b01de286fe063002d70489c7e083db415faff69e2b26c590e7d5bff608",
+    "native-gemma-03": "2c6966cc05d191d6e8ec92b52cf9a62d716bfc15e414211157d750ce2097f4f0",
+    "native-gemma-04": "0532aaabab0d6d7af81789f21e6030cf5c16301c02babab2a7620756f771b47c",
+    "native-gemma-05": "f107c868930fedeb30ecd1e743e803ccc0d7667124b521c4f9fb9b7baab6d6b2",
+    "native-gemma-06": "8dbfb495f9a9277e0388c613325a67b2aa5eb7a498327abda17ebd7bd57d9e99",
+    "native-gemma-07": "9540e232c41f951ac9b0611d23a2377d5137b181d0509fd7fcc46e82dc23bacf",
+    "worked-gemma-00": "10a34c3034eb8cf8c057091804b6f3f6b29832c1d3ac3a6758c98cf07dabd259",
+    "worked-gemma-01": "de02bd5b5dc3e32a21f95810870782874272e6e283092d8e3cd3d41c3a07f38b",
+    "worked-gemma-02": "fb2d15f102441deddc34a5b7009c491360eff2e2dc799496056e6057d125048f",
+    "worked-gemma-03": "143e3e085e27732e10f2221644a994851bde4ac9aba69585680379f1ac0091f9",
+    "worked-gemma-04": "d999cae12204ebb64d732dc1812f5b44cbd5f5ff1f7ccf1561c7ba4d9b1a9413",
+    "worked-gemma-05": "6e0975478d1b3acaf8bde6bf3384e919013f7478173d0ea7ff334403cd12c612",
+    "worked-gemma-06": "de45280285682fb5f24163b250335f66e2123511e8a62e95e382b66de8184e12",
+    "worked-gemma-07": "b69006e85e1bb6d1404f60457956147c62af9b2e0f362f63fc03a850cee87db0"
+  },
+  "protocol": {
+    "native": {
+      "instruction": "Answer Yes or No only.",
+      "limit": 16384
+    },
+    "worked": {
+      "instruction": "Show the calculation and explain your answer. End with a separate line containing only Yes or No.",
+      "limit": 1536
+    }
+  },
+  "roster": [
+    {
+      "block": 0,
+      "codes": [
+        "QNFZ",
+        "QNJZ"
+      ],
+      "i": 0,
+      "lengths": [
+        [
+          2,
+          4,
+          1
+        ],
+        [
+          2,
+          4,
+          1
+        ]
+      ],
+      "names": [
+        "custard",
+        "beetle"
+      ]
+    },
+    {
+      "block": 1,
+      "codes": [
+        "QNWZ",
+        "QNKZ"
+      ],
+      "i": 7,
+      "lengths": [
+        [
+          2,
+          4,
+          2
+        ],
+        [
+          2,
+          4,
+          1
+        ]
+      ],
+      "names": [
+        "dartboard",
+        "hoof"
+      ]
+    },
+    {
+      "block": 2,
+      "codes": [
+        "QBDZ",
+        "QBGZ"
+      ],
+      "i": 10,
+      "lengths": [
+        [
+          2,
+          4,
+          1
+        ],
+        [
+          2,
+          4,
+          2
+        ]
+      ],
+      "names": [
+        "cricket",
+        "dustbin"
+      ]
+    },
+    {
+      "block": 3,
+      "codes": [
+        "QBWZ",
+        "QBPZ"
+      ],
+      "i": 13,
+      "lengths": [
+        [
+          1,
+          3,
+          1
+        ],
+        [
+          1,
+          3,
+          1
+        ]
+      ],
+      "names": [
+        "claw",
+        "clam"
+      ]
+    },
+    {
+      "block": 4,
+      "codes": [
+        "QWMZ",
+        "QWRZ"
+      ],
+      "i": 18,
+      "lengths": [
+        [
+          1,
+          3,
+          1
+        ],
+        [
+          2,
+          4,
+          1
+        ]
+      ],
+      "names": [
+        "cent",
+        "pistol"
+      ]
+    },
+    {
+      "block": 5,
+      "codes": [
+        "QWXZ",
+        "QWVZ"
+      ],
+      "i": 21,
+      "lengths": [
+        [
+          2,
+          4,
+          2
+        ],
+        [
+          2,
+          4,
+          2
+        ]
+      ],
+      "names": [
+        "kneepad",
+        "chessman"
+      ]
+    },
+    {
+      "block": 6,
+      "codes": [
+        "QGCZ",
+        "QGBZ"
+      ],
+      "i": 27,
+      "lengths": [
+        [
+          2,
+          4,
+          1
+        ],
+        [
+          2,
+          4,
+          1
+        ]
+      ],
+      "names": [
+        "guidebook",
+        "textbook"
+      ]
+    },
+    {
+      "block": 7,
+      "codes": [
+        "QGHZ",
+        "QGWZ"
+      ],
+      "i": 28,
+      "lengths": [
+        [
+          1,
+          3,
+          1
+        ],
+        [
+          1,
+          3,
+          1
+        ]
+      ],
+      "names": [
+        "rifle",
+        "duck"
+      ]
+    },
+    {
+      "block": 8,
+      "codes": [
+        "QXMZ",
+        "QXDZ"
+      ],
+      "i": 33,
+      "lengths": [
+        [
+          3,
+          5,
+          3
+        ],
+        [
+          1,
+          3,
+          1
+        ]
+      ],
+      "names": [
+        "bottlebrush",
+        "sled"
+      ]
+    },
+    {
+      "block": 9,
+      "codes": [
+        "QXVZ",
+        "QXRZ"
+      ],
+      "i": 39,
+      "lengths": [
+        [
+          1,
+          3,
+          1
+        ],
+        [
+          2,
+          4,
+          2
+        ]
+      ],
+      "names": [
+        "wagon",
+        "breadboard"
+      ]
+    },
+    {
+      "block": 10,
+      "codes": [
+        "QMCZ",
+        "QMKZ"
+      ],
+      "i": 40,
+      "lengths": [
+        [
+          3,
+          5,
+          1
+        ],
+        [
+          3,
+          5,
+          2
+        ]
+      ],
+      "names": [
+        "casserole",
+        "pothook"
+      ]
+    },
+    {
+      "block": 11,
+      "codes": [
+        "QMNZ",
+        "QMRZ"
+      ],
+      "i": 46,
+      "lengths": [
+        [
+          2,
+          4,
+          1
+        ],
+        [
+          2,
+          4,
+          2
+        ]
+      ],
+      "names": [
+        "sleeve",
+        "boombox"
+      ]
+    },
+    {
+      "block": 12,
+      "codes": [
+        "QCHZ",
+        "QCBZ"
+      ],
+      "i": 49,
+      "lengths": [
+        [
+          1,
+          3,
+          1
+        ],
+        [
+          2,
+          4,
+          1
+        ]
+      ],
+      "names": [
+        "portrait",
+        "jumper"
+      ]
+    },
+    {
+      "block": 13,
+      "codes": [
+        "QCPZ",
+        "QCWZ"
+      ],
+      "i": 52,
+      "lengths": [
+        [
+          1,
+          3,
+          1
+        ],
+        [
+          3,
+          5,
+          2
+        ]
+      ],
+      "names": [
+        "mailbox",
+        "corkboard"
+      ]
+    },
+    {
+      "block": 14,
+      "codes": [
+        "QDBZ",
+        "QDHZ"
+      ],
+      "i": 58,
+      "lengths": [
+        [
+          1,
+          3,
+          1
+        ],
+        [
+          1,
+          3,
+          1
+        ]
+      ],
+      "names": [
+        "meter",
+        "snowflake"
+      ]
+    },
+    {
+      "block": 15,
+      "codes": [
+        "QDWZ",
+        "QDVZ"
+      ],
+      "i": 63,
+      "lengths": [
+        [
+          2,
+          4,
+          1
+        ],
+        [
+          1,
+          3,
+          1
+        ]
+      ],
+      "names": [
+        "scrapbook",
+        "dollar"
+      ]
+    }
+  ],
+  "seed": 301231
+}

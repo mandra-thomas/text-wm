@@ -1,0 +1,25 @@
+{
+ "fresh30": {
+  "checked": {
+   "table": 2560,
+   "tickets": 2560
+  },
+  "journal": "0ab5d84f505d86d13dcaa89b25151af6ab600a54a1f22c856c9fb8d764409a79",
+  "seal": "104623674c524c08a5a76fbe9e6495af519f2ed1c5ddc8d74787f241e0641e94"
+ },
+ "mode29": {
+  "checked": {
+   "prose": 2560
+  },
+  "journal": "21e47b86ca31b83abc726c287b3a08e6ceafff75804c40f0e69898db8fc21a4d",
+  "seal": "a99e4844d445b36c193182f0f8184f198924743f4d7c3f93dcaf366b2393ad06"
+ },
+ "validate30": {
+  "checked": {
+   "table": 2560,
+   "tickets": 2560
+  },
+  "journal": "92f4c0e3037228ff51384202113a339031e7ac6a40978c052343d22d6dd583c4",
+  "seal": "8071149c411adf6059704aaa1711731f673ad77f23e0ed42680058840ffb02e5"
+ }
+}

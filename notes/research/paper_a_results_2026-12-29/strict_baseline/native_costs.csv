@@ -1,0 +1,5 @@
+model,cohort,mode,houses,blocks,prompts,literal,explicit,missing,malformed,truncated,tokens,median_tokens,max_tokens,seconds
+gemma,native,short,8,8,320,320,320,0,0,0,640,2.0,2,49.34981000435073
+gemma,native,native,8,8,320,320,320,0,0,0,230176,713.0,1491,12180.319334487664
+gemma,native-gemma-01,short,4,4,160,160,160,0,0,0,320,2.0,2,24.60976901592221
+gemma,native-gemma-01,native,4,4,160,160,160,0,0,0,114229,710.0,1060,6107.384750518133

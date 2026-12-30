@@ -1,0 +1,10 @@
+{
+  "snapshot_sha256": "ef3c1b8b3b0e2a6a46684b75ac4f4dc20cc1cd2764b7a90b2d41045177ad3d65",
+  "public_files": {
+    "PLAN.md": "5fa97bd54462fc0a0b65d26b79a5099b880c0946fde9c2b2d114b05b607bf270",
+    "sample.json": "6a75f32dcb0d2091a2d5c3e94e6dcbee2716f175b09ba623f6fd7a5559889591",
+    "bindings.jsonl.gz": "615f27c0c21a4b2cb7a7b77ceba080b84ac53de44556f6f81c16efe9463f380c",
+    "tasks.json": "e031731656eff5e4d241e671c838185601b7a5936ddb307551d851637abe0778",
+    "select_panel.py": "fb579d9550cd7ec2c8ffeb6959408f68c3d6aec6707289c8389098613c853960"
+  }
+}

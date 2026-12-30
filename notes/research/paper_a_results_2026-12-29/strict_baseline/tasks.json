@@ -1,0 +1,162 @@
+{
+  "native-gemma-00": {
+    "hours": 6,
+    "model": "gemma",
+    "n": 160,
+    "name": "native",
+    "part": 0,
+    "precision": "fp32",
+    "priority": 0,
+    "site": "futurama"
+  },
+  "native-gemma-01": {
+    "hours": 6,
+    "model": "gemma",
+    "n": 160,
+    "name": "native",
+    "part": 1,
+    "precision": "fp32",
+    "priority": 1,
+    "site": "futurama"
+  },
+  "native-gemma-02": {
+    "hours": 6,
+    "model": "gemma",
+    "n": 160,
+    "name": "native",
+    "part": 2,
+    "precision": "fp32",
+    "priority": 2,
+    "site": "futurama"
+  },
+  "native-gemma-03": {
+    "hours": 6,
+    "model": "gemma",
+    "n": 160,
+    "name": "native",
+    "part": 3,
+    "precision": "fp32",
+    "priority": 3,
+    "site": "futurama"
+  },
+  "native-gemma-04": {
+    "hours": 6,
+    "model": "gemma",
+    "n": 160,
+    "name": "native",
+    "part": 4,
+    "precision": "fp32",
+    "priority": 4,
+    "site": "futurama"
+  },
+  "native-gemma-05": {
+    "hours": 6,
+    "model": "gemma",
+    "n": 160,
+    "name": "native",
+    "part": 5,
+    "precision": "fp32",
+    "priority": 5,
+    "site": "futurama"
+  },
+  "native-gemma-06": {
+    "hours": 6,
+    "model": "gemma",
+    "n": 160,
+    "name": "native",
+    "part": 6,
+    "precision": "fp32",
+    "priority": 6,
+    "site": "futurama"
+  },
+  "native-gemma-07": {
+    "hours": 6,
+    "model": "gemma",
+    "n": 160,
+    "name": "native",
+    "part": 7,
+    "precision": "fp32",
+    "priority": 7,
+    "site": "futurama"
+  },
+  "worked-gemma-00": {
+    "hours": 4,
+    "model": "gemma",
+    "n": 160,
+    "name": "worked",
+    "part": 0,
+    "precision": "fp32",
+    "priority": 10,
+    "site": "futurama"
+  },
+  "worked-gemma-01": {
+    "hours": 4,
+    "model": "gemma",
+    "n": 160,
+    "name": "worked",
+    "part": 1,
+    "precision": "fp32",
+    "priority": 11,
+    "site": "futurama"
+  },
+  "worked-gemma-02": {
+    "hours": 4,
+    "model": "gemma",
+    "n": 160,
+    "name": "worked",
+    "part": 2,
+    "precision": "fp32",
+    "priority": 12,
+    "site": "futurama"
+  },
+  "worked-gemma-03": {
+    "hours": 4,
+    "model": "gemma",
+    "n": 160,
+    "name": "worked",
+    "part": 3,
+    "precision": "fp32",
+    "priority": 13,
+    "site": "futurama"
+  },
+  "worked-gemma-04": {
+    "hours": 4,
+    "model": "gemma",
+    "n": 160,
+    "name": "worked",
+    "part": 4,
+    "precision": "fp32",
+    "priority": 14,
+    "site": "futurama"
+  },
+  "worked-gemma-05": {
+    "hours": 4,
+    "model": "gemma",
+    "n": 160,
+    "name": "worked",
+    "part": 5,
+    "precision": "fp32",
+    "priority": 15,
+    "site": "futurama"
+  },
+  "worked-gemma-06": {
+    "hours": 4,
+    "model": "gemma",
+    "n": 160,
+    "name": "worked",
+    "part": 6,
+    "precision": "fp32",
+    "priority": 16,
+    "site": "futurama"
+  },
+  "worked-gemma-07": {
+    "hours": 4,
+    "model": "gemma",
+    "n": 160,
+    "name": "worked",
+    "part": 7,
+    "precision": "fp32",
+    "priority": 17,
+    "site": "futurama"
+  }
+}

@@ -1,0 +1,48 @@
+{
+ "gemma": {
+  "model": "google/gemma-4-31B-it",
+  "previous_rows": 3360,
+  "receipts": {
+   "native-gemma-00": {
+    "categories": {
+     "literal": 160
+    },
+    "journal": "68d2bf11cfcfcb64d74a7a2d3b668ec9665266e62f16ce00614e3ff32e5d9091",
+    "rows": 160,
+    "unique_renderings": 160
+   },
+   "native-gemma-01": {
+    "categories": {
+     "literal": 160
+    },
+    "journal": "14027d81b2d8471545ca241efe2b069982cecb131e9e1f0e8600d46f435216d5",
+    "rows": 160,
+    "unique_renderings": 160
+   },
+   "short-gemma-00": {
+    "categories": {
+     "literal": 2560
+    },
+    "journal": "21e47b86ca31b83abc726c287b3a08e6ceafff75804c40f0e69898db8fc21a4d",
+    "rows": 2560,
+    "unique_renderings": 2560
+   },
+   "worked-gemma-00": {
+    "categories": {
+     "literal": 640
+    },
+    "journal": "118bbf97e87c2cc60e677a2d7f3799a75212005aa622c03fb97190fab1fe02e7",
+    "rows": 640,
+    "unique_renderings": 640
+   }
+  },
+  "revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "snapshot": "a99e4844d445b36c193182f0f8184f198924743f4d7c3f93dcaf366b2393ad06",
+  "tokenizer": {
+   "chat_template.jinja": "ae53464bf3be25802b3a5b37def7fd89667067d7577049b3b2d74c4d8de4c6d4",
+   "generation_config.json": "d4226bbe3117d2d253ba4609720ba82c6c4ce4627a9a6ae05387c78983ac03de",
+   "tokenizer.json": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f",
+   "tokenizer_config.json": "9f4fec4b1dc6ecddf8f4a92e9caea5971c0e67d81309f3f9066a2bee8c362633"
+  }
+ }
+}
