@@ -1,5 +1,7 @@
 # Paper A experiments on prediction, goal assignment and reasoning
 
+**[DeepSeek native reasoning, interim answer coverage in one house](deepseek/native_2026-12-30_1009/report.md)**
+
 **[Independent Gemma replication and Qwen native reasoning on 56 houses](replication_2026-12-30/report.md)**
 
 **[Gemma format replication plan, original paired results and Qwen worked replies](fresh_formats/report.md)**
