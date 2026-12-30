@@ -1,0 +1,6 @@
+house,block,table/reply,table/score,tickets/reply,tickets/score,reply_difference,score_difference,interaction
+0,0,1,4,2,7,1,3,-2
+4,1,1,8,0,8,-1,0,-1
+8,2,0,5,3,7,3,2,1
+12,3,0,6,1,6,1,0,1
+16,4,1,7,3,3,2,-4,6

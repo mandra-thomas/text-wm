@@ -1,0 +1,8 @@
+{
+  "manifest_sha256": "729e72fcff8f1e15aae82b3873c5930d49016acdf2dce4257f1f0adeb68e7352",
+  "checkpoint_sha256": "0d2162d58e24fb0564e574b280d2d0339214e519c0455310f060e5253e8e74c2",
+  "slots": 5120,
+  "completed": 428,
+  "distinct_keys": 5120,
+  "numerical_export_sha256": "535caa7b683b11cac827285252489d22cabbd2e05b546a621aee2fe8f0d945e5"
+}
