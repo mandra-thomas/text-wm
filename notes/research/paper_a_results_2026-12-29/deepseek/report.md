@@ -60,3 +60,5 @@ In both populations, exchanging object meanings altered which observation receiv
 These are exploration scenarios with thinking disabled. This comparison cannot establish how assigning a retrieval goal or enabling native reasoning changes the effect. The earlier rule-direction diagnostic missed its criterion. The results establish sensitivity to exchanged definitions without establishing full comprehension of the assignment rule.
 
 See [measurement and replay](methods.md) for the population definitions, diagnostics, missingness, uncertainty procedure and a reproducible analysis of the 9,984 unique prompt observations.
+
+See [paired losses under conflicting definitions](contrast.md) for the follow-up restricted to correct bare rankings, including presentations where both rules were initially ranked correctly.

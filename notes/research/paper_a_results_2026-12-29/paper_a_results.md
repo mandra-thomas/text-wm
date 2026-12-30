@@ -1,6 +1,6 @@
 # Paper A experiments on prediction, goal assignment and reasoning
 
-**[DeepSeek V4 Pro dictionary exchange in 32 and 64 houses](deepseek/report.md)** · [Methods, coded observations and replay](deepseek/methods.md)
+**[DeepSeek V4 Pro dictionary exchange in 32 and 64 houses](deepseek/report.md)** · [Losses after correct bare rankings](deepseek/contrast.md) · [Methods, coded observations and replay](deepseek/methods.md)
 
 **[Dictionary agreement, conflict and recovery in completed answers](distinctions/report.md)** · [Data and replay](distinctions/methods.md)
 
