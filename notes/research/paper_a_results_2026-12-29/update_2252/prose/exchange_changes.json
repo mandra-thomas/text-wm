@@ -1,0 +1,794 @@
+{
+ "gemma/native/AA/exact": {
+  "house_change": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     -0.7391304347826086,
+     -0.5434782608695652
+    ]
+   },
+   "mean": -0.6458333333333334,
+   "n": 24,
+   "object": {
+    "blocks": 24,
+    "ci95": [
+     -0.7708333333333333,
+     -0.5208333333333334
+    ]
+   }
+  },
+  "planned": 48,
+  "resolved": 48
+ },
+ "gemma/native/AA/literal": {
+  "house_change": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     -0.10416666666666667,
+     0.0
+    ]
+   },
+   "mean": -0.041666666666666664,
+   "n": 24,
+   "object": {
+    "blocks": 24,
+    "ci95": [
+     -0.10416666666666667,
+     0.0
+    ]
+   }
+  },
+  "planned": 48,
+  "resolved": 48
+ },
+ "gemma/native/AB/exact": {
+  "house_change": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     -0.88,
+     -0.6363636363636364
+    ]
+   },
+   "mean": -0.7708333333333334,
+   "n": 24,
+   "object": {
+    "blocks": 24,
+    "ci95": [
+     -0.8750000000000001,
+     -0.6458333333333334
+    ]
+   }
+  },
+  "planned": 48,
+  "resolved": 48
+ },
+ "gemma/native/AB/literal": {
+  "house_change": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     -0.26785714285714285,
+     -0.10526315789473684
+    ]
+   },
+   "mean": -0.1875,
+   "n": 24,
+   "object": {
+    "blocks": 24,
+    "ci95": [
+     -0.3125,
+     -0.08333333333333333
+    ]
+   }
+  },
+  "planned": 48,
+  "resolved": 48
+ },
+ "gemma/native/BA/exact": {
+  "house_change": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     -0.9545454545454546,
+     -0.7954545454545454
+    ]
+   },
+   "mean": -0.875,
+   "n": 24,
+   "object": {
+    "blocks": 24,
+    "ci95": [
+     -0.9583333333333333,
+     -0.7916666666666666
+    ]
+   }
+  },
+  "planned": 48,
+  "resolved": 48
+ },
+ "gemma/native/BA/literal": {
+  "house_change": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     -0.41304347826086957,
+     -0.2
+    ]
+   },
+   "mean": -0.3125,
+   "n": 24,
+   "object": {
+    "blocks": 24,
+    "ci95": [
+     -0.43750000000000006,
+     -0.1875
+    ]
+   }
+  },
+  "planned": 48,
+  "resolved": 48
+ },
+ "gemma/native/BB/exact": {
+  "house_change": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     -0.75,
+     -0.5599423076923086
+    ]
+   },
+   "mean": -0.6458333333333334,
+   "n": 24,
+   "object": {
+    "blocks": 24,
+    "ci95": [
+     -0.7500000000000001,
+     -0.5416666666666666
+    ]
+   }
+  },
+  "planned": 48,
+  "resolved": 48
+ },
+ "gemma/native/BB/literal": {
+  "house_change": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     -0.09615384615384616,
+     0.0
+    ]
+   },
+   "mean": -0.041666666666666664,
+   "n": 24,
+   "object": {
+    "blocks": 24,
+    "ci95": [
+     -0.10416666666666667,
+     0.0
+    ]
+   }
+  },
+  "planned": 48,
+  "resolved": 48
+ },
+ "gemma/native/average/exact": {
+  "house_change": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     -0.94,
+     -0.7115384615384616
+    ]
+   },
+   "mean": -0.8333333333333334,
+   "n": 24,
+   "object": {
+    "blocks": 24,
+    "ci95": [
+     -0.9375000000000002,
+     -0.6875000000000001
+    ]
+   }
+  },
+  "planned": 48,
+  "resolved": 48
+ },
+ "gemma/native/average/literal": {
+  "house_change": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     -0.5961538461538461,
+     -0.34782608695652173
+    ]
+   },
+   "mean": -0.4791666666666667,
+   "n": 24,
+   "object": {
+    "blocks": 24,
+    "ci95": [
+     -0.625,
+     -0.3333333333333333
+    ]
+   }
+  },
+  "planned": 48,
+  "resolved": 48
+ },
+ "gemma/native/individual/exact": {
+  "house_change": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     -0.7916666666666666,
+     -0.6712902046783626
+    ]
+   },
+   "mean": -0.734375,
+   "n": 24,
+   "object": {
+    "blocks": 24,
+    "ci95": [
+     -0.796875,
+     -0.6718750000000001
+    ]
+   }
+  },
+  "planned": 192,
+  "resolved": 192
+ },
+ "gemma/native/individual/literal": {
+  "house_change": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     -0.1875,
+     -0.10227272727272728
+    ]
+   },
+   "mean": -0.14583333333333334,
+   "n": 24,
+   "object": {
+    "blocks": 24,
+    "ci95": [
+     -0.20312500000000003,
+     -0.09375000000000001
+    ]
+   }
+  },
+  "planned": 192,
+  "resolved": 192
+ },
+ "gemma/worked/AA/literal": {
+  "house_change": {
+   "code": {
+    "blocks": 8,
+    "ci95": [
+     -0.125,
+     -0.015625
+    ]
+   },
+   "mean": -0.0625,
+   "n": 32,
+   "object": {
+    "blocks": 32,
+    "ci95": [
+     -0.125,
+     -0.015625
+    ]
+   }
+  },
+  "planned": 64,
+  "resolved": 64
+ },
+ "gemma/worked/AB/literal": {
+  "house_change": {
+   "code": {
+    "blocks": 8,
+    "ci95": [
+     -0.390625,
+     -0.15625
+    ]
+   },
+   "mean": -0.265625,
+   "n": 32,
+   "object": {
+    "blocks": 32,
+    "ci95": [
+     -0.375,
+     -0.15625
+    ]
+   }
+  },
+  "planned": 64,
+  "resolved": 64
+ },
+ "gemma/worked/BA/literal": {
+  "house_change": {
+   "code": {
+    "blocks": 8,
+    "ci95": [
+     -0.421875,
+     -0.1875
+    ]
+   },
+   "mean": -0.3125,
+   "n": 32,
+   "object": {
+    "blocks": 32,
+    "ci95": [
+     -0.4375,
+     -0.203125
+    ]
+   }
+  },
+  "planned": 64,
+  "resolved": 64
+ },
+ "gemma/worked/BB/literal": {
+  "house_change": {
+   "code": {
+    "blocks": 8,
+    "ci95": [
+     -0.203125,
+     -0.0625
+    ]
+   },
+   "mean": -0.125,
+   "n": 32,
+   "object": {
+    "blocks": 32,
+    "ci95": [
+     -0.203125,
+     -0.046875
+    ]
+   }
+  },
+  "planned": 64,
+  "resolved": 64
+ },
+ "gemma/worked/average/literal": {
+  "house_change": {
+   "code": {
+    "blocks": 8,
+    "ci95": [
+     -0.65625,
+     -0.40625
+    ]
+   },
+   "mean": -0.53125,
+   "n": 32,
+   "object": {
+    "blocks": 32,
+    "ci95": [
+     -0.671875,
+     -0.390625
+    ]
+   }
+  },
+  "planned": 64,
+  "resolved": 64
+ },
+ "gemma/worked/individual/literal": {
+  "house_change": {
+   "code": {
+    "blocks": 8,
+    "ci95": [
+     -0.2734375,
+     -0.125
+    ]
+   },
+   "mean": -0.19140625,
+   "n": 32,
+   "object": {
+    "blocks": 32,
+    "ci95": [
+     -0.26171875,
+     -0.12890625
+    ]
+   }
+  },
+  "planned": 256,
+  "resolved": 256
+ },
+ "qwen/native/AA/exact": {
+  "house_change": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     -1.0,
+     -0.9765625
+    ]
+   },
+   "mean": -0.9921875,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     -1.0,
+     -0.9765625
+    ]
+   }
+  },
+  "planned": 128,
+  "resolved": 128
+ },
+ "qwen/native/AA/literal": {
+  "house_change": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "planned": 128,
+  "resolved": 128
+ },
+ "qwen/native/AB/exact": {
+  "house_change": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     -1.0,
+     -0.9765625
+    ]
+   },
+   "mean": -0.9921875,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     -1.0,
+     -0.9765625
+    ]
+   }
+  },
+  "planned": 128,
+  "resolved": 128
+ },
+ "qwen/native/AB/literal": {
+  "house_change": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "planned": 128,
+  "resolved": 128
+ },
+ "qwen/native/BA/exact": {
+  "house_change": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     -1.0,
+     -1.0
+    ]
+   },
+   "mean": -1.0,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     -1.0,
+     -1.0
+    ]
+   }
+  },
+  "planned": 128,
+  "resolved": 128
+ },
+ "qwen/native/BA/literal": {
+  "house_change": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "planned": 128,
+  "resolved": 128
+ },
+ "qwen/native/BB/exact": {
+  "house_change": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     -1.0,
+     -0.9765625
+    ]
+   },
+   "mean": -0.9921875,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     -1.0,
+     -0.9765625
+    ]
+   }
+  },
+  "planned": 128,
+  "resolved": 128
+ },
+ "qwen/native/BB/literal": {
+  "house_change": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "planned": 128,
+  "resolved": 128
+ },
+ "qwen/native/average/exact": {
+  "house_change": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     -1.0,
+     -1.0
+    ]
+   },
+   "mean": -1.0,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     -1.0,
+     -1.0
+    ]
+   }
+  },
+  "planned": 128,
+  "resolved": 128
+ },
+ "qwen/native/average/literal": {
+  "house_change": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "planned": 128,
+  "resolved": 128
+ },
+ "qwen/native/individual/exact": {
+  "house_change": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     -1.0,
+     -0.984375
+    ]
+   },
+   "mean": -0.994140625,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     -1.0,
+     -0.986328125
+    ]
+   }
+  },
+  "planned": 512,
+  "resolved": 512
+ },
+ "qwen/native/individual/literal": {
+  "house_change": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "planned": 512,
+  "resolved": 512
+ },
+ "qwen/worked/AA/literal": {
+  "house_change": {
+   "code": {
+    "blocks": 12,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 48,
+   "object": {
+    "blocks": 48,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "planned": 96,
+  "resolved": 86
+ },
+ "qwen/worked/AB/literal": {
+  "house_change": {
+   "code": {
+    "blocks": 12,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 48,
+   "object": {
+    "blocks": 48,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "planned": 96,
+  "resolved": 87
+ },
+ "qwen/worked/BA/literal": {
+  "house_change": {
+   "code": {
+    "blocks": 12,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 47,
+   "object": {
+    "blocks": 47,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "planned": 96,
+  "resolved": 82
+ },
+ "qwen/worked/BB/literal": {
+  "house_change": {
+   "code": {
+    "blocks": 12,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 46,
+   "object": {
+    "blocks": 46,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "planned": 96,
+  "resolved": 84
+ },
+ "qwen/worked/average/literal": {
+  "house_change": {
+   "code": {
+    "blocks": 12,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 39,
+   "object": {
+    "blocks": 39,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "planned": 96,
+  "resolved": 63
+ },
+ "qwen/worked/individual/literal": {
+  "house_change": {
+   "code": {
+    "blocks": 12,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 48,
+   "object": {
+    "blocks": 48,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "planned": 384,
+  "resolved": 339
+ }
+}

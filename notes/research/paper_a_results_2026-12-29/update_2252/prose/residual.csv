@@ -1,0 +1,3 @@
+model,house,listing,entry,rule,aligned_gap,swapped_gap,literal_A_B_aligned_swapped
+qwen,1,B,B,2,0.12499999068677425,-20.50000038948201,Yes Yes No Yes
+qwen,59,A,A,18,19.37499948149707,-0.624999770836439,Yes No Yes Yes

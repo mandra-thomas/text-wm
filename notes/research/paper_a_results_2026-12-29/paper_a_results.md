@@ -1,5 +1,7 @@
 # Paper A experiments on prediction, goal assignment and reasoning
 
+**[Full Qwen native comparison, Gemma reasoning and filler controls, and updated DeepSeek results](update_2252/report.md)**
+
 **[DeepSeek’s 64-house format comparison with resolved switch counts](update_1918/deepseek/report.md)** · [Native reasoning through 109 attempts](deepseek/native_1928/report.md)
 
 **[First matched format reasoning results, DeepSeek and prose updates](update_1918/report.md)**
