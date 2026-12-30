@@ -1,0 +1,51 @@
+{
+ "candidates": [
+  9175,
+  2665
+ ],
+ "count_short_token_matches": 2560,
+ "generation_config": {
+  "bos_token_id": 248044,
+  "do_sample": true,
+  "eos_token_id": [
+   248046,
+   248044
+  ],
+  "pad_token_id": 248044,
+  "temperature": 1.0,
+  "top_k": 20,
+  "top_p": 0.95
+ },
+ "inputs": {
+  "format": {
+   "gpu": "NVIDIA H200",
+   "journal": "bf22fd9e65f8333ba200326278463bccfb56bccff2ef3395b3e9d4b330971889",
+   "manifest": "46183f80e318f8151de53f0d863d84377abaad8eec479063bf5b60423894ee41",
+   "precision": "fp32",
+   "torch": "2.14.1+cu126",
+   "transformers": "5.23.0",
+   "unique_token_sequences": 10240,
+   "verified_rows": 10240
+  },
+  "short": {
+   "gpu": "NVIDIA H100 80GB HBM3",
+   "journal": "03c34fe1ea703ca91539678d07b5fad60f1cd95929ae8e6b1992d6f909350da1",
+   "manifest": "2801a9cc3a43aacb5cbe30152d71a48f05f7f6e1ea4c36536b3df1eefcc38d52",
+   "precision": "bf16",
+   "torch": "2.14.1+cu126",
+   "transformers": "5.23.0",
+   "unique_token_sequences": 2560,
+   "verified_rows": 2560
+  }
+ },
+ "model": "Qwen/Qwen3.8-27B",
+ "rendered_manifest": "f29d0d64f1a7d5b73fea130accab08dd4b773d7138d4f6836871364e44b37ad9",
+ "revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+ "seal": "a99e4844d445b36c193182f0f8184f198924743f4d7c3f93dcaf366b2393ad06",
+ "tokenizer": {
+  "chat_template.jinja": "af16f654968d47d09a6c604e00370b12dbc21f76456f59c9e98b82e84d9f6375",
+  "generation_config.json": "e70c136c1b78ddc1fb0905bac8e733a4dc448d4f852a5dd75143fffc70be550e",
+  "tokenizer.json": "0997f410c57a1f4e53b09e4be8f4a172d90edd9564368fb0847030937229b9f3",
+  "tokenizer_config.json": "207c03c41a06a9c3b0cc527d8a56115159c1eac6b59a4ffae85b646e773d074e"
+ }
+}

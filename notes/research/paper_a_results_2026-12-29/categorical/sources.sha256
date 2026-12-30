@@ -1,0 +1,14 @@
+114147b890c0327a34a8ee129eaefa64c4e208d0a8bd0f593730524ca3003596  ../formats/gemma-formats.json.gz
+5cf70dea429692777193e2ba93c39659d53f0440789973642e455ebe84b622c2  ../formats/gemma-outcomes.csv
+b4f6cdc9552baa56b2bde53d929e079449c927fa50bec7ccfe6503377d8e3c6f  ../formats/gemma-paired.json
+17e0d32ced919c03b95f6fd9deccf58397334ab6d2f3b94ecb888c8135265355  ../formats/replay.py
+1c774d3a5da24ddb4f9c0516c49e1770df2df5b821574790350593270e951589  ../formats/report.md
+242c246f9a7d3d217aa26daa17a1ddbc8119148f759c30c093dd885ba4a0e5f1  ../answers/dictionary.md
+0c53414ffbbf5f38bb3b2c71b1db348d07bc9b255b759e8c7c8a3a03b758ec2c  ../answers/report.md
+a840f20dd57761fc483c012ab292b3d2edcea03c858ec1446852ba0675640177  ../answers/procedure.md
+aeee8b18f3ac37680c8e21d5d343201e2a233822a7f763b9535fac91084c217b  ../update_2026-12-30/gemma-responses.json.gz
+5aacd1df4aee3558b125b99846e32fa3b41d19f1034036d7fa08bfbeacdd0851  ../update_2026-12-30/gemma-outcomes.csv
+07b7b60030f503feba4aa8d5d76ca5ed5feb569dee30f7f4810f999b1f316fdd  ../update_2026-12-30/gemma-paired.json
+cb631f885ad6e8c8951dd390b7ee70db3f3f49dfaf712c935998d59ca949e7f3  ../update_2026-12-30/qwen-responses.json.gz
+a47365d79ca0d59e65b84821e416f133c79ce4376131e469ac0f3f4b641594e4  ../update_2026-12-30/qwen-outcomes.csv
+b27d85bce8eac96fc4627ba3adbed5f8d29e5306300d6c398ef151f337225d52  ../update_2026-12-30/qwen-paired.json

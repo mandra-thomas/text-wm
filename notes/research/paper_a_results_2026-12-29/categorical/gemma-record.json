@@ -1,0 +1,53 @@
+{
+ "candidates": [
+  10784,
+  3771
+ ],
+ "count_short_token_matches": 2560,
+ "generation_config": {
+  "bos_token_id": 2,
+  "do_sample": true,
+  "eos_token_id": [
+   1,
+   106,
+   50
+  ],
+  "pad_token_id": 0,
+  "temperature": 1.0,
+  "top_k": 64,
+  "top_p": 0.95,
+  "transformers_version": "5.5.0.dev0"
+ },
+ "inputs": {
+  "format": {
+   "gpu": "NVIDIA H200",
+   "journal": "9b0fc040e78518bf022a60c7bdaca8d7ff2f6923138f6e7e3d69fab0bde3a869",
+   "manifest": "46183f80e318f8151de53f0d863d84377abaad8eec479063bf5b60423894ee41",
+   "precision": "fp32",
+   "torch": "2.14.1+cu126",
+   "transformers": "5.23.0",
+   "unique_token_sequences": 10240,
+   "verified_rows": 10240
+  },
+  "short": {
+   "gpu": "NVIDIA H100 80GB HBM3",
+   "journal": "21e47b86ca31b83abc726c287b3a08e6ceafff75804c40f0e69898db8fc21a4d",
+   "manifest": "2801a9cc3a43aacb5cbe30152d71a48f05f7f6e1ea4c36536b3df1eefcc38d52",
+   "precision": "bf16",
+   "torch": "2.14.1+cu126",
+   "transformers": "5.23.0",
+   "unique_token_sequences": 2560,
+   "verified_rows": 2560
+  }
+ },
+ "model": "google/gemma-4-31B-it",
+ "rendered_manifest": "2b81682a64638b50154636fc9258203af428e201248f81b557e2a10e4bbaa311",
+ "revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+ "seal": "a99e4844d445b36c193182f0f8184f198924743f4d7c3f93dcaf366b2393ad06",
+ "tokenizer": {
+  "chat_template.jinja": "ae53464bf3be25802b3a5b37def7fd89667067d7577049b3b2d74c4d8de4c6d4",
+  "generation_config.json": "d4226bbe3117d2d253ba4609720ba82c6c4ce4627a9a6ae05387c78983ac03de",
+  "tokenizer.json": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f",
+  "tokenizer_config.json": "9f4fec4b1dc6ecddf8f4a92e9caea5971c0e67d81309f3f9066a2bee8c362633"
+ }
+}

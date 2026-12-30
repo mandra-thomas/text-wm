@@ -1,0 +1,110 @@
+{
+ "gemma": {
+  "count": {
+   "logit_ties": 0,
+   "max_discrepancy": 1.9073481780651491e-06,
+   "min_mass": 0.9999889547764013,
+   "outside": 0,
+   "prompts": 2560,
+   "rounded_ties": 0,
+   "ties": 0
+  },
+  "percent": {
+   "logit_ties": 0,
+   "max_discrepancy": 1.9073481780651491e-06,
+   "min_mass": 0.9999860948413345,
+   "outside": 0,
+   "prompts": 2560,
+   "rounded_ties": 0,
+   "ties": 0
+  },
+  "short": {
+   "count_fp32_agreement": 2523,
+   "first_matches_answer": 2560,
+   "logit_ties": 1,
+   "max_discrepancy": 9.536738616588991e-07,
+   "min_mass": 0.9999850085981792,
+   "observed_yes": 1304,
+   "outside": 0,
+   "prompts": 2560,
+   "rounded_ties": 1,
+   "strict_matches_answer": 2560,
+   "strict_matches_first": 2560,
+   "tie_observed_yes": 0,
+   "ties": 1,
+   "top_matches_first": 2560
+  },
+  "table": {
+   "logit_ties": 0,
+   "max_discrepancy": 1.668929826337262e-06,
+   "min_mass": 0.999972797723593,
+   "outside": 0,
+   "prompts": 2560,
+   "rounded_ties": 0,
+   "ties": 0
+  },
+  "tickets": {
+   "logit_ties": 0,
+   "max_discrepancy": 1.9073481780651491e-06,
+   "min_mass": 0.9999833713356304,
+   "outside": 0,
+   "prompts": 2560,
+   "rounded_ties": 0,
+   "ties": 0
+  }
+ },
+ "qwen": {
+  "count": {
+   "logit_ties": 0,
+   "max_discrepancy": 1.1920928955078125e-07,
+   "min_mass": 0.741630256519658,
+   "outside": 0,
+   "prompts": 2560,
+   "rounded_ties": 0,
+   "ties": 0
+  },
+  "percent": {
+   "logit_ties": 0,
+   "max_discrepancy": 1.1920928955078125e-07,
+   "min_mass": 0.6611229587272381,
+   "outside": 0,
+   "prompts": 2560,
+   "rounded_ties": 0,
+   "ties": 0
+  },
+  "short": {
+   "count_fp32_agreement": 2558,
+   "first_matches_answer": 2560,
+   "logit_ties": 2,
+   "max_discrepancy": 1.1920928955078125e-07,
+   "min_mass": 0.718863883270689,
+   "observed_yes": 2558,
+   "outside": 0,
+   "prompts": 2560,
+   "rounded_ties": 2,
+   "strict_matches_answer": 2560,
+   "strict_matches_first": 2560,
+   "tie_observed_yes": 0,
+   "ties": 2,
+   "top_matches_first": 2560
+  },
+  "table": {
+   "logit_ties": 0,
+   "max_discrepancy": 1.1920928955078125e-07,
+   "min_mass": 0.79996659987003,
+   "outside": 0,
+   "prompts": 2560,
+   "rounded_ties": 0,
+   "ties": 0
+  },
+  "tickets": {
+   "logit_ties": 0,
+   "max_discrepancy": 5.960464477539063e-08,
+   "min_mass": 0.8092144137676401,
+   "outside": 0,
+   "prompts": 2560,
+   "rounded_ties": 0,
+   "ties": 0
+  }
+ }
+}

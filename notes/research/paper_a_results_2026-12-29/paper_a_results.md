@@ -1,5 +1,7 @@
 # Paper A experiments on prediction, goal assignment and reasoning
 
+**[Do reversed rankings change the first token?](categorical/report.md)** · [Choice tables](categorical/tables.md) · [Source checks and replay](categorical/methods.md)
+
 **[30 December results](update_2026-12-30/report.md)** · [Reproduction and anonymized data](update_2026-12-30/reproduce.md)
 
 The update includes the complete five-condition controls, comparative evidence formats, short replies, two interim reasoning studies and a goal-owner pilot, plus [numerical checks](update_2026-12-30/numerical/report.md). Earlier reports retain the coverage available on their dates.

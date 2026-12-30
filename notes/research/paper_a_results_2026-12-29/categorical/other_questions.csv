@@ -1,0 +1,13 @@
+panel,model,setting,question,exchanges,ranking_switches,outside_rows,tied_rows,eligible,ranking_on_eligible,categorical
+controls32,gemma,bf16,f,256,145,553,14,19,6,1
+controls32,gemma,bf16,s,256,144,179,6,122,53,2
+controls32,qwen,bf16,f,256,223,0,0,256,223,0
+controls32,qwen,bf16,s,256,246,0,0,256,246,0
+precision16,gemma,bf16,f,64,31,131,2,2,2,0
+precision16,gemma,bf16,s,64,28,33,1,38,13,2
+precision16,gemma,fp32,f,64,33,138,0,3,3,0
+precision16,gemma,fp32,s,64,30,36,0,36,12,2
+precision16,qwen,bf16,f,64,56,0,0,64,56,0
+precision16,qwen,bf16,s,64,64,0,0,64,64,0
+precision16,qwen,fp32,f,64,63,0,0,64,63,0
+precision16,qwen,fp32,s,64,64,0,0,64,64,0
