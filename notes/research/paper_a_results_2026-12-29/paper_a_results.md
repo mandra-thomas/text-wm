@@ -1,5 +1,7 @@
 # Paper A experiments on prediction, goal assignment and reasoning
 
+**[Dictionary agreement, conflict and recovery in completed answers](distinctions/report.md)** · [Data and replay](distinctions/methods.md)
+
 **[Gemma completed replies and the full Qwen factorial](checkpoint_0520/report.md)** · [Data and replay](checkpoint_0520/report.md#replay)
 
 **[Matched reasoning and house-level ranking margins](reasoning_2026-12-30/report.md)** · [Data and replay](reasoning_2026-12-30/reproduce.md)

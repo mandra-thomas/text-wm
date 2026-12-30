@@ -1,0 +1,6070 @@
+{
+  "notes": {
+    "AB": "Yes/No in observed code A then B order. correct_first puts statistical target first. listed_first puts first listed code first.",
+    "bootstrap": "Paired strict accuracy difference. Each estimate resets NumPy default_rng to 291529, 10000 multinomial resamples, ascending block IDs, percentile 95% with linear quantiles.",
+    "transition": "Rows short, columns comparison. With short alone comparison is identical. joint_transition keys are short agreement, short conflict, comparison agreement, comparison conflict.",
+    "loss": "Short conflict other than strictly correct. Eligibility fixed by short bare strictly correct, duplicated over dictionary order in mapping comparisons only."
+  },
+  "gemma": {
+    "input": {
+      "rows": 3360,
+      "sha256": "4f9de3ff32521cb7e4f2a9d8c9234f995fb3e435cb8bd7185577b8103ff76380",
+      "literal": {
+        "1": 1704,
+        "0": 1656
+      }
+    },
+    "cohorts": {
+      "native": {
+        "scenarios": [
+          0,
+          5,
+          10,
+          15
+        ],
+        "short": {
+          "bare": {
+            "total": 16,
+            "status": {
+              "correct": 8,
+              "incorrect": 2,
+              "tied": 6,
+              "unresolved": 0
+            },
+            "AB": {
+              "YY": 5,
+              "YN": 5,
+              "NY": 5,
+              "NN": 1,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "correct_first": {
+              "YY": 5,
+              "YN": 8,
+              "NY": 2,
+              "NN": 1,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "listed_first": {
+              "YY": 5,
+              "YN": 10,
+              "NY": 0,
+              "NN": 1,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            }
+          },
+          "agreement": {
+            "total": 32,
+            "status": {
+              "correct": 32,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "AB": {
+              "YY": 0,
+              "YN": 16,
+              "NY": 16,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "correct_first": {
+              "YY": 0,
+              "YN": 32,
+              "NY": 0,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "listed_first": {
+              "YY": 0,
+              "YN": 16,
+              "NY": 16,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            }
+          },
+          "conflict": {
+            "total": 32,
+            "status": {
+              "correct": 1,
+              "incorrect": 7,
+              "tied": 24,
+              "unresolved": 0
+            },
+            "AB": {
+              "YY": 11,
+              "YN": 4,
+              "NY": 4,
+              "NN": 13,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "correct_first": {
+              "YY": 11,
+              "YN": 1,
+              "NY": 7,
+              "NN": 13,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "listed_first": {
+              "YY": 11,
+              "YN": 4,
+              "NY": 4,
+              "NN": 13,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            }
+          },
+          "agreement_minus_conflict": {
+            "mean": 0.96875,
+            "ci95": [
+              0.90625,
+              1.0
+            ],
+            "blocks": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "counts": [
+              8,
+              8,
+              8,
+              8
+            ],
+            "sums": [
+              8,
+              8,
+              8,
+              7
+            ]
+          }
+        },
+        "from_short_bare_success": {
+          "unique_bare": 8,
+          "expanded": 16,
+          "bare": {
+            "correct": {
+              "correct": 8,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "incorrect": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "tied": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "unresolved": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            }
+          },
+          "agreement": {
+            "correct": {
+              "correct": 16,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "incorrect": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "tied": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "unresolved": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            }
+          },
+          "conflict": {
+            "correct": {
+              "correct": 1,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "incorrect": {
+              "correct": 4,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "tied": {
+              "correct": 11,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "unresolved": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            }
+          },
+          "short_joint": {
+            "both": 1,
+            "agreement_only": 15,
+            "conflict_only": 0,
+            "neither": 0
+          },
+          "comparison_joint": {
+            "both": 16,
+            "agreement_only": 0,
+            "conflict_only": 0,
+            "neither": 0
+          },
+          "joint_transition": {
+            "correct incorrect correct correct": 4,
+            "correct tied correct correct": 11,
+            "correct correct correct correct": 1
+          },
+          "short_conflict_losses": 15,
+          "conflict_recoveries": 15,
+          "recovered_with_agreement_correct": 15,
+          "recovered_with_bare_correct": 15,
+          "recovered_with_both_correct": 15,
+          "recovered_by_short_conflict_status": {
+            "correct": 0,
+            "incorrect": 4,
+            "tied": 11,
+            "unresolved": 0
+          }
+        },
+        "native": {
+          "bare": {
+            "total": 16,
+            "status": {
+              "correct": 16,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "AB": {
+              "YY": 0,
+              "YN": 8,
+              "NY": 8,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "correct_first": {
+              "YY": 0,
+              "YN": 16,
+              "NY": 0,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "listed_first": {
+              "YY": 0,
+              "YN": 8,
+              "NY": 8,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            }
+          },
+          "agreement": {
+            "total": 32,
+            "status": {
+              "correct": 32,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "AB": {
+              "YY": 0,
+              "YN": 16,
+              "NY": 16,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "correct_first": {
+              "YY": 0,
+              "YN": 32,
+              "NY": 0,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "listed_first": {
+              "YY": 0,
+              "YN": 16,
+              "NY": 16,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            }
+          },
+          "conflict": {
+            "total": 32,
+            "status": {
+              "correct": 32,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "AB": {
+              "YY": 0,
+              "YN": 16,
+              "NY": 16,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "correct_first": {
+              "YY": 0,
+              "YN": 32,
+              "NY": 0,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "listed_first": {
+              "YY": 0,
+              "YN": 16,
+              "NY": 16,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            }
+          },
+          "agreement_minus_conflict": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "blocks": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "counts": [
+              8,
+              8,
+              8,
+              8
+            ],
+            "sums": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "all_transitions": {
+          "unique_bare": 16,
+          "expanded": 32,
+          "bare": {
+            "correct": {
+              "correct": 8,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "incorrect": {
+              "correct": 2,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "tied": {
+              "correct": 6,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "unresolved": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            }
+          },
+          "agreement": {
+            "correct": {
+              "correct": 32,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "incorrect": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "tied": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "unresolved": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            }
+          },
+          "conflict": {
+            "correct": {
+              "correct": 1,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "incorrect": {
+              "correct": 7,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "tied": {
+              "correct": 24,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "unresolved": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            }
+          },
+          "short_joint": {
+            "both": 1,
+            "agreement_only": 31,
+            "conflict_only": 0,
+            "neither": 0
+          },
+          "comparison_joint": {
+            "both": 32,
+            "agreement_only": 0,
+            "conflict_only": 0,
+            "neither": 0
+          },
+          "joint_transition": {
+            "correct tied correct correct": 24,
+            "correct incorrect correct correct": 7,
+            "correct correct correct correct": 1
+          },
+          "short_conflict_losses": 31,
+          "conflict_recoveries": 31,
+          "recovered_with_agreement_correct": 31,
+          "recovered_with_bare_correct": 31,
+          "recovered_with_both_correct": 31,
+          "recovered_by_short_conflict_status": {
+            "correct": 0,
+            "incorrect": 7,
+            "tied": 24,
+            "unresolved": 0
+          }
+        },
+        "comparison_minus_short_gap": {
+          "mean": -0.96875,
+          "ci95": [
+            -1.0,
+            -0.90625
+          ],
+          "blocks": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "counts": [
+            8,
+            8,
+            8,
+            8
+          ],
+          "sums": [
+            -8,
+            -8,
+            -8,
+            -7
+          ]
+        }
+      },
+      "short": {
+        "scenarios": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63
+        ],
+        "short": {
+          "bare": {
+            "total": 256,
+            "status": {
+              "correct": 141,
+              "incorrect": 24,
+              "tied": 91,
+              "unresolved": 0
+            },
+            "AB": {
+              "YY": 82,
+              "YN": 83,
+              "NY": 82,
+              "NN": 9,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "correct_first": {
+              "YY": 82,
+              "YN": 141,
+              "NY": 24,
+              "NN": 9,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "listed_first": {
+              "YY": 82,
+              "YN": 148,
+              "NY": 17,
+              "NN": 9,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            }
+          },
+          "agreement": {
+            "total": 512,
+            "status": {
+              "correct": 506,
+              "incorrect": 0,
+              "tied": 6,
+              "unresolved": 0
+            },
+            "AB": {
+              "YY": 6,
+              "YN": 253,
+              "NY": 253,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "correct_first": {
+              "YY": 6,
+              "YN": 506,
+              "NY": 0,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "listed_first": {
+              "YY": 6,
+              "YN": 256,
+              "NY": 250,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            }
+          },
+          "conflict": {
+            "total": 512,
+            "status": {
+              "correct": 25,
+              "incorrect": 76,
+              "tied": 411,
+              "unresolved": 0
+            },
+            "AB": {
+              "YY": 178,
+              "YN": 43,
+              "NY": 58,
+              "NN": 233,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "correct_first": {
+              "YY": 178,
+              "YN": 25,
+              "NY": 76,
+              "NN": 233,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "listed_first": {
+              "YY": 178,
+              "YN": 48,
+              "NY": 53,
+              "NN": 233,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            }
+          },
+          "agreement_minus_conflict": {
+            "mean": 0.939453125,
+            "ci95": [
+              0.91015625,
+              0.966796875
+            ],
+            "blocks": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            "counts": [
+              32,
+              32,
+              32,
+              32,
+              32,
+              32,
+              32,
+              32,
+              32,
+              32,
+              32,
+              32,
+              32,
+              32,
+              32,
+              32
+            ],
+            "sums": [
+              32,
+              32,
+              30,
+              29,
+              30,
+              28,
+              32,
+              30,
+              28,
+              31,
+              32,
+              30,
+              32,
+              31,
+              29,
+              25
+            ]
+          }
+        },
+        "from_short_bare_success": {
+          "unique_bare": 141,
+          "expanded": 282,
+          "bare": {
+            "correct": {
+              "correct": 141,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "incorrect": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "tied": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "unresolved": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            }
+          },
+          "agreement": {
+            "correct": {
+              "correct": 282,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "incorrect": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "tied": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "unresolved": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            }
+          },
+          "conflict": {
+            "correct": {
+              "correct": 23,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "incorrect": {
+              "correct": 0,
+              "incorrect": 50,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "tied": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 209,
+              "unresolved": 0
+            },
+            "unresolved": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            }
+          },
+          "short_joint": {
+            "both": 23,
+            "agreement_only": 259,
+            "conflict_only": 0,
+            "neither": 0
+          },
+          "comparison_joint": {
+            "both": 23,
+            "agreement_only": 259,
+            "conflict_only": 0,
+            "neither": 0
+          },
+          "joint_transition": {
+            "correct incorrect correct incorrect": 50,
+            "correct tied correct tied": 209,
+            "correct correct correct correct": 23
+          },
+          "short_conflict_losses": 259,
+          "conflict_recoveries": 0,
+          "recovered_with_agreement_correct": 0,
+          "recovered_with_bare_correct": 0,
+          "recovered_with_both_correct": 0,
+          "recovered_by_short_conflict_status": {
+            "correct": 0,
+            "incorrect": 0,
+            "tied": 0,
+            "unresolved": 0
+          }
+        }
+      },
+      "worked": {
+        "scenarios": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "short": {
+          "bare": {
+            "total": 64,
+            "status": {
+              "correct": 37,
+              "incorrect": 4,
+              "tied": 23,
+              "unresolved": 0
+            },
+            "AB": {
+              "YY": 20,
+              "YN": 18,
+              "NY": 23,
+              "NN": 3,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "correct_first": {
+              "YY": 20,
+              "YN": 37,
+              "NY": 4,
+              "NN": 3,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "listed_first": {
+              "YY": 20,
+              "YN": 36,
+              "NY": 5,
+              "NN": 3,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            }
+          },
+          "agreement": {
+            "total": 128,
+            "status": {
+              "correct": 128,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "AB": {
+              "YY": 0,
+              "YN": 64,
+              "NY": 64,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "correct_first": {
+              "YY": 0,
+              "YN": 128,
+              "NY": 0,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "listed_first": {
+              "YY": 0,
+              "YN": 64,
+              "NY": 64,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            }
+          },
+          "conflict": {
+            "total": 128,
+            "status": {
+              "correct": 5,
+              "incorrect": 20,
+              "tied": 103,
+              "unresolved": 0
+            },
+            "AB": {
+              "YY": 45,
+              "YN": 11,
+              "NY": 14,
+              "NN": 58,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "correct_first": {
+              "YY": 45,
+              "YN": 5,
+              "NY": 20,
+              "NN": 58,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "listed_first": {
+              "YY": 45,
+              "YN": 11,
+              "NY": 14,
+              "NN": 58,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            }
+          },
+          "agreement_minus_conflict": {
+            "mean": 0.9609375,
+            "ci95": [
+              0.921875,
+              1.0
+            ],
+            "blocks": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "counts": [
+              32,
+              32,
+              32,
+              32
+            ],
+            "sums": [
+              32,
+              32,
+              30,
+              29
+            ]
+          }
+        },
+        "from_short_bare_success": {
+          "unique_bare": 37,
+          "expanded": 74,
+          "bare": {
+            "correct": {
+              "correct": 37,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "incorrect": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "tied": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "unresolved": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            }
+          },
+          "agreement": {
+            "correct": {
+              "correct": 74,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "incorrect": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "tied": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "unresolved": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            }
+          },
+          "conflict": {
+            "correct": {
+              "correct": 5,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "incorrect": {
+              "correct": 14,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "tied": {
+              "correct": 55,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "unresolved": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            }
+          },
+          "short_joint": {
+            "both": 5,
+            "agreement_only": 69,
+            "conflict_only": 0,
+            "neither": 0
+          },
+          "comparison_joint": {
+            "both": 74,
+            "agreement_only": 0,
+            "conflict_only": 0,
+            "neither": 0
+          },
+          "joint_transition": {
+            "correct incorrect correct correct": 14,
+            "correct tied correct correct": 55,
+            "correct correct correct correct": 5
+          },
+          "short_conflict_losses": 69,
+          "conflict_recoveries": 69,
+          "recovered_with_agreement_correct": 69,
+          "recovered_with_bare_correct": 69,
+          "recovered_with_both_correct": 69,
+          "recovered_by_short_conflict_status": {
+            "correct": 0,
+            "incorrect": 14,
+            "tied": 55,
+            "unresolved": 0
+          }
+        },
+        "worked": {
+          "bare": {
+            "total": 64,
+            "status": {
+              "correct": 64,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "AB": {
+              "YY": 0,
+              "YN": 32,
+              "NY": 32,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "correct_first": {
+              "YY": 0,
+              "YN": 64,
+              "NY": 0,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "listed_first": {
+              "YY": 0,
+              "YN": 32,
+              "NY": 32,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            }
+          },
+          "agreement": {
+            "total": 128,
+            "status": {
+              "correct": 128,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "AB": {
+              "YY": 0,
+              "YN": 64,
+              "NY": 64,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "correct_first": {
+              "YY": 0,
+              "YN": 128,
+              "NY": 0,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "listed_first": {
+              "YY": 0,
+              "YN": 64,
+              "NY": 64,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            }
+          },
+          "conflict": {
+            "total": 128,
+            "status": {
+              "correct": 128,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "AB": {
+              "YY": 0,
+              "YN": 64,
+              "NY": 64,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "correct_first": {
+              "YY": 0,
+              "YN": 128,
+              "NY": 0,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "listed_first": {
+              "YY": 0,
+              "YN": 64,
+              "NY": 64,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            }
+          },
+          "agreement_minus_conflict": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "blocks": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "counts": [
+              32,
+              32,
+              32,
+              32
+            ],
+            "sums": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "all_transitions": {
+          "unique_bare": 64,
+          "expanded": 128,
+          "bare": {
+            "correct": {
+              "correct": 37,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "incorrect": {
+              "correct": 4,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "tied": {
+              "correct": 23,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "unresolved": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            }
+          },
+          "agreement": {
+            "correct": {
+              "correct": 128,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "incorrect": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "tied": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "unresolved": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            }
+          },
+          "conflict": {
+            "correct": {
+              "correct": 5,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "incorrect": {
+              "correct": 20,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "tied": {
+              "correct": 103,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "unresolved": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            }
+          },
+          "short_joint": {
+            "both": 5,
+            "agreement_only": 123,
+            "conflict_only": 0,
+            "neither": 0
+          },
+          "comparison_joint": {
+            "both": 128,
+            "agreement_only": 0,
+            "conflict_only": 0,
+            "neither": 0
+          },
+          "joint_transition": {
+            "correct tied correct correct": 103,
+            "correct incorrect correct correct": 20,
+            "correct correct correct correct": 5
+          },
+          "short_conflict_losses": 123,
+          "conflict_recoveries": 123,
+          "recovered_with_agreement_correct": 123,
+          "recovered_with_bare_correct": 123,
+          "recovered_with_both_correct": 123,
+          "recovered_by_short_conflict_status": {
+            "correct": 0,
+            "incorrect": 20,
+            "tied": 103,
+            "unresolved": 0
+          }
+        },
+        "comparison_minus_short_gap": {
+          "mean": -0.9609375,
+          "ci95": [
+            -1.0,
+            -0.921875
+          ],
+          "blocks": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "counts": [
+            32,
+            32,
+            32,
+            32
+          ],
+          "sums": [
+            -32,
+            -32,
+            -30,
+            -29
+          ]
+        }
+      },
+      "native-gemma-00": {
+        "scenarios": [
+          0,
+          5,
+          10,
+          15
+        ],
+        "short": {
+          "bare": {
+            "total": 16,
+            "status": {
+              "correct": 8,
+              "incorrect": 2,
+              "tied": 6,
+              "unresolved": 0
+            },
+            "AB": {
+              "YY": 5,
+              "YN": 5,
+              "NY": 5,
+              "NN": 1,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "correct_first": {
+              "YY": 5,
+              "YN": 8,
+              "NY": 2,
+              "NN": 1,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "listed_first": {
+              "YY": 5,
+              "YN": 10,
+              "NY": 0,
+              "NN": 1,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            }
+          },
+          "agreement": {
+            "total": 32,
+            "status": {
+              "correct": 32,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "AB": {
+              "YY": 0,
+              "YN": 16,
+              "NY": 16,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "correct_first": {
+              "YY": 0,
+              "YN": 32,
+              "NY": 0,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "listed_first": {
+              "YY": 0,
+              "YN": 16,
+              "NY": 16,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            }
+          },
+          "conflict": {
+            "total": 32,
+            "status": {
+              "correct": 1,
+              "incorrect": 7,
+              "tied": 24,
+              "unresolved": 0
+            },
+            "AB": {
+              "YY": 11,
+              "YN": 4,
+              "NY": 4,
+              "NN": 13,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "correct_first": {
+              "YY": 11,
+              "YN": 1,
+              "NY": 7,
+              "NN": 13,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "listed_first": {
+              "YY": 11,
+              "YN": 4,
+              "NY": 4,
+              "NN": 13,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            }
+          },
+          "agreement_minus_conflict": {
+            "mean": 0.96875,
+            "ci95": [
+              0.90625,
+              1.0
+            ],
+            "blocks": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "counts": [
+              8,
+              8,
+              8,
+              8
+            ],
+            "sums": [
+              8,
+              8,
+              8,
+              7
+            ]
+          }
+        },
+        "from_short_bare_success": {
+          "unique_bare": 8,
+          "expanded": 16,
+          "bare": {
+            "correct": {
+              "correct": 8,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "incorrect": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "tied": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "unresolved": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            }
+          },
+          "agreement": {
+            "correct": {
+              "correct": 16,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "incorrect": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "tied": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "unresolved": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            }
+          },
+          "conflict": {
+            "correct": {
+              "correct": 1,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "incorrect": {
+              "correct": 4,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "tied": {
+              "correct": 11,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "unresolved": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            }
+          },
+          "short_joint": {
+            "both": 1,
+            "agreement_only": 15,
+            "conflict_only": 0,
+            "neither": 0
+          },
+          "comparison_joint": {
+            "both": 16,
+            "agreement_only": 0,
+            "conflict_only": 0,
+            "neither": 0
+          },
+          "joint_transition": {
+            "correct incorrect correct correct": 4,
+            "correct tied correct correct": 11,
+            "correct correct correct correct": 1
+          },
+          "short_conflict_losses": 15,
+          "conflict_recoveries": 15,
+          "recovered_with_agreement_correct": 15,
+          "recovered_with_bare_correct": 15,
+          "recovered_with_both_correct": 15,
+          "recovered_by_short_conflict_status": {
+            "correct": 0,
+            "incorrect": 4,
+            "tied": 11,
+            "unresolved": 0
+          }
+        },
+        "native": {
+          "bare": {
+            "total": 16,
+            "status": {
+              "correct": 16,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "AB": {
+              "YY": 0,
+              "YN": 8,
+              "NY": 8,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "correct_first": {
+              "YY": 0,
+              "YN": 16,
+              "NY": 0,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "listed_first": {
+              "YY": 0,
+              "YN": 8,
+              "NY": 8,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            }
+          },
+          "agreement": {
+            "total": 32,
+            "status": {
+              "correct": 32,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "AB": {
+              "YY": 0,
+              "YN": 16,
+              "NY": 16,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "correct_first": {
+              "YY": 0,
+              "YN": 32,
+              "NY": 0,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "listed_first": {
+              "YY": 0,
+              "YN": 16,
+              "NY": 16,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            }
+          },
+          "conflict": {
+            "total": 32,
+            "status": {
+              "correct": 32,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "AB": {
+              "YY": 0,
+              "YN": 16,
+              "NY": 16,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "correct_first": {
+              "YY": 0,
+              "YN": 32,
+              "NY": 0,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "listed_first": {
+              "YY": 0,
+              "YN": 16,
+              "NY": 16,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            }
+          },
+          "agreement_minus_conflict": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "blocks": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "counts": [
+              8,
+              8,
+              8,
+              8
+            ],
+            "sums": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "all_transitions": {
+          "unique_bare": 16,
+          "expanded": 32,
+          "bare": {
+            "correct": {
+              "correct": 8,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "incorrect": {
+              "correct": 2,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "tied": {
+              "correct": 6,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "unresolved": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            }
+          },
+          "agreement": {
+            "correct": {
+              "correct": 32,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "incorrect": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "tied": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "unresolved": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            }
+          },
+          "conflict": {
+            "correct": {
+              "correct": 1,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "incorrect": {
+              "correct": 7,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "tied": {
+              "correct": 24,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "unresolved": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            }
+          },
+          "short_joint": {
+            "both": 1,
+            "agreement_only": 31,
+            "conflict_only": 0,
+            "neither": 0
+          },
+          "comparison_joint": {
+            "both": 32,
+            "agreement_only": 0,
+            "conflict_only": 0,
+            "neither": 0
+          },
+          "joint_transition": {
+            "correct tied correct correct": 24,
+            "correct incorrect correct correct": 7,
+            "correct correct correct correct": 1
+          },
+          "short_conflict_losses": 31,
+          "conflict_recoveries": 31,
+          "recovered_with_agreement_correct": 31,
+          "recovered_with_bare_correct": 31,
+          "recovered_with_both_correct": 31,
+          "recovered_by_short_conflict_status": {
+            "correct": 0,
+            "incorrect": 7,
+            "tied": 24,
+            "unresolved": 0
+          }
+        },
+        "comparison_minus_short_gap": {
+          "mean": -0.96875,
+          "ci95": [
+            -1.0,
+            -0.90625
+          ],
+          "blocks": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "counts": [
+            8,
+            8,
+            8,
+            8
+          ],
+          "sums": [
+            -8,
+            -8,
+            -8,
+            -7
+          ]
+        }
+      },
+      "short-gemma-00": {
+        "scenarios": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63
+        ],
+        "short": {
+          "bare": {
+            "total": 256,
+            "status": {
+              "correct": 141,
+              "incorrect": 24,
+              "tied": 91,
+              "unresolved": 0
+            },
+            "AB": {
+              "YY": 82,
+              "YN": 83,
+              "NY": 82,
+              "NN": 9,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "correct_first": {
+              "YY": 82,
+              "YN": 141,
+              "NY": 24,
+              "NN": 9,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "listed_first": {
+              "YY": 82,
+              "YN": 148,
+              "NY": 17,
+              "NN": 9,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            }
+          },
+          "agreement": {
+            "total": 512,
+            "status": {
+              "correct": 506,
+              "incorrect": 0,
+              "tied": 6,
+              "unresolved": 0
+            },
+            "AB": {
+              "YY": 6,
+              "YN": 253,
+              "NY": 253,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "correct_first": {
+              "YY": 6,
+              "YN": 506,
+              "NY": 0,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "listed_first": {
+              "YY": 6,
+              "YN": 256,
+              "NY": 250,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            }
+          },
+          "conflict": {
+            "total": 512,
+            "status": {
+              "correct": 25,
+              "incorrect": 76,
+              "tied": 411,
+              "unresolved": 0
+            },
+            "AB": {
+              "YY": 178,
+              "YN": 43,
+              "NY": 58,
+              "NN": 233,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "correct_first": {
+              "YY": 178,
+              "YN": 25,
+              "NY": 76,
+              "NN": 233,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "listed_first": {
+              "YY": 178,
+              "YN": 48,
+              "NY": 53,
+              "NN": 233,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            }
+          },
+          "agreement_minus_conflict": {
+            "mean": 0.939453125,
+            "ci95": [
+              0.91015625,
+              0.966796875
+            ],
+            "blocks": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            "counts": [
+              32,
+              32,
+              32,
+              32,
+              32,
+              32,
+              32,
+              32,
+              32,
+              32,
+              32,
+              32,
+              32,
+              32,
+              32,
+              32
+            ],
+            "sums": [
+              32,
+              32,
+              30,
+              29,
+              30,
+              28,
+              32,
+              30,
+              28,
+              31,
+              32,
+              30,
+              32,
+              31,
+              29,
+              25
+            ]
+          }
+        },
+        "from_short_bare_success": {
+          "unique_bare": 141,
+          "expanded": 282,
+          "bare": {
+            "correct": {
+              "correct": 141,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "incorrect": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "tied": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "unresolved": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            }
+          },
+          "agreement": {
+            "correct": {
+              "correct": 282,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "incorrect": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "tied": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "unresolved": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            }
+          },
+          "conflict": {
+            "correct": {
+              "correct": 23,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "incorrect": {
+              "correct": 0,
+              "incorrect": 50,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "tied": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 209,
+              "unresolved": 0
+            },
+            "unresolved": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            }
+          },
+          "short_joint": {
+            "both": 23,
+            "agreement_only": 259,
+            "conflict_only": 0,
+            "neither": 0
+          },
+          "comparison_joint": {
+            "both": 23,
+            "agreement_only": 259,
+            "conflict_only": 0,
+            "neither": 0
+          },
+          "joint_transition": {
+            "correct incorrect correct incorrect": 50,
+            "correct tied correct tied": 209,
+            "correct correct correct correct": 23
+          },
+          "short_conflict_losses": 259,
+          "conflict_recoveries": 0,
+          "recovered_with_agreement_correct": 0,
+          "recovered_with_bare_correct": 0,
+          "recovered_with_both_correct": 0,
+          "recovered_by_short_conflict_status": {
+            "correct": 0,
+            "incorrect": 0,
+            "tied": 0,
+            "unresolved": 0
+          }
+        }
+      },
+      "worked-gemma-00": {
+        "scenarios": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "short": {
+          "bare": {
+            "total": 64,
+            "status": {
+              "correct": 37,
+              "incorrect": 4,
+              "tied": 23,
+              "unresolved": 0
+            },
+            "AB": {
+              "YY": 20,
+              "YN": 18,
+              "NY": 23,
+              "NN": 3,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "correct_first": {
+              "YY": 20,
+              "YN": 37,
+              "NY": 4,
+              "NN": 3,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "listed_first": {
+              "YY": 20,
+              "YN": 36,
+              "NY": 5,
+              "NN": 3,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            }
+          },
+          "agreement": {
+            "total": 128,
+            "status": {
+              "correct": 128,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "AB": {
+              "YY": 0,
+              "YN": 64,
+              "NY": 64,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "correct_first": {
+              "YY": 0,
+              "YN": 128,
+              "NY": 0,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "listed_first": {
+              "YY": 0,
+              "YN": 64,
+              "NY": 64,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            }
+          },
+          "conflict": {
+            "total": 128,
+            "status": {
+              "correct": 5,
+              "incorrect": 20,
+              "tied": 103,
+              "unresolved": 0
+            },
+            "AB": {
+              "YY": 45,
+              "YN": 11,
+              "NY": 14,
+              "NN": 58,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "correct_first": {
+              "YY": 45,
+              "YN": 5,
+              "NY": 20,
+              "NN": 58,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "listed_first": {
+              "YY": 45,
+              "YN": 11,
+              "NY": 14,
+              "NN": 58,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            }
+          },
+          "agreement_minus_conflict": {
+            "mean": 0.9609375,
+            "ci95": [
+              0.921875,
+              1.0
+            ],
+            "blocks": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "counts": [
+              32,
+              32,
+              32,
+              32
+            ],
+            "sums": [
+              32,
+              32,
+              30,
+              29
+            ]
+          }
+        },
+        "from_short_bare_success": {
+          "unique_bare": 37,
+          "expanded": 74,
+          "bare": {
+            "correct": {
+              "correct": 37,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "incorrect": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "tied": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "unresolved": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            }
+          },
+          "agreement": {
+            "correct": {
+              "correct": 74,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "incorrect": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "tied": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "unresolved": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            }
+          },
+          "conflict": {
+            "correct": {
+              "correct": 5,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "incorrect": {
+              "correct": 14,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "tied": {
+              "correct": 55,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "unresolved": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            }
+          },
+          "short_joint": {
+            "both": 5,
+            "agreement_only": 69,
+            "conflict_only": 0,
+            "neither": 0
+          },
+          "comparison_joint": {
+            "both": 74,
+            "agreement_only": 0,
+            "conflict_only": 0,
+            "neither": 0
+          },
+          "joint_transition": {
+            "correct incorrect correct correct": 14,
+            "correct tied correct correct": 55,
+            "correct correct correct correct": 5
+          },
+          "short_conflict_losses": 69,
+          "conflict_recoveries": 69,
+          "recovered_with_agreement_correct": 69,
+          "recovered_with_bare_correct": 69,
+          "recovered_with_both_correct": 69,
+          "recovered_by_short_conflict_status": {
+            "correct": 0,
+            "incorrect": 14,
+            "tied": 55,
+            "unresolved": 0
+          }
+        },
+        "worked": {
+          "bare": {
+            "total": 64,
+            "status": {
+              "correct": 64,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "AB": {
+              "YY": 0,
+              "YN": 32,
+              "NY": 32,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "correct_first": {
+              "YY": 0,
+              "YN": 64,
+              "NY": 0,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "listed_first": {
+              "YY": 0,
+              "YN": 32,
+              "NY": 32,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            }
+          },
+          "agreement": {
+            "total": 128,
+            "status": {
+              "correct": 128,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "AB": {
+              "YY": 0,
+              "YN": 64,
+              "NY": 64,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "correct_first": {
+              "YY": 0,
+              "YN": 128,
+              "NY": 0,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "listed_first": {
+              "YY": 0,
+              "YN": 64,
+              "NY": 64,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            }
+          },
+          "conflict": {
+            "total": 128,
+            "status": {
+              "correct": 128,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "AB": {
+              "YY": 0,
+              "YN": 64,
+              "NY": 64,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "correct_first": {
+              "YY": 0,
+              "YN": 128,
+              "NY": 0,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "listed_first": {
+              "YY": 0,
+              "YN": 64,
+              "NY": 64,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            }
+          },
+          "agreement_minus_conflict": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "blocks": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "counts": [
+              32,
+              32,
+              32,
+              32
+            ],
+            "sums": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "all_transitions": {
+          "unique_bare": 64,
+          "expanded": 128,
+          "bare": {
+            "correct": {
+              "correct": 37,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "incorrect": {
+              "correct": 4,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "tied": {
+              "correct": 23,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "unresolved": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            }
+          },
+          "agreement": {
+            "correct": {
+              "correct": 128,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "incorrect": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "tied": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "unresolved": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            }
+          },
+          "conflict": {
+            "correct": {
+              "correct": 5,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "incorrect": {
+              "correct": 20,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "tied": {
+              "correct": 103,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "unresolved": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            }
+          },
+          "short_joint": {
+            "both": 5,
+            "agreement_only": 123,
+            "conflict_only": 0,
+            "neither": 0
+          },
+          "comparison_joint": {
+            "both": 128,
+            "agreement_only": 0,
+            "conflict_only": 0,
+            "neither": 0
+          },
+          "joint_transition": {
+            "correct tied correct correct": 103,
+            "correct incorrect correct correct": 20,
+            "correct correct correct correct": 5
+          },
+          "short_conflict_losses": 123,
+          "conflict_recoveries": 123,
+          "recovered_with_agreement_correct": 123,
+          "recovered_with_bare_correct": 123,
+          "recovered_with_both_correct": 123,
+          "recovered_by_short_conflict_status": {
+            "correct": 0,
+            "incorrect": 20,
+            "tied": 103,
+            "unresolved": 0
+          }
+        },
+        "comparison_minus_short_gap": {
+          "mean": -0.9609375,
+          "ci95": [
+            -1.0,
+            -0.921875
+          ],
+          "blocks": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "counts": [
+            32,
+            32,
+            32,
+            32
+          ],
+          "sums": [
+            -32,
+            -32,
+            -30,
+            -29
+          ]
+        }
+      }
+    }
+  },
+  "qwen": {
+    "input": {
+      "rows": 3520,
+      "sha256": "b5d8cd9b4a0c438a2f9d476a7d7b409ae82c943f2e57623f43aeea5484d4543b",
+      "literal": {
+        "1": 3035,
+        "0": 485
+      }
+    },
+    "cohorts": {
+      "native": {
+        "scenarios": [
+          0,
+          2,
+          5,
+          7,
+          8,
+          10,
+          13,
+          15,
+          16,
+          18,
+          21,
+          23,
+          24,
+          26,
+          29,
+          31,
+          32,
+          34,
+          37,
+          39,
+          40,
+          42,
+          45,
+          47
+        ],
+        "short": {
+          "bare": {
+            "total": 96,
+            "status": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 96,
+              "unresolved": 0
+            },
+            "AB": {
+              "YY": 96,
+              "YN": 0,
+              "NY": 0,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "correct_first": {
+              "YY": 96,
+              "YN": 0,
+              "NY": 0,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "listed_first": {
+              "YY": 96,
+              "YN": 0,
+              "NY": 0,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            }
+          },
+          "agreement": {
+            "total": 192,
+            "status": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 192,
+              "unresolved": 0
+            },
+            "AB": {
+              "YY": 192,
+              "YN": 0,
+              "NY": 0,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "correct_first": {
+              "YY": 192,
+              "YN": 0,
+              "NY": 0,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "listed_first": {
+              "YY": 192,
+              "YN": 0,
+              "NY": 0,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            }
+          },
+          "conflict": {
+            "total": 192,
+            "status": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 192,
+              "unresolved": 0
+            },
+            "AB": {
+              "YY": 192,
+              "YN": 0,
+              "NY": 0,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "correct_first": {
+              "YY": 192,
+              "YN": 0,
+              "NY": 0,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "listed_first": {
+              "YY": 192,
+              "YN": 0,
+              "NY": 0,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            }
+          },
+          "agreement_minus_conflict": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "blocks": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ],
+            "counts": [
+              16,
+              16,
+              16,
+              16,
+              16,
+              16,
+              16,
+              16,
+              16,
+              16,
+              16,
+              16
+            ],
+            "sums": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "from_short_bare_success": {
+          "unique_bare": 0,
+          "expanded": 0,
+          "bare": {
+            "correct": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "incorrect": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "tied": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "unresolved": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            }
+          },
+          "agreement": {
+            "correct": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "incorrect": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "tied": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "unresolved": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            }
+          },
+          "conflict": {
+            "correct": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "incorrect": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "tied": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "unresolved": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            }
+          },
+          "short_joint": {
+            "both": 0,
+            "agreement_only": 0,
+            "conflict_only": 0,
+            "neither": 0
+          },
+          "comparison_joint": {
+            "both": 0,
+            "agreement_only": 0,
+            "conflict_only": 0,
+            "neither": 0
+          },
+          "joint_transition": {},
+          "short_conflict_losses": 0,
+          "conflict_recoveries": 0,
+          "recovered_with_agreement_correct": 0,
+          "recovered_with_bare_correct": 0,
+          "recovered_with_both_correct": 0,
+          "recovered_by_short_conflict_status": {
+            "correct": 0,
+            "incorrect": 0,
+            "tied": 0,
+            "unresolved": 0
+          }
+        },
+        "native": {
+          "bare": {
+            "total": 96,
+            "status": {
+              "correct": 92,
+              "incorrect": 0,
+              "tied": 4,
+              "unresolved": 0
+            },
+            "AB": {
+              "YY": 0,
+              "YN": 48,
+              "NY": 44,
+              "NN": 4,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "correct_first": {
+              "YY": 0,
+              "YN": 92,
+              "NY": 0,
+              "NN": 4,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "listed_first": {
+              "YY": 0,
+              "YN": 48,
+              "NY": 44,
+              "NN": 4,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            }
+          },
+          "agreement": {
+            "total": 192,
+            "status": {
+              "correct": 192,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "AB": {
+              "YY": 0,
+              "YN": 96,
+              "NY": 96,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "correct_first": {
+              "YY": 0,
+              "YN": 192,
+              "NY": 0,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "listed_first": {
+              "YY": 0,
+              "YN": 96,
+              "NY": 96,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            }
+          },
+          "conflict": {
+            "total": 192,
+            "status": {
+              "correct": 191,
+              "incorrect": 0,
+              "tied": 1,
+              "unresolved": 0
+            },
+            "AB": {
+              "YY": 1,
+              "YN": 96,
+              "NY": 95,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "correct_first": {
+              "YY": 1,
+              "YN": 191,
+              "NY": 0,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "listed_first": {
+              "YY": 1,
+              "YN": 95,
+              "NY": 96,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            }
+          },
+          "agreement_minus_conflict": {
+            "mean": 0.005208333333333333,
+            "ci95": [
+              0.0,
+              0.015625
+            ],
+            "blocks": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ],
+            "counts": [
+              16,
+              16,
+              16,
+              16,
+              16,
+              16,
+              16,
+              16,
+              16,
+              16,
+              16,
+              16
+            ],
+            "sums": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "all_transitions": {
+          "unique_bare": 96,
+          "expanded": 192,
+          "bare": {
+            "correct": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "incorrect": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "tied": {
+              "correct": 92,
+              "incorrect": 0,
+              "tied": 4,
+              "unresolved": 0
+            },
+            "unresolved": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            }
+          },
+          "agreement": {
+            "correct": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "incorrect": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "tied": {
+              "correct": 192,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "unresolved": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            }
+          },
+          "conflict": {
+            "correct": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "incorrect": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "tied": {
+              "correct": 191,
+              "incorrect": 0,
+              "tied": 1,
+              "unresolved": 0
+            },
+            "unresolved": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            }
+          },
+          "short_joint": {
+            "both": 0,
+            "agreement_only": 0,
+            "conflict_only": 0,
+            "neither": 192
+          },
+          "comparison_joint": {
+            "both": 191,
+            "agreement_only": 1,
+            "conflict_only": 0,
+            "neither": 0
+          },
+          "joint_transition": {
+            "tied tied correct correct": 191,
+            "tied tied correct tied": 1
+          },
+          "short_conflict_losses": 192,
+          "conflict_recoveries": 191,
+          "recovered_with_agreement_correct": 191,
+          "recovered_with_bare_correct": 183,
+          "recovered_with_both_correct": 183,
+          "recovered_by_short_conflict_status": {
+            "correct": 0,
+            "incorrect": 0,
+            "tied": 191,
+            "unresolved": 0
+          }
+        },
+        "comparison_minus_short_gap": {
+          "mean": 0.005208333333333333,
+          "ci95": [
+            0.0,
+            0.015625
+          ],
+          "blocks": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "counts": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "sums": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "short": {
+        "scenarios": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63
+        ],
+        "short": {
+          "bare": {
+            "total": 256,
+            "status": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 256,
+              "unresolved": 0
+            },
+            "AB": {
+              "YY": 256,
+              "YN": 0,
+              "NY": 0,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "correct_first": {
+              "YY": 256,
+              "YN": 0,
+              "NY": 0,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "listed_first": {
+              "YY": 256,
+              "YN": 0,
+              "NY": 0,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            }
+          },
+          "agreement": {
+            "total": 512,
+            "status": {
+              "correct": 2,
+              "incorrect": 0,
+              "tied": 510,
+              "unresolved": 0
+            },
+            "AB": {
+              "YY": 510,
+              "YN": 2,
+              "NY": 0,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "correct_first": {
+              "YY": 510,
+              "YN": 2,
+              "NY": 0,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "listed_first": {
+              "YY": 510,
+              "YN": 1,
+              "NY": 1,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            }
+          },
+          "conflict": {
+            "total": 512,
+            "status": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 512,
+              "unresolved": 0
+            },
+            "AB": {
+              "YY": 512,
+              "YN": 0,
+              "NY": 0,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "correct_first": {
+              "YY": 512,
+              "YN": 0,
+              "NY": 0,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "listed_first": {
+              "YY": 512,
+              "YN": 0,
+              "NY": 0,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            }
+          },
+          "agreement_minus_conflict": {
+            "mean": 0.00390625,
+            "ci95": [
+              0.0,
+              0.009765625
+            ],
+            "blocks": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            "counts": [
+              32,
+              32,
+              32,
+              32,
+              32,
+              32,
+              32,
+              32,
+              32,
+              32,
+              32,
+              32,
+              32,
+              32,
+              32,
+              32
+            ],
+            "sums": [
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "from_short_bare_success": {
+          "unique_bare": 0,
+          "expanded": 0,
+          "bare": {
+            "correct": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "incorrect": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "tied": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "unresolved": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            }
+          },
+          "agreement": {
+            "correct": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "incorrect": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "tied": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "unresolved": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            }
+          },
+          "conflict": {
+            "correct": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "incorrect": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "tied": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "unresolved": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            }
+          },
+          "short_joint": {
+            "both": 0,
+            "agreement_only": 0,
+            "conflict_only": 0,
+            "neither": 0
+          },
+          "comparison_joint": {
+            "both": 0,
+            "agreement_only": 0,
+            "conflict_only": 0,
+            "neither": 0
+          },
+          "joint_transition": {},
+          "short_conflict_losses": 0,
+          "conflict_recoveries": 0,
+          "recovered_with_agreement_correct": 0,
+          "recovered_with_bare_correct": 0,
+          "recovered_with_both_correct": 0,
+          "recovered_by_short_conflict_status": {
+            "correct": 0,
+            "incorrect": 0,
+            "tied": 0,
+            "unresolved": 0
+          }
+        }
+      },
+      "native-qwen-00": {
+        "scenarios": [
+          0,
+          2,
+          5,
+          7,
+          8,
+          10,
+          13,
+          15
+        ],
+        "short": {
+          "bare": {
+            "total": 32,
+            "status": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 32,
+              "unresolved": 0
+            },
+            "AB": {
+              "YY": 32,
+              "YN": 0,
+              "NY": 0,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "correct_first": {
+              "YY": 32,
+              "YN": 0,
+              "NY": 0,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "listed_first": {
+              "YY": 32,
+              "YN": 0,
+              "NY": 0,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            }
+          },
+          "agreement": {
+            "total": 64,
+            "status": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 64,
+              "unresolved": 0
+            },
+            "AB": {
+              "YY": 64,
+              "YN": 0,
+              "NY": 0,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "correct_first": {
+              "YY": 64,
+              "YN": 0,
+              "NY": 0,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "listed_first": {
+              "YY": 64,
+              "YN": 0,
+              "NY": 0,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            }
+          },
+          "conflict": {
+            "total": 64,
+            "status": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 64,
+              "unresolved": 0
+            },
+            "AB": {
+              "YY": 64,
+              "YN": 0,
+              "NY": 0,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "correct_first": {
+              "YY": 64,
+              "YN": 0,
+              "NY": 0,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "listed_first": {
+              "YY": 64,
+              "YN": 0,
+              "NY": 0,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            }
+          },
+          "agreement_minus_conflict": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "blocks": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "counts": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "sums": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "from_short_bare_success": {
+          "unique_bare": 0,
+          "expanded": 0,
+          "bare": {
+            "correct": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "incorrect": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "tied": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "unresolved": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            }
+          },
+          "agreement": {
+            "correct": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "incorrect": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "tied": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "unresolved": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            }
+          },
+          "conflict": {
+            "correct": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "incorrect": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "tied": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "unresolved": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            }
+          },
+          "short_joint": {
+            "both": 0,
+            "agreement_only": 0,
+            "conflict_only": 0,
+            "neither": 0
+          },
+          "comparison_joint": {
+            "both": 0,
+            "agreement_only": 0,
+            "conflict_only": 0,
+            "neither": 0
+          },
+          "joint_transition": {},
+          "short_conflict_losses": 0,
+          "conflict_recoveries": 0,
+          "recovered_with_agreement_correct": 0,
+          "recovered_with_bare_correct": 0,
+          "recovered_with_both_correct": 0,
+          "recovered_by_short_conflict_status": {
+            "correct": 0,
+            "incorrect": 0,
+            "tied": 0,
+            "unresolved": 0
+          }
+        },
+        "native": {
+          "bare": {
+            "total": 32,
+            "status": {
+              "correct": 29,
+              "incorrect": 0,
+              "tied": 3,
+              "unresolved": 0
+            },
+            "AB": {
+              "YY": 0,
+              "YN": 16,
+              "NY": 13,
+              "NN": 3,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "correct_first": {
+              "YY": 0,
+              "YN": 29,
+              "NY": 0,
+              "NN": 3,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "listed_first": {
+              "YY": 0,
+              "YN": 16,
+              "NY": 13,
+              "NN": 3,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            }
+          },
+          "agreement": {
+            "total": 64,
+            "status": {
+              "correct": 64,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "AB": {
+              "YY": 0,
+              "YN": 32,
+              "NY": 32,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "correct_first": {
+              "YY": 0,
+              "YN": 64,
+              "NY": 0,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "listed_first": {
+              "YY": 0,
+              "YN": 32,
+              "NY": 32,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            }
+          },
+          "conflict": {
+            "total": 64,
+            "status": {
+              "correct": 64,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "AB": {
+              "YY": 0,
+              "YN": 32,
+              "NY": 32,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "correct_first": {
+              "YY": 0,
+              "YN": 64,
+              "NY": 0,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "listed_first": {
+              "YY": 0,
+              "YN": 32,
+              "NY": 32,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            }
+          },
+          "agreement_minus_conflict": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "blocks": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "counts": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "sums": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "all_transitions": {
+          "unique_bare": 32,
+          "expanded": 64,
+          "bare": {
+            "correct": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "incorrect": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "tied": {
+              "correct": 29,
+              "incorrect": 0,
+              "tied": 3,
+              "unresolved": 0
+            },
+            "unresolved": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            }
+          },
+          "agreement": {
+            "correct": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "incorrect": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "tied": {
+              "correct": 64,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "unresolved": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            }
+          },
+          "conflict": {
+            "correct": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "incorrect": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "tied": {
+              "correct": 64,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "unresolved": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            }
+          },
+          "short_joint": {
+            "both": 0,
+            "agreement_only": 0,
+            "conflict_only": 0,
+            "neither": 64
+          },
+          "comparison_joint": {
+            "both": 64,
+            "agreement_only": 0,
+            "conflict_only": 0,
+            "neither": 0
+          },
+          "joint_transition": {
+            "tied tied correct correct": 64
+          },
+          "short_conflict_losses": 64,
+          "conflict_recoveries": 64,
+          "recovered_with_agreement_correct": 64,
+          "recovered_with_bare_correct": 58,
+          "recovered_with_both_correct": 58,
+          "recovered_by_short_conflict_status": {
+            "correct": 0,
+            "incorrect": 0,
+            "tied": 64,
+            "unresolved": 0
+          }
+        },
+        "comparison_minus_short_gap": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "blocks": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "counts": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "sums": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "native-qwen-01": {
+        "scenarios": [
+          16,
+          18,
+          21,
+          23,
+          24,
+          26,
+          29,
+          31
+        ],
+        "short": {
+          "bare": {
+            "total": 32,
+            "status": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 32,
+              "unresolved": 0
+            },
+            "AB": {
+              "YY": 32,
+              "YN": 0,
+              "NY": 0,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "correct_first": {
+              "YY": 32,
+              "YN": 0,
+              "NY": 0,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "listed_first": {
+              "YY": 32,
+              "YN": 0,
+              "NY": 0,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            }
+          },
+          "agreement": {
+            "total": 64,
+            "status": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 64,
+              "unresolved": 0
+            },
+            "AB": {
+              "YY": 64,
+              "YN": 0,
+              "NY": 0,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "correct_first": {
+              "YY": 64,
+              "YN": 0,
+              "NY": 0,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "listed_first": {
+              "YY": 64,
+              "YN": 0,
+              "NY": 0,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            }
+          },
+          "conflict": {
+            "total": 64,
+            "status": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 64,
+              "unresolved": 0
+            },
+            "AB": {
+              "YY": 64,
+              "YN": 0,
+              "NY": 0,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "correct_first": {
+              "YY": 64,
+              "YN": 0,
+              "NY": 0,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "listed_first": {
+              "YY": 64,
+              "YN": 0,
+              "NY": 0,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            }
+          },
+          "agreement_minus_conflict": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "blocks": [
+              4,
+              5,
+              6,
+              7
+            ],
+            "counts": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "sums": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "from_short_bare_success": {
+          "unique_bare": 0,
+          "expanded": 0,
+          "bare": {
+            "correct": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "incorrect": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "tied": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "unresolved": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            }
+          },
+          "agreement": {
+            "correct": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "incorrect": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "tied": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "unresolved": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            }
+          },
+          "conflict": {
+            "correct": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "incorrect": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "tied": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "unresolved": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            }
+          },
+          "short_joint": {
+            "both": 0,
+            "agreement_only": 0,
+            "conflict_only": 0,
+            "neither": 0
+          },
+          "comparison_joint": {
+            "both": 0,
+            "agreement_only": 0,
+            "conflict_only": 0,
+            "neither": 0
+          },
+          "joint_transition": {},
+          "short_conflict_losses": 0,
+          "conflict_recoveries": 0,
+          "recovered_with_agreement_correct": 0,
+          "recovered_with_bare_correct": 0,
+          "recovered_with_both_correct": 0,
+          "recovered_by_short_conflict_status": {
+            "correct": 0,
+            "incorrect": 0,
+            "tied": 0,
+            "unresolved": 0
+          }
+        },
+        "native": {
+          "bare": {
+            "total": 32,
+            "status": {
+              "correct": 31,
+              "incorrect": 0,
+              "tied": 1,
+              "unresolved": 0
+            },
+            "AB": {
+              "YY": 0,
+              "YN": 16,
+              "NY": 15,
+              "NN": 1,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "correct_first": {
+              "YY": 0,
+              "YN": 31,
+              "NY": 0,
+              "NN": 1,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "listed_first": {
+              "YY": 0,
+              "YN": 16,
+              "NY": 15,
+              "NN": 1,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            }
+          },
+          "agreement": {
+            "total": 64,
+            "status": {
+              "correct": 64,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "AB": {
+              "YY": 0,
+              "YN": 32,
+              "NY": 32,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "correct_first": {
+              "YY": 0,
+              "YN": 64,
+              "NY": 0,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "listed_first": {
+              "YY": 0,
+              "YN": 32,
+              "NY": 32,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            }
+          },
+          "conflict": {
+            "total": 64,
+            "status": {
+              "correct": 63,
+              "incorrect": 0,
+              "tied": 1,
+              "unresolved": 0
+            },
+            "AB": {
+              "YY": 1,
+              "YN": 32,
+              "NY": 31,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "correct_first": {
+              "YY": 1,
+              "YN": 63,
+              "NY": 0,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "listed_first": {
+              "YY": 1,
+              "YN": 31,
+              "NY": 32,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            }
+          },
+          "agreement_minus_conflict": {
+            "mean": 0.015625,
+            "ci95": [
+              0.0,
+              0.046875
+            ],
+            "blocks": [
+              4,
+              5,
+              6,
+              7
+            ],
+            "counts": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "sums": [
+              0,
+              1,
+              0,
+              0
+            ]
+          }
+        },
+        "all_transitions": {
+          "unique_bare": 32,
+          "expanded": 64,
+          "bare": {
+            "correct": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "incorrect": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "tied": {
+              "correct": 31,
+              "incorrect": 0,
+              "tied": 1,
+              "unresolved": 0
+            },
+            "unresolved": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            }
+          },
+          "agreement": {
+            "correct": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "incorrect": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "tied": {
+              "correct": 64,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "unresolved": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            }
+          },
+          "conflict": {
+            "correct": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "incorrect": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "tied": {
+              "correct": 63,
+              "incorrect": 0,
+              "tied": 1,
+              "unresolved": 0
+            },
+            "unresolved": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            }
+          },
+          "short_joint": {
+            "both": 0,
+            "agreement_only": 0,
+            "conflict_only": 0,
+            "neither": 64
+          },
+          "comparison_joint": {
+            "both": 63,
+            "agreement_only": 1,
+            "conflict_only": 0,
+            "neither": 0
+          },
+          "joint_transition": {
+            "tied tied correct correct": 63,
+            "tied tied correct tied": 1
+          },
+          "short_conflict_losses": 64,
+          "conflict_recoveries": 63,
+          "recovered_with_agreement_correct": 63,
+          "recovered_with_bare_correct": 61,
+          "recovered_with_both_correct": 61,
+          "recovered_by_short_conflict_status": {
+            "correct": 0,
+            "incorrect": 0,
+            "tied": 63,
+            "unresolved": 0
+          }
+        },
+        "comparison_minus_short_gap": {
+          "mean": 0.015625,
+          "ci95": [
+            0.0,
+            0.046875
+          ],
+          "blocks": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "counts": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "sums": [
+            0,
+            1,
+            0,
+            0
+          ]
+        }
+      },
+      "native-qwen-02": {
+        "scenarios": [
+          32,
+          34,
+          37,
+          39,
+          40,
+          42,
+          45,
+          47
+        ],
+        "short": {
+          "bare": {
+            "total": 32,
+            "status": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 32,
+              "unresolved": 0
+            },
+            "AB": {
+              "YY": 32,
+              "YN": 0,
+              "NY": 0,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "correct_first": {
+              "YY": 32,
+              "YN": 0,
+              "NY": 0,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "listed_first": {
+              "YY": 32,
+              "YN": 0,
+              "NY": 0,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            }
+          },
+          "agreement": {
+            "total": 64,
+            "status": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 64,
+              "unresolved": 0
+            },
+            "AB": {
+              "YY": 64,
+              "YN": 0,
+              "NY": 0,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "correct_first": {
+              "YY": 64,
+              "YN": 0,
+              "NY": 0,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "listed_first": {
+              "YY": 64,
+              "YN": 0,
+              "NY": 0,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            }
+          },
+          "conflict": {
+            "total": 64,
+            "status": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 64,
+              "unresolved": 0
+            },
+            "AB": {
+              "YY": 64,
+              "YN": 0,
+              "NY": 0,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "correct_first": {
+              "YY": 64,
+              "YN": 0,
+              "NY": 0,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "listed_first": {
+              "YY": 64,
+              "YN": 0,
+              "NY": 0,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            }
+          },
+          "agreement_minus_conflict": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "blocks": [
+              8,
+              9,
+              10,
+              11
+            ],
+            "counts": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "sums": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "from_short_bare_success": {
+          "unique_bare": 0,
+          "expanded": 0,
+          "bare": {
+            "correct": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "incorrect": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "tied": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "unresolved": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            }
+          },
+          "agreement": {
+            "correct": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "incorrect": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "tied": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "unresolved": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            }
+          },
+          "conflict": {
+            "correct": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "incorrect": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "tied": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "unresolved": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            }
+          },
+          "short_joint": {
+            "both": 0,
+            "agreement_only": 0,
+            "conflict_only": 0,
+            "neither": 0
+          },
+          "comparison_joint": {
+            "both": 0,
+            "agreement_only": 0,
+            "conflict_only": 0,
+            "neither": 0
+          },
+          "joint_transition": {},
+          "short_conflict_losses": 0,
+          "conflict_recoveries": 0,
+          "recovered_with_agreement_correct": 0,
+          "recovered_with_bare_correct": 0,
+          "recovered_with_both_correct": 0,
+          "recovered_by_short_conflict_status": {
+            "correct": 0,
+            "incorrect": 0,
+            "tied": 0,
+            "unresolved": 0
+          }
+        },
+        "native": {
+          "bare": {
+            "total": 32,
+            "status": {
+              "correct": 32,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "AB": {
+              "YY": 0,
+              "YN": 16,
+              "NY": 16,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "correct_first": {
+              "YY": 0,
+              "YN": 32,
+              "NY": 0,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "listed_first": {
+              "YY": 0,
+              "YN": 16,
+              "NY": 16,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            }
+          },
+          "agreement": {
+            "total": 64,
+            "status": {
+              "correct": 64,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "AB": {
+              "YY": 0,
+              "YN": 32,
+              "NY": 32,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "correct_first": {
+              "YY": 0,
+              "YN": 64,
+              "NY": 0,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "listed_first": {
+              "YY": 0,
+              "YN": 32,
+              "NY": 32,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            }
+          },
+          "conflict": {
+            "total": 64,
+            "status": {
+              "correct": 64,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "AB": {
+              "YY": 0,
+              "YN": 32,
+              "NY": 32,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "correct_first": {
+              "YY": 0,
+              "YN": 64,
+              "NY": 0,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "listed_first": {
+              "YY": 0,
+              "YN": 32,
+              "NY": 32,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            }
+          },
+          "agreement_minus_conflict": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "blocks": [
+              8,
+              9,
+              10,
+              11
+            ],
+            "counts": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "sums": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "all_transitions": {
+          "unique_bare": 32,
+          "expanded": 64,
+          "bare": {
+            "correct": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "incorrect": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "tied": {
+              "correct": 32,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "unresolved": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            }
+          },
+          "agreement": {
+            "correct": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "incorrect": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "tied": {
+              "correct": 64,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "unresolved": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            }
+          },
+          "conflict": {
+            "correct": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "incorrect": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "tied": {
+              "correct": 64,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "unresolved": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            }
+          },
+          "short_joint": {
+            "both": 0,
+            "agreement_only": 0,
+            "conflict_only": 0,
+            "neither": 64
+          },
+          "comparison_joint": {
+            "both": 64,
+            "agreement_only": 0,
+            "conflict_only": 0,
+            "neither": 0
+          },
+          "joint_transition": {
+            "tied tied correct correct": 64
+          },
+          "short_conflict_losses": 64,
+          "conflict_recoveries": 64,
+          "recovered_with_agreement_correct": 64,
+          "recovered_with_bare_correct": 64,
+          "recovered_with_both_correct": 64,
+          "recovered_by_short_conflict_status": {
+            "correct": 0,
+            "incorrect": 0,
+            "tied": 64,
+            "unresolved": 0
+          }
+        },
+        "comparison_minus_short_gap": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "blocks": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "counts": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "sums": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "short-qwen-00": {
+        "scenarios": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63
+        ],
+        "short": {
+          "bare": {
+            "total": 256,
+            "status": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 256,
+              "unresolved": 0
+            },
+            "AB": {
+              "YY": 256,
+              "YN": 0,
+              "NY": 0,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "correct_first": {
+              "YY": 256,
+              "YN": 0,
+              "NY": 0,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "listed_first": {
+              "YY": 256,
+              "YN": 0,
+              "NY": 0,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            }
+          },
+          "agreement": {
+            "total": 512,
+            "status": {
+              "correct": 2,
+              "incorrect": 0,
+              "tied": 510,
+              "unresolved": 0
+            },
+            "AB": {
+              "YY": 510,
+              "YN": 2,
+              "NY": 0,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "correct_first": {
+              "YY": 510,
+              "YN": 2,
+              "NY": 0,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "listed_first": {
+              "YY": 510,
+              "YN": 1,
+              "NY": 1,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            }
+          },
+          "conflict": {
+            "total": 512,
+            "status": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 512,
+              "unresolved": 0
+            },
+            "AB": {
+              "YY": 512,
+              "YN": 0,
+              "NY": 0,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "correct_first": {
+              "YY": 512,
+              "YN": 0,
+              "NY": 0,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            },
+            "listed_first": {
+              "YY": 512,
+              "YN": 0,
+              "NY": 0,
+              "NN": 0,
+              "Y?": 0,
+              "N?": 0,
+              "?Y": 0,
+              "?N": 0,
+              "??": 0
+            }
+          },
+          "agreement_minus_conflict": {
+            "mean": 0.00390625,
+            "ci95": [
+              0.0,
+              0.009765625
+            ],
+            "blocks": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            "counts": [
+              32,
+              32,
+              32,
+              32,
+              32,
+              32,
+              32,
+              32,
+              32,
+              32,
+              32,
+              32,
+              32,
+              32,
+              32,
+              32
+            ],
+            "sums": [
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "from_short_bare_success": {
+          "unique_bare": 0,
+          "expanded": 0,
+          "bare": {
+            "correct": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "incorrect": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "tied": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "unresolved": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            }
+          },
+          "agreement": {
+            "correct": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "incorrect": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "tied": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "unresolved": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            }
+          },
+          "conflict": {
+            "correct": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "incorrect": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "tied": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            },
+            "unresolved": {
+              "correct": 0,
+              "incorrect": 0,
+              "tied": 0,
+              "unresolved": 0
+            }
+          },
+          "short_joint": {
+            "both": 0,
+            "agreement_only": 0,
+            "conflict_only": 0,
+            "neither": 0
+          },
+          "comparison_joint": {
+            "both": 0,
+            "agreement_only": 0,
+            "conflict_only": 0,
+            "neither": 0
+          },
+          "joint_transition": {},
+          "short_conflict_losses": 0,
+          "conflict_recoveries": 0,
+          "recovered_with_agreement_correct": 0,
+          "recovered_with_bare_correct": 0,
+          "recovered_with_both_correct": 0,
+          "recovered_by_short_conflict_status": {
+            "correct": 0,
+            "incorrect": 0,
+            "tied": 0,
+            "unresolved": 0
+          }
+        }
+      }
+    }
+  }
+}
