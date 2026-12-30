@@ -1,0 +1,11 @@
+model,comparison,readout,before,after,n,total
+gemma,native,score,correct,correct,51,192
+gemma,native,score,directed,correct,141,192
+gemma,native,unrounded,correct,correct,51,192
+gemma,native,unrounded,directed,correct,141,192
+gemma,native,literal,correct,correct,5,192
+gemma,native,literal,directed,correct,28,192
+gemma,native,literal,tie,correct,159,192
+gemma,worked,literal,correct,correct,12,256
+gemma,worked,literal,directed,correct,49,256
+gemma,worked,literal,tie,correct,195,256
