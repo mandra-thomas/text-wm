@@ -54,14 +54,29 @@ Every resolved worked distinction was correct. Conditional recovery given a corr
 
 The [previous native and factorial update](../checkpoint_0520/report.md) and [matched Gemma cohorts](../distinctions/report.md) retain their original denominators. The separate eight-house Qwen factorial gave 63/64 joint tests by score and 62/64 by expanded reply. Only 11 joint tests resolved with literal replies alone.
 
+## Matched native reasoning on 32 Qwen houses
+
+The [new eight houses](native_increment.json.gz) extend the earlier 24 to 32 across 16 code pairs. Use the cumulative sample once. All 1,280 native replies terminated with literal answers on the comparative prose question.
+
+| Condition | Matched short correct | Native correct | Native ties |
+|---|---:|---:|---:|
+| Bare | 0/128 | 123/128 | 5 |
+| Agreement | 1/256 | 256/256 | 0 |
+| Conflict | 0/256 | 254/256 | 2 |
+
+Short replies otherwise tied. The native replies never inverted the correct distinction. Under conflict the native replies restored 254 short ties, but a narrower recovery estimate conditional on initially correct short bare replies remains undefined. Native replies got both informative rules right in 59/64 bare, 126/128 aligned and 128/128 exchanged comparisons. After averaging presentations first, they got both rules right in 32/32 houses in each arm.
+
+At full saved precision, the immediate score followed the dictionary in 255/256 directed exchanges. The native score at the answer boundary did so in 0/256, a decline of 99.61 percentage points (paired 95% interval 98.83 to 100). Neither set of completed replies had a strict directed switch. The short answers almost always tied and the native answers usually distinguished the codes correctly. These are different routes to zero switches. The native generations used 692,731 tokens versus 2,560 in the short mode. [Pair outcomes](native_counts.csv) · [Joint outcomes and orders](native_exchange.csv) · [Paired uncertainty](native_effects.json) · [Costs](native_costs.csv)
+
 ## Replay
 
-Run from this directory with Python and NumPy. The first three commands require no model or cluster.
+Run from this directory with Python and NumPy. The first four commands require no model or cluster.
 
 ```sh
 python3 -B analysis.py ../checkpoint_0520/validation.json.gz .
 python3 -B compare.py
 python3 -B worked.py
+python3 -B native.py
 ```
 
 The replication uses [frozen scenario assignments](manifest.json), [screened candidates](screen.json), [template fragments](fragments.json.gz) and [tokenization checks](checks.json). The archive vocabulary screen searched selected stimulus, design and roster sources. It intentionally excluded many incidental mentions as well as actual targets from the candidate pool. Match claims apply to exact spellings in the screened files. Code screening used consonants, a fixed four-letter frame, archive exclusions, an English word list and visual review. Sample without replacement from sorted noun lists within each original token-length stratum and sample eight code prefixes with four suffixes each. The selection and prompt rebuild use Python 3.12, tokenizers 0.23.3 and Jinja2 3.1.6 with the pinned tokenizer directory as the argument. Rebuild into a scratch copy. The ordered input digest in checks.json is independent of gzip compression. No model inference is needed.

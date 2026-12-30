@@ -1,0 +1,65 @@
+{
+ "qwen": {
+  "model": "Qwen/Qwen3.8-27B",
+  "previous_rows": 2880,
+  "receipts": {
+   "native-qwen-00": {
+    "categories": {
+     "literal": 320
+    },
+    "journal": "83b74163c07c89ed556bf1b1fb44558359c5dd5da5949cf5706f0c5438e3eada",
+    "rows": 320,
+    "unique_renderings": 320
+   },
+   "native-qwen-01": {
+    "categories": {
+     "literal": 320
+    },
+    "journal": "c1fcd696a5e4292af9c159cebd89bd7c567754b8877c228ffd8bea13f5d98e29",
+    "rows": 320,
+    "unique_renderings": 320
+   },
+   "native-qwen-02": {
+    "categories": {
+     "literal": 320
+    },
+    "journal": "bcfefaea9fb53cd8a446e6d497fc1e439356fc3b441b347aede9d527dd35c085",
+    "rows": 320,
+    "unique_renderings": 320
+   },
+   "native-qwen-03": {
+    "categories": {
+     "literal": 320
+    },
+    "journal": "2639fb9071e0dfe6739df3d28cf506674708ccc57ff91727b21647c412badd95",
+    "rows": 320,
+    "unique_renderings": 320
+   },
+   "short-qwen-00": {
+    "categories": {
+     "literal": 2560
+    },
+    "journal": "03c34fe1ea703ca91539678d07b5fad60f1cd95929ae8e6b1992d6f909350da1",
+    "rows": 2560,
+    "unique_renderings": 2560
+   },
+   "worked-qwen-00": {
+    "categories": {
+     "literal": 618,
+     "truncated": 22
+    },
+    "journal": "d31a827470eaad75060352286b2c76e8216cc872f94fe47afa21b8345e0653c1",
+    "rows": 640,
+    "unique_renderings": 640
+   }
+  },
+  "revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+  "snapshot": "a99e4844d445b36c193182f0f8184f198924743f4d7c3f93dcaf366b2393ad06",
+  "tokenizer": {
+   "chat_template.jinja": "af16f654968d47d09a6c604e00370b12dbc21f76456f59c9e98b82e84d9f6375",
+   "generation_config.json": "e70c136c1b78ddc1fb0905bac8e733a4dc448d4f852a5dd75143fffc70be550e",
+   "tokenizer.json": "0997f410c57a1f4e53b09e4be8f4a172d90edd9564368fb0847030937229b9f3",
+   "tokenizer_config.json": "207c03c41a06a9c3b0cc527d8a56115159c1eac6b59a4ffae85b646e773d074e"
+  }
+ }
+}

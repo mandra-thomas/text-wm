@@ -1,0 +1,5 @@
+model,cohort,mode,houses,blocks,prompts,literal,explicit,missing,malformed,truncated,tokens,median_tokens,max_tokens,seconds
+qwen,native,short,32,16,1280,1280,1280,0,0,0,2560,2.0,2,211.107171558775
+qwen,native,native,32,16,1280,1280,1280,0,0,0,692731,534.0,872,31396.218774846988
+qwen,native-qwen-03,short,8,4,320,320,320,0,0,0,640,2.0,2,52.69956509768963
+qwen,native-qwen-03,native,8,4,320,320,320,0,0,0,173068,535.0,776,7814.081061282894
