@@ -1,5 +1,9 @@
 # Paper A experiments on prediction, goal assignment and reasoning
 
+**[30 December results](update_2026-12-30/report.md)** · [Reproduction and anonymized data](update_2026-12-30/reproduce.md)
+
+The update includes the complete five-condition controls, comparative evidence formats, short replies, two interim reasoning studies and a goal-owner pilot. Earlier reports retain the coverage available on their dates.
+
 [Paired short-answer failures](answers/report.md) · [Wording and generation costs](answers/procedure.md) · [Candidate support and rule-specific interactions](answers/dictionary.md)
 
 [Matched reasoning, recovered visible answers and relative preference](balance/report.md) · [Readout denominators and replication panel](balance/comparisons.md)

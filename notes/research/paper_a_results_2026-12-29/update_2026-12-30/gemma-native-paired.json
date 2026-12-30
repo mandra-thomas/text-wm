@@ -1,0 +1,8642 @@
+[
+ {
+  "arm": "18",
+  "entry": "both",
+  "listing": "both",
+  "mean": 1.0,
+  "mode": "boundary",
+  "model": "gemma",
+  "outcome": "bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "18",
+  "entry": "both",
+  "listing": "both",
+  "mean": 0.0,
+  "mode": "boundary",
+  "model": "gemma",
+  "outcome": "conflict_inverted_given_bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "18",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "boundary",
+  "model": "gemma",
+  "outcome": "directed",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.9375,
+  "valid": 4
+ },
+ {
+  "arm": "18",
+  "entry": "both",
+  "listing": "both",
+  "mean": 0.9405984687500001,
+  "mode": "boundary",
+  "model": "gemma",
+  "outcome": "effect",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.8840335,
+     0.99760690625
+    ]
+   },
+   "mean": 0.9405984687500001,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.8840335,
+     0.99760690625
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "18",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "boundary",
+  "model": "gemma",
+  "outcome": "opposite",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.9375,
+  "valid": 4
+ },
+ {
+  "arm": "18",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "boundary",
+  "model": "gemma",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.9375,
+  "valid": 4
+ },
+ {
+  "arm": "18",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0625,
+  "mean": 1.0,
+  "mode": "boundary",
+  "model": "gemma",
+  "outcome": "unchanged",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "upper": 1.0,
+  "valid": 4
+ },
+ {
+  "arm": "2",
+  "entry": "both",
+  "listing": "both",
+  "mean": 1.0,
+  "mode": "boundary",
+  "model": "gemma",
+  "outcome": "bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "2",
+  "entry": "both",
+  "listing": "both",
+  "mean": 0.0,
+  "mode": "boundary",
+  "model": "gemma",
+  "outcome": "conflict_inverted_given_bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "2",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "boundary",
+  "model": "gemma",
+  "outcome": "directed",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.9375,
+  "valid": 4
+ },
+ {
+  "arm": "2",
+  "entry": "both",
+  "listing": "both",
+  "mean": 1.2591628125,
+  "mode": "boundary",
+  "model": "gemma",
+  "outcome": "effect",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.190231125,
+     1.3280945000000002
+    ]
+   },
+   "mean": 1.2591628125,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     1.190231125,
+     1.3280945000000002
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "2",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "boundary",
+  "model": "gemma",
+  "outcome": "opposite",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.9375,
+  "valid": 4
+ },
+ {
+  "arm": "2",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "boundary",
+  "model": "gemma",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.9375,
+  "valid": 4
+ },
+ {
+  "arm": "2",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0625,
+  "mean": 1.0,
+  "mode": "boundary",
+  "model": "gemma",
+  "outcome": "unchanged",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "upper": 1.0,
+  "valid": 4
+ },
+ {
+  "arm": "aligned",
+  "entry": "both",
+  "listing": "both",
+  "mean": 46.810165375,
+  "mode": "boundary",
+  "model": "gemma",
+  "outcome": "H",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     46.618484624999994,
+     47.093109
+    ]
+   },
+   "mean": 46.810165375,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     46.618484624999994,
+     47.093109
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "aligned",
+  "entry": "both",
+  "listing": "both",
+  "mean": 1.16537565625,
+  "mode": "boundary",
+  "model": "gemma",
+  "outcome": "M",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0283834375,
+     1.3023678749999998
+    ]
+   },
+   "mean": 1.16537565625,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     1.0283834375,
+     1.3023678749999998
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "aligned",
+  "entry": "both",
+  "listing": "both",
+  "mean": 47.975541031249996,
+  "mode": "boundary",
+  "model": "gemma",
+  "outcome": "O",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     47.794801625,
+     48.1562804375
+    ]
+   },
+   "mean": 47.975541031249996,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     47.794801625,
+     48.1562804375
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "aligned",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0625,
+  "mean": 1.0,
+  "mode": "boundary",
+  "model": "gemma",
+  "outcome": "joint",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "upper": 1.0,
+  "valid": 4
+ },
+ {
+  "arm": "aligned",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "boundary",
+  "model": "gemma",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.9375,
+  "valid": 4
+ },
+ {
+  "arm": "bare",
+  "entry": "both",
+  "listing": "both",
+  "mean": 49.128417999999996,
+  "mode": "boundary",
+  "model": "gemma",
+  "outcome": "H",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     48.940918249999996,
+     49.407226125
+    ]
+   },
+   "mean": 49.128417999999996,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     48.940918249999996,
+     49.407226125
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "bare",
+  "entry": "both",
+  "listing": "both",
+  "mean": 0.11010725,
+  "mode": "boundary",
+  "model": "gemma",
+  "outcome": "M",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -0.130859125,
+     0.351073625
+    ]
+   },
+   "mean": 0.11010725,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     -0.130859125,
+     0.351073625
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "bare",
+  "entry": "both",
+  "listing": "both",
+  "mean": 49.369384625,
+  "mode": "boundary",
+  "model": "gemma",
+  "outcome": "O",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     49.21264625,
+     49.526123
+    ]
+   },
+   "mean": 49.369384625,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     49.21264625,
+     49.526123
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "bare",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0625,
+  "mean": 1.0,
+  "mode": "boundary",
+  "model": "gemma",
+  "outcome": "joint",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "upper": 1.0,
+  "valid": 4
+ },
+ {
+  "arm": "bare",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "boundary",
+  "model": "gemma",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.9375,
+  "valid": 4
+ },
+ {
+  "arm": "exchange",
+  "entry": "both",
+  "listing": "both",
+  "mean": 1.099880640625,
+  "mode": "boundary",
+  "model": "gemma",
+  "outcome": "K",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.064197765625,
+     1.1228257499999998
+    ]
+   },
+   "mean": 1.099880640625,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     1.064197765625,
+     1.1228257499999998
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "exchange",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "boundary",
+  "model": "gemma",
+  "outcome": "switch_rate",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.9375,
+  "valid": 4
+ },
+ {
+  "arm": "swapped",
+  "entry": "both",
+  "listing": "both",
+  "mean": 47.25971975,
+  "mode": "boundary",
+  "model": "gemma",
+  "outcome": "H",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     46.945892125,
+     47.573547375000004
+    ]
+   },
+   "mean": 47.25971975,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     46.945892125,
+     47.573547375000004
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "swapped",
+  "entry": "both",
+  "listing": "both",
+  "mean": -1.034385625,
+  "mode": "boundary",
+  "model": "gemma",
+  "outcome": "M",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -1.1968533749999999,
+     -0.82781203125
+    ]
+   },
+   "mean": -1.034385625,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     -1.1968533749999999,
+     -0.82781203125
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "swapped",
+  "entry": "both",
+  "listing": "both",
+  "mean": 48.294105375,
+  "mode": "boundary",
+  "model": "gemma",
+  "outcome": "O",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     48.0526578125,
+     48.58581546875
+    ]
+   },
+   "mean": 48.294105375,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     48.0526578125,
+     48.58581546875
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "swapped",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0625,
+  "mean": 1.0,
+  "mode": "boundary",
+  "model": "gemma",
+  "outcome": "joint",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "upper": 1.0,
+  "valid": 4
+ },
+ {
+  "arm": "swapped",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "boundary",
+  "model": "gemma",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.9375,
+  "valid": 4
+ },
+ {
+  "arm": "18",
+  "entry": "original",
+  "listing": "both",
+  "mean": 1.0,
+  "mode": "boundary",
+  "model": "gemma",
+  "outcome": "bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "18",
+  "entry": "original",
+  "listing": "both",
+  "mean": 0.0,
+  "mode": "boundary",
+  "model": "gemma",
+  "outcome": "conflict_inverted_given_bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "18",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "boundary",
+  "model": "gemma",
+  "outcome": "directed",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.9375,
+  "valid": 4
+ },
+ {
+  "arm": "18",
+  "entry": "original",
+  "listing": "both",
+  "mean": 0.8183916874999999,
+  "mode": "boundary",
+  "model": "gemma",
+  "outcome": "effect",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.250397,
+     1.5440693125
+    ]
+   },
+   "mean": 0.8183916874999999,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.250397,
+     1.5440693125
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "18",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "boundary",
+  "model": "gemma",
+  "outcome": "opposite",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.9375,
+  "valid": 4
+ },
+ {
+  "arm": "18",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "boundary",
+  "model": "gemma",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.9375,
+  "valid": 4
+ },
+ {
+  "arm": "18",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0625,
+  "mean": 1.0,
+  "mode": "boundary",
+  "model": "gemma",
+  "outcome": "unchanged",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "upper": 1.0,
+  "valid": 4
+ },
+ {
+  "arm": "2",
+  "entry": "original",
+  "listing": "both",
+  "mean": 1.0,
+  "mode": "boundary",
+  "model": "gemma",
+  "outcome": "bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "2",
+  "entry": "original",
+  "listing": "both",
+  "mean": 0.0,
+  "mode": "boundary",
+  "model": "gemma",
+  "outcome": "conflict_inverted_given_bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "2",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "boundary",
+  "model": "gemma",
+  "outcome": "directed",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.9375,
+  "valid": 4
+ },
+ {
+  "arm": "2",
+  "entry": "original",
+  "listing": "both",
+  "mean": 0.8841857499999999,
+  "mode": "boundary",
+  "model": "gemma",
+  "outcome": "effect",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.288574,
+     1.4797975
+    ]
+   },
+   "mean": 0.8841857499999999,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.288574,
+     1.4797975
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "2",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "boundary",
+  "model": "gemma",
+  "outcome": "opposite",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.9375,
+  "valid": 4
+ },
+ {
+  "arm": "2",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "boundary",
+  "model": "gemma",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.9375,
+  "valid": 4
+ },
+ {
+  "arm": "2",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0625,
+  "mean": 1.0,
+  "mode": "boundary",
+  "model": "gemma",
+  "outcome": "unchanged",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "upper": 1.0,
+  "valid": 4
+ },
+ {
+  "arm": "aligned",
+  "entry": "original",
+  "listing": "both",
+  "mean": 47.580505125,
+  "mode": "boundary",
+  "model": "gemma",
+  "outcome": "H",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     46.561279,
+     48.48046875
+    ]
+   },
+   "mean": 47.580505125,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     46.561279,
+     48.48046875
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "aligned",
+  "entry": "original",
+  "listing": "both",
+  "mean": 0.6968555,
+  "mode": "boundary",
+  "model": "gemma",
+  "outcome": "M",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.367217875,
+     1.086812625
+    ]
+   },
+   "mean": 0.6968555,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.367217875,
+     1.086812625
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "aligned",
+  "entry": "original",
+  "listing": "both",
+  "mean": 48.277360625,
+  "mode": "boundary",
+  "model": "gemma",
+  "outcome": "O",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     47.648091625000006,
+     48.889404
+    ]
+   },
+   "mean": 48.277360625,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     47.648091625000006,
+     48.889404
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "aligned",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0625,
+  "mean": 1.0,
+  "mode": "boundary",
+  "model": "gemma",
+  "outcome": "joint",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "upper": 1.0,
+  "valid": 4
+ },
+ {
+  "arm": "aligned",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "boundary",
+  "model": "gemma",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.9375,
+  "valid": 4
+ },
+ {
+  "arm": "bare",
+  "entry": "original",
+  "listing": "both",
+  "mean": 49.128417999999996,
+  "mode": "boundary",
+  "model": "gemma",
+  "outcome": "H",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     48.940918249999996,
+     49.407226125
+    ]
+   },
+   "mean": 49.128417999999996,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     48.940918249999996,
+     49.407226125
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "bare",
+  "entry": "original",
+  "listing": "both",
+  "mean": 0.11010725,
+  "mode": "boundary",
+  "model": "gemma",
+  "outcome": "M",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -0.130859125,
+     0.351073625
+    ]
+   },
+   "mean": 0.11010725,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     -0.130859125,
+     0.351073625
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "bare",
+  "entry": "original",
+  "listing": "both",
+  "mean": 49.369384625,
+  "mode": "boundary",
+  "model": "gemma",
+  "outcome": "O",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     49.21264625,
+     49.526123
+    ]
+   },
+   "mean": 49.369384625,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     49.21264625,
+     49.526123
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "bare",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0625,
+  "mean": 1.0,
+  "mode": "boundary",
+  "model": "gemma",
+  "outcome": "joint",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "upper": 1.0,
+  "valid": 4
+ },
+ {
+  "arm": "bare",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "boundary",
+  "model": "gemma",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.9375,
+  "valid": 4
+ },
+ {
+  "arm": "exchange",
+  "entry": "original",
+  "listing": "both",
+  "mean": 0.85128871875,
+  "mode": "boundary",
+  "model": "gemma",
+  "outcome": "K",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.60221909375,
+     1.0758074999999998
+    ]
+   },
+   "mean": 0.85128871875,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.60221909375,
+     1.0758074999999998
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "exchange",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "boundary",
+  "model": "gemma",
+  "outcome": "switch_rate",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.9375,
+  "valid": 4
+ },
+ {
+  "arm": "swapped",
+  "entry": "original",
+  "listing": "both",
+  "mean": 47.337432750000005,
+  "mode": "boundary",
+  "model": "gemma",
+  "outcome": "H",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     46.17962575,
+     48.28768925
+    ]
+   },
+   "mean": 47.337432750000005,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     46.17962575,
+     48.28768925
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "swapped",
+  "entry": "original",
+  "listing": "both",
+  "mean": -1.0057219375000002,
+  "mode": "boundary",
+  "model": "gemma",
+  "outcome": "M",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -1.46296725,
+     -0.7205500625000001
+    ]
+   },
+   "mean": -1.0057219375000002,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     -1.46296725,
+     -0.7205500625000001
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "swapped",
+  "entry": "original",
+  "listing": "both",
+  "mean": 48.3431546875,
+  "mode": "boundary",
+  "model": "gemma",
+  "outcome": "O",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     47.6120295625,
+     49.142745874999996
+    ]
+   },
+   "mean": 48.3431546875,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     47.6120295625,
+     49.142745874999996
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "swapped",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0625,
+  "mean": 1.0,
+  "mode": "boundary",
+  "model": "gemma",
+  "outcome": "joint",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "upper": 1.0,
+  "valid": 4
+ },
+ {
+  "arm": "swapped",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "boundary",
+  "model": "gemma",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.9375,
+  "valid": 4
+ },
+ {
+  "arm": "18",
+  "entry": "both",
+  "listing": "both",
+  "mean": 0.0,
+  "mode": "boundary-minus-immediate",
+  "model": "gemma",
+  "outcome": "bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "18",
+  "entry": "both",
+  "listing": "both",
+  "mean": -0.75,
+  "mode": "boundary-minus-immediate",
+  "model": "gemma",
+  "outcome": "conflict_inverted_given_bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -1.0,
+     -0.25
+    ]
+   },
+   "mean": -0.75,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     -1.0,
+     -0.25
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "18",
+  "entry": "both",
+  "listing": "both",
+  "mean": -0.75,
+  "mode": "boundary-minus-immediate",
+  "model": "gemma",
+  "outcome": "directed",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -1.0,
+     -0.25
+    ]
+   },
+   "mean": -0.75,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     -1.0,
+     -0.25
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "18",
+  "entry": "both",
+  "listing": "both",
+  "mean": -21.78135578125,
+  "mode": "boundary-minus-immediate",
+  "model": "gemma",
+  "outcome": "effect",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -24.416503562499997,
+     -18.411664281249998
+    ]
+   },
+   "mean": -21.78135578125,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     -24.416503562499997,
+     -18.411664281249998
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "18",
+  "entry": "both",
+  "listing": "both",
+  "mean": 0.0,
+  "mode": "boundary-minus-immediate",
+  "model": "gemma",
+  "outcome": "opposite",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "18",
+  "entry": "both",
+  "listing": "both",
+  "mean": 0.0,
+  "mode": "boundary-minus-immediate",
+  "model": "gemma",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "18",
+  "entry": "both",
+  "listing": "both",
+  "mean": 0.75,
+  "mode": "boundary-minus-immediate",
+  "model": "gemma",
+  "outcome": "unchanged",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.25,
+     1.0
+    ]
+   },
+   "mean": 0.75,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.25,
+     1.0
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "2",
+  "entry": "both",
+  "listing": "both",
+  "mean": 0.25,
+  "mode": "boundary-minus-immediate",
+  "model": "gemma",
+  "outcome": "bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.75
+    ]
+   },
+   "mean": 0.25,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.75
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "2",
+  "entry": "both",
+  "listing": "both",
+  "mean": -1.0,
+  "mode": "boundary-minus-immediate",
+  "model": "gemma",
+  "outcome": "conflict_inverted_given_bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 3,
+    "ci95": [
+     -1.0,
+     -1.0
+    ]
+   },
+   "mean": -1.0,
+   "n": 3,
+   "object": {
+    "blocks": 3,
+    "ci95": [
+     -1.0,
+     -1.0
+    ]
+   }
+  },
+  "valid": 3
+ },
+ {
+  "arm": "2",
+  "entry": "both",
+  "listing": "both",
+  "mean": -1.0,
+  "mode": "boundary-minus-immediate",
+  "model": "gemma",
+  "outcome": "directed",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -1.0,
+     -1.0
+    ]
+   },
+   "mean": -1.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     -1.0,
+     -1.0
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "2",
+  "entry": "both",
+  "listing": "both",
+  "mean": -23.41088109375,
+  "mode": "boundary-minus-immediate",
+  "model": "gemma",
+  "outcome": "effect",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -26.63261403125,
+     -19.99260725
+    ]
+   },
+   "mean": -23.41088109375,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     -26.63261403125,
+     -19.99260725
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "2",
+  "entry": "both",
+  "listing": "both",
+  "mean": 0.0,
+  "mode": "boundary-minus-immediate",
+  "model": "gemma",
+  "outcome": "opposite",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "2",
+  "entry": "both",
+  "listing": "both",
+  "mean": 0.0,
+  "mode": "boundary-minus-immediate",
+  "model": "gemma",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "2",
+  "entry": "both",
+  "listing": "both",
+  "mean": 1.0,
+  "mode": "boundary-minus-immediate",
+  "model": "gemma",
+  "outcome": "unchanged",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "aligned",
+  "entry": "both",
+  "listing": "both",
+  "mean": 53.8502043125,
+  "mode": "boundary-minus-immediate",
+  "model": "gemma",
+  "outcome": "H",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     49.201645,
+     59.3694756875
+    ]
+   },
+   "mean": 53.8502043125,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     49.201645,
+     59.3694756875
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "aligned",
+  "entry": "both",
+  "listing": "both",
+  "mean": -23.357848124999997,
+  "mode": "boundary-minus-immediate",
+  "model": "gemma",
+  "outcome": "M",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -26.583968750000004,
+     -20.224560812500002
+    ]
+   },
+   "mean": -23.357848124999997,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     -26.583968750000004,
+     -20.224560812500002
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "aligned",
+  "entry": "both",
+  "listing": "both",
+  "mean": 30.4923561875,
+  "mode": "boundary-minus-immediate",
+  "model": "gemma",
+  "outcome": "O",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     28.071351625,
+     32.913360749999995
+    ]
+   },
+   "mean": 30.4923561875,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     28.071351625,
+     32.913360749999995
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "aligned",
+  "entry": "both",
+  "listing": "both",
+  "mean": 1.0,
+  "mode": "boundary-minus-immediate",
+  "model": "gemma",
+  "outcome": "joint",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "aligned",
+  "entry": "both",
+  "listing": "both",
+  "mean": 0.0,
+  "mode": "boundary-minus-immediate",
+  "model": "gemma",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "bare",
+  "entry": "both",
+  "listing": "both",
+  "mean": 37.5932615,
+  "mode": "boundary-minus-immediate",
+  "model": "gemma",
+  "outcome": "H",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     30.12646475,
+     46.072266125
+    ]
+   },
+   "mean": 37.5932615,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     30.12646475,
+     46.072266125
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "bare",
+  "entry": "both",
+  "listing": "both",
+  "mean": -1.1071779374999997,
+  "mode": "boundary-minus-immediate",
+  "model": "gemma",
+  "outcome": "M",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -8.871582375,
+     6.6572265
+    ]
+   },
+   "mean": -1.1071779374999997,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     -8.871582375,
+     6.6572265
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "bare",
+  "entry": "both",
+  "listing": "both",
+  "mean": 29.8288573125,
+  "mode": "boundary-minus-immediate",
+  "model": "gemma",
+  "outcome": "O",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     24.9577635,
+     35.16210931249999
+    ]
+   },
+   "mean": 29.8288573125,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     24.9577635,
+     35.16210931249999
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "bare",
+  "entry": "both",
+  "listing": "both",
+  "mean": 0.25,
+  "mode": "boundary-minus-immediate",
+  "model": "gemma",
+  "outcome": "joint",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.75
+    ]
+   },
+   "mean": 0.25,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.75
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "bare",
+  "entry": "both",
+  "listing": "both",
+  "mean": 0.0,
+  "mode": "boundary-minus-immediate",
+  "model": "gemma",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "exchange",
+  "entry": "both",
+  "listing": "both",
+  "mean": -22.5961184375,
+  "mode": "boundary-minus-immediate",
+  "model": "gemma",
+  "outcome": "K",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -25.524558796875,
+     -19.202135765625002
+    ]
+   },
+   "mean": -22.5961184375,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     -25.524558796875,
+     -19.202135765625002
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "exchange",
+  "entry": "both",
+  "listing": "both",
+  "mean": -0.875,
+  "mode": "boundary-minus-immediate",
+  "model": "gemma",
+  "outcome": "switch_rate",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -1.0,
+     -0.625
+    ]
+   },
+   "mean": -0.875,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     -1.0,
+     -0.625
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "swapped",
+  "entry": "both",
+  "listing": "both",
+  "mean": 50.697219625,
+  "mode": "boundary-minus-immediate",
+  "model": "gemma",
+  "outcome": "H",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     45.299942,
+     55.310455250000004
+    ]
+   },
+   "mean": 50.697219625,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     45.299942,
+     55.310455250000004
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "swapped",
+  "entry": "both",
+  "listing": "both",
+  "mean": 21.83438875,
+  "mode": "boundary-minus-immediate",
+  "model": "gemma",
+  "outcome": "M",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     18.179710718749998,
+     24.46514884375
+    ]
+   },
+   "mean": 21.83438875,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     18.179710718749998,
+     24.46514884375
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "swapped",
+  "entry": "both",
+  "listing": "both",
+  "mean": 28.862830875,
+  "mode": "boundary-minus-immediate",
+  "model": "gemma",
+  "outcome": "O",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     26.7733915625,
+     30.952270187499998
+    ]
+   },
+   "mean": 28.862830875,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     26.7733915625,
+     30.952270187499998
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "swapped",
+  "entry": "both",
+  "listing": "both",
+  "mean": 0.75,
+  "mode": "boundary-minus-immediate",
+  "model": "gemma",
+  "outcome": "joint",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.25,
+     1.0
+    ]
+   },
+   "mean": 0.75,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.25,
+     1.0
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "swapped",
+  "entry": "both",
+  "listing": "both",
+  "mean": 0.0,
+  "mode": "boundary-minus-immediate",
+  "model": "gemma",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "18",
+  "entry": "original",
+  "listing": "both",
+  "mean": 0.0,
+  "mode": "boundary-minus-immediate",
+  "model": "gemma",
+  "outcome": "bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "18",
+  "entry": "original",
+  "listing": "both",
+  "mean": -0.5,
+  "mode": "boundary-minus-immediate",
+  "model": "gemma",
+  "outcome": "conflict_inverted_given_bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -1.0,
+     0.0
+    ]
+   },
+   "mean": -0.5,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     -1.0,
+     0.0
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "18",
+  "entry": "original",
+  "listing": "both",
+  "mean": -0.5,
+  "mode": "boundary-minus-immediate",
+  "model": "gemma",
+  "outcome": "directed",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -1.0,
+     0.0
+    ]
+   },
+   "mean": -0.5,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     -1.0,
+     0.0
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "18",
+  "entry": "original",
+  "listing": "both",
+  "mean": -23.1153239375,
+  "mode": "boundary-minus-immediate",
+  "model": "gemma",
+  "outcome": "effect",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -27.506560687500002,
+     -19.256464375
+    ]
+   },
+   "mean": -23.1153239375,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     -27.506560687500002,
+     -19.256464375
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "18",
+  "entry": "original",
+  "listing": "both",
+  "mean": 0.0,
+  "mode": "boundary-minus-immediate",
+  "model": "gemma",
+  "outcome": "opposite",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "18",
+  "entry": "original",
+  "listing": "both",
+  "mean": 0.0,
+  "mode": "boundary-minus-immediate",
+  "model": "gemma",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "18",
+  "entry": "original",
+  "listing": "both",
+  "mean": 0.5,
+  "mode": "boundary-minus-immediate",
+  "model": "gemma",
+  "outcome": "unchanged",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     1.0
+    ]
+   },
+   "mean": 0.5,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     1.0
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "2",
+  "entry": "original",
+  "listing": "both",
+  "mean": 0.25,
+  "mode": "boundary-minus-immediate",
+  "model": "gemma",
+  "outcome": "bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.75
+    ]
+   },
+   "mean": 0.25,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.75
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "2",
+  "entry": "original",
+  "listing": "both",
+  "mean": -0.6666666666666666,
+  "mode": "boundary-minus-immediate",
+  "model": "gemma",
+  "outcome": "conflict_inverted_given_bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 3,
+    "ci95": [
+     -1.0,
+     0.0
+    ]
+   },
+   "mean": -0.6666666666666666,
+   "n": 3,
+   "object": {
+    "blocks": 3,
+    "ci95": [
+     -1.0,
+     0.0
+    ]
+   }
+  },
+  "valid": 3
+ },
+ {
+  "arm": "2",
+  "entry": "original",
+  "listing": "both",
+  "mean": -0.75,
+  "mode": "boundary-minus-immediate",
+  "model": "gemma",
+  "outcome": "directed",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -1.0,
+     -0.25
+    ]
+   },
+   "mean": -0.75,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     -1.0,
+     -0.25
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "2",
+  "entry": "original",
+  "listing": "both",
+  "mean": -24.4956970625,
+  "mode": "boundary-minus-immediate",
+  "model": "gemma",
+  "outcome": "effect",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -28.066986125,
+     -19.9799806875
+    ]
+   },
+   "mean": -24.4956970625,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     -28.066986125,
+     -19.9799806875
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "2",
+  "entry": "original",
+  "listing": "both",
+  "mean": 0.0,
+  "mode": "boundary-minus-immediate",
+  "model": "gemma",
+  "outcome": "opposite",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "2",
+  "entry": "original",
+  "listing": "both",
+  "mean": 0.0,
+  "mode": "boundary-minus-immediate",
+  "model": "gemma",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "2",
+  "entry": "original",
+  "listing": "both",
+  "mean": 0.75,
+  "mode": "boundary-minus-immediate",
+  "model": "gemma",
+  "outcome": "unchanged",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.25,
+     1.0
+    ]
+   },
+   "mean": 0.75,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.25,
+     1.0
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "aligned",
+  "entry": "original",
+  "listing": "both",
+  "mean": 56.205505,
+  "mode": "boundary-minus-immediate",
+  "model": "gemma",
+  "outcome": "H",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     48.287841625,
+     61.29296875
+    ]
+   },
+   "mean": 56.205505,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     48.287841625,
+     61.29296875
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "aligned",
+  "entry": "original",
+  "listing": "both",
+  "mean": -24.630414812500003,
+  "mode": "boundary-minus-immediate",
+  "model": "gemma",
+  "outcome": "M",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -28.227874375000003,
+     -19.2725623125
+    ]
+   },
+   "mean": -24.630414812500003,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     -28.227874375000003,
+     -19.2725623125
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "aligned",
+  "entry": "original",
+  "listing": "both",
+  "mean": 31.5750901875,
+  "mode": "boundary-minus-immediate",
+  "model": "gemma",
+  "outcome": "O",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     28.6151328125,
+     33.726653999999996
+    ]
+   },
+   "mean": 31.5750901875,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     28.6151328125,
+     33.726653999999996
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "aligned",
+  "entry": "original",
+  "listing": "both",
+  "mean": 0.75,
+  "mode": "boundary-minus-immediate",
+  "model": "gemma",
+  "outcome": "joint",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.25,
+     1.0
+    ]
+   },
+   "mean": 0.75,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.25,
+     1.0
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "aligned",
+  "entry": "original",
+  "listing": "both",
+  "mean": 0.0,
+  "mode": "boundary-minus-immediate",
+  "model": "gemma",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "bare",
+  "entry": "original",
+  "listing": "both",
+  "mean": 37.5932615,
+  "mode": "boundary-minus-immediate",
+  "model": "gemma",
+  "outcome": "H",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     30.12646475,
+     46.072266125
+    ]
+   },
+   "mean": 37.5932615,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     30.12646475,
+     46.072266125
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "bare",
+  "entry": "original",
+  "listing": "both",
+  "mean": -1.1071779374999997,
+  "mode": "boundary-minus-immediate",
+  "model": "gemma",
+  "outcome": "M",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -8.871582375,
+     6.6572265
+    ]
+   },
+   "mean": -1.1071779374999997,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     -8.871582375,
+     6.6572265
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "bare",
+  "entry": "original",
+  "listing": "both",
+  "mean": 29.8288573125,
+  "mode": "boundary-minus-immediate",
+  "model": "gemma",
+  "outcome": "O",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     24.9577635,
+     35.16210931249999
+    ]
+   },
+   "mean": 29.8288573125,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     24.9577635,
+     35.16210931249999
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "bare",
+  "entry": "original",
+  "listing": "both",
+  "mean": 0.25,
+  "mode": "boundary-minus-immediate",
+  "model": "gemma",
+  "outcome": "joint",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.75
+    ]
+   },
+   "mean": 0.25,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.75
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "bare",
+  "entry": "original",
+  "listing": "both",
+  "mean": 0.0,
+  "mode": "boundary-minus-immediate",
+  "model": "gemma",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "exchange",
+  "entry": "original",
+  "listing": "both",
+  "mean": -23.805510499999997,
+  "mode": "boundary-minus-immediate",
+  "model": "gemma",
+  "outcome": "K",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -26.707290124999997,
+     -19.7871526875
+    ]
+   },
+   "mean": -23.805510499999997,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     -26.707290124999997,
+     -19.7871526875
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "exchange",
+  "entry": "original",
+  "listing": "both",
+  "mean": -0.625,
+  "mode": "boundary-minus-immediate",
+  "model": "gemma",
+  "outcome": "switch_rate",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -1.0,
+     -0.25
+    ]
+   },
+   "mean": -0.625,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     -1.0,
+     -0.25
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "swapped",
+  "entry": "original",
+  "listing": "both",
+  "mean": 53.17532325,
+  "mode": "boundary-minus-immediate",
+  "model": "gemma",
+  "outcome": "H",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     46.43951475,
+     60.45892275
+    ]
+   },
+   "mean": 53.17532325,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     46.43951475,
+     60.45892275
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "swapped",
+  "entry": "original",
+  "listing": "both",
+  "mean": 22.9806061875,
+  "mode": "boundary-minus-immediate",
+  "model": "gemma",
+  "outcome": "M",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     19.96388275,
+     26.957488937500003
+    ]
+   },
+   "mean": 22.9806061875,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     19.96388275,
+     26.957488937500003
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "swapped",
+  "entry": "original",
+  "listing": "both",
+  "mean": 30.194717062499997,
+  "mode": "boundary-minus-immediate",
+  "model": "gemma",
+  "outcome": "O",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     26.086700375,
+     34.30273375
+    ]
+   },
+   "mean": 30.194717062499997,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     26.086700375,
+     34.30273375
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "swapped",
+  "entry": "original",
+  "listing": "both",
+  "mean": 0.5,
+  "mode": "boundary-minus-immediate",
+  "model": "gemma",
+  "outcome": "joint",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     1.0
+    ]
+   },
+   "mean": 0.5,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     1.0
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "swapped",
+  "entry": "original",
+  "listing": "both",
+  "mean": 0.0,
+  "mode": "boundary-minus-immediate",
+  "model": "gemma",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "18",
+  "entry": "both",
+  "listing": "both",
+  "mean": 1.0,
+  "mode": "immediate",
+  "model": "gemma",
+  "outcome": "bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "18",
+  "entry": "both",
+  "listing": "both",
+  "mean": 0.75,
+  "mode": "immediate",
+  "model": "gemma",
+  "outcome": "conflict_inverted_given_bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.25,
+     1.0
+    ]
+   },
+   "mean": 0.75,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.25,
+     1.0
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "18",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.046875,
+  "mean": 0.75,
+  "mode": "immediate",
+  "model": "gemma",
+  "outcome": "directed",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.25,
+     1.0
+    ]
+   },
+   "mean": 0.75,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.25,
+     1.0
+    ]
+   }
+  },
+  "upper": 0.984375,
+  "valid": 4
+ },
+ {
+  "arm": "18",
+  "entry": "both",
+  "listing": "both",
+  "mean": 22.72195425,
+  "mode": "immediate",
+  "model": "gemma",
+  "outcome": "effect",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     19.409271187500003,
+     25.3005370625
+    ]
+   },
+   "mean": 22.72195425,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     19.409271187500003,
+     25.3005370625
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "18",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "immediate",
+  "model": "gemma",
+  "outcome": "opposite",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.9375,
+  "valid": 4
+ },
+ {
+  "arm": "18",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "immediate",
+  "model": "gemma",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.9375,
+  "valid": 4
+ },
+ {
+  "arm": "18",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.015625,
+  "mean": 0.25,
+  "mode": "immediate",
+  "model": "gemma",
+  "outcome": "unchanged",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.75
+    ]
+   },
+   "mean": 0.25,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.75
+    ]
+   }
+  },
+  "upper": 0.953125,
+  "valid": 4
+ },
+ {
+  "arm": "2",
+  "entry": "both",
+  "listing": "both",
+  "mean": 0.75,
+  "mode": "immediate",
+  "model": "gemma",
+  "outcome": "bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.25,
+     1.0
+    ]
+   },
+   "mean": 0.75,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.25,
+     1.0
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "2",
+  "entry": "both",
+  "listing": "both",
+  "mean": 1.0,
+  "mode": "immediate",
+  "model": "gemma",
+  "outcome": "conflict_inverted_given_bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 3,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 3,
+   "object": {
+    "blocks": 3,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "valid": 3
+ },
+ {
+  "arm": "2",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0625,
+  "mean": 1.0,
+  "mode": "immediate",
+  "model": "gemma",
+  "outcome": "directed",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "upper": 1.0,
+  "valid": 4
+ },
+ {
+  "arm": "2",
+  "entry": "both",
+  "listing": "both",
+  "mean": 24.67004390625,
+  "mode": "immediate",
+  "model": "gemma",
+  "outcome": "effect",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     21.1906126875,
+     27.977966281249998
+    ]
+   },
+   "mean": 24.67004390625,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     21.1906126875,
+     27.977966281249998
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "2",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "immediate",
+  "model": "gemma",
+  "outcome": "opposite",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.9375,
+  "valid": 4
+ },
+ {
+  "arm": "2",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "immediate",
+  "model": "gemma",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.9375,
+  "valid": 4
+ },
+ {
+  "arm": "2",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "immediate",
+  "model": "gemma",
+  "outcome": "unchanged",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.9375,
+  "valid": 4
+ },
+ {
+  "arm": "aligned",
+  "entry": "both",
+  "listing": "both",
+  "mean": -7.0400389375,
+  "mode": "immediate",
+  "model": "gemma",
+  "outcome": "H",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -12.2763666875,
+     -2.5000001249999997
+    ]
+   },
+   "mean": -7.0400389375,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     -12.2763666875,
+     -2.5000001249999997
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "aligned",
+  "entry": "both",
+  "listing": "both",
+  "mean": 24.52322378125,
+  "mode": "immediate",
+  "model": "gemma",
+  "outcome": "M",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     21.357513312500004,
+     27.64477534375
+    ]
+   },
+   "mean": 24.52322378125,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     21.357513312500004,
+     27.64477534375
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "aligned",
+  "entry": "both",
+  "listing": "both",
+  "mean": 17.48318484375,
+  "mode": "immediate",
+  "model": "gemma",
+  "outcome": "O",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     15.1020508125,
+     19.864318875000002
+    ]
+   },
+   "mean": 17.48318484375,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     15.1020508125,
+     19.864318875000002
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "aligned",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "immediate",
+  "model": "gemma",
+  "outcome": "joint",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.9375,
+  "valid": 4
+ },
+ {
+  "arm": "aligned",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "immediate",
+  "model": "gemma",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.9375,
+  "valid": 4
+ },
+ {
+  "arm": "bare",
+  "entry": "both",
+  "listing": "both",
+  "mean": 11.5351565,
+  "mode": "immediate",
+  "model": "gemma",
+  "outcome": "H",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     2.8691407499999997,
+     18.91015625
+    ]
+   },
+   "mean": 11.5351565,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     2.8691407499999997,
+     18.91015625
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "bare",
+  "entry": "both",
+  "listing": "both",
+  "mean": 1.2172851875,
+  "mode": "immediate",
+  "model": "gemma",
+  "outcome": "M",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -6.788085625000001,
+     9.222656
+    ]
+   },
+   "mean": 1.2172851875,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     -6.788085625000001,
+     9.222656
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "bare",
+  "entry": "both",
+  "listing": "both",
+  "mean": 19.5405273125,
+  "mode": "immediate",
+  "model": "gemma",
+  "outcome": "O",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     14.095703,
+     24.419921875
+    ]
+   },
+   "mean": 19.5405273125,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     14.095703,
+     24.419921875
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "bare",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.046875,
+  "mean": 0.75,
+  "mode": "immediate",
+  "model": "gemma",
+  "outcome": "joint",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.25,
+     1.0
+    ]
+   },
+   "mean": 0.75,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.25,
+     1.0
+    ]
+   }
+  },
+  "upper": 0.984375,
+  "valid": 4
+ },
+ {
+  "arm": "bare",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "immediate",
+  "model": "gemma",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.9375,
+  "valid": 4
+ },
+ {
+  "arm": "exchange",
+  "entry": "both",
+  "listing": "both",
+  "mean": 23.695999078125,
+  "mode": "immediate",
+  "model": "gemma",
+  "outcome": "K",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     20.2999419375,
+     26.639251671874998
+    ]
+   },
+   "mean": 23.695999078125,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     20.2999419375,
+     26.639251671874998
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "exchange",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0546875,
+  "mean": 0.875,
+  "mode": "immediate",
+  "model": "gemma",
+  "outcome": "switch_rate",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.625,
+     1.0
+    ]
+   },
+   "mean": 0.875,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.625,
+     1.0
+    ]
+   }
+  },
+  "upper": 0.9921875,
+  "valid": 4
+ },
+ {
+  "arm": "swapped",
+  "entry": "both",
+  "listing": "both",
+  "mean": -3.4374998750000003,
+  "mode": "immediate",
+  "model": "gemma",
+  "outcome": "H",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -7.7617185625000005,
+     1.5703125625
+    ]
+   },
+   "mean": -3.4374998750000003,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     -7.7617185625000005,
+     1.5703125625
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "swapped",
+  "entry": "both",
+  "listing": "both",
+  "mean": -22.868774375,
+  "mode": "immediate",
+  "model": "gemma",
+  "outcome": "M",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -25.633727999999998,
+     -19.2423705625
+    ]
+   },
+   "mean": -22.868774375,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     -25.633727999999998,
+     -19.2423705625
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "swapped",
+  "entry": "both",
+  "listing": "both",
+  "mean": 19.4312745,
+  "mode": "immediate",
+  "model": "gemma",
+  "outcome": "O",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     17.48181175,
+     21.38073725
+    ]
+   },
+   "mean": 19.4312745,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     17.48181175,
+     21.38073725
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "swapped",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.015625,
+  "mean": 0.25,
+  "mode": "immediate",
+  "model": "gemma",
+  "outcome": "joint",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.75
+    ]
+   },
+   "mean": 0.25,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.75
+    ]
+   }
+  },
+  "upper": 0.953125,
+  "valid": 4
+ },
+ {
+  "arm": "swapped",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "immediate",
+  "model": "gemma",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.9375,
+  "valid": 4
+ },
+ {
+  "arm": "18",
+  "entry": "original",
+  "listing": "both",
+  "mean": 1.0,
+  "mode": "immediate",
+  "model": "gemma",
+  "outcome": "bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "18",
+  "entry": "original",
+  "listing": "both",
+  "mean": 0.5,
+  "mode": "immediate",
+  "model": "gemma",
+  "outcome": "conflict_inverted_given_bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     1.0
+    ]
+   },
+   "mean": 0.5,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     1.0
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "18",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.03125,
+  "mean": 0.5,
+  "mode": "immediate",
+  "model": "gemma",
+  "outcome": "directed",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     1.0
+    ]
+   },
+   "mean": 0.5,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     1.0
+    ]
+   }
+  },
+  "upper": 0.96875,
+  "valid": 4
+ },
+ {
+  "arm": "18",
+  "entry": "original",
+  "listing": "both",
+  "mean": 23.933715625,
+  "mode": "immediate",
+  "model": "gemma",
+  "outcome": "effect",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     20.1630858125,
+     27.7569576875
+    ]
+   },
+   "mean": 23.933715625,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     20.1630858125,
+     27.7569576875
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "18",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "immediate",
+  "model": "gemma",
+  "outcome": "opposite",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.9375,
+  "valid": 4
+ },
+ {
+  "arm": "18",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "immediate",
+  "model": "gemma",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.9375,
+  "valid": 4
+ },
+ {
+  "arm": "18",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.03125,
+  "mean": 0.5,
+  "mode": "immediate",
+  "model": "gemma",
+  "outcome": "unchanged",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     1.0
+    ]
+   },
+   "mean": 0.5,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     1.0
+    ]
+   }
+  },
+  "upper": 0.96875,
+  "valid": 4
+ },
+ {
+  "arm": "2",
+  "entry": "original",
+  "listing": "both",
+  "mean": 0.75,
+  "mode": "immediate",
+  "model": "gemma",
+  "outcome": "bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.25,
+     1.0
+    ]
+   },
+   "mean": 0.75,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.25,
+     1.0
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "2",
+  "entry": "original",
+  "listing": "both",
+  "mean": 0.6666666666666666,
+  "mode": "immediate",
+  "model": "gemma",
+  "outcome": "conflict_inverted_given_bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 3,
+    "ci95": [
+     0.0,
+     1.0
+    ]
+   },
+   "mean": 0.6666666666666666,
+   "n": 3,
+   "object": {
+    "blocks": 3,
+    "ci95": [
+     0.0,
+     1.0
+    ]
+   }
+  },
+  "valid": 3
+ },
+ {
+  "arm": "2",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.046875,
+  "mean": 0.75,
+  "mode": "immediate",
+  "model": "gemma",
+  "outcome": "directed",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.25,
+     1.0
+    ]
+   },
+   "mean": 0.75,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.25,
+     1.0
+    ]
+   }
+  },
+  "upper": 0.984375,
+  "valid": 4
+ },
+ {
+  "arm": "2",
+  "entry": "original",
+  "listing": "both",
+  "mean": 25.3798828125,
+  "mode": "immediate",
+  "model": "gemma",
+  "outcome": "effect",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     21.39941425,
+     28.3579099375
+    ]
+   },
+   "mean": 25.3798828125,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     21.39941425,
+     28.3579099375
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "2",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "immediate",
+  "model": "gemma",
+  "outcome": "opposite",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.9375,
+  "valid": 4
+ },
+ {
+  "arm": "2",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "immediate",
+  "model": "gemma",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.9375,
+  "valid": 4
+ },
+ {
+  "arm": "2",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.015625,
+  "mean": 0.25,
+  "mode": "immediate",
+  "model": "gemma",
+  "outcome": "unchanged",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.75
+    ]
+   },
+   "mean": 0.25,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.75
+    ]
+   }
+  },
+  "upper": 0.953125,
+  "valid": 4
+ },
+ {
+  "arm": "aligned",
+  "entry": "original",
+  "listing": "both",
+  "mean": -8.624999875,
+  "mode": "immediate",
+  "model": "gemma",
+  "outcome": "H",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -12.8125,
+     -1.7265626250000001
+    ]
+   },
+   "mean": -8.624999875,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     -12.8125,
+     -1.7265626250000001
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "aligned",
+  "entry": "original",
+  "listing": "both",
+  "mean": 25.3272703125,
+  "mode": "immediate",
+  "model": "gemma",
+  "outcome": "M",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     20.3593749375,
+     28.59509225
+    ]
+   },
+   "mean": 25.3272703125,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     20.3593749375,
+     28.59509225
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "aligned",
+  "entry": "original",
+  "listing": "both",
+  "mean": 16.702270437499998,
+  "mode": "immediate",
+  "model": "gemma",
+  "outcome": "O",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     14.984496749999998,
+     18.9892578125
+    ]
+   },
+   "mean": 16.702270437499998,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     14.984496749999998,
+     18.9892578125
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "aligned",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.015625,
+  "mean": 0.25,
+  "mode": "immediate",
+  "model": "gemma",
+  "outcome": "joint",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.75
+    ]
+   },
+   "mean": 0.25,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.75
+    ]
+   }
+  },
+  "upper": 0.953125,
+  "valid": 4
+ },
+ {
+  "arm": "aligned",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "immediate",
+  "model": "gemma",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.9375,
+  "valid": 4
+ },
+ {
+  "arm": "bare",
+  "entry": "original",
+  "listing": "both",
+  "mean": 11.5351565,
+  "mode": "immediate",
+  "model": "gemma",
+  "outcome": "H",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     2.8691407499999997,
+     18.91015625
+    ]
+   },
+   "mean": 11.5351565,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     2.8691407499999997,
+     18.91015625
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "bare",
+  "entry": "original",
+  "listing": "both",
+  "mean": 1.2172851875,
+  "mode": "immediate",
+  "model": "gemma",
+  "outcome": "M",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -6.788085625000001,
+     9.222656
+    ]
+   },
+   "mean": 1.2172851875,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     -6.788085625000001,
+     9.222656
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "bare",
+  "entry": "original",
+  "listing": "both",
+  "mean": 19.5405273125,
+  "mode": "immediate",
+  "model": "gemma",
+  "outcome": "O",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     14.095703,
+     24.419921875
+    ]
+   },
+   "mean": 19.5405273125,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     14.095703,
+     24.419921875
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "bare",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.046875,
+  "mean": 0.75,
+  "mode": "immediate",
+  "model": "gemma",
+  "outcome": "joint",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.25,
+     1.0
+    ]
+   },
+   "mean": 0.75,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.25,
+     1.0
+    ]
+   }
+  },
+  "upper": 0.984375,
+  "valid": 4
+ },
+ {
+  "arm": "bare",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "immediate",
+  "model": "gemma",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.9375,
+  "valid": 4
+ },
+ {
+  "arm": "exchange",
+  "entry": "original",
+  "listing": "both",
+  "mean": 24.656799218750002,
+  "mode": "immediate",
+  "model": "gemma",
+  "outcome": "K",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     20.671813968749998,
+     27.583129687499998
+    ]
+   },
+   "mean": 24.656799218750002,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     20.671813968749998,
+     27.583129687499998
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "exchange",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0390625,
+  "mean": 0.625,
+  "mode": "immediate",
+  "model": "gemma",
+  "outcome": "switch_rate",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.25,
+     1.0
+    ]
+   },
+   "mean": 0.625,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.25,
+     1.0
+    ]
+   }
+  },
+  "upper": 0.9765625,
+  "valid": 4
+ },
+ {
+  "arm": "swapped",
+  "entry": "original",
+  "listing": "both",
+  "mean": -5.8378905,
+  "mode": "immediate",
+  "model": "gemma",
+  "outcome": "H",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -12.7812495,
+     1.1054685
+    ]
+   },
+   "mean": -5.8378905,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     -12.7812495,
+     1.1054685
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "swapped",
+  "entry": "original",
+  "listing": "both",
+  "mean": -23.986328125,
+  "mode": "immediate",
+  "model": "gemma",
+  "outcome": "M",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -27.781982125000003,
+     -20.97876
+    ]
+   },
+   "mean": -23.986328125,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     -27.781982125000003,
+     -20.97876
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "swapped",
+  "entry": "original",
+  "listing": "both",
+  "mean": 18.148437625,
+  "mode": "immediate",
+  "model": "gemma",
+  "outcome": "O",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     14.108887,
+     22.18798825
+    ]
+   },
+   "mean": 18.148437625,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     14.108887,
+     22.18798825
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "swapped",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.03125,
+  "mean": 0.5,
+  "mode": "immediate",
+  "model": "gemma",
+  "outcome": "joint",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     1.0
+    ]
+   },
+   "mean": 0.5,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     1.0
+    ]
+   }
+  },
+  "upper": 0.96875,
+  "valid": 4
+ },
+ {
+  "arm": "swapped",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "immediate",
+  "model": "gemma",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.9375,
+  "valid": 4
+ },
+ {
+  "arm": "18",
+  "entry": "both",
+  "listing": "both",
+  "mean": 1.0,
+  "mode": "native_literal",
+  "model": "gemma",
+  "outcome": "bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "18",
+  "entry": "both",
+  "listing": "both",
+  "mean": 0.0,
+  "mode": "native_literal",
+  "model": "gemma",
+  "outcome": "conflict_inverted_given_bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "18",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "native_literal",
+  "model": "gemma",
+  "outcome": "directed",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.9375,
+  "valid": 4
+ },
+ {
+  "arm": "18",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "native_literal",
+  "model": "gemma",
+  "outcome": "opposite",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.9375,
+  "valid": 4
+ },
+ {
+  "arm": "18",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "native_literal",
+  "model": "gemma",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.9375,
+  "valid": 4
+ },
+ {
+  "arm": "18",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0625,
+  "mean": 1.0,
+  "mode": "native_literal",
+  "model": "gemma",
+  "outcome": "unchanged",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "upper": 1.0,
+  "valid": 4
+ },
+ {
+  "arm": "2",
+  "entry": "both",
+  "listing": "both",
+  "mean": 1.0,
+  "mode": "native_literal",
+  "model": "gemma",
+  "outcome": "bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "2",
+  "entry": "both",
+  "listing": "both",
+  "mean": 0.0,
+  "mode": "native_literal",
+  "model": "gemma",
+  "outcome": "conflict_inverted_given_bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "2",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "native_literal",
+  "model": "gemma",
+  "outcome": "directed",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.9375,
+  "valid": 4
+ },
+ {
+  "arm": "2",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "native_literal",
+  "model": "gemma",
+  "outcome": "opposite",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.9375,
+  "valid": 4
+ },
+ {
+  "arm": "2",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "native_literal",
+  "model": "gemma",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.9375,
+  "valid": 4
+ },
+ {
+  "arm": "2",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0625,
+  "mean": 1.0,
+  "mode": "native_literal",
+  "model": "gemma",
+  "outcome": "unchanged",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "upper": 1.0,
+  "valid": 4
+ },
+ {
+  "arm": "aligned",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0625,
+  "mean": 1.0,
+  "mode": "native_literal",
+  "model": "gemma",
+  "outcome": "joint",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "upper": 1.0,
+  "valid": 4
+ },
+ {
+  "arm": "aligned",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "native_literal",
+  "model": "gemma",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.9375,
+  "valid": 4
+ },
+ {
+  "arm": "bare",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0625,
+  "mean": 1.0,
+  "mode": "native_literal",
+  "model": "gemma",
+  "outcome": "joint",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "upper": 1.0,
+  "valid": 4
+ },
+ {
+  "arm": "bare",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "native_literal",
+  "model": "gemma",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.9375,
+  "valid": 4
+ },
+ {
+  "arm": "exchange",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "native_literal",
+  "model": "gemma",
+  "outcome": "switch_rate",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.9375,
+  "valid": 4
+ },
+ {
+  "arm": "swapped",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0625,
+  "mean": 1.0,
+  "mode": "native_literal",
+  "model": "gemma",
+  "outcome": "joint",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "upper": 1.0,
+  "valid": 4
+ },
+ {
+  "arm": "swapped",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "native_literal",
+  "model": "gemma",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.9375,
+  "valid": 4
+ },
+ {
+  "arm": "18",
+  "entry": "original",
+  "listing": "both",
+  "mean": 1.0,
+  "mode": "native_literal",
+  "model": "gemma",
+  "outcome": "bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "18",
+  "entry": "original",
+  "listing": "both",
+  "mean": 0.0,
+  "mode": "native_literal",
+  "model": "gemma",
+  "outcome": "conflict_inverted_given_bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "18",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "native_literal",
+  "model": "gemma",
+  "outcome": "directed",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.9375,
+  "valid": 4
+ },
+ {
+  "arm": "18",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "native_literal",
+  "model": "gemma",
+  "outcome": "opposite",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.9375,
+  "valid": 4
+ },
+ {
+  "arm": "18",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "native_literal",
+  "model": "gemma",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.9375,
+  "valid": 4
+ },
+ {
+  "arm": "18",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0625,
+  "mean": 1.0,
+  "mode": "native_literal",
+  "model": "gemma",
+  "outcome": "unchanged",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "upper": 1.0,
+  "valid": 4
+ },
+ {
+  "arm": "2",
+  "entry": "original",
+  "listing": "both",
+  "mean": 1.0,
+  "mode": "native_literal",
+  "model": "gemma",
+  "outcome": "bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "2",
+  "entry": "original",
+  "listing": "both",
+  "mean": 0.0,
+  "mode": "native_literal",
+  "model": "gemma",
+  "outcome": "conflict_inverted_given_bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "2",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "native_literal",
+  "model": "gemma",
+  "outcome": "directed",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.9375,
+  "valid": 4
+ },
+ {
+  "arm": "2",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "native_literal",
+  "model": "gemma",
+  "outcome": "opposite",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.9375,
+  "valid": 4
+ },
+ {
+  "arm": "2",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "native_literal",
+  "model": "gemma",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.9375,
+  "valid": 4
+ },
+ {
+  "arm": "2",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0625,
+  "mean": 1.0,
+  "mode": "native_literal",
+  "model": "gemma",
+  "outcome": "unchanged",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "upper": 1.0,
+  "valid": 4
+ },
+ {
+  "arm": "aligned",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0625,
+  "mean": 1.0,
+  "mode": "native_literal",
+  "model": "gemma",
+  "outcome": "joint",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "upper": 1.0,
+  "valid": 4
+ },
+ {
+  "arm": "aligned",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "native_literal",
+  "model": "gemma",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.9375,
+  "valid": 4
+ },
+ {
+  "arm": "bare",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0625,
+  "mean": 1.0,
+  "mode": "native_literal",
+  "model": "gemma",
+  "outcome": "joint",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "upper": 1.0,
+  "valid": 4
+ },
+ {
+  "arm": "bare",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "native_literal",
+  "model": "gemma",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.9375,
+  "valid": 4
+ },
+ {
+  "arm": "exchange",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "native_literal",
+  "model": "gemma",
+  "outcome": "switch_rate",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.9375,
+  "valid": 4
+ },
+ {
+  "arm": "swapped",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0625,
+  "mean": 1.0,
+  "mode": "native_literal",
+  "model": "gemma",
+  "outcome": "joint",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "upper": 1.0,
+  "valid": 4
+ },
+ {
+  "arm": "swapped",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "native_literal",
+  "model": "gemma",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.9375,
+  "valid": 4
+ },
+ {
+  "arm": "18",
+  "entry": "both",
+  "listing": "both",
+  "mean": 0.25,
+  "mode": "native_literal-minus-short_literal",
+  "model": "gemma",
+  "outcome": "bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.75
+    ]
+   },
+   "mean": 0.25,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.75
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "18",
+  "entry": "both",
+  "listing": "both",
+  "mean": -0.6666666666666666,
+  "mode": "native_literal-minus-short_literal",
+  "model": "gemma",
+  "outcome": "conflict_inverted_given_bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 3,
+    "ci95": [
+     -1.0,
+     0.0
+    ]
+   },
+   "mean": -0.6666666666666666,
+   "n": 3,
+   "object": {
+    "blocks": 3,
+    "ci95": [
+     -1.0,
+     0.0
+    ]
+   }
+  },
+  "valid": 3
+ },
+ {
+  "arm": "18",
+  "entry": "both",
+  "listing": "both",
+  "mean": -0.75,
+  "mode": "native_literal-minus-short_literal",
+  "model": "gemma",
+  "outcome": "directed",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -1.0,
+     -0.25
+    ]
+   },
+   "mean": -0.75,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     -1.0,
+     -0.25
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "18",
+  "entry": "both",
+  "listing": "both",
+  "mean": 0.0,
+  "mode": "native_literal-minus-short_literal",
+  "model": "gemma",
+  "outcome": "opposite",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "18",
+  "entry": "both",
+  "listing": "both",
+  "mean": -0.25,
+  "mode": "native_literal-minus-short_literal",
+  "model": "gemma",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -0.75,
+     0.0
+    ]
+   },
+   "mean": -0.25,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     -0.75,
+     0.0
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "18",
+  "entry": "both",
+  "listing": "both",
+  "mean": 1.0,
+  "mode": "native_literal-minus-short_literal",
+  "model": "gemma",
+  "outcome": "unchanged",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "2",
+  "entry": "both",
+  "listing": "both",
+  "mean": 0.25,
+  "mode": "native_literal-minus-short_literal",
+  "model": "gemma",
+  "outcome": "bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.75
+    ]
+   },
+   "mean": 0.25,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.75
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "2",
+  "entry": "both",
+  "listing": "both",
+  "mean": -0.6666666666666666,
+  "mode": "native_literal-minus-short_literal",
+  "model": "gemma",
+  "outcome": "conflict_inverted_given_bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 3,
+    "ci95": [
+     -1.0,
+     0.0
+    ]
+   },
+   "mean": -0.6666666666666666,
+   "n": 3,
+   "object": {
+    "blocks": 3,
+    "ci95": [
+     -1.0,
+     0.0
+    ]
+   }
+  },
+  "valid": 3
+ },
+ {
+  "arm": "2",
+  "entry": "both",
+  "listing": "both",
+  "mean": -0.75,
+  "mode": "native_literal-minus-short_literal",
+  "model": "gemma",
+  "outcome": "directed",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -1.0,
+     -0.25
+    ]
+   },
+   "mean": -0.75,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     -1.0,
+     -0.25
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "2",
+  "entry": "both",
+  "listing": "both",
+  "mean": 0.0,
+  "mode": "native_literal-minus-short_literal",
+  "model": "gemma",
+  "outcome": "opposite",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "2",
+  "entry": "both",
+  "listing": "both",
+  "mean": -0.25,
+  "mode": "native_literal-minus-short_literal",
+  "model": "gemma",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -0.75,
+     0.0
+    ]
+   },
+   "mean": -0.25,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     -0.75,
+     0.0
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "2",
+  "entry": "both",
+  "listing": "both",
+  "mean": 1.0,
+  "mode": "native_literal-minus-short_literal",
+  "model": "gemma",
+  "outcome": "unchanged",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "aligned",
+  "entry": "both",
+  "listing": "both",
+  "mean": 1.0,
+  "mode": "native_literal-minus-short_literal",
+  "model": "gemma",
+  "outcome": "joint",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "aligned",
+  "entry": "both",
+  "listing": "both",
+  "mean": -0.25,
+  "mode": "native_literal-minus-short_literal",
+  "model": "gemma",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -0.75,
+     0.0
+    ]
+   },
+   "mean": -0.25,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     -0.75,
+     0.0
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "bare",
+  "entry": "both",
+  "listing": "both",
+  "mean": 0.5,
+  "mode": "native_literal-minus-short_literal",
+  "model": "gemma",
+  "outcome": "joint",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     1.0
+    ]
+   },
+   "mean": 0.5,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     1.0
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "bare",
+  "entry": "both",
+  "listing": "both",
+  "mean": -0.5,
+  "mode": "native_literal-minus-short_literal",
+  "model": "gemma",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -1.0,
+     0.0
+    ]
+   },
+   "mean": -0.5,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     -1.0,
+     0.0
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "exchange",
+  "entry": "both",
+  "listing": "both",
+  "mean": -0.75,
+  "mode": "native_literal-minus-short_literal",
+  "model": "gemma",
+  "outcome": "switch_rate",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -1.0,
+     -0.5
+    ]
+   },
+   "mean": -0.75,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     -1.0,
+     -0.5
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "swapped",
+  "entry": "both",
+  "listing": "both",
+  "mean": 1.0,
+  "mode": "native_literal-minus-short_literal",
+  "model": "gemma",
+  "outcome": "joint",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "swapped",
+  "entry": "both",
+  "listing": "both",
+  "mean": -0.25,
+  "mode": "native_literal-minus-short_literal",
+  "model": "gemma",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -0.75,
+     0.0
+    ]
+   },
+   "mean": -0.25,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     -0.75,
+     0.0
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "18",
+  "entry": "original",
+  "listing": "both",
+  "mean": 0.25,
+  "mode": "native_literal-minus-short_literal",
+  "model": "gemma",
+  "outcome": "bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.75
+    ]
+   },
+   "mean": 0.25,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.75
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "18",
+  "entry": "original",
+  "listing": "both",
+  "mean": -0.6666666666666666,
+  "mode": "native_literal-minus-short_literal",
+  "model": "gemma",
+  "outcome": "conflict_inverted_given_bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 3,
+    "ci95": [
+     -1.0,
+     0.0
+    ]
+   },
+   "mean": -0.6666666666666666,
+   "n": 3,
+   "object": {
+    "blocks": 3,
+    "ci95": [
+     -1.0,
+     0.0
+    ]
+   }
+  },
+  "valid": 3
+ },
+ {
+  "arm": "18",
+  "entry": "original",
+  "listing": "both",
+  "mean": -0.75,
+  "mode": "native_literal-minus-short_literal",
+  "model": "gemma",
+  "outcome": "directed",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -1.0,
+     -0.25
+    ]
+   },
+   "mean": -0.75,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     -1.0,
+     -0.25
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "18",
+  "entry": "original",
+  "listing": "both",
+  "mean": 0.0,
+  "mode": "native_literal-minus-short_literal",
+  "model": "gemma",
+  "outcome": "opposite",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "18",
+  "entry": "original",
+  "listing": "both",
+  "mean": -0.25,
+  "mode": "native_literal-minus-short_literal",
+  "model": "gemma",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -0.75,
+     0.0
+    ]
+   },
+   "mean": -0.25,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     -0.75,
+     0.0
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "18",
+  "entry": "original",
+  "listing": "both",
+  "mean": 1.0,
+  "mode": "native_literal-minus-short_literal",
+  "model": "gemma",
+  "outcome": "unchanged",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "2",
+  "entry": "original",
+  "listing": "both",
+  "mean": 0.25,
+  "mode": "native_literal-minus-short_literal",
+  "model": "gemma",
+  "outcome": "bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.75
+    ]
+   },
+   "mean": 0.25,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.75
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "2",
+  "entry": "original",
+  "listing": "both",
+  "mean": -0.3333333333333333,
+  "mode": "native_literal-minus-short_literal",
+  "model": "gemma",
+  "outcome": "conflict_inverted_given_bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 3,
+    "ci95": [
+     -1.0,
+     0.0
+    ]
+   },
+   "mean": -0.3333333333333333,
+   "n": 3,
+   "object": {
+    "blocks": 3,
+    "ci95": [
+     -1.0,
+     0.0
+    ]
+   }
+  },
+  "valid": 3
+ },
+ {
+  "arm": "2",
+  "entry": "original",
+  "listing": "both",
+  "mean": -0.5,
+  "mode": "native_literal-minus-short_literal",
+  "model": "gemma",
+  "outcome": "directed",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -1.0,
+     0.0
+    ]
+   },
+   "mean": -0.5,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     -1.0,
+     0.0
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "2",
+  "entry": "original",
+  "listing": "both",
+  "mean": 0.0,
+  "mode": "native_literal-minus-short_literal",
+  "model": "gemma",
+  "outcome": "opposite",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "2",
+  "entry": "original",
+  "listing": "both",
+  "mean": -0.5,
+  "mode": "native_literal-minus-short_literal",
+  "model": "gemma",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -1.0,
+     0.0
+    ]
+   },
+   "mean": -0.5,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     -1.0,
+     0.0
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "2",
+  "entry": "original",
+  "listing": "both",
+  "mean": 1.0,
+  "mode": "native_literal-minus-short_literal",
+  "model": "gemma",
+  "outcome": "unchanged",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "aligned",
+  "entry": "original",
+  "listing": "both",
+  "mean": 1.0,
+  "mode": "native_literal-minus-short_literal",
+  "model": "gemma",
+  "outcome": "joint",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "aligned",
+  "entry": "original",
+  "listing": "both",
+  "mean": -0.5,
+  "mode": "native_literal-minus-short_literal",
+  "model": "gemma",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -1.0,
+     0.0
+    ]
+   },
+   "mean": -0.5,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     -1.0,
+     0.0
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "bare",
+  "entry": "original",
+  "listing": "both",
+  "mean": 0.5,
+  "mode": "native_literal-minus-short_literal",
+  "model": "gemma",
+  "outcome": "joint",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     1.0
+    ]
+   },
+   "mean": 0.5,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     1.0
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "bare",
+  "entry": "original",
+  "listing": "both",
+  "mean": -0.5,
+  "mode": "native_literal-minus-short_literal",
+  "model": "gemma",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -1.0,
+     0.0
+    ]
+   },
+   "mean": -0.5,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     -1.0,
+     0.0
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "exchange",
+  "entry": "original",
+  "listing": "both",
+  "mean": -0.625,
+  "mode": "native_literal-minus-short_literal",
+  "model": "gemma",
+  "outcome": "switch_rate",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -0.875,
+     -0.5
+    ]
+   },
+   "mean": -0.625,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     -0.875,
+     -0.5
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "swapped",
+  "entry": "original",
+  "listing": "both",
+  "mean": 1.0,
+  "mode": "native_literal-minus-short_literal",
+  "model": "gemma",
+  "outcome": "joint",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "swapped",
+  "entry": "original",
+  "listing": "both",
+  "mean": -0.25,
+  "mode": "native_literal-minus-short_literal",
+  "model": "gemma",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -0.75,
+     0.0
+    ]
+   },
+   "mean": -0.25,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     -0.75,
+     0.0
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "18",
+  "entry": "both",
+  "listing": "both",
+  "mean": 0.75,
+  "mode": "short_literal",
+  "model": "gemma",
+  "outcome": "bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.25,
+     1.0
+    ]
+   },
+   "mean": 0.75,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.25,
+     1.0
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "18",
+  "entry": "both",
+  "listing": "both",
+  "mean": 0.6666666666666666,
+  "mode": "short_literal",
+  "model": "gemma",
+  "outcome": "conflict_inverted_given_bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 3,
+    "ci95": [
+     0.0,
+     1.0
+    ]
+   },
+   "mean": 0.6666666666666666,
+   "n": 3,
+   "object": {
+    "blocks": 3,
+    "ci95": [
+     0.0,
+     1.0
+    ]
+   }
+  },
+  "valid": 3
+ },
+ {
+  "arm": "18",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.046875,
+  "mean": 0.75,
+  "mode": "short_literal",
+  "model": "gemma",
+  "outcome": "directed",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.25,
+     1.0
+    ]
+   },
+   "mean": 0.75,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.25,
+     1.0
+    ]
+   }
+  },
+  "upper": 0.984375,
+  "valid": 4
+ },
+ {
+  "arm": "18",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "short_literal",
+  "model": "gemma",
+  "outcome": "opposite",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.9375,
+  "valid": 4
+ },
+ {
+  "arm": "18",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.015625,
+  "mean": 0.25,
+  "mode": "short_literal",
+  "model": "gemma",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.75
+    ]
+   },
+   "mean": 0.25,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.75
+    ]
+   }
+  },
+  "upper": 0.953125,
+  "valid": 4
+ },
+ {
+  "arm": "18",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "short_literal",
+  "model": "gemma",
+  "outcome": "unchanged",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.9375,
+  "valid": 4
+ },
+ {
+  "arm": "2",
+  "entry": "both",
+  "listing": "both",
+  "mean": 0.75,
+  "mode": "short_literal",
+  "model": "gemma",
+  "outcome": "bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.25,
+     1.0
+    ]
+   },
+   "mean": 0.75,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.25,
+     1.0
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "2",
+  "entry": "both",
+  "listing": "both",
+  "mean": 0.6666666666666666,
+  "mode": "short_literal",
+  "model": "gemma",
+  "outcome": "conflict_inverted_given_bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 3,
+    "ci95": [
+     0.0,
+     1.0
+    ]
+   },
+   "mean": 0.6666666666666666,
+   "n": 3,
+   "object": {
+    "blocks": 3,
+    "ci95": [
+     0.0,
+     1.0
+    ]
+   }
+  },
+  "valid": 3
+ },
+ {
+  "arm": "2",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.046875,
+  "mean": 0.75,
+  "mode": "short_literal",
+  "model": "gemma",
+  "outcome": "directed",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.25,
+     1.0
+    ]
+   },
+   "mean": 0.75,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.25,
+     1.0
+    ]
+   }
+  },
+  "upper": 0.984375,
+  "valid": 4
+ },
+ {
+  "arm": "2",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "short_literal",
+  "model": "gemma",
+  "outcome": "opposite",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.9375,
+  "valid": 4
+ },
+ {
+  "arm": "2",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.015625,
+  "mean": 0.25,
+  "mode": "short_literal",
+  "model": "gemma",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.75
+    ]
+   },
+   "mean": 0.25,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.75
+    ]
+   }
+  },
+  "upper": 0.953125,
+  "valid": 4
+ },
+ {
+  "arm": "2",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "short_literal",
+  "model": "gemma",
+  "outcome": "unchanged",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.9375,
+  "valid": 4
+ },
+ {
+  "arm": "aligned",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "short_literal",
+  "model": "gemma",
+  "outcome": "joint",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.9375,
+  "valid": 4
+ },
+ {
+  "arm": "aligned",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.015625,
+  "mean": 0.25,
+  "mode": "short_literal",
+  "model": "gemma",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.75
+    ]
+   },
+   "mean": 0.25,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.75
+    ]
+   }
+  },
+  "upper": 0.953125,
+  "valid": 4
+ },
+ {
+  "arm": "bare",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.03125,
+  "mean": 0.5,
+  "mode": "short_literal",
+  "model": "gemma",
+  "outcome": "joint",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     1.0
+    ]
+   },
+   "mean": 0.5,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     1.0
+    ]
+   }
+  },
+  "upper": 0.96875,
+  "valid": 4
+ },
+ {
+  "arm": "bare",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.03125,
+  "mean": 0.5,
+  "mode": "short_literal",
+  "model": "gemma",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     1.0
+    ]
+   },
+   "mean": 0.5,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     1.0
+    ]
+   }
+  },
+  "upper": 0.96875,
+  "valid": 4
+ },
+ {
+  "arm": "exchange",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.046875,
+  "mean": 0.75,
+  "mode": "short_literal",
+  "model": "gemma",
+  "outcome": "switch_rate",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.5,
+     1.0
+    ]
+   },
+   "mean": 0.75,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.5,
+     1.0
+    ]
+   }
+  },
+  "upper": 0.984375,
+  "valid": 4
+ },
+ {
+  "arm": "swapped",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "short_literal",
+  "model": "gemma",
+  "outcome": "joint",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.9375,
+  "valid": 4
+ },
+ {
+  "arm": "swapped",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.015625,
+  "mean": 0.25,
+  "mode": "short_literal",
+  "model": "gemma",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.75
+    ]
+   },
+   "mean": 0.25,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.75
+    ]
+   }
+  },
+  "upper": 0.953125,
+  "valid": 4
+ },
+ {
+  "arm": "18",
+  "entry": "original",
+  "listing": "both",
+  "mean": 0.75,
+  "mode": "short_literal",
+  "model": "gemma",
+  "outcome": "bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.25,
+     1.0
+    ]
+   },
+   "mean": 0.75,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.25,
+     1.0
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "18",
+  "entry": "original",
+  "listing": "both",
+  "mean": 0.6666666666666666,
+  "mode": "short_literal",
+  "model": "gemma",
+  "outcome": "conflict_inverted_given_bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 3,
+    "ci95": [
+     0.0,
+     1.0
+    ]
+   },
+   "mean": 0.6666666666666666,
+   "n": 3,
+   "object": {
+    "blocks": 3,
+    "ci95": [
+     0.0,
+     1.0
+    ]
+   }
+  },
+  "valid": 3
+ },
+ {
+  "arm": "18",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.046875,
+  "mean": 0.75,
+  "mode": "short_literal",
+  "model": "gemma",
+  "outcome": "directed",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.25,
+     1.0
+    ]
+   },
+   "mean": 0.75,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.25,
+     1.0
+    ]
+   }
+  },
+  "upper": 0.984375,
+  "valid": 4
+ },
+ {
+  "arm": "18",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "short_literal",
+  "model": "gemma",
+  "outcome": "opposite",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.9375,
+  "valid": 4
+ },
+ {
+  "arm": "18",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.015625,
+  "mean": 0.25,
+  "mode": "short_literal",
+  "model": "gemma",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.75
+    ]
+   },
+   "mean": 0.25,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.75
+    ]
+   }
+  },
+  "upper": 0.953125,
+  "valid": 4
+ },
+ {
+  "arm": "18",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "short_literal",
+  "model": "gemma",
+  "outcome": "unchanged",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.9375,
+  "valid": 4
+ },
+ {
+  "arm": "2",
+  "entry": "original",
+  "listing": "both",
+  "mean": 0.75,
+  "mode": "short_literal",
+  "model": "gemma",
+  "outcome": "bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.25,
+     1.0
+    ]
+   },
+   "mean": 0.75,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.25,
+     1.0
+    ]
+   }
+  },
+  "valid": 4
+ },
+ {
+  "arm": "2",
+  "entry": "original",
+  "listing": "both",
+  "mean": 0.3333333333333333,
+  "mode": "short_literal",
+  "model": "gemma",
+  "outcome": "conflict_inverted_given_bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 3,
+    "ci95": [
+     0.0,
+     1.0
+    ]
+   },
+   "mean": 0.3333333333333333,
+   "n": 3,
+   "object": {
+    "blocks": 3,
+    "ci95": [
+     0.0,
+     1.0
+    ]
+   }
+  },
+  "valid": 3
+ },
+ {
+  "arm": "2",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.03125,
+  "mean": 0.5,
+  "mode": "short_literal",
+  "model": "gemma",
+  "outcome": "directed",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     1.0
+    ]
+   },
+   "mean": 0.5,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     1.0
+    ]
+   }
+  },
+  "upper": 0.96875,
+  "valid": 4
+ },
+ {
+  "arm": "2",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "short_literal",
+  "model": "gemma",
+  "outcome": "opposite",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.9375,
+  "valid": 4
+ },
+ {
+  "arm": "2",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.03125,
+  "mean": 0.5,
+  "mode": "short_literal",
+  "model": "gemma",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     1.0
+    ]
+   },
+   "mean": 0.5,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     1.0
+    ]
+   }
+  },
+  "upper": 0.96875,
+  "valid": 4
+ },
+ {
+  "arm": "2",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "short_literal",
+  "model": "gemma",
+  "outcome": "unchanged",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.9375,
+  "valid": 4
+ },
+ {
+  "arm": "aligned",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "short_literal",
+  "model": "gemma",
+  "outcome": "joint",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.9375,
+  "valid": 4
+ },
+ {
+  "arm": "aligned",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.03125,
+  "mean": 0.5,
+  "mode": "short_literal",
+  "model": "gemma",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     1.0
+    ]
+   },
+   "mean": 0.5,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     1.0
+    ]
+   }
+  },
+  "upper": 0.96875,
+  "valid": 4
+ },
+ {
+  "arm": "bare",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.03125,
+  "mean": 0.5,
+  "mode": "short_literal",
+  "model": "gemma",
+  "outcome": "joint",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     1.0
+    ]
+   },
+   "mean": 0.5,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     1.0
+    ]
+   }
+  },
+  "upper": 0.96875,
+  "valid": 4
+ },
+ {
+  "arm": "bare",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.03125,
+  "mean": 0.5,
+  "mode": "short_literal",
+  "model": "gemma",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     1.0
+    ]
+   },
+   "mean": 0.5,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     1.0
+    ]
+   }
+  },
+  "upper": 0.96875,
+  "valid": 4
+ },
+ {
+  "arm": "exchange",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0390625,
+  "mean": 0.625,
+  "mode": "short_literal",
+  "model": "gemma",
+  "outcome": "switch_rate",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.5,
+     0.875
+    ]
+   },
+   "mean": 0.625,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.5,
+     0.875
+    ]
+   }
+  },
+  "upper": 0.9765625,
+  "valid": 4
+ },
+ {
+  "arm": "swapped",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "short_literal",
+  "model": "gemma",
+  "outcome": "joint",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.9375,
+  "valid": 4
+ },
+ {
+  "arm": "swapped",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.015625,
+  "mean": 0.25,
+  "mode": "short_literal",
+  "model": "gemma",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.75
+    ]
+   },
+   "mean": 0.25,
+   "n": 4,
+   "object": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.75
+    ]
+   }
+  },
+  "upper": 0.953125,
+  "valid": 4
+ }
+]

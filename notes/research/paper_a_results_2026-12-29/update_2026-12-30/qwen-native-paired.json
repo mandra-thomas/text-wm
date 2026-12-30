@@ -1,0 +1,8418 @@
+[
+ {
+  "arm": "18",
+  "entry": "both",
+  "listing": "both",
+  "mean": 1.0,
+  "mode": "boundary",
+  "model": "qwen",
+  "outcome": "bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "18",
+  "entry": "both",
+  "listing": "both",
+  "mean": 0.0,
+  "mode": "boundary",
+  "model": "qwen",
+  "outcome": "conflict_inverted_given_bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "18",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "boundary",
+  "model": "qwen",
+  "outcome": "directed",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.875,
+  "valid": 8
+ },
+ {
+  "arm": "18",
+  "entry": "both",
+  "listing": "both",
+  "mean": 0.6875000625000001,
+  "mode": "boundary",
+  "model": "qwen",
+  "outcome": "effect",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.51953140625,
+     0.955078046875
+    ]
+   },
+   "mean": 0.6875000625000001,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.29096676953125,
+     1.0605469531249998
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "18",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "boundary",
+  "model": "qwen",
+  "outcome": "opposite",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.875,
+  "valid": 8
+ },
+ {
+  "arm": "18",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "boundary",
+  "model": "qwen",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.875,
+  "valid": 8
+ },
+ {
+  "arm": "18",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.125,
+  "mean": 1.0,
+  "mode": "boundary",
+  "model": "qwen",
+  "outcome": "unchanged",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "upper": 1.0,
+  "valid": 8
+ },
+ {
+  "arm": "2",
+  "entry": "both",
+  "listing": "both",
+  "mean": 1.0,
+  "mode": "boundary",
+  "model": "qwen",
+  "outcome": "bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "2",
+  "entry": "both",
+  "listing": "both",
+  "mean": 0.0,
+  "mode": "boundary",
+  "model": "qwen",
+  "outcome": "conflict_inverted_given_bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "2",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "boundary",
+  "model": "qwen",
+  "outcome": "directed",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.875,
+  "valid": 8
+ },
+ {
+  "arm": "2",
+  "entry": "both",
+  "listing": "both",
+  "mean": 0.541015515625,
+  "mode": "boundary",
+  "model": "qwen",
+  "outcome": "effect",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.28515621874999997,
+     0.7968748125
+    ]
+   },
+   "mean": 0.541015515625,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.337841690625,
+     0.7441403765625
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "2",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "boundary",
+  "model": "qwen",
+  "outcome": "opposite",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.875,
+  "valid": 8
+ },
+ {
+  "arm": "2",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "boundary",
+  "model": "qwen",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.875,
+  "valid": 8
+ },
+ {
+  "arm": "2",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.125,
+  "mean": 1.0,
+  "mode": "boundary",
+  "model": "qwen",
+  "outcome": "unchanged",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "upper": 1.0,
+  "valid": 8
+ },
+ {
+  "arm": "aligned",
+  "entry": "both",
+  "listing": "both",
+  "mean": 19.8085936875,
+  "mode": "boundary",
+  "model": "qwen",
+  "outcome": "H",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     19.65625,
+     19.960937375
+    ]
+   },
+   "mean": 19.8085936875,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     19.62109365625,
+     20.0351560625
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "aligned",
+  "entry": "both",
+  "listing": "both",
+  "mean": 0.677734359375,
+  "mode": "boundary",
+  "model": "qwen",
+  "outcome": "M",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.466796984375,
+     0.9335935000000001
+    ]
+   },
+   "mean": 0.677734359375,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.39453123437500004,
+     0.9199217660156249
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "aligned",
+  "entry": "both",
+  "listing": "both",
+  "mean": 20.521484328125,
+  "mode": "boundary",
+  "model": "qwen",
+  "outcome": "O",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     20.406249890625,
+     20.62499990625
+    ]
+   },
+   "mean": 20.521484328125,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     20.335937452734374,
+     20.7324218125
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "aligned",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.125,
+  "mean": 1.0,
+  "mode": "boundary",
+  "model": "qwen",
+  "outcome": "joint",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "upper": 1.0,
+  "valid": 8
+ },
+ {
+  "arm": "aligned",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "boundary",
+  "model": "qwen",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.875,
+  "valid": 8
+ },
+ {
+  "arm": "bare",
+  "entry": "both",
+  "listing": "both",
+  "mean": 16.484375,
+  "mode": "boundary",
+  "model": "qwen",
+  "outcome": "H",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     12.6875000625,
+     20.234375
+    ]
+   },
+   "mean": 16.484375,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     12.8359376234375,
+     19.36074262499998
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "bare",
+  "entry": "both",
+  "listing": "both",
+  "mean": 2.03906240625,
+  "mode": "boundary",
+  "model": "qwen",
+  "outcome": "M",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.2734374375,
+     3.804687375
+    ]
+   },
+   "mean": 2.03906240625,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.53515634375,
+     3.7812498765625002
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "bare",
+  "entry": "both",
+  "listing": "both",
+  "mean": 18.62499996875,
+  "mode": "boundary",
+  "model": "qwen",
+  "outcome": "O",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     16.5078124375,
+     20.7109375625
+    ]
+   },
+   "mean": 18.62499996875,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     16.67578128046875,
+     20.31259737421875
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "bare",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.125,
+  "mean": 1.0,
+  "mode": "boundary",
+  "model": "qwen",
+  "outcome": "joint",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "upper": 1.0,
+  "valid": 8
+ },
+ {
+  "arm": "bare",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "boundary",
+  "model": "qwen",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.875,
+  "valid": 8
+ },
+ {
+  "arm": "exchange",
+  "entry": "both",
+  "listing": "both",
+  "mean": 0.6142577890625001,
+  "mode": "boundary",
+  "model": "qwen",
+  "outcome": "K",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.431640703125,
+     0.8535154218750001
+    ]
+   },
+   "mean": 0.6142577890625001,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.4042969296875,
+     0.8222655859375001
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "exchange",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "boundary",
+  "model": "qwen",
+  "outcome": "switch_rate",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.875,
+  "valid": 8
+ },
+ {
+  "arm": "swapped",
+  "entry": "both",
+  "listing": "both",
+  "mean": 19.7499998125,
+  "mode": "boundary",
+  "model": "qwen",
+  "outcome": "H",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     19.57031234375,
+     19.89843734375
+    ]
+   },
+   "mean": 19.7499998125,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     19.3789060609375,
+     20.1132810625
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "swapped",
+  "entry": "both",
+  "listing": "both",
+  "mean": -0.55078121875,
+  "mode": "boundary",
+  "model": "qwen",
+  "outcome": "M",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -0.820312390625,
+     -0.316406234375
+    ]
+   },
+   "mean": -0.55078121875,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     -0.781249828125,
+     -0.27343746874999997
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "swapped",
+  "entry": "both",
+  "listing": "both",
+  "mean": 20.37499978125,
+  "mode": "boundary",
+  "model": "qwen",
+  "outcome": "O",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     20.2656248125,
+     20.48437475
+    ]
+   },
+   "mean": 20.37499978125,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     20.072265390625,
+     20.664111244531252
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "swapped",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.125,
+  "mean": 1.0,
+  "mode": "boundary",
+  "model": "qwen",
+  "outcome": "joint",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "upper": 1.0,
+  "valid": 8
+ },
+ {
+  "arm": "swapped",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "boundary",
+  "model": "qwen",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.875,
+  "valid": 8
+ },
+ {
+  "arm": "18",
+  "entry": "original",
+  "listing": "both",
+  "mean": 1.0,
+  "mode": "boundary",
+  "model": "qwen",
+  "outcome": "bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "18",
+  "entry": "original",
+  "listing": "both",
+  "mean": 0.0,
+  "mode": "boundary",
+  "model": "qwen",
+  "outcome": "conflict_inverted_given_bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "18",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "boundary",
+  "model": "qwen",
+  "outcome": "directed",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.875,
+  "valid": 8
+ },
+ {
+  "arm": "18",
+  "entry": "original",
+  "listing": "both",
+  "mean": 0.87890640625,
+  "mode": "boundary",
+  "model": "qwen",
+  "outcome": "effect",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.6562501875,
+     1.10546865625
+    ]
+   },
+   "mean": 0.87890640625,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.511718875,
+     1.2226565
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "18",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "boundary",
+  "model": "qwen",
+  "outcome": "opposite",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.875,
+  "valid": 8
+ },
+ {
+  "arm": "18",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "boundary",
+  "model": "qwen",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.875,
+  "valid": 8
+ },
+ {
+  "arm": "18",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.125,
+  "mean": 1.0,
+  "mode": "boundary",
+  "model": "qwen",
+  "outcome": "unchanged",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "upper": 1.0,
+  "valid": 8
+ },
+ {
+  "arm": "2",
+  "entry": "original",
+  "listing": "both",
+  "mean": 1.0,
+  "mode": "boundary",
+  "model": "qwen",
+  "outcome": "bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "2",
+  "entry": "original",
+  "listing": "both",
+  "mean": 0.0,
+  "mode": "boundary",
+  "model": "qwen",
+  "outcome": "conflict_inverted_given_bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "2",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "boundary",
+  "model": "qwen",
+  "outcome": "directed",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.875,
+  "valid": 8
+ },
+ {
+  "arm": "2",
+  "entry": "original",
+  "listing": "both",
+  "mean": 0.64453121875,
+  "mode": "boundary",
+  "model": "qwen",
+  "outcome": "effect",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.46093743750000005,
+     0.9492184687499999
+    ]
+   },
+   "mean": 0.64453121875,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.46484403046875,
+     0.8749996874999999
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "2",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "boundary",
+  "model": "qwen",
+  "outcome": "opposite",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.875,
+  "valid": 8
+ },
+ {
+  "arm": "2",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "boundary",
+  "model": "qwen",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.875,
+  "valid": 8
+ },
+ {
+  "arm": "2",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.125,
+  "mean": 1.0,
+  "mode": "boundary",
+  "model": "qwen",
+  "outcome": "unchanged",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "upper": 1.0,
+  "valid": 8
+ },
+ {
+  "arm": "aligned",
+  "entry": "original",
+  "listing": "both",
+  "mean": 19.78124975,
+  "mode": "boundary",
+  "model": "qwen",
+  "outcome": "H",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     19.609375125,
+     19.906249375
+    ]
+   },
+   "mean": 19.78124975,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     19.6328123734375,
+     19.9374995625
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "aligned",
+  "entry": "original",
+  "listing": "both",
+  "mean": 0.7578126875,
+  "mode": "boundary",
+  "model": "qwen",
+  "outcome": "M",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.6718754375,
+     0.8437499374999999
+    ]
+   },
+   "mean": 0.7578126875,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.49218778124999996,
+     1.0000004687500001
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "aligned",
+  "entry": "original",
+  "listing": "both",
+  "mean": 20.5390624375,
+  "mode": "boundary",
+  "model": "qwen",
+  "outcome": "O",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     20.4179685625,
+     20.6367188125
+    ]
+   },
+   "mean": 20.5390624375,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     20.34765628125,
+     20.73046868828125
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "aligned",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.125,
+  "mean": 1.0,
+  "mode": "boundary",
+  "model": "qwen",
+  "outcome": "joint",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "upper": 1.0,
+  "valid": 8
+ },
+ {
+  "arm": "aligned",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "boundary",
+  "model": "qwen",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.875,
+  "valid": 8
+ },
+ {
+  "arm": "bare",
+  "entry": "original",
+  "listing": "both",
+  "mean": 16.484375,
+  "mode": "boundary",
+  "model": "qwen",
+  "outcome": "H",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     12.6875000625,
+     20.234375
+    ]
+   },
+   "mean": 16.484375,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     12.8359376234375,
+     19.36074262499998
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "bare",
+  "entry": "original",
+  "listing": "both",
+  "mean": 2.03906240625,
+  "mode": "boundary",
+  "model": "qwen",
+  "outcome": "M",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.2734374375,
+     3.804687375
+    ]
+   },
+   "mean": 2.03906240625,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.53515634375,
+     3.7812498765625002
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "bare",
+  "entry": "original",
+  "listing": "both",
+  "mean": 18.62499996875,
+  "mode": "boundary",
+  "model": "qwen",
+  "outcome": "O",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     16.5078124375,
+     20.7109375625
+    ]
+   },
+   "mean": 18.62499996875,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     16.67578128046875,
+     20.31259737421875
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "bare",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.125,
+  "mean": 1.0,
+  "mode": "boundary",
+  "model": "qwen",
+  "outcome": "joint",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "upper": 1.0,
+  "valid": 8
+ },
+ {
+  "arm": "bare",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "boundary",
+  "model": "qwen",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.875,
+  "valid": 8
+ },
+ {
+  "arm": "exchange",
+  "entry": "original",
+  "listing": "both",
+  "mean": 0.7617188125000001,
+  "mode": "boundary",
+  "model": "qwen",
+  "outcome": "K",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.56640640625,
+     1.017577875
+    ]
+   },
+   "mean": 0.7617188125000001,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.5390137687500001,
+     0.986327909375
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "exchange",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "boundary",
+  "model": "qwen",
+  "outcome": "switch_rate",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.875,
+  "valid": 8
+ },
+ {
+  "arm": "swapped",
+  "entry": "original",
+  "listing": "both",
+  "mean": 19.523437375,
+  "mode": "boundary",
+  "model": "qwen",
+  "outcome": "H",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     18.999999875,
+     20.046874875
+    ]
+   },
+   "mean": 19.523437375,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     19.0312499375,
+     20.0390624390625
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "swapped",
+  "entry": "original",
+  "listing": "both",
+  "mean": -0.7656249375,
+  "mode": "boundary",
+  "model": "qwen",
+  "outcome": "M",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -1.23828096875,
+     -0.375
+    ]
+   },
+   "mean": -0.7656249375,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     -1.11718734375,
+     -0.42187518749999997
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "swapped",
+  "entry": "original",
+  "listing": "both",
+  "mean": 20.30468725,
+  "mode": "boundary",
+  "model": "qwen",
+  "outcome": "O",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     20.15624975,
+     20.45312475
+    ]
+   },
+   "mean": 20.30468725,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     20.0467769125,
+     20.60546846875
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "swapped",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.125,
+  "mean": 1.0,
+  "mode": "boundary",
+  "model": "qwen",
+  "outcome": "joint",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "upper": 1.0,
+  "valid": 8
+ },
+ {
+  "arm": "swapped",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "boundary",
+  "model": "qwen",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.875,
+  "valid": 8
+ },
+ {
+  "arm": "18",
+  "entry": "both",
+  "listing": "both",
+  "mean": 0.0,
+  "mode": "boundary-minus-immediate",
+  "model": "qwen",
+  "outcome": "bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "18",
+  "entry": "both",
+  "listing": "both",
+  "mean": -1.0,
+  "mode": "boundary-minus-immediate",
+  "model": "qwen",
+  "outcome": "conflict_inverted_given_bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -1.0,
+     -1.0
+    ]
+   },
+   "mean": -1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     -1.0,
+     -1.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "18",
+  "entry": "both",
+  "listing": "both",
+  "mean": -1.0,
+  "mode": "boundary-minus-immediate",
+  "model": "qwen",
+  "outcome": "directed",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -1.0,
+     -1.0
+    ]
+   },
+   "mean": -1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     -1.0,
+     -1.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "18",
+  "entry": "both",
+  "listing": "both",
+  "mean": -0.183593703125,
+  "mode": "boundary-minus-immediate",
+  "model": "qwen",
+  "outcome": "effect",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -0.371093625,
+     0.08398423437499992
+    ]
+   },
+   "mean": -0.183593703125,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     -0.5664550890625,
+     0.18554689062499996
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "18",
+  "entry": "both",
+  "listing": "both",
+  "mean": 0.0,
+  "mode": "boundary-minus-immediate",
+  "model": "qwen",
+  "outcome": "opposite",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "18",
+  "entry": "both",
+  "listing": "both",
+  "mean": 0.0,
+  "mode": "boundary-minus-immediate",
+  "model": "qwen",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "18",
+  "entry": "both",
+  "listing": "both",
+  "mean": 1.0,
+  "mode": "boundary-minus-immediate",
+  "model": "qwen",
+  "outcome": "unchanged",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "2",
+  "entry": "both",
+  "listing": "both",
+  "mean": 0.0,
+  "mode": "boundary-minus-immediate",
+  "model": "qwen",
+  "outcome": "bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "2",
+  "entry": "both",
+  "listing": "both",
+  "mean": -1.0,
+  "mode": "boundary-minus-immediate",
+  "model": "qwen",
+  "outcome": "conflict_inverted_given_bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -1.0,
+     -1.0
+    ]
+   },
+   "mean": -1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     -1.0,
+     -1.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "2",
+  "entry": "both",
+  "listing": "both",
+  "mean": -1.0,
+  "mode": "boundary-minus-immediate",
+  "model": "qwen",
+  "outcome": "directed",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -1.0,
+     -1.0
+    ]
+   },
+   "mean": -1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     -1.0,
+     -1.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "2",
+  "entry": "both",
+  "listing": "both",
+  "mean": -0.314453234375,
+  "mode": "boundary-minus-immediate",
+  "model": "qwen",
+  "outcome": "effect",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -0.5507813125000001,
+     -0.07812515625
+    ]
+   },
+   "mean": -0.314453234375,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     -0.5253906105468751,
+     -0.10546899882812501
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "2",
+  "entry": "both",
+  "listing": "both",
+  "mean": 0.0,
+  "mode": "boundary-minus-immediate",
+  "model": "qwen",
+  "outcome": "opposite",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "2",
+  "entry": "both",
+  "listing": "both",
+  "mean": 0.0,
+  "mode": "boundary-minus-immediate",
+  "model": "qwen",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "2",
+  "entry": "both",
+  "listing": "both",
+  "mean": 1.0,
+  "mode": "boundary-minus-immediate",
+  "model": "qwen",
+  "outcome": "unchanged",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "aligned",
+  "entry": "both",
+  "listing": "both",
+  "mean": 20.312499875,
+  "mode": "boundary-minus-immediate",
+  "model": "qwen",
+  "outcome": "H",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     20.1757813125,
+     20.4179685
+    ]
+   },
+   "mean": 20.312499875,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     20.10156253046875,
+     20.542968625
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "aligned",
+  "entry": "both",
+  "listing": "both",
+  "mean": -0.16210935937499998,
+  "mode": "boundary-minus-immediate",
+  "model": "qwen",
+  "outcome": "M",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -0.37109359374999995,
+     0.07617167187499999
+    ]
+   },
+   "mean": -0.16210935937499998,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     -0.44726550117187497,
+     0.080078125
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "aligned",
+  "entry": "both",
+  "listing": "both",
+  "mean": 20.185546796875002,
+  "mode": "boundary-minus-immediate",
+  "model": "qwen",
+  "outcome": "O",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     20.072265515625,
+     20.289062375
+    ]
+   },
+   "mean": 20.185546796875002,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     19.980468640625,
+     20.41796868828125
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "aligned",
+  "entry": "both",
+  "listing": "both",
+  "mean": 1.0,
+  "mode": "boundary-minus-immediate",
+  "model": "qwen",
+  "outcome": "joint",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "aligned",
+  "entry": "both",
+  "listing": "both",
+  "mean": 0.0,
+  "mode": "boundary-minus-immediate",
+  "model": "qwen",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "bare",
+  "entry": "both",
+  "listing": "both",
+  "mean": 16.359375,
+  "mode": "boundary-minus-immediate",
+  "model": "qwen",
+  "outcome": "H",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     12.5625000625,
+     20.09375
+    ]
+   },
+   "mean": 16.359375,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     12.710742196875,
+     19.235352060937483
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "bare",
+  "entry": "both",
+  "listing": "both",
+  "mean": 2.035156125,
+  "mode": "boundary-minus-immediate",
+  "model": "qwen",
+  "outcome": "M",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.2890624375,
+     3.8554685312499997
+    ]
+   },
+   "mean": 2.035156125,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.5195312804687501,
+     3.79296859375
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "bare",
+  "entry": "both",
+  "listing": "both",
+  "mean": 18.4101561875,
+  "mode": "boundary-minus-immediate",
+  "model": "qwen",
+  "outcome": "O",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     16.2968749375,
+     20.5078125625
+    ]
+   },
+   "mean": 18.4101561875,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     16.4687500625,
+     20.113379157031247
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "bare",
+  "entry": "both",
+  "listing": "both",
+  "mean": 0.0,
+  "mode": "boundary-minus-immediate",
+  "model": "qwen",
+  "outcome": "joint",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "bare",
+  "entry": "both",
+  "listing": "both",
+  "mean": 0.0,
+  "mode": "boundary-minus-immediate",
+  "model": "qwen",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "exchange",
+  "entry": "both",
+  "listing": "both",
+  "mean": -0.24902346875000003,
+  "mode": "boundary-minus-immediate",
+  "model": "qwen",
+  "outcome": "K",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -0.41601556250000005,
+     0.006835734375000027
+    ]
+   },
+   "mean": -0.24902346875000003,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     -0.4521484298828125,
+     -0.04882839374999996
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "exchange",
+  "entry": "both",
+  "listing": "both",
+  "mean": -1.0,
+  "mode": "boundary-minus-immediate",
+  "model": "qwen",
+  "outcome": "switch_rate",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -1.0,
+     -1.0
+    ]
+   },
+   "mean": -1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     -1.0,
+     -1.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "swapped",
+  "entry": "both",
+  "listing": "both",
+  "mean": 20.31640609375,
+  "mode": "boundary-minus-immediate",
+  "model": "qwen",
+  "outcome": "H",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     20.14843746875,
+     20.453124875
+    ]
+   },
+   "mean": 20.31640609375,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     19.96484359375,
+     20.65234353125
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "swapped",
+  "entry": "both",
+  "listing": "both",
+  "mean": 0.335937578125,
+  "mode": "boundary-minus-immediate",
+  "model": "qwen",
+  "outcome": "M",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.06250018750000003,
+     0.566406265625
+    ]
+   },
+   "mean": 0.335937578125,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.10937512343750001,
+     0.60351571875
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "swapped",
+  "entry": "both",
+  "listing": "both",
+  "mean": 20.054687265625,
+  "mode": "boundary-minus-immediate",
+  "model": "qwen",
+  "outcome": "O",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     19.941406,
+     20.16796853125
+    ]
+   },
+   "mean": 20.054687265625,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     19.757763408593753,
+     20.341796547265627
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "swapped",
+  "entry": "both",
+  "listing": "both",
+  "mean": 1.0,
+  "mode": "boundary-minus-immediate",
+  "model": "qwen",
+  "outcome": "joint",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "swapped",
+  "entry": "both",
+  "listing": "both",
+  "mean": 0.0,
+  "mode": "boundary-minus-immediate",
+  "model": "qwen",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "18",
+  "entry": "original",
+  "listing": "both",
+  "mean": 0.0,
+  "mode": "boundary-minus-immediate",
+  "model": "qwen",
+  "outcome": "bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "18",
+  "entry": "original",
+  "listing": "both",
+  "mean": -1.0,
+  "mode": "boundary-minus-immediate",
+  "model": "qwen",
+  "outcome": "conflict_inverted_given_bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -1.0,
+     -1.0
+    ]
+   },
+   "mean": -1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     -1.0,
+     -1.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "18",
+  "entry": "original",
+  "listing": "both",
+  "mean": -1.0,
+  "mode": "boundary-minus-immediate",
+  "model": "qwen",
+  "outcome": "directed",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -1.0,
+     -1.0
+    ]
+   },
+   "mean": -1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     -1.0,
+     -1.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "18",
+  "entry": "original",
+  "listing": "both",
+  "mean": 0.00781268750000002,
+  "mode": "boundary-minus-immediate",
+  "model": "qwen",
+  "outcome": "effect",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -0.23437474999999997,
+     0.2812499375
+    ]
+   },
+   "mean": 0.00781268750000002,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     -0.37890599999999997,
+     0.36328153125000007
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "18",
+  "entry": "original",
+  "listing": "both",
+  "mean": 0.0,
+  "mode": "boundary-minus-immediate",
+  "model": "qwen",
+  "outcome": "opposite",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "18",
+  "entry": "original",
+  "listing": "both",
+  "mean": 0.0,
+  "mode": "boundary-minus-immediate",
+  "model": "qwen",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "18",
+  "entry": "original",
+  "listing": "both",
+  "mean": 1.0,
+  "mode": "boundary-minus-immediate",
+  "model": "qwen",
+  "outcome": "unchanged",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "2",
+  "entry": "original",
+  "listing": "both",
+  "mean": 0.0,
+  "mode": "boundary-minus-immediate",
+  "model": "qwen",
+  "outcome": "bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "2",
+  "entry": "original",
+  "listing": "both",
+  "mean": -1.0,
+  "mode": "boundary-minus-immediate",
+  "model": "qwen",
+  "outcome": "conflict_inverted_given_bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -1.0,
+     -1.0
+    ]
+   },
+   "mean": -1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     -1.0,
+     -1.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "2",
+  "entry": "original",
+  "listing": "both",
+  "mean": -1.0,
+  "mode": "boundary-minus-immediate",
+  "model": "qwen",
+  "outcome": "directed",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -1.0,
+     -1.0
+    ]
+   },
+   "mean": -1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     -1.0,
+     -1.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "2",
+  "entry": "original",
+  "listing": "both",
+  "mean": -0.23046878125,
+  "mode": "boundary-minus-immediate",
+  "model": "qwen",
+  "outcome": "effect",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -0.3906249375,
+     0.05468728124999997
+    ]
+   },
+   "mean": -0.23046878125,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     -0.42578115624999996,
+     0.0039059070312499654
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "2",
+  "entry": "original",
+  "listing": "both",
+  "mean": 0.0,
+  "mode": "boundary-minus-immediate",
+  "model": "qwen",
+  "outcome": "opposite",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "2",
+  "entry": "original",
+  "listing": "both",
+  "mean": 0.0,
+  "mode": "boundary-minus-immediate",
+  "model": "qwen",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "2",
+  "entry": "original",
+  "listing": "both",
+  "mean": 1.0,
+  "mode": "boundary-minus-immediate",
+  "model": "qwen",
+  "outcome": "unchanged",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "aligned",
+  "entry": "original",
+  "listing": "both",
+  "mean": 20.2812496875,
+  "mode": "boundary-minus-immediate",
+  "model": "qwen",
+  "outcome": "H",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     20.109374875,
+     20.4531245
+    ]
+   },
+   "mean": 20.2812496875,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     20.1015624375,
+     20.460937
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "aligned",
+  "entry": "original",
+  "listing": "both",
+  "mean": -0.07812478125,
+  "mode": "boundary-minus-immediate",
+  "model": "qwen",
+  "outcome": "M",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -0.22656206249999997,
+     0.07031249999999997
+    ]
+   },
+   "mean": -0.07812478125,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     -0.35546862578125,
+     0.16796890703125
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "aligned",
+  "entry": "original",
+  "listing": "both",
+  "mean": 20.20312490625,
+  "mode": "boundary-minus-immediate",
+  "model": "qwen",
+  "outcome": "O",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     20.09765596875,
+     20.2851563125
+    ]
+   },
+   "mean": 20.20312490625,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     20.00781240625,
+     20.41015615859375
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "aligned",
+  "entry": "original",
+  "listing": "both",
+  "mean": 1.0,
+  "mode": "boundary-minus-immediate",
+  "model": "qwen",
+  "outcome": "joint",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "aligned",
+  "entry": "original",
+  "listing": "both",
+  "mean": 0.0,
+  "mode": "boundary-minus-immediate",
+  "model": "qwen",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "bare",
+  "entry": "original",
+  "listing": "both",
+  "mean": 16.359375,
+  "mode": "boundary-minus-immediate",
+  "model": "qwen",
+  "outcome": "H",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     12.5625000625,
+     20.09375
+    ]
+   },
+   "mean": 16.359375,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     12.710742196875,
+     19.235352060937483
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "bare",
+  "entry": "original",
+  "listing": "both",
+  "mean": 2.035156125,
+  "mode": "boundary-minus-immediate",
+  "model": "qwen",
+  "outcome": "M",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.2890624375,
+     3.8554685312499997
+    ]
+   },
+   "mean": 2.035156125,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.5195312804687501,
+     3.79296859375
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "bare",
+  "entry": "original",
+  "listing": "both",
+  "mean": 18.4101561875,
+  "mode": "boundary-minus-immediate",
+  "model": "qwen",
+  "outcome": "O",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     16.2968749375,
+     20.5078125625
+    ]
+   },
+   "mean": 18.4101561875,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     16.4687500625,
+     20.113379157031247
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "bare",
+  "entry": "original",
+  "listing": "both",
+  "mean": 0.0,
+  "mode": "boundary-minus-immediate",
+  "model": "qwen",
+  "outcome": "joint",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "bare",
+  "entry": "original",
+  "listing": "both",
+  "mean": 0.0,
+  "mode": "boundary-minus-immediate",
+  "model": "qwen",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "exchange",
+  "entry": "original",
+  "listing": "both",
+  "mean": -0.11132804687499996,
+  "mode": "boundary-minus-immediate",
+  "model": "qwen",
+  "outcome": "K",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -0.31249984374999995,
+     0.16796856250000003
+    ]
+   },
+   "mean": -0.11132804687499996,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     -0.3398435167968749,
+     0.12304667187500004
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "exchange",
+  "entry": "original",
+  "listing": "both",
+  "mean": -1.0,
+  "mode": "boundary-minus-immediate",
+  "model": "qwen",
+  "outcome": "switch_rate",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -1.0,
+     -1.0
+    ]
+   },
+   "mean": -1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     -1.0,
+     -1.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "swapped",
+  "entry": "original",
+  "listing": "both",
+  "mean": 20.0937498125,
+  "mode": "boundary-minus-immediate",
+  "model": "qwen",
+  "outcome": "H",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     19.531249875,
+     20.65624975
+    ]
+   },
+   "mean": 20.0937498125,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     19.5703124375,
+     20.624999875
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "swapped",
+  "entry": "original",
+  "listing": "both",
+  "mean": 0.1445313125,
+  "mode": "boundary-minus-immediate",
+  "model": "qwen",
+  "outcome": "M",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -0.3398434374999999,
+     0.5625
+    ]
+   },
+   "mean": 0.1445313125,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     -0.21874978124999997,
+     0.48437497109375
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "swapped",
+  "entry": "original",
+  "listing": "both",
+  "mean": 19.9648434375,
+  "mode": "boundary-minus-immediate",
+  "model": "qwen",
+  "outcome": "O",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     19.80468725,
+     20.124999625
+    ]
+   },
+   "mean": 19.9648434375,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     19.6835935,
+     20.28515590625
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "swapped",
+  "entry": "original",
+  "listing": "both",
+  "mean": 1.0,
+  "mode": "boundary-minus-immediate",
+  "model": "qwen",
+  "outcome": "joint",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "swapped",
+  "entry": "original",
+  "listing": "both",
+  "mean": 0.0,
+  "mode": "boundary-minus-immediate",
+  "model": "qwen",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "18",
+  "entry": "both",
+  "listing": "both",
+  "mean": 1.0,
+  "mode": "immediate",
+  "model": "qwen",
+  "outcome": "bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "18",
+  "entry": "both",
+  "listing": "both",
+  "mean": 1.0,
+  "mode": "immediate",
+  "model": "qwen",
+  "outcome": "conflict_inverted_given_bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "18",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.125,
+  "mean": 1.0,
+  "mode": "immediate",
+  "model": "qwen",
+  "outcome": "directed",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "upper": 1.0,
+  "valid": 8
+ },
+ {
+  "arm": "18",
+  "entry": "both",
+  "listing": "both",
+  "mean": 0.871093765625,
+  "mode": "immediate",
+  "model": "qwen",
+  "outcome": "effect",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.8476562187499999,
+     0.89062503125
+    ]
+   },
+   "mean": 0.871093765625,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.8457030777343749,
+     0.9023438125
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "18",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "immediate",
+  "model": "qwen",
+  "outcome": "opposite",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.875,
+  "valid": 8
+ },
+ {
+  "arm": "18",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "immediate",
+  "model": "qwen",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.875,
+  "valid": 8
+ },
+ {
+  "arm": "18",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "immediate",
+  "model": "qwen",
+  "outcome": "unchanged",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.875,
+  "valid": 8
+ },
+ {
+  "arm": "2",
+  "entry": "both",
+  "listing": "both",
+  "mean": 1.0,
+  "mode": "immediate",
+  "model": "qwen",
+  "outcome": "bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "2",
+  "entry": "both",
+  "listing": "both",
+  "mean": 1.0,
+  "mode": "immediate",
+  "model": "qwen",
+  "outcome": "conflict_inverted_given_bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "2",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.125,
+  "mean": 1.0,
+  "mode": "immediate",
+  "model": "qwen",
+  "outcome": "directed",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "upper": 1.0,
+  "valid": 8
+ },
+ {
+  "arm": "2",
+  "entry": "both",
+  "listing": "both",
+  "mean": 0.85546875,
+  "mode": "immediate",
+  "model": "qwen",
+  "outcome": "effect",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.8203125468750001,
+     0.890624984375
+    ]
+   },
+   "mean": 0.85546875,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.8144531875,
+     0.890624953515625
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "2",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "immediate",
+  "model": "qwen",
+  "outcome": "opposite",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.875,
+  "valid": 8
+ },
+ {
+  "arm": "2",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "immediate",
+  "model": "qwen",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.875,
+  "valid": 8
+ },
+ {
+  "arm": "2",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "immediate",
+  "model": "qwen",
+  "outcome": "unchanged",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.875,
+  "valid": 8
+ },
+ {
+  "arm": "aligned",
+  "entry": "both",
+  "listing": "both",
+  "mean": -0.5039061874999999,
+  "mode": "immediate",
+  "model": "qwen",
+  "outcome": "H",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -0.57031246875,
+     -0.43359371874999997
+    ]
+   },
+   "mean": -0.5039061874999999,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     -0.55859365625,
+     -0.44140618749999994
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "aligned",
+  "entry": "both",
+  "listing": "both",
+  "mean": 0.83984371875,
+  "mode": "immediate",
+  "model": "qwen",
+  "outcome": "M",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.779296859375,
+     0.900390609375
+    ]
+   },
+   "mean": 0.83984371875,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.796874984375,
+     0.880859375
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "aligned",
+  "entry": "both",
+  "listing": "both",
+  "mean": 0.33593753125000003,
+  "mode": "immediate",
+  "model": "qwen",
+  "outcome": "O",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.32421878125000003,
+     0.34765628125000003
+    ]
+   },
+   "mean": 0.33593753125000003,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.30468751562499996,
+     0.369140640625
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "aligned",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "immediate",
+  "model": "qwen",
+  "outcome": "joint",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.875,
+  "valid": 8
+ },
+ {
+  "arm": "aligned",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "immediate",
+  "model": "qwen",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.875,
+  "valid": 8
+ },
+ {
+  "arm": "bare",
+  "entry": "both",
+  "listing": "both",
+  "mean": 0.125,
+  "mode": "immediate",
+  "model": "qwen",
+  "outcome": "H",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.1015625,
+     0.1484375
+    ]
+   },
+   "mean": 0.125,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.09375,
+     0.15625
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "bare",
+  "entry": "both",
+  "listing": "both",
+  "mean": 0.003906281250000004,
+  "mode": "immediate",
+  "model": "qwen",
+  "outcome": "M",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -0.0703125,
+     0.09765634375000001
+    ]
+   },
+   "mean": 0.003906281250000004,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     -0.0625,
+     0.074218875
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "bare",
+  "entry": "both",
+  "listing": "both",
+  "mean": 0.21484378125,
+  "mode": "immediate",
+  "model": "qwen",
+  "outcome": "O",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.1953125,
+     0.23046884374999999
+    ]
+   },
+   "mean": 0.21484378125,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.1796875,
+     0.246093875
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "bare",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.125,
+  "mean": 1.0,
+  "mode": "immediate",
+  "model": "qwen",
+  "outcome": "joint",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "upper": 1.0,
+  "valid": 8
+ },
+ {
+  "arm": "bare",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "immediate",
+  "model": "qwen",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.875,
+  "valid": 8
+ },
+ {
+  "arm": "exchange",
+  "entry": "both",
+  "listing": "both",
+  "mean": 0.8632812578125,
+  "mode": "immediate",
+  "model": "qwen",
+  "outcome": "K",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.8339843828125,
+     0.890625
+    ]
+   },
+   "mean": 0.8632812578125,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.8359375,
+     0.8925781328125
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "exchange",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.125,
+  "mean": 1.0,
+  "mode": "immediate",
+  "model": "qwen",
+  "outcome": "switch_rate",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "upper": 1.0,
+  "valid": 8
+ },
+ {
+  "arm": "swapped",
+  "entry": "both",
+  "listing": "both",
+  "mean": -0.56640628125,
+  "mode": "immediate",
+  "model": "qwen",
+  "outcome": "H",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -0.578125125,
+     -0.5546874374999999
+    ]
+   },
+   "mean": -0.56640628125,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     -0.601562625,
+     -0.53125003125
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "swapped",
+  "entry": "both",
+  "listing": "both",
+  "mean": -0.8867187968750001,
+  "mode": "immediate",
+  "model": "qwen",
+  "outcome": "M",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -0.90039071875,
+     -0.8769531718750001
+    ]
+   },
+   "mean": -0.8867187968750001,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     -0.9160155781249999,
+     -0.857421921875
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "swapped",
+  "entry": "both",
+  "listing": "both",
+  "mean": 0.320312515625,
+  "mode": "immediate",
+  "model": "qwen",
+  "outcome": "O",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.304687453125,
+     0.33203128125000003
+    ]
+   },
+   "mean": 0.320312515625,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.291015640625,
+     0.351562546875
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "swapped",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "immediate",
+  "model": "qwen",
+  "outcome": "joint",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.875,
+  "valid": 8
+ },
+ {
+  "arm": "swapped",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "immediate",
+  "model": "qwen",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.875,
+  "valid": 8
+ },
+ {
+  "arm": "18",
+  "entry": "original",
+  "listing": "both",
+  "mean": 1.0,
+  "mode": "immediate",
+  "model": "qwen",
+  "outcome": "bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "18",
+  "entry": "original",
+  "listing": "both",
+  "mean": 1.0,
+  "mode": "immediate",
+  "model": "qwen",
+  "outcome": "conflict_inverted_given_bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "18",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.125,
+  "mean": 1.0,
+  "mode": "immediate",
+  "model": "qwen",
+  "outcome": "directed",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "upper": 1.0,
+  "valid": 8
+ },
+ {
+  "arm": "18",
+  "entry": "original",
+  "listing": "both",
+  "mean": 0.87109371875,
+  "mode": "immediate",
+  "model": "qwen",
+  "outcome": "effect",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.83203125,
+     0.90625
+    ]
+   },
+   "mean": 0.87109371875,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.83593746875,
+     0.90624990625
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "18",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "immediate",
+  "model": "qwen",
+  "outcome": "opposite",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.875,
+  "valid": 8
+ },
+ {
+  "arm": "18",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "immediate",
+  "model": "qwen",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.875,
+  "valid": 8
+ },
+ {
+  "arm": "18",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "immediate",
+  "model": "qwen",
+  "outcome": "unchanged",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.875,
+  "valid": 8
+ },
+ {
+  "arm": "2",
+  "entry": "original",
+  "listing": "both",
+  "mean": 1.0,
+  "mode": "immediate",
+  "model": "qwen",
+  "outcome": "bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "2",
+  "entry": "original",
+  "listing": "both",
+  "mean": 1.0,
+  "mode": "immediate",
+  "model": "qwen",
+  "outcome": "conflict_inverted_given_bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "2",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.125,
+  "mean": 1.0,
+  "mode": "immediate",
+  "model": "qwen",
+  "outcome": "directed",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "upper": 1.0,
+  "valid": 8
+ },
+ {
+  "arm": "2",
+  "entry": "original",
+  "listing": "both",
+  "mean": 0.875,
+  "mode": "immediate",
+  "model": "qwen",
+  "outcome": "effect",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.84374996875,
+     0.89843759375
+    ]
+   },
+   "mean": 0.875,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.828125,
+     0.91796875
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "2",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "immediate",
+  "model": "qwen",
+  "outcome": "opposite",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.875,
+  "valid": 8
+ },
+ {
+  "arm": "2",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "immediate",
+  "model": "qwen",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.875,
+  "valid": 8
+ },
+ {
+  "arm": "2",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "immediate",
+  "model": "qwen",
+  "outcome": "unchanged",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.875,
+  "valid": 8
+ },
+ {
+  "arm": "aligned",
+  "entry": "original",
+  "listing": "both",
+  "mean": -0.4999999375,
+  "mode": "immediate",
+  "model": "qwen",
+  "outcome": "H",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -0.5625,
+     -0.421875
+    ]
+   },
+   "mean": -0.4999999375,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     -0.546875,
+     -0.4374999375
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "aligned",
+  "entry": "original",
+  "listing": "both",
+  "mean": 0.83593746875,
+  "mode": "immediate",
+  "model": "qwen",
+  "outcome": "M",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.7734374374999999,
+     0.8984375
+    ]
+   },
+   "mean": 0.83593746875,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.78125,
+     0.8828125
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "aligned",
+  "entry": "original",
+  "listing": "both",
+  "mean": 0.33593753125000003,
+  "mode": "immediate",
+  "model": "qwen",
+  "outcome": "O",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.3203125625,
+     0.3515625
+    ]
+   },
+   "mean": 0.33593753125000003,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.30078125,
+     0.3789063125
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "aligned",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "immediate",
+  "model": "qwen",
+  "outcome": "joint",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.875,
+  "valid": 8
+ },
+ {
+  "arm": "aligned",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "immediate",
+  "model": "qwen",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.875,
+  "valid": 8
+ },
+ {
+  "arm": "bare",
+  "entry": "original",
+  "listing": "both",
+  "mean": 0.125,
+  "mode": "immediate",
+  "model": "qwen",
+  "outcome": "H",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.1015625,
+     0.1484375
+    ]
+   },
+   "mean": 0.125,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.09375,
+     0.15625
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "bare",
+  "entry": "original",
+  "listing": "both",
+  "mean": 0.003906281250000004,
+  "mode": "immediate",
+  "model": "qwen",
+  "outcome": "M",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -0.0703125,
+     0.09765634375000001
+    ]
+   },
+   "mean": 0.003906281250000004,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     -0.0625,
+     0.074218875
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "bare",
+  "entry": "original",
+  "listing": "both",
+  "mean": 0.21484378125,
+  "mode": "immediate",
+  "model": "qwen",
+  "outcome": "O",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.1953125,
+     0.23046884374999999
+    ]
+   },
+   "mean": 0.21484378125,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.1796875,
+     0.246093875
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "bare",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.125,
+  "mean": 1.0,
+  "mode": "immediate",
+  "model": "qwen",
+  "outcome": "joint",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "upper": 1.0,
+  "valid": 8
+ },
+ {
+  "arm": "bare",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "immediate",
+  "model": "qwen",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.875,
+  "valid": 8
+ },
+ {
+  "arm": "exchange",
+  "entry": "original",
+  "listing": "both",
+  "mean": 0.873046859375,
+  "mode": "immediate",
+  "model": "qwen",
+  "outcome": "K",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.8476561874999999,
+     0.8984375312500001
+    ]
+   },
+   "mean": 0.873046859375,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.84765621875,
+     0.90234378125
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "exchange",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.125,
+  "mean": 1.0,
+  "mode": "immediate",
+  "model": "qwen",
+  "outcome": "switch_rate",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "upper": 1.0,
+  "valid": 8
+ },
+ {
+  "arm": "swapped",
+  "entry": "original",
+  "listing": "both",
+  "mean": -0.5703124374999999,
+  "mode": "immediate",
+  "model": "qwen",
+  "outcome": "H",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -0.609374875,
+     -0.5234375
+    ]
+   },
+   "mean": -0.5703124374999999,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     -0.6171875,
+     -0.515625
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "swapped",
+  "entry": "original",
+  "listing": "both",
+  "mean": -0.91015625,
+  "mode": "immediate",
+  "model": "qwen",
+  "outcome": "M",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -0.9375,
+     -0.8828125
+    ]
+   },
+   "mean": -0.91015625,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     -0.96484375,
+     -0.85546881171875
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "swapped",
+  "entry": "original",
+  "listing": "both",
+  "mean": 0.3398438125,
+  "mode": "immediate",
+  "model": "qwen",
+  "outcome": "O",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.31640628125000003,
+     0.37500003125000003
+    ]
+   },
+   "mean": 0.3398438125,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.30859384375,
+     0.37500003125000003
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "swapped",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "immediate",
+  "model": "qwen",
+  "outcome": "joint",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.875,
+  "valid": 8
+ },
+ {
+  "arm": "swapped",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "immediate",
+  "model": "qwen",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.875,
+  "valid": 8
+ },
+ {
+  "arm": "18",
+  "entry": "both",
+  "listing": "both",
+  "mean": 1.0,
+  "mode": "native_literal",
+  "model": "qwen",
+  "outcome": "bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "18",
+  "entry": "both",
+  "listing": "both",
+  "mean": 0.0,
+  "mode": "native_literal",
+  "model": "qwen",
+  "outcome": "conflict_inverted_given_bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "18",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "native_literal",
+  "model": "qwen",
+  "outcome": "directed",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.875,
+  "valid": 8
+ },
+ {
+  "arm": "18",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "native_literal",
+  "model": "qwen",
+  "outcome": "opposite",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.875,
+  "valid": 8
+ },
+ {
+  "arm": "18",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "native_literal",
+  "model": "qwen",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.875,
+  "valid": 8
+ },
+ {
+  "arm": "18",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.125,
+  "mean": 1.0,
+  "mode": "native_literal",
+  "model": "qwen",
+  "outcome": "unchanged",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "upper": 1.0,
+  "valid": 8
+ },
+ {
+  "arm": "2",
+  "entry": "both",
+  "listing": "both",
+  "mean": 1.0,
+  "mode": "native_literal",
+  "model": "qwen",
+  "outcome": "bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "2",
+  "entry": "both",
+  "listing": "both",
+  "mean": 0.0,
+  "mode": "native_literal",
+  "model": "qwen",
+  "outcome": "conflict_inverted_given_bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "2",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "native_literal",
+  "model": "qwen",
+  "outcome": "directed",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.875,
+  "valid": 8
+ },
+ {
+  "arm": "2",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "native_literal",
+  "model": "qwen",
+  "outcome": "opposite",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.875,
+  "valid": 8
+ },
+ {
+  "arm": "2",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "native_literal",
+  "model": "qwen",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.875,
+  "valid": 8
+ },
+ {
+  "arm": "2",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.125,
+  "mean": 1.0,
+  "mode": "native_literal",
+  "model": "qwen",
+  "outcome": "unchanged",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "upper": 1.0,
+  "valid": 8
+ },
+ {
+  "arm": "aligned",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.125,
+  "mean": 1.0,
+  "mode": "native_literal",
+  "model": "qwen",
+  "outcome": "joint",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "upper": 1.0,
+  "valid": 8
+ },
+ {
+  "arm": "aligned",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "native_literal",
+  "model": "qwen",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.875,
+  "valid": 8
+ },
+ {
+  "arm": "bare",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.125,
+  "mean": 1.0,
+  "mode": "native_literal",
+  "model": "qwen",
+  "outcome": "joint",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "upper": 1.0,
+  "valid": 8
+ },
+ {
+  "arm": "bare",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "native_literal",
+  "model": "qwen",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.875,
+  "valid": 8
+ },
+ {
+  "arm": "exchange",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "native_literal",
+  "model": "qwen",
+  "outcome": "switch_rate",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.875,
+  "valid": 8
+ },
+ {
+  "arm": "swapped",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.125,
+  "mean": 1.0,
+  "mode": "native_literal",
+  "model": "qwen",
+  "outcome": "joint",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "upper": 1.0,
+  "valid": 8
+ },
+ {
+  "arm": "swapped",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "native_literal",
+  "model": "qwen",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.875,
+  "valid": 8
+ },
+ {
+  "arm": "18",
+  "entry": "original",
+  "listing": "both",
+  "mean": 1.0,
+  "mode": "native_literal",
+  "model": "qwen",
+  "outcome": "bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "18",
+  "entry": "original",
+  "listing": "both",
+  "mean": 0.0,
+  "mode": "native_literal",
+  "model": "qwen",
+  "outcome": "conflict_inverted_given_bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "18",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "native_literal",
+  "model": "qwen",
+  "outcome": "directed",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.875,
+  "valid": 8
+ },
+ {
+  "arm": "18",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "native_literal",
+  "model": "qwen",
+  "outcome": "opposite",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.875,
+  "valid": 8
+ },
+ {
+  "arm": "18",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "native_literal",
+  "model": "qwen",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.875,
+  "valid": 8
+ },
+ {
+  "arm": "18",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.125,
+  "mean": 1.0,
+  "mode": "native_literal",
+  "model": "qwen",
+  "outcome": "unchanged",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "upper": 1.0,
+  "valid": 8
+ },
+ {
+  "arm": "2",
+  "entry": "original",
+  "listing": "both",
+  "mean": 1.0,
+  "mode": "native_literal",
+  "model": "qwen",
+  "outcome": "bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "2",
+  "entry": "original",
+  "listing": "both",
+  "mean": 0.0,
+  "mode": "native_literal",
+  "model": "qwen",
+  "outcome": "conflict_inverted_given_bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "2",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "native_literal",
+  "model": "qwen",
+  "outcome": "directed",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.875,
+  "valid": 8
+ },
+ {
+  "arm": "2",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "native_literal",
+  "model": "qwen",
+  "outcome": "opposite",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.875,
+  "valid": 8
+ },
+ {
+  "arm": "2",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "native_literal",
+  "model": "qwen",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.875,
+  "valid": 8
+ },
+ {
+  "arm": "2",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.125,
+  "mean": 1.0,
+  "mode": "native_literal",
+  "model": "qwen",
+  "outcome": "unchanged",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "upper": 1.0,
+  "valid": 8
+ },
+ {
+  "arm": "aligned",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.125,
+  "mean": 1.0,
+  "mode": "native_literal",
+  "model": "qwen",
+  "outcome": "joint",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "upper": 1.0,
+  "valid": 8
+ },
+ {
+  "arm": "aligned",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "native_literal",
+  "model": "qwen",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.875,
+  "valid": 8
+ },
+ {
+  "arm": "bare",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.125,
+  "mean": 1.0,
+  "mode": "native_literal",
+  "model": "qwen",
+  "outcome": "joint",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "upper": 1.0,
+  "valid": 8
+ },
+ {
+  "arm": "bare",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "native_literal",
+  "model": "qwen",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.875,
+  "valid": 8
+ },
+ {
+  "arm": "exchange",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "native_literal",
+  "model": "qwen",
+  "outcome": "switch_rate",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.875,
+  "valid": 8
+ },
+ {
+  "arm": "swapped",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.125,
+  "mean": 1.0,
+  "mode": "native_literal",
+  "model": "qwen",
+  "outcome": "joint",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "upper": 1.0,
+  "valid": 8
+ },
+ {
+  "arm": "swapped",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "native_literal",
+  "model": "qwen",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.875,
+  "valid": 8
+ },
+ {
+  "arm": "18",
+  "entry": "both",
+  "listing": "both",
+  "mean": 1.0,
+  "mode": "native_literal-minus-short_literal",
+  "model": "qwen",
+  "outcome": "bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "18",
+  "entry": "both",
+  "listing": "both",
+  "mean": 0.0,
+  "mode": "native_literal-minus-short_literal",
+  "model": "qwen",
+  "outcome": "directed",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "18",
+  "entry": "both",
+  "listing": "both",
+  "mean": 0.0,
+  "mode": "native_literal-minus-short_literal",
+  "model": "qwen",
+  "outcome": "opposite",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "18",
+  "entry": "both",
+  "listing": "both",
+  "mean": -1.0,
+  "mode": "native_literal-minus-short_literal",
+  "model": "qwen",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -1.0,
+     -1.0
+    ]
+   },
+   "mean": -1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     -1.0,
+     -1.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "18",
+  "entry": "both",
+  "listing": "both",
+  "mean": 1.0,
+  "mode": "native_literal-minus-short_literal",
+  "model": "qwen",
+  "outcome": "unchanged",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "2",
+  "entry": "both",
+  "listing": "both",
+  "mean": 1.0,
+  "mode": "native_literal-minus-short_literal",
+  "model": "qwen",
+  "outcome": "bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "2",
+  "entry": "both",
+  "listing": "both",
+  "mean": 0.0,
+  "mode": "native_literal-minus-short_literal",
+  "model": "qwen",
+  "outcome": "directed",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "2",
+  "entry": "both",
+  "listing": "both",
+  "mean": 0.0,
+  "mode": "native_literal-minus-short_literal",
+  "model": "qwen",
+  "outcome": "opposite",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "2",
+  "entry": "both",
+  "listing": "both",
+  "mean": -1.0,
+  "mode": "native_literal-minus-short_literal",
+  "model": "qwen",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -1.0,
+     -1.0
+    ]
+   },
+   "mean": -1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     -1.0,
+     -1.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "2",
+  "entry": "both",
+  "listing": "both",
+  "mean": 1.0,
+  "mode": "native_literal-minus-short_literal",
+  "model": "qwen",
+  "outcome": "unchanged",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "aligned",
+  "entry": "both",
+  "listing": "both",
+  "mean": 1.0,
+  "mode": "native_literal-minus-short_literal",
+  "model": "qwen",
+  "outcome": "joint",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "aligned",
+  "entry": "both",
+  "listing": "both",
+  "mean": -1.0,
+  "mode": "native_literal-minus-short_literal",
+  "model": "qwen",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -1.0,
+     -1.0
+    ]
+   },
+   "mean": -1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     -1.0,
+     -1.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "bare",
+  "entry": "both",
+  "listing": "both",
+  "mean": 1.0,
+  "mode": "native_literal-minus-short_literal",
+  "model": "qwen",
+  "outcome": "joint",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "bare",
+  "entry": "both",
+  "listing": "both",
+  "mean": -1.0,
+  "mode": "native_literal-minus-short_literal",
+  "model": "qwen",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -1.0,
+     -1.0
+    ]
+   },
+   "mean": -1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     -1.0,
+     -1.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "exchange",
+  "entry": "both",
+  "listing": "both",
+  "mean": 0.0,
+  "mode": "native_literal-minus-short_literal",
+  "model": "qwen",
+  "outcome": "switch_rate",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "swapped",
+  "entry": "both",
+  "listing": "both",
+  "mean": 1.0,
+  "mode": "native_literal-minus-short_literal",
+  "model": "qwen",
+  "outcome": "joint",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "swapped",
+  "entry": "both",
+  "listing": "both",
+  "mean": -1.0,
+  "mode": "native_literal-minus-short_literal",
+  "model": "qwen",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -1.0,
+     -1.0
+    ]
+   },
+   "mean": -1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     -1.0,
+     -1.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "18",
+  "entry": "original",
+  "listing": "both",
+  "mean": 1.0,
+  "mode": "native_literal-minus-short_literal",
+  "model": "qwen",
+  "outcome": "bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "18",
+  "entry": "original",
+  "listing": "both",
+  "mean": 0.0,
+  "mode": "native_literal-minus-short_literal",
+  "model": "qwen",
+  "outcome": "directed",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "18",
+  "entry": "original",
+  "listing": "both",
+  "mean": 0.0,
+  "mode": "native_literal-minus-short_literal",
+  "model": "qwen",
+  "outcome": "opposite",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "18",
+  "entry": "original",
+  "listing": "both",
+  "mean": -1.0,
+  "mode": "native_literal-minus-short_literal",
+  "model": "qwen",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -1.0,
+     -1.0
+    ]
+   },
+   "mean": -1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     -1.0,
+     -1.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "18",
+  "entry": "original",
+  "listing": "both",
+  "mean": 1.0,
+  "mode": "native_literal-minus-short_literal",
+  "model": "qwen",
+  "outcome": "unchanged",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "2",
+  "entry": "original",
+  "listing": "both",
+  "mean": 1.0,
+  "mode": "native_literal-minus-short_literal",
+  "model": "qwen",
+  "outcome": "bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "2",
+  "entry": "original",
+  "listing": "both",
+  "mean": 0.0,
+  "mode": "native_literal-minus-short_literal",
+  "model": "qwen",
+  "outcome": "directed",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "2",
+  "entry": "original",
+  "listing": "both",
+  "mean": 0.0,
+  "mode": "native_literal-minus-short_literal",
+  "model": "qwen",
+  "outcome": "opposite",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "2",
+  "entry": "original",
+  "listing": "both",
+  "mean": -1.0,
+  "mode": "native_literal-minus-short_literal",
+  "model": "qwen",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -1.0,
+     -1.0
+    ]
+   },
+   "mean": -1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     -1.0,
+     -1.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "2",
+  "entry": "original",
+  "listing": "both",
+  "mean": 1.0,
+  "mode": "native_literal-minus-short_literal",
+  "model": "qwen",
+  "outcome": "unchanged",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "aligned",
+  "entry": "original",
+  "listing": "both",
+  "mean": 1.0,
+  "mode": "native_literal-minus-short_literal",
+  "model": "qwen",
+  "outcome": "joint",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "aligned",
+  "entry": "original",
+  "listing": "both",
+  "mean": -1.0,
+  "mode": "native_literal-minus-short_literal",
+  "model": "qwen",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -1.0,
+     -1.0
+    ]
+   },
+   "mean": -1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     -1.0,
+     -1.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "bare",
+  "entry": "original",
+  "listing": "both",
+  "mean": 1.0,
+  "mode": "native_literal-minus-short_literal",
+  "model": "qwen",
+  "outcome": "joint",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "bare",
+  "entry": "original",
+  "listing": "both",
+  "mean": -1.0,
+  "mode": "native_literal-minus-short_literal",
+  "model": "qwen",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -1.0,
+     -1.0
+    ]
+   },
+   "mean": -1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     -1.0,
+     -1.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "exchange",
+  "entry": "original",
+  "listing": "both",
+  "mean": 0.0,
+  "mode": "native_literal-minus-short_literal",
+  "model": "qwen",
+  "outcome": "switch_rate",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "swapped",
+  "entry": "original",
+  "listing": "both",
+  "mean": 1.0,
+  "mode": "native_literal-minus-short_literal",
+  "model": "qwen",
+  "outcome": "joint",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "swapped",
+  "entry": "original",
+  "listing": "both",
+  "mean": -1.0,
+  "mode": "native_literal-minus-short_literal",
+  "model": "qwen",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     -1.0,
+     -1.0
+    ]
+   },
+   "mean": -1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     -1.0,
+     -1.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "18",
+  "entry": "both",
+  "listing": "both",
+  "mean": 0.0,
+  "mode": "short_literal",
+  "model": "qwen",
+  "outcome": "bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "18",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "short_literal",
+  "model": "qwen",
+  "outcome": "directed",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.875,
+  "valid": 8
+ },
+ {
+  "arm": "18",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "short_literal",
+  "model": "qwen",
+  "outcome": "opposite",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.875,
+  "valid": 8
+ },
+ {
+  "arm": "18",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.125,
+  "mean": 1.0,
+  "mode": "short_literal",
+  "model": "qwen",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "upper": 1.0,
+  "valid": 8
+ },
+ {
+  "arm": "18",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "short_literal",
+  "model": "qwen",
+  "outcome": "unchanged",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.875,
+  "valid": 8
+ },
+ {
+  "arm": "2",
+  "entry": "both",
+  "listing": "both",
+  "mean": 0.0,
+  "mode": "short_literal",
+  "model": "qwen",
+  "outcome": "bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "2",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "short_literal",
+  "model": "qwen",
+  "outcome": "directed",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.875,
+  "valid": 8
+ },
+ {
+  "arm": "2",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "short_literal",
+  "model": "qwen",
+  "outcome": "opposite",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.875,
+  "valid": 8
+ },
+ {
+  "arm": "2",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.125,
+  "mean": 1.0,
+  "mode": "short_literal",
+  "model": "qwen",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "upper": 1.0,
+  "valid": 8
+ },
+ {
+  "arm": "2",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "short_literal",
+  "model": "qwen",
+  "outcome": "unchanged",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.875,
+  "valid": 8
+ },
+ {
+  "arm": "aligned",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "short_literal",
+  "model": "qwen",
+  "outcome": "joint",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.875,
+  "valid": 8
+ },
+ {
+  "arm": "aligned",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.125,
+  "mean": 1.0,
+  "mode": "short_literal",
+  "model": "qwen",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "upper": 1.0,
+  "valid": 8
+ },
+ {
+  "arm": "bare",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "short_literal",
+  "model": "qwen",
+  "outcome": "joint",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.875,
+  "valid": 8
+ },
+ {
+  "arm": "bare",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.125,
+  "mean": 1.0,
+  "mode": "short_literal",
+  "model": "qwen",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "upper": 1.0,
+  "valid": 8
+ },
+ {
+  "arm": "exchange",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "short_literal",
+  "model": "qwen",
+  "outcome": "switch_rate",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.875,
+  "valid": 8
+ },
+ {
+  "arm": "swapped",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "short_literal",
+  "model": "qwen",
+  "outcome": "joint",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.875,
+  "valid": 8
+ },
+ {
+  "arm": "swapped",
+  "entry": "both",
+  "listing": "both",
+  "lower": 0.125,
+  "mean": 1.0,
+  "mode": "short_literal",
+  "model": "qwen",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "upper": 1.0,
+  "valid": 8
+ },
+ {
+  "arm": "18",
+  "entry": "original",
+  "listing": "both",
+  "mean": 0.0,
+  "mode": "short_literal",
+  "model": "qwen",
+  "outcome": "bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "18",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "short_literal",
+  "model": "qwen",
+  "outcome": "directed",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.875,
+  "valid": 8
+ },
+ {
+  "arm": "18",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "short_literal",
+  "model": "qwen",
+  "outcome": "opposite",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.875,
+  "valid": 8
+ },
+ {
+  "arm": "18",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.125,
+  "mean": 1.0,
+  "mode": "short_literal",
+  "model": "qwen",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "upper": 1.0,
+  "valid": 8
+ },
+ {
+  "arm": "18",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "short_literal",
+  "model": "qwen",
+  "outcome": "unchanged",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.875,
+  "valid": 8
+ },
+ {
+  "arm": "2",
+  "entry": "original",
+  "listing": "both",
+  "mean": 0.0,
+  "mode": "short_literal",
+  "model": "qwen",
+  "outcome": "bare_correct",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "valid": 8
+ },
+ {
+  "arm": "2",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "short_literal",
+  "model": "qwen",
+  "outcome": "directed",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.875,
+  "valid": 8
+ },
+ {
+  "arm": "2",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "short_literal",
+  "model": "qwen",
+  "outcome": "opposite",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.875,
+  "valid": 8
+ },
+ {
+  "arm": "2",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.125,
+  "mean": 1.0,
+  "mode": "short_literal",
+  "model": "qwen",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "upper": 1.0,
+  "valid": 8
+ },
+ {
+  "arm": "2",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "short_literal",
+  "model": "qwen",
+  "outcome": "unchanged",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.875,
+  "valid": 8
+ },
+ {
+  "arm": "aligned",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "short_literal",
+  "model": "qwen",
+  "outcome": "joint",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.875,
+  "valid": 8
+ },
+ {
+  "arm": "aligned",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.125,
+  "mean": 1.0,
+  "mode": "short_literal",
+  "model": "qwen",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "upper": 1.0,
+  "valid": 8
+ },
+ {
+  "arm": "bare",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "short_literal",
+  "model": "qwen",
+  "outcome": "joint",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.875,
+  "valid": 8
+ },
+ {
+  "arm": "bare",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.125,
+  "mean": 1.0,
+  "mode": "short_literal",
+  "model": "qwen",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "upper": 1.0,
+  "valid": 8
+ },
+ {
+  "arm": "exchange",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "short_literal",
+  "model": "qwen",
+  "outcome": "switch_rate",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.875,
+  "valid": 8
+ },
+ {
+  "arm": "swapped",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.0,
+  "mean": 0.0,
+  "mode": "short_literal",
+  "model": "qwen",
+  "outcome": "joint",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mean": 0.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "upper": 0.875,
+  "valid": 8
+ },
+ {
+  "arm": "swapped",
+  "entry": "original",
+  "listing": "both",
+  "lower": 0.125,
+  "mean": 1.0,
+  "mode": "short_literal",
+  "model": "qwen",
+  "outcome": "tied",
+  "resampling": {
+   "code": {
+    "blocks": 4,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "mean": 1.0,
+   "n": 8,
+   "object": {
+    "blocks": 8,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "upper": 1.0,
+  "valid": 8
+ }
+]
