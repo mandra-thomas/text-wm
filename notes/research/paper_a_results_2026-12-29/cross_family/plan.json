@@ -1,0 +1,158 @@
+{
+  "filler": {
+    "25": "The sheet of paper has a plain border with a decorative pattern of very fine evenly spaced lines printed along its outer edges.",
+    "26": "The sheet of paper has a plain border with a decorative pattern of thin closely spaced parallel curved lines printed along its outer edges.",
+    "27": "The sheet of paper has a plain border with a decorative pattern of thin closely spaced parallel gently curved lines printed along its outer edges.",
+    "29": "The sheet of paper has a plain border with a decorative pattern of very thin closely spaced parallel gently curved gray lines printed along its outer edges."
+  },
+  "gemma_original_score_source": "9b0fc040e78518bf022a60c7bdaca8d7ff2f6923138f6e7e3d69fab0bde3a869",
+  "lengths": {
+    "25": 192,
+    "26": 256,
+    "27": 512,
+    "29": 64
+  },
+  "qwen_original_score_source": "bf22fd9e65f8333ba200326278463bccfb56bccff2ef3395b3e9d4b330971889",
+  "sample": {
+    "houses": [
+      0,
+      7,
+      10,
+      13,
+      18,
+      21,
+      27,
+      28,
+      33,
+      39,
+      40,
+      46,
+      49,
+      52,
+      58,
+      63
+    ],
+    "inventory": "0e6965cd544fa2a2aa5dbab688f549dfe55ff564d309db8aac588bfbfc58a0ed",
+    "source": "d2f916b7c0522bed07b1a708da4c56ff91712c1b3f2a78319900b45becb9714c"
+  },
+  "seal": "23c2e69cf354d5889d81472898dc0a5659dc667a2d4850247ff9bc19fb5da6fc",
+  "tasks": {
+    "short-gemma-00": {
+      "file": "74dfd75e3ea071dcbc3eedaa10789ff7eab426588361df1c96527bc514603017",
+      "hours": 1,
+      "inputs": "44e78d9852fb62ffe9922becfa32e2b8095a7c014f50bb14e62640e5bde3fca0",
+      "message_sha256": "6736be709a78e125efc8e7c64f5933d3171f0501e77ce62f4b03b799a356952a",
+      "model": "gemma",
+      "n": 256,
+      "name": "short",
+      "part": 0,
+      "precision": "fp32",
+      "priority": 5,
+      "site": "futurama"
+    },
+    "short-llama-00": {
+      "file": "b78fd5e010b50b79d4af91f73e90fbe7a9cca3f56abaaeebbf52f2a10ce9acfd",
+      "hours": 2,
+      "inputs": "0acf00ed64ed39e820fb4ff47ce1d83840f30df7e7bd5fcab0bd4d408d143959",
+      "message_sha256": "a7864dd092515ba450f0f2fb49a6e665514cd997bf9545434fec74eb11315681",
+      "model": "llama",
+      "n": 1280,
+      "name": "short",
+      "part": 0,
+      "precision": "bf16",
+      "priority": 0,
+      "site": "ice"
+    },
+    "short-llama-01": {
+      "file": "7cffc536f6a15e2e78be9d871a225ad798811b43bc19dce2f80ba524ca57a6cc",
+      "hours": 4,
+      "inputs": "e27b0ac29d3c1e7041c5037eca99d695f0eba07798528c803854c4a53e4fa5bd",
+      "message_sha256": "b13382f996eb2bf6a8dd9514741e0c699647ab9093d0202d63d874c8eb6744e9",
+      "model": "llama",
+      "n": 3840,
+      "name": "short",
+      "part": 1,
+      "precision": "bf16",
+      "priority": 10,
+      "site": "ice"
+    },
+    "short-mistral-00": {
+      "file": "5d3beef2f050f3f6b10ced33bbcf190a60ef38d23f22df109bb99b1bbb81e01a",
+      "hours": 2,
+      "inputs": "23010e49f398052af288e1c13055a968b60492bce8eb67b214fb7aef449254ee",
+      "message_sha256": "a7864dd092515ba450f0f2fb49a6e665514cd997bf9545434fec74eb11315681",
+      "model": "mistral",
+      "n": 1280,
+      "name": "short",
+      "part": 0,
+      "precision": "bf16",
+      "priority": 1,
+      "site": "ice"
+    },
+    "short-mistral-01": {
+      "file": "7b136ada627bb1541da6291bc57c016aa27b9f17e3aaeef4e1dbeeb389e273a8",
+      "hours": 4,
+      "inputs": "72bda1f08832cea11b92086aa9834f7f381edd2036100464945c96f9f76495db",
+      "message_sha256": "b13382f996eb2bf6a8dd9514741e0c699647ab9093d0202d63d874c8eb6744e9",
+      "model": "mistral",
+      "n": 3840,
+      "name": "short",
+      "part": 1,
+      "precision": "bf16",
+      "priority": 11,
+      "site": "ice"
+    },
+    "short-olmo-00": {
+      "file": "88cae857c102884e93cb303e4e578d38a675642fa8740b039f0fde8ca2c65643",
+      "hours": 2,
+      "inputs": "539b49cbfba40946eef3cdf19475a85ab78fa978d034fe7e176c78b8b5a1a62d",
+      "message_sha256": "a7864dd092515ba450f0f2fb49a6e665514cd997bf9545434fec74eb11315681",
+      "model": "olmo",
+      "n": 1280,
+      "name": "short",
+      "part": 0,
+      "precision": "bf16",
+      "priority": 2,
+      "site": "ice"
+    },
+    "short-olmo-01": {
+      "file": "80d8af6ffc07c4d012d854c023668a7f7fdea72e340eacc7060cd3c7701f82d5",
+      "hours": 4,
+      "inputs": "fcf8da624fe5c8a5f274ac0144355cccf6a17e08d03d678dca554c277d3b2e5f",
+      "message_sha256": "b13382f996eb2bf6a8dd9514741e0c699647ab9093d0202d63d874c8eb6744e9",
+      "model": "olmo",
+      "n": 3840,
+      "name": "short",
+      "part": 1,
+      "precision": "bf16",
+      "priority": 12,
+      "site": "ice"
+    },
+    "short-q8-00": {
+      "file": "f33b7ea9d19117f7b08da1c6315444873e5a4fcde5fbe05a36c5167387344bcb",
+      "hours": 2,
+      "inputs": "1fa7bafff8547b03937332148e676d11bc0eb85f9223d493218ccfa597eac96b",
+      "message_sha256": "a7864dd092515ba450f0f2fb49a6e665514cd997bf9545434fec74eb11315681",
+      "model": "q8",
+      "n": 1280,
+      "name": "short",
+      "part": 0,
+      "precision": "bf16",
+      "priority": 3,
+      "site": "ice"
+    },
+    "short-q9-00": {
+      "file": "f7481032d7e9b3a57a71145c4aa1ec72bc8b5aeed11a1021c6bb986c39a917f4",
+      "hours": 2,
+      "inputs": "1918a1263f59f1bd0310cd163498193ff40dc759dc23742b2b69fe61e2d55322",
+      "message_sha256": "a7864dd092515ba450f0f2fb49a6e665514cd997bf9545434fec74eb11315681",
+      "model": "q9",
+      "n": 1280,
+      "name": "short",
+      "part": 0,
+      "precision": "bf16",
+      "priority": 4,
+      "site": "ice"
+    }
+  }
+}

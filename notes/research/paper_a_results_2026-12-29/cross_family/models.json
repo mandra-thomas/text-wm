@@ -1,0 +1,154 @@
+{
+  "gemma": {
+    "ending": "<|turn>model\n<|channel>thought\n<channel|>",
+    "hf": "google/gemma-4-31B-it",
+    "kwargs": {},
+    "revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+    "template_sha256": "ae53464bf3be25802b3a5b37def7fd89667067d7577049b3b2d74c4d8de4c6d4",
+    "tokenizer": {
+      "chat_template.jinja": "ae53464bf3be25802b3a5b37def7fd89667067d7577049b3b2d74c4d8de4c6d4",
+      "config.json": "e967dd38bc5cfd38bd09a995a7bf4a754075df2b46aba68f7fbb5a791e6d8dd1",
+      "tokenizer.json": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f",
+      "tokenizer_config.json": "9f4fec4b1dc6ecddf8f4a92e9caea5971c0e67d81309f3f9066a2bee8c362633"
+    },
+    "tokens": [
+      10784,
+      3771
+    ],
+    "weights": []
+  },
+  "llama": {
+    "ending": "<|start_header_id|>assistant<|end_header_id|>\n\n",
+    "hf": "meta-llama/Llama-3.1-8B-Instruct",
+    "kwargs": {},
+    "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+    "template_sha256": "e10ca381b1ccc5cf9db52e371f3b6651576caee0a630b452e2816b2d404d4b65",
+    "tokenizer": {
+      "config.json": "29e4c210b0d6ac178b16b2a255a568bdb23b581e50ca1ef6a6d071dd85704e6e",
+      "tokenizer.json": "79e3e522635f3171300913bb421464a87de6222182a0570b9b2ccba2a964b2b4",
+      "tokenizer_config.json": "177c7b61e616fecb84c17ce0591acb92c6c4d60e9ac5ababfb940ff23bbcd424"
+    },
+    "tokens": [
+      9642,
+      2822
+    ],
+    "weights": [
+      "2b1879f356aed350030bb40eb45ad362c89d9891096f79a3ab323d3ba5607668",
+      "09d433f650646834a83c580877bd60c6d1f88f7755305c12576b5c7058f9af15",
+      "fc1cdddd6bfa91128d6e94ee73d0ce62bfcdb7af29e978ddcab30c66ae9ea7fa",
+      "92ecfe1a2414458b4821ac8c13cf8cb70aed66b5eea8dc5ad9eeb4ff309d6d7b"
+    ]
+  },
+  "mistral": {
+    "ending": "[/INST]",
+    "hf": "mistralai/Mistral-7B-Instruct-v0.3",
+    "kwargs": {},
+    "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+    "template_sha256": "e16746b40344d6c5b5265988e0328a0bf7277be86f1c335156eae07e29c82826",
+    "tokenizer": {
+      "config.json": "affafc6478ec0fd07a32f0ca57aa2fc57743f4d17d6730f86a96ac24d1507f99",
+      "tokenizer.json": "e553af6fff7d7ad76e830608b218c5c0b0822998d5a1a96099a74cd3c1cb1a49",
+      "tokenizer_config.json": "0533dec9cfe319163801b6618d0f3ec9cfa126b6288e3df5deca6e32acb09cd2"
+    },
+    "tokens": [
+      6360,
+      2538
+    ],
+    "weights": [
+      "ce6fb6f6f4d0183f4813cbf4ece24109da629a08d4210da46f77e1d8b0bd5c19",
+      "8c0e72f148366b6a3709e002a98706a33d31aec8515090c856c95b2044f92ae0",
+      "905dd405363e43d95779c1c1155a2dbfd36155914ae95dbd934e12e490cfb4ca"
+    ]
+  },
+  "olmo": {
+    "ending": "<|assistant|>\n",
+    "hf": "allenai/OLMo-2-1124-7B-Instruct",
+    "kwargs": {},
+    "revision": "470b1fba1ae01581f270116362ee4aa1b97f4c84",
+    "template_sha256": "fe689ffbd6a4e2d0532d7480696b065b10e0e1eff3f9b9fc4bea415761e4bf4a",
+    "tokenizer": {
+      "config.json": "ff8cc8709a229515676797ab6f343a09391041c9a8fbbc78bfec5be4c2e3664e",
+      "tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+      "tokenizer_config.json": "50c412c57d832057a3d5db42064c741f751e570f7c8788f037bfb0d2dd6e5f49"
+    },
+    "tokens": [
+      9642,
+      2822
+    ],
+    "weights": [
+      "05ae91e1171f1f1753b23df3a5a6740d89da377932b33a1661bb7485d6ec530e",
+      "0d41b81fe0d7e4c1d673a77beded5ee77080e39d6a6940b523e82f61eaa1dcbd",
+      "51d701cc400703094ae4b6434b067ee8810056170ce4703e93b2f5b2cb93a51d"
+    ]
+  },
+  "q8": {
+    "ending": "<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "hf": "Qwen/Qwen3-8B",
+    "kwargs": {
+      "enable_thinking": false
+    },
+    "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "template_sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+    "tokenizer": {
+      "config.json": "f7c4eadfbbf522470667b797a3c89be2524832d2d599797248dc304fff447c30",
+      "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101"
+    },
+    "tokens": [
+      9454,
+      2753
+    ],
+    "weights": [
+      "31d6a825ae35f11fb85b195b4c42c146c051e446433125a215336abdf95cbf5f",
+      "5991236cea6fe21f3d43cab0f0e84448734fbbe0789816202989f2ddc9d18282",
+      "c5185c4794be2d8a9784d5753c9922db38df478ce11f9ed0b415b7304d896836",
+      "b5ee7de71fbf17db3d5704e0c8f2bc7d005ca9e1d7ca2aeb19827b0cfcaa917a",
+      "20c2d6366ab85c90786ccdd829cd2b9e7d30ef3b2ebbb998280e7e4014b542ff"
+    ]
+  },
+  "q9": {
+    "ending": "<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "hf": "Qwen/Qwen3.5-9B",
+    "kwargs": {
+      "enable_thinking": false
+    },
+    "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+    "template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+    "tokenizer": {
+      "chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+      "config.json": "d0883072e01861ed0b2d47be3c16c36a8e81c224c7ffaa310c6558fb3f932b05",
+      "tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+      "tokenizer_config.json": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8"
+    },
+    "tokens": [
+      9175,
+      2665
+    ],
+    "weights": [
+      "db6f444b43d318c92f360a13a25561a6a65b10c0631b8ed305a426dbaa6c380e",
+      "31c7d7e2dd5d207840b31cc59083c8f4c4718959149e0358c0364052bb9a0330",
+      "7ec36ba3a4176a44c3c0876ad80c56a2f70c84bf008d82e9501df642f17dadec",
+      "b62b0c4cd7e44edee103ee8f4fe225f246d5e768e07bfd5f25b63a8aa1fdd0c6"
+    ]
+  },
+  "qwen": {
+    "ending": "<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "hf": "Qwen/Qwen3.8-27B",
+    "kwargs": {
+      "enable_thinking": false
+    },
+    "revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+    "template_sha256": "af16f654968d47d09a6c604e00370b12dbc21f76456f59c9e98b82e84d9f6375",
+    "tokenizer": {
+      "chat_template.jinja": "af16f654968d47d09a6c604e00370b12dbc21f76456f59c9e98b82e84d9f6375",
+      "config.json": "191e0af232104ed8b65258cf3fb2b842e288008baca7633c11b82a1ac7203aab",
+      "tokenizer.json": "0997f410c57a1f4e53b09e4be8f4a172d90edd9564368fb0847030937229b9f3",
+      "tokenizer_config.json": "207c03c41a06a9c3b0cc527d8a56115159c1eac6b59a4ffae85b646e773d074e"
+    },
+    "tokens": [
+      9175,
+      2665
+    ],
+    "weights": []
+  }
+}

@@ -1,5 +1,7 @@
 # Paper A experiments on prediction, goal assignment and reasoning
 
+**[Completed answers across families and a matched Gemma prose update](cross_family/report.md)**
+
 **[How a dictionary changes individual forecasts and pair rankings](behavioral_rules/report.md)**
 
 **[DeepSeek on tables and tickets, five complete houses and a partial sixth](deepseek_formats_1236/report.md)**

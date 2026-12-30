@@ -1,0 +1,11 @@
+model,sample,stage,form,n,generations,literal,explicit,truncated,malformed,extra_text,reasoning_cues,generated_tokens,noncandidate,winner_literal_different,first_top_different,mass,min_mass
+gemma,original,full,table,2560,2560,2560,2560,0,0,0,0,5120,0,0,0,0.9999951802281082,0.999972797723593
+gemma,original,full,tickets,2560,2560,2560,2560,0,0,0,0,5120,0,0,0,0.9999969443059269,0.9999833713356304
+gemma,fresh,full,table,2560,2560,2560,2560,0,0,0,0,5120,0,0,0,0.9999955521496557,0.9999757931080111
+gemma,fresh,full,tickets,2560,2560,2560,2560,0,0,0,0,5120,0,0,0,0.9999967705844147,0.9999824460426984
+gemma,fresh,pilot,table,640,640,640,640,0,0,0,0,1280,0,0,0,0.9999954418512452,0.9999757931080111
+gemma,fresh,pilot,tickets,640,640,640,640,0,0,0,0,1280,0,0,0,0.9999969068867027,0.9999894927164421
+qwen,original_score_only,full,table,2560,0,,,,,,,,0,,,0.9117912627737988,0.79996659987003
+qwen,original_score_only,full,tickets,2560,0,,,,,,,,0,,,0.8826171542806058,0.8092144137676401
+gemma,original_score_only,full,table,2560,0,,,,,,,,0,,,0.9999951802281082,0.999972797723593
+gemma,original_score_only,full,tickets,2560,0,,,,,,,,0,,,0.9999969443059269,0.9999833713356304
