@@ -1,0 +1,7 @@
+# Secondary analysis of averaging exchanged mappings
+
+This follow-up was motivated by the completed 32-house results, including observation of the exchange average. Those estimates are exploratory. Apply the same fixed estimator separately to each checkpoint on the 64-house extension. This analysis is additional to the sealed acquisition protocol and does not replace or qualify any registered result. It uses no additional inference.
+
+At fixed observed code, take the mean paired score over the two dictionary assignments and two listing orders. Keep statistical code identity fixed. The mapping has no role in generating the physical state or the displayed code. Order averaging under the aligned dictionary is the primary reference. Report bare and swapped references alongside it. Primary comparisons are the paired changes in joint strict ranking and in expected payoff with the same zero cutoff as before. Report the fraction of households with all four decisions optimal, and counts of same-action policies across the two informative laws. Treat the 16 code pairs as whole blocks for paired pointwise resampling. No tuning or filtering. A tie is a failed strict rank. Pass on a zero score. The historical 32-house analysis has eight blocks.
+
+This diagnostic is applicable only when the relabeling is known to be irrelevant to the statistical task. It doubles scoring cost relative to averaging the two listings alone. Reversing a real instruction need not have this invariance.
