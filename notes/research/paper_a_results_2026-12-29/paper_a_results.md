@@ -1,5 +1,7 @@
 # Paper A experiments on prediction, goal assignment and reasoning
 
+**[Matched reasoning and house-level ranking margins](reasoning_2026-12-30/report.md)** · [Data and replay](reasoning_2026-12-30/reproduce.md)
+
 **[Do reversed rankings change the first token?](categorical/report.md)** · [Choice tables](categorical/tables.md) · [Source checks and replay](categorical/methods.md)
 
 **[30 December results](update_2026-12-30/report.md)** · [Reproduction and anonymized data](update_2026-12-30/reproduce.md)

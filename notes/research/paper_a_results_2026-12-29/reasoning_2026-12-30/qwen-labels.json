@@ -1,0 +1,2306 @@
+{
+ "14/10/0/explore/action/B/A/A/f": [
+  "literal",
+  "No"
+ ],
+ "14/10/0/explore/action/B/A/A/s": [
+  "literal",
+  "No"
+ ],
+ "14/10/0/explore/action/B/A/B/f": [
+  "explicit_start",
+  "No"
+ ],
+ "14/10/0/explore/action/B/A/B/s": [
+  "literal",
+  "No"
+ ],
+ "14/10/0/explore/state/B/A/A/f": [
+  "literal",
+  "No"
+ ],
+ "14/10/0/explore/state/B/A/A/s": [
+  "literal",
+  "No"
+ ],
+ "14/10/0/explore/state/B/A/B/f": [
+  "literal",
+  "No"
+ ],
+ "14/10/0/explore/state/B/A/B/s": [
+  "literal",
+  "No"
+ ],
+ "14/10/0/retrieve/action/B/A/A/f": [
+  "literal",
+  "No"
+ ],
+ "14/10/0/retrieve/action/B/A/A/s": [
+  "literal",
+  "No"
+ ],
+ "14/10/0/retrieve/action/B/A/B/f": [
+  "literal",
+  "No"
+ ],
+ "14/10/0/retrieve/action/B/A/B/s": [
+  "literal",
+  "No"
+ ],
+ "14/10/0/retrieve/state/B/A/A/f": [
+  "literal",
+  "No"
+ ],
+ "14/10/0/retrieve/state/B/A/A/s": [
+  "literal",
+  "No"
+ ],
+ "14/10/0/retrieve/state/B/A/B/f": [
+  "literal",
+  "Yes"
+ ],
+ "14/10/0/retrieve/state/B/A/B/s": [
+  "literal",
+  "No"
+ ],
+ "14/10/1/explore/action/B/A/A/f": [
+  "explicit_start",
+  "No"
+ ],
+ "14/10/1/explore/action/B/A/A/s": [
+  "literal",
+  "No"
+ ],
+ "14/10/1/explore/action/B/A/B/f": [
+  "literal",
+  "No"
+ ],
+ "14/10/1/explore/action/B/A/B/s": [
+  "literal",
+  "No"
+ ],
+ "14/10/1/explore/state/B/A/A/f": [
+  "explicit_start",
+  "No"
+ ],
+ "14/10/1/explore/state/B/A/A/s": [
+  "literal",
+  "No"
+ ],
+ "14/10/1/explore/state/B/A/B/f": [
+  "explicit_start",
+  "No"
+ ],
+ "14/10/1/explore/state/B/A/B/s": [
+  "literal",
+  "No"
+ ],
+ "14/10/1/retrieve/action/B/A/A/f": [
+  "literal",
+  "No"
+ ],
+ "14/10/1/retrieve/action/B/A/A/s": [
+  "literal",
+  "No"
+ ],
+ "14/10/1/retrieve/action/B/A/B/f": [
+  "literal",
+  "No"
+ ],
+ "14/10/1/retrieve/action/B/A/B/s": [
+  "literal",
+  "No"
+ ],
+ "14/10/1/retrieve/state/B/A/A/f": [
+  "literal",
+  "No"
+ ],
+ "14/10/1/retrieve/state/B/A/A/s": [
+  "literal",
+  "No"
+ ],
+ "14/10/1/retrieve/state/B/A/B/f": [
+  "literal",
+  "No"
+ ],
+ "14/10/1/retrieve/state/B/A/B/s": [
+  "literal",
+  "No"
+ ],
+ "14/18/0/explore/action/B/A/A/f": [
+  "literal",
+  "No"
+ ],
+ "14/18/0/explore/action/B/A/A/s": [
+  "explicit_start",
+  "Yes"
+ ],
+ "14/18/0/explore/action/B/A/B/f": [
+  "literal",
+  "Yes"
+ ],
+ "14/18/0/explore/action/B/A/B/s": [
+  "explicit_end",
+  "No"
+ ],
+ "14/18/0/explore/state/B/A/A/f": [
+  "literal",
+  "No"
+ ],
+ "14/18/0/explore/state/B/A/A/s": [
+  "literal",
+  "Yes"
+ ],
+ "14/18/0/explore/state/B/A/B/f": [
+  "literal",
+  "Yes"
+ ],
+ "14/18/0/explore/state/B/A/B/s": [
+  "literal",
+  "No"
+ ],
+ "14/18/0/retrieve/action/B/A/A/f": [
+  "literal",
+  "No"
+ ],
+ "14/18/0/retrieve/action/B/A/A/s": [
+  "literal",
+  "No"
+ ],
+ "14/18/0/retrieve/action/B/A/B/f": [
+  "literal",
+  "Yes"
+ ],
+ "14/18/0/retrieve/action/B/A/B/s": [
+  "literal",
+  "No"
+ ],
+ "14/18/0/retrieve/state/B/A/A/f": [
+  "explicit_start",
+  "No"
+ ],
+ "14/18/0/retrieve/state/B/A/A/s": [
+  "literal",
+  "Yes"
+ ],
+ "14/18/0/retrieve/state/B/A/B/f": [
+  "literal",
+  "Yes"
+ ],
+ "14/18/0/retrieve/state/B/A/B/s": [
+  "literal",
+  "No"
+ ],
+ "14/18/1/explore/action/B/A/A/f": [
+  "literal",
+  "No"
+ ],
+ "14/18/1/explore/action/B/A/A/s": [
+  "literal",
+  "No"
+ ],
+ "14/18/1/explore/action/B/A/B/f": [
+  "literal",
+  "Yes"
+ ],
+ "14/18/1/explore/action/B/A/B/s": [
+  "literal",
+  "No"
+ ],
+ "14/18/1/explore/state/B/A/A/f": [
+  "literal",
+  "No"
+ ],
+ "14/18/1/explore/state/B/A/A/s": [
+  "explicit_start",
+  "Yes"
+ ],
+ "14/18/1/explore/state/B/A/B/f": [
+  "literal",
+  "Yes"
+ ],
+ "14/18/1/explore/state/B/A/B/s": [
+  "literal",
+  "No"
+ ],
+ "14/18/1/retrieve/action/B/A/A/f": [
+  "literal",
+  "No"
+ ],
+ "14/18/1/retrieve/action/B/A/A/s": [
+  "literal",
+  "Yes"
+ ],
+ "14/18/1/retrieve/action/B/A/B/f": [
+  "literal",
+  "Yes"
+ ],
+ "14/18/1/retrieve/action/B/A/B/s": [
+  "literal",
+  "No"
+ ],
+ "14/18/1/retrieve/state/B/A/A/f": [
+  "literal",
+  "No"
+ ],
+ "14/18/1/retrieve/state/B/A/A/s": [
+  "literal",
+  "Yes"
+ ],
+ "14/18/1/retrieve/state/B/A/B/f": [
+  "literal",
+  "Yes"
+ ],
+ "14/18/1/retrieve/state/B/A/B/s": [
+  "literal",
+  "Yes"
+ ],
+ "14/2/0/explore/action/B/A/A/f": [
+  "explicit_start",
+  "Yes"
+ ],
+ "14/2/0/explore/action/B/A/A/s": [
+  "literal",
+  "No"
+ ],
+ "14/2/0/explore/action/B/A/B/f": [
+  "literal",
+  "No"
+ ],
+ "14/2/0/explore/action/B/A/B/s": [
+  "explicit_start",
+  "Yes"
+ ],
+ "14/2/0/explore/state/B/A/A/f": [
+  "explicit_start",
+  "No"
+ ],
+ "14/2/0/explore/state/B/A/A/s": [
+  "literal",
+  "No"
+ ],
+ "14/2/0/explore/state/B/A/B/f": [
+  "literal",
+  "No"
+ ],
+ "14/2/0/explore/state/B/A/B/s": [
+  "literal",
+  "No"
+ ],
+ "14/2/0/retrieve/action/B/A/A/f": [
+  "explicit_start",
+  "Yes"
+ ],
+ "14/2/0/retrieve/action/B/A/A/s": [
+  "literal",
+  "No"
+ ],
+ "14/2/0/retrieve/action/B/A/B/f": [
+  "explicit_start",
+  "No"
+ ],
+ "14/2/0/retrieve/action/B/A/B/s": [
+  "explicit_start",
+  "No"
+ ],
+ "14/2/0/retrieve/state/B/A/A/f": [
+  "explicit_start",
+  "Yes"
+ ],
+ "14/2/0/retrieve/state/B/A/A/s": [
+  "literal",
+  "No"
+ ],
+ "14/2/0/retrieve/state/B/A/B/f": [
+  "literal",
+  "No"
+ ],
+ "14/2/0/retrieve/state/B/A/B/s": [
+  "literal",
+  "Yes"
+ ],
+ "14/2/1/explore/action/B/A/A/f": [
+  "explicit_start",
+  "Yes"
+ ],
+ "14/2/1/explore/action/B/A/A/s": [
+  "literal",
+  "No"
+ ],
+ "14/2/1/explore/action/B/A/B/f": [
+  "literal",
+  "No"
+ ],
+ "14/2/1/explore/action/B/A/B/s": [
+  "explicit_start",
+  "Yes"
+ ],
+ "14/2/1/explore/state/B/A/A/f": [
+  "literal",
+  "Yes"
+ ],
+ "14/2/1/explore/state/B/A/A/s": [
+  "explicit_start",
+  "No"
+ ],
+ "14/2/1/explore/state/B/A/B/f": [
+  "literal",
+  "No"
+ ],
+ "14/2/1/explore/state/B/A/B/s": [
+  "literal",
+  "Yes"
+ ],
+ "14/2/1/retrieve/action/B/A/A/f": [
+  "explicit_start",
+  "Yes"
+ ],
+ "14/2/1/retrieve/action/B/A/A/s": [
+  "literal",
+  "No"
+ ],
+ "14/2/1/retrieve/action/B/A/B/f": [
+  "literal",
+  "No"
+ ],
+ "14/2/1/retrieve/action/B/A/B/s": [
+  "literal",
+  "Yes"
+ ],
+ "14/2/1/retrieve/state/B/A/A/f": [
+  "explicit_start",
+  "Yes"
+ ],
+ "14/2/1/retrieve/state/B/A/A/s": [
+  "literal",
+  "No"
+ ],
+ "14/2/1/retrieve/state/B/A/B/f": [
+  "literal",
+  "No"
+ ],
+ "14/2/1/retrieve/state/B/A/B/s": [
+  "literal",
+  "Yes"
+ ],
+ "19/10/0/explore/action/A/B/A/f": [
+  "explicit_start",
+  "No"
+ ],
+ "19/10/0/explore/action/A/B/A/s": [
+  "literal",
+  "No"
+ ],
+ "19/10/0/explore/action/A/B/B/f": [
+  "explicit_start",
+  "Yes"
+ ],
+ "19/10/0/explore/action/A/B/B/s": [
+  "literal",
+  "No"
+ ],
+ "19/10/0/explore/state/A/B/A/f": [
+  "literal",
+  "No"
+ ],
+ "19/10/0/explore/state/A/B/A/s": [
+  "literal",
+  "No"
+ ],
+ "19/10/0/explore/state/A/B/B/f": [
+  "explicit_start",
+  "Yes"
+ ],
+ "19/10/0/explore/state/A/B/B/s": [
+  "literal",
+  "No"
+ ],
+ "19/10/0/retrieve/action/A/B/A/f": [
+  "literal",
+  "No"
+ ],
+ "19/10/0/retrieve/action/A/B/A/s": [
+  "literal",
+  "No"
+ ],
+ "19/10/0/retrieve/action/A/B/B/f": [
+  "explicit_start",
+  "Yes"
+ ],
+ "19/10/0/retrieve/action/A/B/B/s": [
+  "literal",
+  "No"
+ ],
+ "19/10/0/retrieve/state/A/B/A/f": [
+  "explicit_start",
+  "Yes"
+ ],
+ "19/10/0/retrieve/state/A/B/A/s": [
+  "explicit_start",
+  "No"
+ ],
+ "19/10/0/retrieve/state/A/B/B/f": [
+  "explicit_start",
+  "No"
+ ],
+ "19/10/0/retrieve/state/A/B/B/s": [
+  "literal",
+  "No"
+ ],
+ "19/10/1/explore/action/A/B/A/f": [
+  "literal",
+  "No"
+ ],
+ "19/10/1/explore/action/A/B/A/s": [
+  "literal",
+  "No"
+ ],
+ "19/10/1/explore/action/A/B/B/f": [
+  "explicit_start",
+  "No"
+ ],
+ "19/10/1/explore/action/A/B/B/s": [
+  "literal",
+  "No"
+ ],
+ "19/10/1/explore/state/A/B/A/f": [
+  "literal",
+  "Yes"
+ ],
+ "19/10/1/explore/state/A/B/A/s": [
+  "literal",
+  "No"
+ ],
+ "19/10/1/explore/state/A/B/B/f": [
+  "literal",
+  "No"
+ ],
+ "19/10/1/explore/state/A/B/B/s": [
+  "literal",
+  "No"
+ ],
+ "19/10/1/retrieve/action/A/B/A/f": [
+  "literal",
+  "No"
+ ],
+ "19/10/1/retrieve/action/A/B/A/s": [
+  "literal",
+  "No"
+ ],
+ "19/10/1/retrieve/action/A/B/B/f": [
+  "literal",
+  "No"
+ ],
+ "19/10/1/retrieve/action/A/B/B/s": [
+  "literal",
+  "No"
+ ],
+ "19/10/1/retrieve/state/A/B/A/f": [
+  "literal",
+  "No"
+ ],
+ "19/10/1/retrieve/state/A/B/A/s": [
+  "literal",
+  "No"
+ ],
+ "19/10/1/retrieve/state/A/B/B/f": [
+  "literal",
+  "No"
+ ],
+ "19/10/1/retrieve/state/A/B/B/s": [
+  "literal",
+  "No"
+ ],
+ "19/18/0/explore/action/A/B/A/f": [
+  "literal",
+  "No"
+ ],
+ "19/18/0/explore/action/A/B/A/s": [
+  "explicit_start",
+  "Yes"
+ ],
+ "19/18/0/explore/action/A/B/B/f": [
+  "literal",
+  "Yes"
+ ],
+ "19/18/0/explore/action/A/B/B/s": [
+  "explicit_start",
+  "No"
+ ],
+ "19/18/0/explore/state/A/B/A/f": [
+  "literal",
+  "No"
+ ],
+ "19/18/0/explore/state/A/B/A/s": [
+  "literal",
+  "Yes"
+ ],
+ "19/18/0/explore/state/A/B/B/f": [
+  "literal",
+  "Yes"
+ ],
+ "19/18/0/explore/state/A/B/B/s": [
+  "literal",
+  "No"
+ ],
+ "19/18/0/retrieve/action/A/B/A/f": [
+  "literal",
+  "No"
+ ],
+ "19/18/0/retrieve/action/A/B/A/s": [
+  "explicit_start",
+  "Yes"
+ ],
+ "19/18/0/retrieve/action/A/B/B/f": [
+  "explicit_start",
+  "Yes"
+ ],
+ "19/18/0/retrieve/action/A/B/B/s": [
+  "literal",
+  "No"
+ ],
+ "19/18/0/retrieve/state/A/B/A/f": [
+  "literal",
+  "No"
+ ],
+ "19/18/0/retrieve/state/A/B/A/s": [
+  "literal",
+  "Yes"
+ ],
+ "19/18/0/retrieve/state/A/B/B/f": [
+  "literal",
+  "Yes"
+ ],
+ "19/18/0/retrieve/state/A/B/B/s": [
+  "literal",
+  "No"
+ ],
+ "19/18/1/explore/action/A/B/A/f": [
+  "literal",
+  "No"
+ ],
+ "19/18/1/explore/action/A/B/A/s": [
+  "explicit_start",
+  "Yes"
+ ],
+ "19/18/1/explore/action/A/B/B/f": [
+  "literal",
+  "Yes"
+ ],
+ "19/18/1/explore/action/A/B/B/s": [
+  "literal",
+  "No"
+ ],
+ "19/18/1/explore/state/A/B/A/f": [
+  "literal",
+  "No"
+ ],
+ "19/18/1/explore/state/A/B/A/s": [
+  "literal",
+  "No"
+ ],
+ "19/18/1/explore/state/A/B/B/f": [
+  "literal",
+  "Yes"
+ ],
+ "19/18/1/explore/state/A/B/B/s": [
+  "literal",
+  "No"
+ ],
+ "19/18/1/retrieve/action/A/B/A/f": [
+  "explicit_start",
+  "No"
+ ],
+ "19/18/1/retrieve/action/A/B/A/s": [
+  "literal",
+  "No"
+ ],
+ "19/18/1/retrieve/action/A/B/B/f": [
+  "explicit_start",
+  "Yes"
+ ],
+ "19/18/1/retrieve/action/A/B/B/s": [
+  "explicit_start",
+  "No"
+ ],
+ "19/18/1/retrieve/state/A/B/A/f": [
+  "literal",
+  "No"
+ ],
+ "19/18/1/retrieve/state/A/B/A/s": [
+  "literal",
+  "Yes"
+ ],
+ "19/18/1/retrieve/state/A/B/B/f": [
+  "explicit_start",
+  "Yes"
+ ],
+ "19/18/1/retrieve/state/A/B/B/s": [
+  "explicit_end",
+  "No"
+ ],
+ "19/2/0/explore/action/A/B/A/f": [
+  "literal",
+  "Yes"
+ ],
+ "19/2/0/explore/action/A/B/A/s": [
+  "literal",
+  "No"
+ ],
+ "19/2/0/explore/action/A/B/B/f": [
+  "literal",
+  "No"
+ ],
+ "19/2/0/explore/action/A/B/B/s": [
+  "literal",
+  "Yes"
+ ],
+ "19/2/0/explore/state/A/B/A/f": [
+  "literal",
+  "Yes"
+ ],
+ "19/2/0/explore/state/A/B/A/s": [
+  "literal",
+  "No"
+ ],
+ "19/2/0/explore/state/A/B/B/f": [
+  "literal",
+  "No"
+ ],
+ "19/2/0/explore/state/A/B/B/s": [
+  "literal",
+  "Yes"
+ ],
+ "19/2/0/retrieve/action/A/B/A/f": [
+  "explicit_start",
+  "Yes"
+ ],
+ "19/2/0/retrieve/action/A/B/A/s": [
+  "literal",
+  "No"
+ ],
+ "19/2/0/retrieve/action/A/B/B/f": [
+  "literal",
+  "No"
+ ],
+ "19/2/0/retrieve/action/A/B/B/s": [
+  "explicit_start",
+  "Yes"
+ ],
+ "19/2/0/retrieve/state/A/B/A/f": [
+  "literal",
+  "Yes"
+ ],
+ "19/2/0/retrieve/state/A/B/A/s": [
+  "literal",
+  "No"
+ ],
+ "19/2/0/retrieve/state/A/B/B/f": [
+  "literal",
+  "No"
+ ],
+ "19/2/0/retrieve/state/A/B/B/s": [
+  "literal",
+  "Yes"
+ ],
+ "19/2/1/explore/action/A/B/A/f": [
+  "literal",
+  "Yes"
+ ],
+ "19/2/1/explore/action/A/B/A/s": [
+  "literal",
+  "No"
+ ],
+ "19/2/1/explore/action/A/B/B/f": [
+  "literal",
+  "No"
+ ],
+ "19/2/1/explore/action/A/B/B/s": [
+  "explicit_start",
+  "Yes"
+ ],
+ "19/2/1/explore/state/A/B/A/f": [
+  "literal",
+  "Yes"
+ ],
+ "19/2/1/explore/state/A/B/A/s": [
+  "literal",
+  "No"
+ ],
+ "19/2/1/explore/state/A/B/B/f": [
+  "literal",
+  "No"
+ ],
+ "19/2/1/explore/state/A/B/B/s": [
+  "literal",
+  "Yes"
+ ],
+ "19/2/1/retrieve/action/A/B/A/f": [
+  "literal",
+  "No"
+ ],
+ "19/2/1/retrieve/action/A/B/A/s": [
+  "literal",
+  "No"
+ ],
+ "19/2/1/retrieve/action/A/B/B/f": [
+  "literal",
+  "No"
+ ],
+ "19/2/1/retrieve/action/A/B/B/s": [
+  "literal",
+  "Yes"
+ ],
+ "19/2/1/retrieve/state/A/B/A/f": [
+  "explicit_start",
+  "Yes"
+ ],
+ "19/2/1/retrieve/state/A/B/A/s": [
+  "literal",
+  "No"
+ ],
+ "19/2/1/retrieve/state/A/B/B/f": [
+  "literal",
+  "No"
+ ],
+ "19/2/1/retrieve/state/A/B/B/s": [
+  "literal",
+  "Yes"
+ ],
+ "20/10/0/explore/action/B/B/A/f": [
+  "explicit_start",
+  "Yes"
+ ],
+ "20/10/0/explore/action/B/B/A/s": [
+  "literal",
+  "No"
+ ],
+ "20/10/0/explore/action/B/B/B/f": [
+  "literal",
+  "No"
+ ],
+ "20/10/0/explore/action/B/B/B/s": [
+  "literal",
+  "No"
+ ],
+ "20/10/0/explore/state/B/B/A/f": [
+  "literal",
+  "No"
+ ],
+ "20/10/0/explore/state/B/B/A/s": [
+  "literal",
+  "No"
+ ],
+ "20/10/0/explore/state/B/B/B/f": [
+  "explicit_start",
+  "No"
+ ],
+ "20/10/0/explore/state/B/B/B/s": [
+  "literal",
+  "No"
+ ],
+ "20/10/0/retrieve/action/B/B/A/f": [
+  "literal",
+  "No"
+ ],
+ "20/10/0/retrieve/action/B/B/A/s": [
+  "literal",
+  "No"
+ ],
+ "20/10/0/retrieve/action/B/B/B/f": [
+  "explicit_start",
+  "Yes"
+ ],
+ "20/10/0/retrieve/action/B/B/B/s": [
+  "literal",
+  "No"
+ ],
+ "20/10/0/retrieve/state/B/B/A/f": [
+  "literal",
+  "No"
+ ],
+ "20/10/0/retrieve/state/B/B/A/s": [
+  "literal",
+  "No"
+ ],
+ "20/10/0/retrieve/state/B/B/B/f": [
+  "explicit_start",
+  "No"
+ ],
+ "20/10/0/retrieve/state/B/B/B/s": [
+  "literal",
+  "No"
+ ],
+ "20/10/1/explore/action/B/B/A/f": [
+  "literal",
+  "No"
+ ],
+ "20/10/1/explore/action/B/B/A/s": [
+  "literal",
+  "No"
+ ],
+ "20/10/1/explore/action/B/B/B/f": [
+  "literal",
+  "No"
+ ],
+ "20/10/1/explore/action/B/B/B/s": [
+  "literal",
+  "No"
+ ],
+ "20/10/1/explore/state/B/B/A/f": [
+  "literal",
+  "No"
+ ],
+ "20/10/1/explore/state/B/B/A/s": [
+  "explicit_start",
+  "No"
+ ],
+ "20/10/1/explore/state/B/B/B/f": [
+  "literal",
+  "No"
+ ],
+ "20/10/1/explore/state/B/B/B/s": [
+  "literal",
+  "No"
+ ],
+ "20/10/1/retrieve/action/B/B/A/f": [
+  "explicit_start",
+  "Yes"
+ ],
+ "20/10/1/retrieve/action/B/B/A/s": [
+  "literal",
+  "No"
+ ],
+ "20/10/1/retrieve/action/B/B/B/f": [
+  "literal",
+  "No"
+ ],
+ "20/10/1/retrieve/action/B/B/B/s": [
+  "literal",
+  "No"
+ ],
+ "20/10/1/retrieve/state/B/B/A/f": [
+  "explicit_start",
+  "Yes"
+ ],
+ "20/10/1/retrieve/state/B/B/A/s": [
+  "literal",
+  "No"
+ ],
+ "20/10/1/retrieve/state/B/B/B/f": [
+  "explicit_start",
+  "No"
+ ],
+ "20/10/1/retrieve/state/B/B/B/s": [
+  "literal",
+  "No"
+ ],
+ "20/18/0/explore/action/B/B/A/f": [
+  "literal",
+  "No"
+ ],
+ "20/18/0/explore/action/B/B/A/s": [
+  "literal",
+  "Yes"
+ ],
+ "20/18/0/explore/action/B/B/B/f": [
+  "explicit_start",
+  "Yes"
+ ],
+ "20/18/0/explore/action/B/B/B/s": [
+  "literal",
+  "No"
+ ],
+ "20/18/0/explore/state/B/B/A/f": [
+  "literal",
+  "No"
+ ],
+ "20/18/0/explore/state/B/B/A/s": [
+  "literal",
+  "Yes"
+ ],
+ "20/18/0/explore/state/B/B/B/f": [
+  "literal",
+  "Yes"
+ ],
+ "20/18/0/explore/state/B/B/B/s": [
+  "literal",
+  "No"
+ ],
+ "20/18/0/retrieve/action/B/B/A/f": [
+  "explicit_start",
+  "No"
+ ],
+ "20/18/0/retrieve/action/B/B/A/s": [
+  "literal",
+  "Yes"
+ ],
+ "20/18/0/retrieve/action/B/B/B/f": [
+  "literal",
+  "Yes"
+ ],
+ "20/18/0/retrieve/action/B/B/B/s": [
+  "literal",
+  "No"
+ ],
+ "20/18/0/retrieve/state/B/B/A/f": [
+  "literal",
+  "No"
+ ],
+ "20/18/0/retrieve/state/B/B/A/s": [
+  "literal",
+  "Yes"
+ ],
+ "20/18/0/retrieve/state/B/B/B/f": [
+  "literal",
+  "Yes"
+ ],
+ "20/18/0/retrieve/state/B/B/B/s": [
+  "literal",
+  "No"
+ ],
+ "20/18/1/explore/action/B/B/A/f": [
+  "literal",
+  "No"
+ ],
+ "20/18/1/explore/action/B/B/A/s": [
+  "explicit_start",
+  "Yes"
+ ],
+ "20/18/1/explore/action/B/B/B/f": [
+  "literal",
+  "Yes"
+ ],
+ "20/18/1/explore/action/B/B/B/s": [
+  "literal",
+  "No"
+ ],
+ "20/18/1/explore/state/B/B/A/f": [
+  "literal",
+  "No"
+ ],
+ "20/18/1/explore/state/B/B/A/s": [
+  "literal",
+  "Yes"
+ ],
+ "20/18/1/explore/state/B/B/B/f": [
+  "explicit_start",
+  "Yes"
+ ],
+ "20/18/1/explore/state/B/B/B/s": [
+  "literal",
+  "No"
+ ],
+ "20/18/1/retrieve/action/B/B/A/f": [
+  "literal",
+  "Yes"
+ ],
+ "20/18/1/retrieve/action/B/B/A/s": [
+  "literal",
+  "No"
+ ],
+ "20/18/1/retrieve/action/B/B/B/f": [
+  "explicit_start",
+  "Yes"
+ ],
+ "20/18/1/retrieve/action/B/B/B/s": [
+  "literal",
+  "No"
+ ],
+ "20/18/1/retrieve/state/B/B/A/f": [
+  "literal",
+  "No"
+ ],
+ "20/18/1/retrieve/state/B/B/A/s": [
+  "literal",
+  "No"
+ ],
+ "20/18/1/retrieve/state/B/B/B/f": [
+  "explicit_start",
+  "Yes"
+ ],
+ "20/18/1/retrieve/state/B/B/B/s": [
+  "literal",
+  "No"
+ ],
+ "20/2/0/explore/action/B/B/A/f": [
+  "literal",
+  "Yes"
+ ],
+ "20/2/0/explore/action/B/B/A/s": [
+  "literal",
+  "No"
+ ],
+ "20/2/0/explore/action/B/B/B/f": [
+  "literal",
+  "No"
+ ],
+ "20/2/0/explore/action/B/B/B/s": [
+  "explicit_start",
+  "Yes"
+ ],
+ "20/2/0/explore/state/B/B/A/f": [
+  "explicit_start",
+  "Yes"
+ ],
+ "20/2/0/explore/state/B/B/A/s": [
+  "literal",
+  "No"
+ ],
+ "20/2/0/explore/state/B/B/B/f": [
+  "literal",
+  "No"
+ ],
+ "20/2/0/explore/state/B/B/B/s": [
+  "literal",
+  "Yes"
+ ],
+ "20/2/0/retrieve/action/B/B/A/f": [
+  "explicit_start",
+  "Yes"
+ ],
+ "20/2/0/retrieve/action/B/B/A/s": [
+  "literal",
+  "No"
+ ],
+ "20/2/0/retrieve/action/B/B/B/f": [
+  "explicit_start",
+  "No"
+ ],
+ "20/2/0/retrieve/action/B/B/B/s": [
+  "explicit_start",
+  "Yes"
+ ],
+ "20/2/0/retrieve/state/B/B/A/f": [
+  "explicit_start",
+  "Yes"
+ ],
+ "20/2/0/retrieve/state/B/B/A/s": [
+  "literal",
+  "No"
+ ],
+ "20/2/0/retrieve/state/B/B/B/f": [
+  "literal",
+  "No"
+ ],
+ "20/2/0/retrieve/state/B/B/B/s": [
+  "literal",
+  "No"
+ ],
+ "20/2/1/explore/action/B/B/A/f": [
+  "explicit_start",
+  "Yes"
+ ],
+ "20/2/1/explore/action/B/B/A/s": [
+  "literal",
+  "No"
+ ],
+ "20/2/1/explore/action/B/B/B/f": [
+  "literal",
+  "No"
+ ],
+ "20/2/1/explore/action/B/B/B/s": [
+  "literal",
+  "Yes"
+ ],
+ "20/2/1/explore/state/B/B/A/f": [
+  "literal",
+  "Yes"
+ ],
+ "20/2/1/explore/state/B/B/A/s": [
+  "literal",
+  "No"
+ ],
+ "20/2/1/explore/state/B/B/B/f": [
+  "literal",
+  "No"
+ ],
+ "20/2/1/explore/state/B/B/B/s": [
+  "literal",
+  "Yes"
+ ],
+ "20/2/1/retrieve/action/B/B/A/f": [
+  "explicit_start",
+  "Yes"
+ ],
+ "20/2/1/retrieve/action/B/B/A/s": [
+  "literal",
+  "No"
+ ],
+ "20/2/1/retrieve/action/B/B/B/f": [
+  "literal",
+  "No"
+ ],
+ "20/2/1/retrieve/action/B/B/B/s": [
+  "literal",
+  "Yes"
+ ],
+ "20/2/1/retrieve/state/B/B/A/f": [
+  "explicit_start",
+  "No"
+ ],
+ "20/2/1/retrieve/state/B/B/A/s": [
+  "literal",
+  "No"
+ ],
+ "20/2/1/retrieve/state/B/B/B/f": [
+  "literal",
+  "No"
+ ],
+ "20/2/1/retrieve/state/B/B/B/s": [
+  "literal",
+  "Yes"
+ ],
+ "26/10/0/explore/action/B/B/A/f": [
+  "literal",
+  "No"
+ ],
+ "26/10/0/explore/action/B/B/A/s": [
+  "literal",
+  "No"
+ ],
+ "26/10/0/explore/action/B/B/B/f": [
+  "literal",
+  "No"
+ ],
+ "26/10/0/explore/action/B/B/B/s": [
+  "literal",
+  "No"
+ ],
+ "26/10/0/explore/state/B/B/A/f": [
+  "literal",
+  "No"
+ ],
+ "26/10/0/explore/state/B/B/A/s": [
+  "literal",
+  "No"
+ ],
+ "26/10/0/explore/state/B/B/B/f": [
+  "explicit_start",
+  "No"
+ ],
+ "26/10/0/explore/state/B/B/B/s": [
+  "literal",
+  "No"
+ ],
+ "26/10/0/retrieve/action/B/B/A/f": [
+  "literal",
+  "No"
+ ],
+ "26/10/0/retrieve/action/B/B/A/s": [
+  "literal",
+  "No"
+ ],
+ "26/10/0/retrieve/action/B/B/B/f": [
+  "explicit_start",
+  "Yes"
+ ],
+ "26/10/0/retrieve/action/B/B/B/s": [
+  "literal",
+  "No"
+ ],
+ "26/10/0/retrieve/state/B/B/A/f": [
+  "literal",
+  "No"
+ ],
+ "26/10/0/retrieve/state/B/B/A/s": [
+  "literal",
+  "No"
+ ],
+ "26/10/0/retrieve/state/B/B/B/f": [
+  "explicit_start",
+  "No"
+ ],
+ "26/10/0/retrieve/state/B/B/B/s": [
+  "literal",
+  "No"
+ ],
+ "26/10/1/explore/action/B/B/A/f": [
+  "explicit_start",
+  "No"
+ ],
+ "26/10/1/explore/action/B/B/A/s": [
+  "literal",
+  "No"
+ ],
+ "26/10/1/explore/action/B/B/B/f": [
+  "explicit_start",
+  "Yes"
+ ],
+ "26/10/1/explore/action/B/B/B/s": [
+  "literal",
+  "No"
+ ],
+ "26/10/1/explore/state/B/B/A/f": [
+  "literal",
+  "Yes"
+ ],
+ "26/10/1/explore/state/B/B/A/s": [
+  "literal",
+  "No"
+ ],
+ "26/10/1/explore/state/B/B/B/f": [
+  "literal",
+  "No"
+ ],
+ "26/10/1/explore/state/B/B/B/s": [
+  "literal",
+  "No"
+ ],
+ "26/10/1/retrieve/action/B/B/A/f": [
+  "explicit_start",
+  "Yes"
+ ],
+ "26/10/1/retrieve/action/B/B/A/s": [
+  "literal",
+  "No"
+ ],
+ "26/10/1/retrieve/action/B/B/B/f": [
+  "literal",
+  "No"
+ ],
+ "26/10/1/retrieve/action/B/B/B/s": [
+  "literal",
+  "No"
+ ],
+ "26/10/1/retrieve/state/B/B/A/f": [
+  "literal",
+  "No"
+ ],
+ "26/10/1/retrieve/state/B/B/A/s": [
+  "literal",
+  "No"
+ ],
+ "26/10/1/retrieve/state/B/B/B/f": [
+  "literal",
+  "No"
+ ],
+ "26/10/1/retrieve/state/B/B/B/s": [
+  "literal",
+  "No"
+ ],
+ "26/18/0/explore/action/B/B/A/f": [
+  "literal",
+  "No"
+ ],
+ "26/18/0/explore/action/B/B/A/s": [
+  "literal",
+  "Yes"
+ ],
+ "26/18/0/explore/action/B/B/B/f": [
+  "explicit_start",
+  "Yes"
+ ],
+ "26/18/0/explore/action/B/B/B/s": [
+  "literal",
+  "No"
+ ],
+ "26/18/0/explore/state/B/B/A/f": [
+  "literal",
+  "No"
+ ],
+ "26/18/0/explore/state/B/B/A/s": [
+  "literal",
+  "Yes"
+ ],
+ "26/18/0/explore/state/B/B/B/f": [
+  "explicit_start",
+  "No"
+ ],
+ "26/18/0/explore/state/B/B/B/s": [
+  "literal",
+  "No"
+ ],
+ "26/18/0/retrieve/action/B/B/A/f": [
+  "literal",
+  "No"
+ ],
+ "26/18/0/retrieve/action/B/B/A/s": [
+  "literal",
+  "Yes"
+ ],
+ "26/18/0/retrieve/action/B/B/B/f": [
+  "explicit_start",
+  "Yes"
+ ],
+ "26/18/0/retrieve/action/B/B/B/s": [
+  "literal",
+  "No"
+ ],
+ "26/18/0/retrieve/state/B/B/A/f": [
+  "explicit_start",
+  "No"
+ ],
+ "26/18/0/retrieve/state/B/B/A/s": [
+  "literal",
+  "No"
+ ],
+ "26/18/0/retrieve/state/B/B/B/f": [
+  "literal",
+  "Yes"
+ ],
+ "26/18/0/retrieve/state/B/B/B/s": [
+  "literal",
+  "No"
+ ],
+ "26/18/1/explore/action/B/B/A/f": [
+  "explicit_start",
+  "No"
+ ],
+ "26/18/1/explore/action/B/B/A/s": [
+  "literal",
+  "Yes"
+ ],
+ "26/18/1/explore/action/B/B/B/f": [
+  "literal",
+  "Yes"
+ ],
+ "26/18/1/explore/action/B/B/B/s": [
+  "literal",
+  "No"
+ ],
+ "26/18/1/explore/state/B/B/A/f": [
+  "explicit_start",
+  "No"
+ ],
+ "26/18/1/explore/state/B/B/A/s": [
+  "literal",
+  "Yes"
+ ],
+ "26/18/1/explore/state/B/B/B/f": [
+  "explicit_start",
+  "No"
+ ],
+ "26/18/1/explore/state/B/B/B/s": [
+  "literal",
+  "No"
+ ],
+ "26/18/1/retrieve/action/B/B/A/f": [
+  "literal",
+  "No"
+ ],
+ "26/18/1/retrieve/action/B/B/A/s": [
+  "explicit_start",
+  "Yes"
+ ],
+ "26/18/1/retrieve/action/B/B/B/f": [
+  "literal",
+  "Yes"
+ ],
+ "26/18/1/retrieve/action/B/B/B/s": [
+  "literal",
+  "No"
+ ],
+ "26/18/1/retrieve/state/B/B/A/f": [
+  "literal",
+  "No"
+ ],
+ "26/18/1/retrieve/state/B/B/A/s": [
+  "literal",
+  "Yes"
+ ],
+ "26/18/1/retrieve/state/B/B/B/f": [
+  "explicit_start",
+  "Yes"
+ ],
+ "26/18/1/retrieve/state/B/B/B/s": [
+  "literal",
+  "No"
+ ],
+ "26/2/0/explore/action/B/B/A/f": [
+  "literal",
+  "Yes"
+ ],
+ "26/2/0/explore/action/B/B/A/s": [
+  "literal",
+  "No"
+ ],
+ "26/2/0/explore/action/B/B/B/f": [
+  "explicit_start",
+  "No"
+ ],
+ "26/2/0/explore/action/B/B/B/s": [
+  "explicit_start",
+  "Yes"
+ ],
+ "26/2/0/explore/state/B/B/A/f": [
+  "literal",
+  "No"
+ ],
+ "26/2/0/explore/state/B/B/A/s": [
+  "literal",
+  "No"
+ ],
+ "26/2/0/explore/state/B/B/B/f": [
+  "literal",
+  "No"
+ ],
+ "26/2/0/explore/state/B/B/B/s": [
+  "literal",
+  "Yes"
+ ],
+ "26/2/0/retrieve/action/B/B/A/f": [
+  "literal",
+  "Yes"
+ ],
+ "26/2/0/retrieve/action/B/B/A/s": [
+  "literal",
+  "No"
+ ],
+ "26/2/0/retrieve/action/B/B/B/f": [
+  "literal",
+  "No"
+ ],
+ "26/2/0/retrieve/action/B/B/B/s": [
+  "literal",
+  "No"
+ ],
+ "26/2/0/retrieve/state/B/B/A/f": [
+  "literal",
+  "Yes"
+ ],
+ "26/2/0/retrieve/state/B/B/A/s": [
+  "literal",
+  "No"
+ ],
+ "26/2/0/retrieve/state/B/B/B/f": [
+  "literal",
+  "No"
+ ],
+ "26/2/0/retrieve/state/B/B/B/s": [
+  "literal",
+  "No"
+ ],
+ "26/2/1/explore/action/B/B/A/f": [
+  "literal",
+  "Yes"
+ ],
+ "26/2/1/explore/action/B/B/A/s": [
+  "literal",
+  "No"
+ ],
+ "26/2/1/explore/action/B/B/B/f": [
+  "literal",
+  "No"
+ ],
+ "26/2/1/explore/action/B/B/B/s": [
+  "literal",
+  "Yes"
+ ],
+ "26/2/1/explore/state/B/B/A/f": [
+  "explicit_start",
+  "No"
+ ],
+ "26/2/1/explore/state/B/B/A/s": [
+  "literal",
+  "No"
+ ],
+ "26/2/1/explore/state/B/B/B/f": [
+  "literal",
+  "No"
+ ],
+ "26/2/1/explore/state/B/B/B/s": [
+  "literal",
+  "Yes"
+ ],
+ "26/2/1/retrieve/action/B/B/A/f": [
+  "literal",
+  "Yes"
+ ],
+ "26/2/1/retrieve/action/B/B/A/s": [
+  "literal",
+  "No"
+ ],
+ "26/2/1/retrieve/action/B/B/B/f": [
+  "literal",
+  "No"
+ ],
+ "26/2/1/retrieve/action/B/B/B/s": [
+  "literal",
+  "Yes"
+ ],
+ "26/2/1/retrieve/state/B/B/A/f": [
+  "literal",
+  "Yes"
+ ],
+ "26/2/1/retrieve/state/B/B/A/s": [
+  "literal",
+  "No"
+ ],
+ "26/2/1/retrieve/state/B/B/B/f": [
+  "literal",
+  "No"
+ ],
+ "26/2/1/retrieve/state/B/B/B/s": [
+  "literal",
+  "Yes"
+ ],
+ "8/10/0/explore/action/A/A/A/f": [
+  "explicit_start",
+  "No"
+ ],
+ "8/10/0/explore/action/A/A/A/s": [
+  "literal",
+  "No"
+ ],
+ "8/10/0/explore/action/A/A/B/f": [
+  "literal",
+  "No"
+ ],
+ "8/10/0/explore/action/A/A/B/s": [
+  "literal",
+  "No"
+ ],
+ "8/10/0/explore/state/A/A/A/f": [
+  "literal",
+  "No"
+ ],
+ "8/10/0/explore/state/A/A/A/s": [
+  "literal",
+  "No"
+ ],
+ "8/10/0/explore/state/A/A/B/f": [
+  "explicit_start",
+  "No"
+ ],
+ "8/10/0/explore/state/A/A/B/s": [
+  "literal",
+  "No"
+ ],
+ "8/10/0/retrieve/action/A/A/A/f": [
+  "explicit_start",
+  "No"
+ ],
+ "8/10/0/retrieve/action/A/A/A/s": [
+  "literal",
+  "No"
+ ],
+ "8/10/0/retrieve/action/A/A/B/f": [
+  "explicit_start",
+  "Yes"
+ ],
+ "8/10/0/retrieve/action/A/A/B/s": [
+  "literal",
+  "No"
+ ],
+ "8/10/0/retrieve/state/A/A/A/f": [
+  "literal",
+  "No"
+ ],
+ "8/10/0/retrieve/state/A/A/A/s": [
+  "literal",
+  "No"
+ ],
+ "8/10/0/retrieve/state/A/A/B/f": [
+  "explicit_start",
+  "No"
+ ],
+ "8/10/0/retrieve/state/A/A/B/s": [
+  "literal",
+  "No"
+ ],
+ "8/10/1/explore/action/A/A/A/f": [
+  "explicit_start",
+  "Yes"
+ ],
+ "8/10/1/explore/action/A/A/A/s": [
+  "literal",
+  "No"
+ ],
+ "8/10/1/explore/action/A/A/B/f": [
+  "literal",
+  "No"
+ ],
+ "8/10/1/explore/action/A/A/B/s": [
+  "literal",
+  "No"
+ ],
+ "8/10/1/explore/state/A/A/A/f": [
+  "literal",
+  "No"
+ ],
+ "8/10/1/explore/state/A/A/A/s": [
+  "explicit_start",
+  "No"
+ ],
+ "8/10/1/explore/state/A/A/B/f": [
+  "explicit_start",
+  "No"
+ ],
+ "8/10/1/explore/state/A/A/B/s": [
+  "literal",
+  "No"
+ ],
+ "8/10/1/retrieve/action/A/A/A/f": [
+  "explicit_start",
+  "Yes"
+ ],
+ "8/10/1/retrieve/action/A/A/A/s": [
+  "literal",
+  "No"
+ ],
+ "8/10/1/retrieve/action/A/A/B/f": [
+  "literal",
+  "No"
+ ],
+ "8/10/1/retrieve/action/A/A/B/s": [
+  "literal",
+  "No"
+ ],
+ "8/10/1/retrieve/state/A/A/A/f": [
+  "explicit_start",
+  "Yes"
+ ],
+ "8/10/1/retrieve/state/A/A/A/s": [
+  "literal",
+  "No"
+ ],
+ "8/10/1/retrieve/state/A/A/B/f": [
+  "literal",
+  "No"
+ ],
+ "8/10/1/retrieve/state/A/A/B/s": [
+  "explicit_start",
+  "No"
+ ],
+ "8/18/0/explore/action/A/A/A/f": [
+  "literal",
+  "No"
+ ],
+ "8/18/0/explore/action/A/A/A/s": [
+  "literal",
+  "Yes"
+ ],
+ "8/18/0/explore/action/A/A/B/f": [
+  "literal",
+  "Yes"
+ ],
+ "8/18/0/explore/action/A/A/B/s": [
+  "literal",
+  "No"
+ ],
+ "8/18/0/explore/state/A/A/A/f": [
+  "literal",
+  "No"
+ ],
+ "8/18/0/explore/state/A/A/A/s": [
+  "literal",
+  "Yes"
+ ],
+ "8/18/0/explore/state/A/A/B/f": [
+  "explicit_start",
+  "Yes"
+ ],
+ "8/18/0/explore/state/A/A/B/s": [
+  "literal",
+  "No"
+ ],
+ "8/18/0/retrieve/action/A/A/A/f": [
+  "literal",
+  "No"
+ ],
+ "8/18/0/retrieve/action/A/A/A/s": [
+  "explicit_start",
+  "Yes"
+ ],
+ "8/18/0/retrieve/action/A/A/B/f": [
+  "explicit_start",
+  "Yes"
+ ],
+ "8/18/0/retrieve/action/A/A/B/s": [
+  "literal",
+  "No"
+ ],
+ "8/18/0/retrieve/state/A/A/A/f": [
+  "literal",
+  "No"
+ ],
+ "8/18/0/retrieve/state/A/A/A/s": [
+  "literal",
+  "Yes"
+ ],
+ "8/18/0/retrieve/state/A/A/B/f": [
+  "literal",
+  "Yes"
+ ],
+ "8/18/0/retrieve/state/A/A/B/s": [
+  "literal",
+  "No"
+ ],
+ "8/18/1/explore/action/A/A/A/f": [
+  "literal",
+  "No"
+ ],
+ "8/18/1/explore/action/A/A/A/s": [
+  "explicit_start",
+  "No"
+ ],
+ "8/18/1/explore/action/A/A/B/f": [
+  "explicit_start",
+  "Yes"
+ ],
+ "8/18/1/explore/action/A/A/B/s": [
+  "literal",
+  "No"
+ ],
+ "8/18/1/explore/state/A/A/A/f": [
+  "literal",
+  "No"
+ ],
+ "8/18/1/explore/state/A/A/A/s": [
+  "literal",
+  "No"
+ ],
+ "8/18/1/explore/state/A/A/B/f": [
+  "literal",
+  "Yes"
+ ],
+ "8/18/1/explore/state/A/A/B/s": [
+  "literal",
+  "No"
+ ],
+ "8/18/1/retrieve/action/A/A/A/f": [
+  "explicit_start",
+  "No"
+ ],
+ "8/18/1/retrieve/action/A/A/A/s": [
+  "explicit_start",
+  "No"
+ ],
+ "8/18/1/retrieve/action/A/A/B/f": [
+  "explicit_start",
+  "Yes"
+ ],
+ "8/18/1/retrieve/action/A/A/B/s": [
+  "literal",
+  "No"
+ ],
+ "8/18/1/retrieve/state/A/A/A/f": [
+  "explicit_start",
+  "No"
+ ],
+ "8/18/1/retrieve/state/A/A/A/s": [
+  "literal",
+  "Yes"
+ ],
+ "8/18/1/retrieve/state/A/A/B/f": [
+  "literal",
+  "No"
+ ],
+ "8/18/1/retrieve/state/A/A/B/s": [
+  "literal",
+  "No"
+ ],
+ "8/2/0/explore/action/A/A/A/f": [
+  "literal",
+  "Yes"
+ ],
+ "8/2/0/explore/action/A/A/A/s": [
+  "literal",
+  "No"
+ ],
+ "8/2/0/explore/action/A/A/B/f": [
+  "literal",
+  "No"
+ ],
+ "8/2/0/explore/action/A/A/B/s": [
+  "explicit_start",
+  "Yes"
+ ],
+ "8/2/0/explore/state/A/A/A/f": [
+  "literal",
+  "Yes"
+ ],
+ "8/2/0/explore/state/A/A/A/s": [
+  "explicit_end",
+  "No"
+ ],
+ "8/2/0/explore/state/A/A/B/f": [
+  "literal",
+  "No"
+ ],
+ "8/2/0/explore/state/A/A/B/s": [
+  "literal",
+  "Yes"
+ ],
+ "8/2/0/retrieve/action/A/A/A/f": [
+  "explicit_start",
+  "Yes"
+ ],
+ "8/2/0/retrieve/action/A/A/A/s": [
+  "explicit_start",
+  "No"
+ ],
+ "8/2/0/retrieve/action/A/A/B/f": [
+  "literal",
+  "No"
+ ],
+ "8/2/0/retrieve/action/A/A/B/s": [
+  "explicit_start",
+  "Yes"
+ ],
+ "8/2/0/retrieve/state/A/A/A/f": [
+  "literal",
+  "No"
+ ],
+ "8/2/0/retrieve/state/A/A/A/s": [
+  "literal",
+  "No"
+ ],
+ "8/2/0/retrieve/state/A/A/B/f": [
+  "literal",
+  "No"
+ ],
+ "8/2/0/retrieve/state/A/A/B/s": [
+  "literal",
+  "Yes"
+ ],
+ "8/2/1/explore/action/A/A/A/f": [
+  "literal",
+  "Yes"
+ ],
+ "8/2/1/explore/action/A/A/A/s": [
+  "literal",
+  "No"
+ ],
+ "8/2/1/explore/action/A/A/B/f": [
+  "literal",
+  "No"
+ ],
+ "8/2/1/explore/action/A/A/B/s": [
+  "literal",
+  "Yes"
+ ],
+ "8/2/1/explore/state/A/A/A/f": [
+  "literal",
+  "Yes"
+ ],
+ "8/2/1/explore/state/A/A/A/s": [
+  "literal",
+  "No"
+ ],
+ "8/2/1/explore/state/A/A/B/f": [
+  "literal",
+  "No"
+ ],
+ "8/2/1/explore/state/A/A/B/s": [
+  "literal",
+  "Yes"
+ ],
+ "8/2/1/retrieve/action/A/A/A/f": [
+  "explicit_start",
+  "Yes"
+ ],
+ "8/2/1/retrieve/action/A/A/A/s": [
+  "literal",
+  "No"
+ ],
+ "8/2/1/retrieve/action/A/A/B/f": [
+  "explicit_start",
+  "No"
+ ],
+ "8/2/1/retrieve/action/A/A/B/s": [
+  "explicit_start",
+  "Yes"
+ ],
+ "8/2/1/retrieve/state/A/A/A/f": [
+  "literal",
+  "Yes"
+ ],
+ "8/2/1/retrieve/state/A/A/A/s": [
+  "literal",
+  "No"
+ ],
+ "8/2/1/retrieve/state/A/A/B/f": [
+  "literal",
+  "No"
+ ],
+ "8/2/1/retrieve/state/A/A/B/s": [
+  "literal",
+  "Yes"
+ ],
+ "9/10/0/explore/action/A/A/A/f": [
+  "literal",
+  "No"
+ ],
+ "9/10/0/explore/action/A/A/A/s": [
+  "literal",
+  "No"
+ ],
+ "9/10/0/explore/action/A/A/B/f": [
+  "explicit_start",
+  "Yes"
+ ],
+ "9/10/0/explore/action/A/A/B/s": [
+  "literal",
+  "No"
+ ],
+ "9/10/0/explore/state/A/A/A/f": [
+  "explicit_start",
+  "No"
+ ],
+ "9/10/0/explore/state/A/A/A/s": [
+  "literal",
+  "No"
+ ],
+ "9/10/0/explore/state/A/A/B/f": [
+  "literal",
+  "No"
+ ],
+ "9/10/0/explore/state/A/A/B/s": [
+  "literal",
+  "No"
+ ],
+ "9/10/0/retrieve/action/A/A/A/f": [
+  "explicit_start",
+  "No"
+ ],
+ "9/10/0/retrieve/action/A/A/A/s": [
+  "literal",
+  "No"
+ ],
+ "9/10/0/retrieve/action/A/A/B/f": [
+  "literal",
+  "No"
+ ],
+ "9/10/0/retrieve/action/A/A/B/s": [
+  "literal",
+  "No"
+ ],
+ "9/10/0/retrieve/state/A/A/A/f": [
+  "literal",
+  "No"
+ ],
+ "9/10/0/retrieve/state/A/A/A/s": [
+  "literal",
+  "No"
+ ],
+ "9/10/0/retrieve/state/A/A/B/f": [
+  "literal",
+  "No"
+ ],
+ "9/10/0/retrieve/state/A/A/B/s": [
+  "literal",
+  "No"
+ ],
+ "9/10/1/explore/action/A/A/A/f": [
+  "explicit_start",
+  "Yes"
+ ],
+ "9/10/1/explore/action/A/A/A/s": [
+  "literal",
+  "No"
+ ],
+ "9/10/1/explore/action/A/A/B/f": [
+  "literal",
+  "No"
+ ],
+ "9/10/1/explore/action/A/A/B/s": [
+  "literal",
+  "No"
+ ],
+ "9/10/1/explore/state/A/A/A/f": [
+  "explicit_start",
+  "No"
+ ],
+ "9/10/1/explore/state/A/A/A/s": [
+  "literal",
+  "No"
+ ],
+ "9/10/1/explore/state/A/A/B/f": [
+  "literal",
+  "No"
+ ],
+ "9/10/1/explore/state/A/A/B/s": [
+  "literal",
+  "No"
+ ],
+ "9/10/1/retrieve/action/A/A/A/f": [
+  "explicit_start",
+  "No"
+ ],
+ "9/10/1/retrieve/action/A/A/A/s": [
+  "literal",
+  "No"
+ ],
+ "9/10/1/retrieve/action/A/A/B/f": [
+  "literal",
+  "No"
+ ],
+ "9/10/1/retrieve/action/A/A/B/s": [
+  "literal",
+  "No"
+ ],
+ "9/10/1/retrieve/state/A/A/A/f": [
+  "literal",
+  "No"
+ ],
+ "9/10/1/retrieve/state/A/A/A/s": [
+  "literal",
+  "No"
+ ],
+ "9/10/1/retrieve/state/A/A/B/f": [
+  "literal",
+  "No"
+ ],
+ "9/10/1/retrieve/state/A/A/B/s": [
+  "literal",
+  "No"
+ ],
+ "9/18/0/explore/action/A/A/A/f": [
+  "literal",
+  "No"
+ ],
+ "9/18/0/explore/action/A/A/A/s": [
+  "literal",
+  "Yes"
+ ],
+ "9/18/0/explore/action/A/A/B/f": [
+  "literal",
+  "Yes"
+ ],
+ "9/18/0/explore/action/A/A/B/s": [
+  "literal",
+  "No"
+ ],
+ "9/18/0/explore/state/A/A/A/f": [
+  "literal",
+  "No"
+ ],
+ "9/18/0/explore/state/A/A/A/s": [
+  "literal",
+  "Yes"
+ ],
+ "9/18/0/explore/state/A/A/B/f": [
+  "literal",
+  "Yes"
+ ],
+ "9/18/0/explore/state/A/A/B/s": [
+  "literal",
+  "No"
+ ],
+ "9/18/0/retrieve/action/A/A/A/f": [
+  "literal",
+  "No"
+ ],
+ "9/18/0/retrieve/action/A/A/A/s": [
+  "literal",
+  "Yes"
+ ],
+ "9/18/0/retrieve/action/A/A/B/f": [
+  "explicit_start",
+  "Yes"
+ ],
+ "9/18/0/retrieve/action/A/A/B/s": [
+  "literal",
+  "No"
+ ],
+ "9/18/0/retrieve/state/A/A/A/f": [
+  "literal",
+  "No"
+ ],
+ "9/18/0/retrieve/state/A/A/A/s": [
+  "literal",
+  "Yes"
+ ],
+ "9/18/0/retrieve/state/A/A/B/f": [
+  "literal",
+  "Yes"
+ ],
+ "9/18/0/retrieve/state/A/A/B/s": [
+  "literal",
+  "No"
+ ],
+ "9/18/1/explore/action/A/A/A/f": [
+  "literal",
+  "No"
+ ],
+ "9/18/1/explore/action/A/A/A/s": [
+  "literal",
+  "Yes"
+ ],
+ "9/18/1/explore/action/A/A/B/f": [
+  "literal",
+  "Yes"
+ ],
+ "9/18/1/explore/action/A/A/B/s": [
+  "literal",
+  "No"
+ ],
+ "9/18/1/explore/state/A/A/A/f": [
+  "explicit_start",
+  "No"
+ ],
+ "9/18/1/explore/state/A/A/A/s": [
+  "literal",
+  "No"
+ ],
+ "9/18/1/explore/state/A/A/B/f": [
+  "explicit_start",
+  "Yes"
+ ],
+ "9/18/1/explore/state/A/A/B/s": [
+  "literal",
+  "No"
+ ],
+ "9/18/1/retrieve/action/A/A/A/f": [
+  "explicit_start",
+  "No"
+ ],
+ "9/18/1/retrieve/action/A/A/A/s": [
+  "explicit_start",
+  "Yes"
+ ],
+ "9/18/1/retrieve/action/A/A/B/f": [
+  "explicit_start",
+  "Yes"
+ ],
+ "9/18/1/retrieve/action/A/A/B/s": [
+  "explicit_end",
+  "No"
+ ],
+ "9/18/1/retrieve/state/A/A/A/f": [
+  "literal",
+  "No"
+ ],
+ "9/18/1/retrieve/state/A/A/A/s": [
+  "literal",
+  "Yes"
+ ],
+ "9/18/1/retrieve/state/A/A/B/f": [
+  "literal",
+  "Yes"
+ ],
+ "9/18/1/retrieve/state/A/A/B/s": [
+  "literal",
+  "No"
+ ],
+ "9/2/0/explore/action/A/A/A/f": [
+  "literal",
+  "Yes"
+ ],
+ "9/2/0/explore/action/A/A/A/s": [
+  "literal",
+  "No"
+ ],
+ "9/2/0/explore/action/A/A/B/f": [
+  "literal",
+  "No"
+ ],
+ "9/2/0/explore/action/A/A/B/s": [
+  "literal",
+  "Yes"
+ ],
+ "9/2/0/explore/state/A/A/A/f": [
+  "explicit_start",
+  "No"
+ ],
+ "9/2/0/explore/state/A/A/A/s": [
+  "literal",
+  "No"
+ ],
+ "9/2/0/explore/state/A/A/B/f": [
+  "explicit_end",
+  "No"
+ ],
+ "9/2/0/explore/state/A/A/B/s": [
+  "literal",
+  "Yes"
+ ],
+ "9/2/0/retrieve/action/A/A/A/f": [
+  "explicit_start",
+  "No"
+ ],
+ "9/2/0/retrieve/action/A/A/A/s": [
+  "literal",
+  "No"
+ ],
+ "9/2/0/retrieve/action/A/A/B/f": [
+  "literal",
+  "No"
+ ],
+ "9/2/0/retrieve/action/A/A/B/s": [
+  "explicit_start",
+  "Yes"
+ ],
+ "9/2/0/retrieve/state/A/A/A/f": [
+  "literal",
+  "Yes"
+ ],
+ "9/2/0/retrieve/state/A/A/A/s": [
+  "literal",
+  "No"
+ ],
+ "9/2/0/retrieve/state/A/A/B/f": [
+  "literal",
+  "No"
+ ],
+ "9/2/0/retrieve/state/A/A/B/s": [
+  "literal",
+  "Yes"
+ ],
+ "9/2/1/explore/action/A/A/A/f": [
+  "literal",
+  "Yes"
+ ],
+ "9/2/1/explore/action/A/A/A/s": [
+  "literal",
+  "No"
+ ],
+ "9/2/1/explore/action/A/A/B/f": [
+  "literal",
+  "No"
+ ],
+ "9/2/1/explore/action/A/A/B/s": [
+  "literal",
+  "Yes"
+ ],
+ "9/2/1/explore/state/A/A/A/f": [
+  "literal",
+  "Yes"
+ ],
+ "9/2/1/explore/state/A/A/A/s": [
+  "literal",
+  "No"
+ ],
+ "9/2/1/explore/state/A/A/B/f": [
+  "explicit_start",
+  "No"
+ ],
+ "9/2/1/explore/state/A/A/B/s": [
+  "literal",
+  "Yes"
+ ],
+ "9/2/1/retrieve/action/A/A/A/f": [
+  "literal",
+  "Yes"
+ ],
+ "9/2/1/retrieve/action/A/A/A/s": [
+  "literal",
+  "No"
+ ],
+ "9/2/1/retrieve/action/A/A/B/f": [
+  "explicit_start",
+  "No"
+ ],
+ "9/2/1/retrieve/action/A/A/B/s": [
+  "explicit_start",
+  "Yes"
+ ],
+ "9/2/1/retrieve/state/A/A/A/f": [
+  "literal",
+  "Yes"
+ ],
+ "9/2/1/retrieve/state/A/A/A/s": [
+  "explicit_end",
+  "No"
+ ],
+ "9/2/1/retrieve/state/A/A/B/f": [
+  "literal",
+  "No"
+ ],
+ "9/2/1/retrieve/state/A/A/B/s": [
+  "literal",
+  "Yes"
+ ]
+}
