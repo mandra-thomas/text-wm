@@ -1,0 +1,1538 @@
+[
+  {
+    "block": 0,
+    "codes": [
+      "QNFZ",
+      "QNJZ"
+    ],
+    "i": 0,
+    "lengths": [
+      [
+        2,
+        4,
+        1
+      ],
+      [
+        2,
+        4,
+        1
+      ]
+    ],
+    "names": [
+      "custard",
+      "beetle"
+    ]
+  },
+  {
+    "block": 0,
+    "codes": [
+      "QNJZ",
+      "QNFZ"
+    ],
+    "i": 1,
+    "lengths": [
+      [
+        2,
+        4,
+        1
+      ],
+      [
+        2,
+        4,
+        1
+      ]
+    ],
+    "names": [
+      "nutshell",
+      "poker"
+    ]
+  },
+  {
+    "block": 0,
+    "codes": [
+      "QNFZ",
+      "QNJZ"
+    ],
+    "i": 2,
+    "lengths": [
+      [
+        2,
+        4,
+        1
+      ],
+      [
+        1,
+        3,
+        1
+      ]
+    ],
+    "names": [
+      "softball",
+      "workbook"
+    ]
+  },
+  {
+    "block": 0,
+    "codes": [
+      "QNJZ",
+      "QNFZ"
+    ],
+    "i": 3,
+    "lengths": [
+      [
+        1,
+        3,
+        1
+      ],
+      [
+        1,
+        3,
+        1
+      ]
+    ],
+    "names": [
+      "robe",
+      "telephone"
+    ]
+  },
+  {
+    "block": 1,
+    "codes": [
+      "QNKZ",
+      "QNWZ"
+    ],
+    "i": 4,
+    "lengths": [
+      [
+        1,
+        3,
+        1
+      ],
+      [
+        2,
+        4,
+        1
+      ]
+    ],
+    "names": [
+      "board",
+      "bowler"
+    ]
+  },
+  {
+    "block": 1,
+    "codes": [
+      "QNWZ",
+      "QNKZ"
+    ],
+    "i": 5,
+    "lengths": [
+      [
+        2,
+        4,
+        2
+      ],
+      [
+        2,
+        4,
+        1
+      ]
+    ],
+    "names": [
+      "cloche",
+      "handball"
+    ]
+  },
+  {
+    "block": 1,
+    "codes": [
+      "QNKZ",
+      "QNWZ"
+    ],
+    "i": 6,
+    "lengths": [
+      [
+        2,
+        4,
+        1
+      ],
+      [
+        3,
+        5,
+        2
+      ]
+    ],
+    "names": [
+      "cuff",
+      "cheeseburger"
+    ]
+  },
+  {
+    "block": 1,
+    "codes": [
+      "QNWZ",
+      "QNKZ"
+    ],
+    "i": 7,
+    "lengths": [
+      [
+        2,
+        4,
+        2
+      ],
+      [
+        2,
+        4,
+        1
+      ]
+    ],
+    "names": [
+      "dartboard",
+      "hoof"
+    ]
+  },
+  {
+    "block": 2,
+    "codes": [
+      "QBDZ",
+      "QBGZ"
+    ],
+    "i": 8,
+    "lengths": [
+      [
+        2,
+        4,
+        1
+      ],
+      [
+        1,
+        3,
+        1
+      ]
+    ],
+    "names": [
+      "racquet",
+      "heater"
+    ]
+  },
+  {
+    "block": 2,
+    "codes": [
+      "QBGZ",
+      "QBDZ"
+    ],
+    "i": 9,
+    "lengths": [
+      [
+        1,
+        3,
+        1
+      ],
+      [
+        2,
+        4,
+        1
+      ]
+    ],
+    "names": [
+      "lobster",
+      "knob"
+    ]
+  },
+  {
+    "block": 2,
+    "codes": [
+      "QBDZ",
+      "QBGZ"
+    ],
+    "i": 10,
+    "lengths": [
+      [
+        2,
+        4,
+        1
+      ],
+      [
+        2,
+        4,
+        2
+      ]
+    ],
+    "names": [
+      "cricket",
+      "dustbin"
+    ]
+  },
+  {
+    "block": 2,
+    "codes": [
+      "QBGZ",
+      "QBDZ"
+    ],
+    "i": 11,
+    "lengths": [
+      [
+        2,
+        4,
+        1
+      ],
+      [
+        1,
+        3,
+        1
+      ]
+    ],
+    "names": [
+      "tablecloth",
+      "comic"
+    ]
+  },
+  {
+    "block": 3,
+    "codes": [
+      "QBPZ",
+      "QBWZ"
+    ],
+    "i": 12,
+    "lengths": [
+      [
+        4,
+        6,
+        3
+      ],
+      [
+        2,
+        4,
+        1
+      ]
+    ],
+    "names": [
+      "peppercorn",
+      "snack"
+    ]
+  },
+  {
+    "block": 3,
+    "codes": [
+      "QBWZ",
+      "QBPZ"
+    ],
+    "i": 13,
+    "lengths": [
+      [
+        1,
+        3,
+        1
+      ],
+      [
+        1,
+        3,
+        1
+      ]
+    ],
+    "names": [
+      "claw",
+      "clam"
+    ]
+  },
+  {
+    "block": 3,
+    "codes": [
+      "QBPZ",
+      "QBWZ"
+    ],
+    "i": 14,
+    "lengths": [
+      [
+        1,
+        3,
+        1
+      ],
+      [
+        1,
+        3,
+        1
+      ]
+    ],
+    "names": [
+      "cot",
+      "poem"
+    ]
+  },
+  {
+    "block": 3,
+    "codes": [
+      "QBWZ",
+      "QBPZ"
+    ],
+    "i": 15,
+    "lengths": [
+      [
+        1,
+        3,
+        1
+      ],
+      [
+        1,
+        3,
+        1
+      ]
+    ],
+    "names": [
+      "mitt",
+      "tooth"
+    ]
+  },
+  {
+    "block": 4,
+    "codes": [
+      "QWMZ",
+      "QWRZ"
+    ],
+    "i": 16,
+    "lengths": [
+      [
+        1,
+        3,
+        1
+      ],
+      [
+        1,
+        3,
+        1
+      ]
+    ],
+    "names": [
+      "mineral",
+      "bumper"
+    ]
+  },
+  {
+    "block": 4,
+    "codes": [
+      "QWRZ",
+      "QWMZ"
+    ],
+    "i": 17,
+    "lengths": [
+      [
+        1,
+        3,
+        1
+      ],
+      [
+        2,
+        4,
+        1
+      ]
+    ],
+    "names": [
+      "bud",
+      "mandible"
+    ]
+  },
+  {
+    "block": 4,
+    "codes": [
+      "QWMZ",
+      "QWRZ"
+    ],
+    "i": 18,
+    "lengths": [
+      [
+        1,
+        3,
+        1
+      ],
+      [
+        2,
+        4,
+        1
+      ]
+    ],
+    "names": [
+      "cent",
+      "pistol"
+    ]
+  },
+  {
+    "block": 4,
+    "codes": [
+      "QWRZ",
+      "QWMZ"
+    ],
+    "i": 19,
+    "lengths": [
+      [
+        2,
+        4,
+        1
+      ],
+      [
+        2,
+        4,
+        2
+      ]
+    ],
+    "names": [
+      "hammock",
+      "washboard"
+    ]
+  },
+  {
+    "block": 5,
+    "codes": [
+      "QWVZ",
+      "QWXZ"
+    ],
+    "i": 20,
+    "lengths": [
+      [
+        2,
+        4,
+        2
+      ],
+      [
+        2,
+        4,
+        1
+      ]
+    ],
+    "names": [
+      "cashbox",
+      "handset"
+    ]
+  },
+  {
+    "block": 5,
+    "codes": [
+      "QWXZ",
+      "QWVZ"
+    ],
+    "i": 21,
+    "lengths": [
+      [
+        2,
+        4,
+        2
+      ],
+      [
+        2,
+        4,
+        2
+      ]
+    ],
+    "names": [
+      "kneepad",
+      "chessman"
+    ]
+  },
+  {
+    "block": 5,
+    "codes": [
+      "QWVZ",
+      "QWXZ"
+    ],
+    "i": 22,
+    "lengths": [
+      [
+        1,
+        3,
+        1
+      ],
+      [
+        1,
+        3,
+        1
+      ]
+    ],
+    "names": [
+      "cartoon",
+      "wing"
+    ]
+  },
+  {
+    "block": 5,
+    "codes": [
+      "QWXZ",
+      "QWVZ"
+    ],
+    "i": 23,
+    "lengths": [
+      [
+        1,
+        3,
+        1
+      ],
+      [
+        2,
+        4,
+        1
+      ]
+    ],
+    "names": [
+      "film",
+      "lizard"
+    ]
+  },
+  {
+    "block": 6,
+    "codes": [
+      "QGBZ",
+      "QGCZ"
+    ],
+    "i": 24,
+    "lengths": [
+      [
+        2,
+        4,
+        2
+      ],
+      [
+        1,
+        3,
+        1
+      ]
+    ],
+    "names": [
+      "hairband",
+      "snail"
+    ]
+  },
+  {
+    "block": 6,
+    "codes": [
+      "QGCZ",
+      "QGBZ"
+    ],
+    "i": 25,
+    "lengths": [
+      [
+        2,
+        4,
+        2
+      ],
+      [
+        3,
+        5,
+        1
+      ]
+    ],
+    "names": [
+      "flipbook",
+      "hairdryer"
+    ]
+  },
+  {
+    "block": 6,
+    "codes": [
+      "QGBZ",
+      "QGCZ"
+    ],
+    "i": 26,
+    "lengths": [
+      [
+        2,
+        4,
+        2
+      ],
+      [
+        1,
+        3,
+        1
+      ]
+    ],
+    "names": [
+      "bathmat",
+      "beam"
+    ]
+  },
+  {
+    "block": 6,
+    "codes": [
+      "QGCZ",
+      "QGBZ"
+    ],
+    "i": 27,
+    "lengths": [
+      [
+        2,
+        4,
+        1
+      ],
+      [
+        2,
+        4,
+        1
+      ]
+    ],
+    "names": [
+      "guidebook",
+      "textbook"
+    ]
+  },
+  {
+    "block": 7,
+    "codes": [
+      "QGHZ",
+      "QGWZ"
+    ],
+    "i": 28,
+    "lengths": [
+      [
+        1,
+        3,
+        1
+      ],
+      [
+        1,
+        3,
+        1
+      ]
+    ],
+    "names": [
+      "rifle",
+      "duck"
+    ]
+  },
+  {
+    "block": 7,
+    "codes": [
+      "QGWZ",
+      "QGHZ"
+    ],
+    "i": 29,
+    "lengths": [
+      [
+        2,
+        4,
+        1
+      ],
+      [
+        1,
+        3,
+        1
+      ]
+    ],
+    "names": [
+      "barbell",
+      "blueberry"
+    ]
+  },
+  {
+    "block": 7,
+    "codes": [
+      "QGHZ",
+      "QGWZ"
+    ],
+    "i": 30,
+    "lengths": [
+      [
+        2,
+        4,
+        1
+      ],
+      [
+        1,
+        3,
+        1
+      ]
+    ],
+    "names": [
+      "typewriter",
+      "hexagon"
+    ]
+  },
+  {
+    "block": 7,
+    "codes": [
+      "QGWZ",
+      "QGHZ"
+    ],
+    "i": 31,
+    "lengths": [
+      [
+        2,
+        4,
+        2
+      ],
+      [
+        1,
+        3,
+        1
+      ]
+    ],
+    "names": [
+      "shoebox",
+      "berry"
+    ]
+  },
+  {
+    "block": 8,
+    "codes": [
+      "QXDZ",
+      "QXMZ"
+    ],
+    "i": 32,
+    "lengths": [
+      [
+        1,
+        3,
+        1
+      ],
+      [
+        2,
+        4,
+        2
+      ]
+    ],
+    "names": [
+      "cookbook",
+      "bedsheet"
+    ]
+  },
+  {
+    "block": 8,
+    "codes": [
+      "QXMZ",
+      "QXDZ"
+    ],
+    "i": 33,
+    "lengths": [
+      [
+        3,
+        5,
+        3
+      ],
+      [
+        1,
+        3,
+        1
+      ]
+    ],
+    "names": [
+      "bottlebrush",
+      "sled"
+    ]
+  },
+  {
+    "block": 8,
+    "codes": [
+      "QXDZ",
+      "QXMZ"
+    ],
+    "i": 34,
+    "lengths": [
+      [
+        1,
+        3,
+        1
+      ],
+      [
+        1,
+        3,
+        1
+      ]
+    ],
+    "names": [
+      "bill",
+      "pound"
+    ]
+  },
+  {
+    "block": 8,
+    "codes": [
+      "QXMZ",
+      "QXDZ"
+    ],
+    "i": 35,
+    "lengths": [
+      [
+        2,
+        4,
+        1
+      ],
+      [
+        1,
+        3,
+        1
+      ]
+    ],
+    "names": [
+      "dessert",
+      "hood"
+    ]
+  },
+  {
+    "block": 9,
+    "codes": [
+      "QXRZ",
+      "QXVZ"
+    ],
+    "i": 36,
+    "lengths": [
+      [
+        1,
+        3,
+        1
+      ],
+      [
+        2,
+        4,
+        1
+      ]
+    ],
+    "names": [
+      "pole",
+      "clasp"
+    ]
+  },
+  {
+    "block": 9,
+    "codes": [
+      "QXVZ",
+      "QXRZ"
+    ],
+    "i": 37,
+    "lengths": [
+      [
+        2,
+        4,
+        1
+      ],
+      [
+        2,
+        4,
+        2
+      ]
+    ],
+    "names": [
+      "birdie",
+      "knapsack"
+    ]
+  },
+  {
+    "block": 9,
+    "codes": [
+      "QXRZ",
+      "QXVZ"
+    ],
+    "i": 38,
+    "lengths": [
+      [
+        2,
+        4,
+        1
+      ],
+      [
+        1,
+        3,
+        1
+      ]
+    ],
+    "names": [
+      "paperback",
+      "fang"
+    ]
+  },
+  {
+    "block": 9,
+    "codes": [
+      "QXVZ",
+      "QXRZ"
+    ],
+    "i": 39,
+    "lengths": [
+      [
+        1,
+        3,
+        1
+      ],
+      [
+        2,
+        4,
+        2
+      ]
+    ],
+    "names": [
+      "wagon",
+      "breadboard"
+    ]
+  },
+  {
+    "block": 10,
+    "codes": [
+      "QMCZ",
+      "QMKZ"
+    ],
+    "i": 40,
+    "lengths": [
+      [
+        3,
+        5,
+        1
+      ],
+      [
+        3,
+        5,
+        2
+      ]
+    ],
+    "names": [
+      "casserole",
+      "pothook"
+    ]
+  },
+  {
+    "block": 10,
+    "codes": [
+      "QMKZ",
+      "QMCZ"
+    ],
+    "i": 41,
+    "lengths": [
+      [
+        2,
+        4,
+        1
+      ],
+      [
+        2,
+        4,
+        2
+      ]
+    ],
+    "names": [
+      "booklet",
+      "rosebud"
+    ]
+  },
+  {
+    "block": 10,
+    "codes": [
+      "QMCZ",
+      "QMKZ"
+    ],
+    "i": 42,
+    "lengths": [
+      [
+        1,
+        3,
+        1
+      ],
+      [
+        2,
+        4,
+        1
+      ]
+    ],
+    "names": [
+      "jaw",
+      "garland"
+    ]
+  },
+  {
+    "block": 10,
+    "codes": [
+      "QMKZ",
+      "QMCZ"
+    ],
+    "i": 43,
+    "lengths": [
+      [
+        1,
+        3,
+        1
+      ],
+      [
+        2,
+        4,
+        2
+      ]
+    ],
+    "names": [
+      "worm",
+      "dishpan"
+    ]
+  },
+  {
+    "block": 11,
+    "codes": [
+      "QMNZ",
+      "QMRZ"
+    ],
+    "i": 44,
+    "lengths": [
+      [
+        2,
+        4,
+        1
+      ],
+      [
+        1,
+        3,
+        1
+      ]
+    ],
+    "names": [
+      "shilling",
+      "swing"
+    ]
+  },
+  {
+    "block": 11,
+    "codes": [
+      "QMRZ",
+      "QMNZ"
+    ],
+    "i": 45,
+    "lengths": [
+      [
+        2,
+        4,
+        2
+      ],
+      [
+        1,
+        3,
+        1
+      ]
+    ],
+    "names": [
+      "birdhouse",
+      "raft"
+    ]
+  },
+  {
+    "block": 11,
+    "codes": [
+      "QMNZ",
+      "QMRZ"
+    ],
+    "i": 46,
+    "lengths": [
+      [
+        2,
+        4,
+        1
+      ],
+      [
+        2,
+        4,
+        2
+      ]
+    ],
+    "names": [
+      "sleeve",
+      "boombox"
+    ]
+  },
+  {
+    "block": 11,
+    "codes": [
+      "QMRZ",
+      "QMNZ"
+    ],
+    "i": 47,
+    "lengths": [
+      [
+        1,
+        3,
+        1
+      ],
+      [
+        1,
+        3,
+        1
+      ]
+    ],
+    "names": [
+      "bass",
+      "tire"
+    ]
+  },
+  {
+    "block": 12,
+    "codes": [
+      "QCBZ",
+      "QCHZ"
+    ],
+    "i": 48,
+    "lengths": [
+      [
+        2,
+        4,
+        1
+      ],
+      [
+        2,
+        4,
+        2
+      ]
+    ],
+    "names": [
+      "volleyball",
+      "breadbasket"
+    ]
+  },
+  {
+    "block": 12,
+    "codes": [
+      "QCHZ",
+      "QCBZ"
+    ],
+    "i": 49,
+    "lengths": [
+      [
+        1,
+        3,
+        1
+      ],
+      [
+        2,
+        4,
+        1
+      ]
+    ],
+    "names": [
+      "portrait",
+      "jumper"
+    ]
+  },
+  {
+    "block": 12,
+    "codes": [
+      "QCBZ",
+      "QCHZ"
+    ],
+    "i": 50,
+    "lengths": [
+      [
+        1,
+        3,
+        1
+      ],
+      [
+        2,
+        4,
+        2
+      ]
+    ],
+    "names": [
+      "thorn",
+      "pocketbook"
+    ]
+  },
+  {
+    "block": 12,
+    "codes": [
+      "QCHZ",
+      "QCBZ"
+    ],
+    "i": 51,
+    "lengths": [
+      [
+        3,
+        5,
+        1
+      ],
+      [
+        1,
+        3,
+        1
+      ]
+    ],
+    "names": [
+      "brisket",
+      "coat"
+    ]
+  },
+  {
+    "block": 13,
+    "codes": [
+      "QCPZ",
+      "QCWZ"
+    ],
+    "i": 52,
+    "lengths": [
+      [
+        1,
+        3,
+        1
+      ],
+      [
+        3,
+        5,
+        2
+      ]
+    ],
+    "names": [
+      "mailbox",
+      "corkboard"
+    ]
+  },
+  {
+    "block": 13,
+    "codes": [
+      "QCWZ",
+      "QCPZ"
+    ],
+    "i": 53,
+    "lengths": [
+      [
+        2,
+        4,
+        1
+      ],
+      [
+        2,
+        4,
+        1
+      ]
+    ],
+    "names": [
+      "costume",
+      "dragonfly"
+    ]
+  },
+  {
+    "block": 13,
+    "codes": [
+      "QCPZ",
+      "QCWZ"
+    ],
+    "i": 54,
+    "lengths": [
+      [
+        2,
+        4,
+        2
+      ],
+      [
+        3,
+        5,
+        1
+      ]
+    ],
+    "names": [
+      "pocketknife",
+      "bestseller"
+    ]
+  },
+  {
+    "block": 13,
+    "codes": [
+      "QCWZ",
+      "QCPZ"
+    ],
+    "i": 55,
+    "lengths": [
+      [
+        3,
+        5,
+        3
+      ],
+      [
+        1,
+        3,
+        1
+      ]
+    ],
+    "names": [
+      "saltcellar",
+      "tub"
+    ]
+  },
+  {
+    "block": 14,
+    "codes": [
+      "QDBZ",
+      "QDHZ"
+    ],
+    "i": 56,
+    "lengths": [
+      [
+        1,
+        3,
+        1
+      ],
+      [
+        1,
+        3,
+        1
+      ]
+    ],
+    "names": [
+      "valve",
+      "graph"
+    ]
+  },
+  {
+    "block": 14,
+    "codes": [
+      "QDHZ",
+      "QDBZ"
+    ],
+    "i": 57,
+    "lengths": [
+      [
+        1,
+        3,
+        1
+      ],
+      [
+        1,
+        3,
+        1
+      ]
+    ],
+    "names": [
+      "dress",
+      "snowman"
+    ]
+  },
+  {
+    "block": 14,
+    "codes": [
+      "QDBZ",
+      "QDHZ"
+    ],
+    "i": 58,
+    "lengths": [
+      [
+        1,
+        3,
+        1
+      ],
+      [
+        1,
+        3,
+        1
+      ]
+    ],
+    "names": [
+      "meter",
+      "snowflake"
+    ]
+  },
+  {
+    "block": 14,
+    "codes": [
+      "QDHZ",
+      "QDBZ"
+    ],
+    "i": 59,
+    "lengths": [
+      [
+        3,
+        5,
+        1
+      ],
+      [
+        2,
+        4,
+        1
+      ]
+    ],
+    "names": [
+      "cappuccino",
+      "bikini"
+    ]
+  },
+  {
+    "block": 15,
+    "codes": [
+      "QDVZ",
+      "QDWZ"
+    ],
+    "i": 60,
+    "lengths": [
+      [
+        1,
+        3,
+        1
+      ],
+      [
+        2,
+        4,
+        1
+      ]
+    ],
+    "names": [
+      "coil",
+      "plank"
+    ]
+  },
+  {
+    "block": 15,
+    "codes": [
+      "QDWZ",
+      "QDVZ"
+    ],
+    "i": 61,
+    "lengths": [
+      [
+        1,
+        3,
+        1
+      ],
+      [
+        1,
+        3,
+        1
+      ]
+    ],
+    "names": [
+      "peso",
+      "scroll"
+    ]
+  },
+  {
+    "block": 15,
+    "codes": [
+      "QDVZ",
+      "QDWZ"
+    ],
+    "i": 62,
+    "lengths": [
+      [
+        1,
+        3,
+        1
+      ],
+      [
+        2,
+        4,
+        1
+      ]
+    ],
+    "names": [
+      "mold",
+      "tricycle"
+    ]
+  },
+  {
+    "block": 15,
+    "codes": [
+      "QDWZ",
+      "QDVZ"
+    ],
+    "i": 63,
+    "lengths": [
+      [
+        2,
+        4,
+        1
+      ],
+      [
+        1,
+        3,
+        1
+      ]
+    ],
+    "names": [
+      "scrapbook",
+      "dollar"
+    ]
+  }
+]

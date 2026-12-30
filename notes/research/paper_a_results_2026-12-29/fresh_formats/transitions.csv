@@ -1,0 +1,9 @@
+view,table,tickets_correct,tickets_incorrect,tickets_tied,tickets_unresolved,eligible,unique_bare,houses,blocks
+presentations,correct,0,0,0,0,132,66,44,16
+presentations,incorrect,0,24,7,0,132,66,44,16
+presentations,tied,0,85,16,0,132,66,44,16
+presentations,unresolved,0,0,0,0,132,66,44,16
+averaged,correct,0,0,0,0,5,5,5,4
+averaged,incorrect,0,0,0,0,5,5,5,4
+averaged,tied,0,4,0,0,5,5,5,4
+averaged,unresolved,0,1,0,0,5,5,5,4

@@ -1,0 +1,22 @@
+{
+  "counts": {
+    "table aligned": 1024,
+    "table bare": 512,
+    "table swapped": 1024,
+    "tickets aligned": 1024,
+    "tickets bare": 512,
+    "tickets swapped": 1024
+  },
+  "length_changes": {
+    "0": 5120
+  },
+  "old_new_input_hash_overlap": 0,
+  "ordered_inputs": "d51ea0297c13f7982591457603ed7e038c33c34d965514e562448724d229b9a1",
+  "templates": "b081531d0220d91f7023e419c19c4c5f4792afde9f59ed6ac763cb52bf4ab8fe",
+  "tokenizer": {
+    "chat_template.jinja": "ae53464bf3be25802b3a5b37def7fd89667067d7577049b3b2d74c4d8de4c6d4",
+    "generation_config.json": "d4226bbe3117d2d253ba4609720ba82c6c4ce4627a9a6ae05387c78983ac03de",
+    "tokenizer.json": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f",
+    "tokenizer_config.json": "9f4fec4b1dc6ecddf8f4a92e9caea5971c0e67d81309f3f9066a2bee8c362633"
+  }
+}

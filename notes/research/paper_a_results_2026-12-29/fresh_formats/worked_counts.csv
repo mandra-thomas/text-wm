@@ -1,0 +1,13 @@
+model,cohort,mode,parser,condition,n,correct,incorrect,tied,unresolved,YY,YN,NY,NN,Y?,N?,?Y,?N,??,hits,answers,accuracy
+qwen,worked,short,literal,bare,64,0,0,64,0,64,0,0,0,0,0,0,0,0,64,128,0.5
+qwen,worked,short,literal,agreement,128,1,0,127,0,127,1,0,0,0,0,0,0,0,129,256,0.50390625
+qwen,worked,short,literal,conflict,128,0,0,128,0,128,0,0,0,0,0,0,0,0,128,256,0.5
+qwen,worked,short,explicit,bare,64,0,0,64,0,64,0,0,0,0,0,0,0,0,64,128,0.5
+qwen,worked,short,explicit,agreement,128,1,0,127,0,127,1,0,0,0,0,0,0,0,129,256,0.50390625
+qwen,worked,short,explicit,conflict,128,0,0,128,0,128,0,0,0,0,0,0,0,0,128,256,0.5
+qwen,worked,worked,literal,bare,64,61,0,0,3,0,30,31,0,1,1,0,1,0,122,122,1.0
+qwen,worked,worked,literal,agreement,128,118,0,0,10,0,59,59,0,0,5,0,5,0,236,236,1.0
+qwen,worked,worked,literal,conflict,128,119,0,0,9,0,58,61,0,4,1,2,2,0,238,238,1.0
+qwen,worked,worked,explicit,bare,64,61,0,0,3,0,30,31,0,1,1,0,1,0,122,122,1.0
+qwen,worked,worked,explicit,agreement,128,118,0,0,10,0,59,59,0,0,5,0,5,0,236,236,1.0
+qwen,worked,worked,explicit,conflict,128,119,0,0,9,0,58,61,0,4,1,2,2,0,238,238,1.0

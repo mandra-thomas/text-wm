@@ -1,5 +1,7 @@
 # Paper A experiments on prediction, goal assignment and reasoning
 
+**[Gemma format replication plan, original paired results and Qwen worked replies](fresh_formats/report.md)**
+
 **[DeepSeek V4 Pro dictionary exchange in 32 and 64 houses](deepseek/report.md)** · [Losses after correct bare rankings](deepseek/contrast.md) · [Methods, coded observations and replay](deepseek/methods.md)
 
 **[Dictionary agreement, conflict and recovery in completed answers](distinctions/report.md)** · [Data and replay](distinctions/methods.md)

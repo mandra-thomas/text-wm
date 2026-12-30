@@ -1,0 +1,21 @@
+{
+  "snapshot_sha256": "104623674c524c08a5a76fbe9e6495af519f2ed1c5ddc8d74787f241e0641e94",
+  "public_files": {
+    "PLAN.md": "ec40992970576343207b7fe36e141e9c3087530cd5f52c3a79805ed2fcf9df9a",
+    "screen.json": "825b207c08adf1f3ce2d4304f9568a4958c135dcda2727498237e4049ef19116",
+    "rebuild.py": "433bd4ab00000d2d96619c3e5bd541f70bed7e869c9e972949e062164d7d65a1",
+    "analysis.py": "c58f55ed1962a6598d899a82bb58a0f5c76fe6d492e9c8cc00baa3e5f12cb4f7",
+    "select_sample.py": "f257c60133046114c4874c6e875b6f7e7633f94f380508f95fc9d3caaf3b9481",
+    "checks.json": "e86cc92597fe0daf79806eaf10d88502ba4c0355666e5a05a3cfdad6774bbc86",
+    "manifest.json": "7600d8d45ae5c1e6b74036f190ae3238ba82f5dbb2fe775adc7c7843765cf585",
+    "fragments.json.gz": "b081531d0220d91f7023e419c19c4c5f4792afde9f59ed6ac763cb52bf4ab8fe"
+  },
+  "discovery_identical_files": {
+    "job.sh": "d904587fa3a7d4baf809d8e458efa0fc3fad01bf79e27d5b8b011541ef3d045c",
+    "inference.py": "2b6bc9c05d4149f5874b9d5f6f7c769b06ec14b01bc39dc3fafb998f6430c362",
+    "visible.py": "3819f0dff5c7eccfc4342012f05adb1a0116ed9f7c911ff8b4a1baa7fdb05938",
+    "google__gemma-4-31B-it.json": "b70c49e3a66a4b7cae278d9d51b4bcc0b9ac6aeb4f3c47a357ebd438e5bda4fe",
+    "util.py": "23e45cec9c509d16b0524e8229bbec8ccbe4882b602bb6bfa266802075d68818"
+  },
+  "changes": "Only the stimulus inputs, study identity and limits, audit measurements and analysis differ. No change to the generation or scoring procedure."
+}

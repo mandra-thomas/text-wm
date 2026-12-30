@@ -1,0 +1,13 @@
+view,format,condition,n,correct,incorrect,tied,unresolved
+presentations,table,bare,256,148,0,108,0
+presentations,table,agreement,512,56,0,456,0
+presentations,table,conflict,512,0,61,451,0
+presentations,tickets,bare,256,136,54,66,0
+presentations,tickets,agreement,512,511,0,1,0
+presentations,tickets,conflict,512,0,442,70,0
+averaged,table,bare,128,51,0,31,46
+averaged,table,agreement,128,2,0,123,3
+averaged,table,conflict,128,0,0,108,20
+averaged,tickets,bare,128,8,0,0,120
+averaged,tickets,agreement,128,128,0,0,0
+averaged,tickets,conflict,128,0,120,0,8

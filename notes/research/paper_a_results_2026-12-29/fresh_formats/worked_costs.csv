@@ -1,0 +1,3 @@
+model,cohort,mode,houses,blocks,prompts,literal,explicit,missing,malformed,truncated,tokens,median_tokens,max_tokens,seconds
+qwen,worked,short,16,4,640,640,640,0,0,0,1280,2.0,2,105.65943313552998
+qwen,worked,worked,16,4,640,618,618,0,0,22,682676,1092.0,1536,30208.30361595913
