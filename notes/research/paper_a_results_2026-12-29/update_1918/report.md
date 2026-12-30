@@ -24,9 +24,11 @@ A directed exchange favors A when A denotes the target and B when B denotes it. 
 | Readout | Table switches out of 512 | Ticket switches out of 512 |
 |---|---:|---:|
 | Score | 418 | 465–466 |
-| Completed answer | 53 | 133–134 |
+| Completed answer, registered outer bounds | 53 | 133–134 |
 
 The [interaction bounds](deepseek/bounds.json) are **6.25–6.64 percentage points**. The descriptive 95% interval from 10,000 resamples of the 16 code-pair blocks is 0.59–12.50 points. The bounds express missing-data uncertainty. The interval also accounts for variation across blocks. Gemma's corresponding original-sample estimate was [75.98 points](../cross_family/report.md). This supports the same direction on the hosted checkpoint, with a much smaller effect.
+
+**Additional check.** The known answers in both incomplete exchanges rule out a completed switch. [Enumerating all assignments](deepseek/report.md) fixes the ticket count at **133** and narrows the interaction to **6.25–6.45 points**, with a paired bootstrap range of 0.59 to 12.31. The remaining uncertainty comes from one missing score. The [native reasoning checkpoint](../deepseek/native_1928/report.md) uses a separate prompt set.
 
 The specific Gemma table pattern did not generalize. On 2,048 mapped table replies the name rule matched 1,208 and the agreement rule matched 1,134, reversing their order in Gemma. On tickets the corresponding match counts were 1,439 and 1,004, with two unresolved. The statistical rule matched 1,038 table and 1,059 ticket replies. Exchanging definitions changed 494 of 1,024 individual table forecasts and 595 of 1,022 resolved ticket comparisons. Mean Yes/No probability mass exceeded 0.99998 in both formats. Only 6 table and 12 ticket listings of 128 passed the four-answer bare competence check. The [per-listing and conditional analyses](deepseek/behavior.json) describe this limitation. These data offer much stronger evidence of dictionary dependence than of disruption of previously demonstrated competence. Gold and first position are confounded in the original tickets.
 
@@ -39,7 +41,7 @@ Three new batches added 160 native Gemma replies and 1,280 worked Qwen3.8 replie
 | Gemma 4 31B, native | 16 | 4/128 | 128/128 | 0 |
 | Qwen3.8 27B, visible calculation | 48 | 0/384 | 365/384 | 19 |
 
-Of 1,920 worked Qwen replies, 69 were truncated. In the conflict condition all 384 short pairs tied. Gemma short replies gave 20 inverted pairs and 104 ties in addition to the four correct pairs. The [coverage and costs](prose/costs.csv) and [block intervals](prose/estimates.csv) include the negative results. The manuscript should keep these count-prose findings distinct from recovery on tables and tickets.
+Of 1,920 worked Qwen replies, 69 were truncated. In the conflict condition all 384 short pairs tied. Gemma short replies gave 20 inverted pairs and 104 ties in addition to the four correct pairs. The [coverage and costs](prose/costs.csv) and [block intervals](prose/estimates.csv) include the negative results. On the 16 Gemma houses, the short condition gave 20 directed answer switches and 95 directed score switches in 128 exchanges. The native condition gave zero for each. The [exchange analysis](prose/native_exchange.csv) compares prompt-boundary scores with scores after the reasoning trace. Both the token allowance and conditioning history change. These count-prose results are separate from the table and ticket comparison.
 
 ## Does it matter whose goal it is?
 
@@ -53,7 +55,9 @@ Run the following from this directory in a checkout of the results branch with P
 python -B matched/replay.py
 python -B matched/paired_rules.py
 python -B deepseek/replay.py
+python -B deepseek/sharp.py
 python -B prose/replay.py
+python -B prose/native_exchange.py
 python -B role/replay.py
 ```
 

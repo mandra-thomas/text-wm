@@ -1,0 +1,74 @@
+[
+  {
+    "interaction": 32,
+    "reply/ticket_minus_table": 80,
+    "score/ticket_minus_table": 48,
+    "table/reply/directed": 53,
+    "table/score/directed": 418,
+    "tickets/reply/directed": 133,
+    "tickets/score/directed": 466
+  },
+  {
+    "interaction": 33,
+    "reply/ticket_minus_table": 80,
+    "score/ticket_minus_table": 47,
+    "table/reply/directed": 53,
+    "table/score/directed": 418,
+    "tickets/reply/directed": 133,
+    "tickets/score/directed": 465
+  },
+  {
+    "interaction": 32,
+    "reply/ticket_minus_table": 80,
+    "score/ticket_minus_table": 48,
+    "table/reply/directed": 53,
+    "table/score/directed": 418,
+    "tickets/reply/directed": 133,
+    "tickets/score/directed": 466
+  },
+  {
+    "interaction": 33,
+    "reply/ticket_minus_table": 80,
+    "score/ticket_minus_table": 47,
+    "table/reply/directed": 53,
+    "table/score/directed": 418,
+    "tickets/reply/directed": 133,
+    "tickets/score/directed": 465
+  },
+  {
+    "interaction": 32,
+    "reply/ticket_minus_table": 80,
+    "score/ticket_minus_table": 48,
+    "table/reply/directed": 53,
+    "table/score/directed": 418,
+    "tickets/reply/directed": 133,
+    "tickets/score/directed": 466
+  },
+  {
+    "interaction": 33,
+    "reply/ticket_minus_table": 80,
+    "score/ticket_minus_table": 47,
+    "table/reply/directed": 53,
+    "table/score/directed": 418,
+    "tickets/reply/directed": 133,
+    "tickets/score/directed": 465
+  },
+  {
+    "interaction": 32,
+    "reply/ticket_minus_table": 80,
+    "score/ticket_minus_table": 48,
+    "table/reply/directed": 53,
+    "table/score/directed": 418,
+    "tickets/reply/directed": 133,
+    "tickets/score/directed": 466
+  },
+  {
+    "interaction": 33,
+    "reply/ticket_minus_table": 80,
+    "score/ticket_minus_table": 47,
+    "table/reply/directed": 53,
+    "table/score/directed": 418,
+    "tickets/reply/directed": 133,
+    "tickets/score/directed": 465
+  }
+]

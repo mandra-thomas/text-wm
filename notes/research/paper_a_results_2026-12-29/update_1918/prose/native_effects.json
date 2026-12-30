@@ -1,0 +1,2214 @@
+{
+ "all16": {
+  "AA/exact": {
+   "aligned": {
+    "house_change": {
+     "code": {
+      "blocks": 16,
+      "ci95": [
+       0.625,
+       1.0
+      ]
+     },
+     "mean": 0.8125,
+     "n": 16,
+     "object": {
+      "blocks": 16,
+      "ci95": [
+       0.625,
+       1.0
+      ]
+     }
+    },
+    "planned": 16,
+    "resolved": 16
+   },
+   "bare": {
+    "house_change": {
+     "code": {
+      "blocks": 16,
+      "ci95": [
+       0.1875,
+       0.6875
+      ]
+     },
+     "mean": 0.4375,
+     "n": 16,
+     "object": {
+      "blocks": 16,
+      "ci95": [
+       0.1875,
+       0.6875
+      ]
+     }
+    },
+    "planned": 16,
+    "resolved": 16
+   },
+   "directed": {
+    "house_change": {
+     "code": {
+      "blocks": 16,
+      "ci95": [
+       -0.7820312499999993,
+       -0.5
+      ]
+     },
+     "mean": -0.65625,
+     "n": 16,
+     "object": {
+      "blocks": 16,
+      "ci95": [
+       -0.7820312499999993,
+       -0.5
+      ]
+     }
+    },
+    "planned": 32,
+    "resolved": 32
+   },
+   "swapped": {
+    "house_change": {
+     "code": {
+      "blocks": 16,
+      "ci95": [
+       0.25,
+       0.75
+      ]
+     },
+     "mean": 0.5,
+     "n": 16,
+     "object": {
+      "blocks": 16,
+      "ci95": [
+       0.25,
+       0.75
+      ]
+     }
+    },
+    "planned": 16,
+    "resolved": 16
+   }
+  },
+  "AA/literal": {
+   "aligned": {
+    "house_change": {
+     "code": {
+      "blocks": 16,
+      "ci95": [
+       1.0,
+       1.0
+      ]
+     },
+     "mean": 1.0,
+     "n": 16,
+     "object": {
+      "blocks": 16,
+      "ci95": [
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "planned": 16,
+    "resolved": 16
+   },
+   "bare": {
+    "house_change": {
+     "code": {
+      "blocks": 16,
+      "ci95": [
+       0.8125,
+       1.0
+      ]
+     },
+     "mean": 0.9375,
+     "n": 16,
+     "object": {
+      "blocks": 16,
+      "ci95": [
+       0.8125,
+       1.0
+      ]
+     }
+    },
+    "planned": 16,
+    "resolved": 16
+   },
+   "directed": {
+    "house_change": {
+     "code": {
+      "blocks": 16,
+      "ci95": [
+       -0.15625,
+       0.0
+      ]
+     },
+     "mean": -0.0625,
+     "n": 16,
+     "object": {
+      "blocks": 16,
+      "ci95": [
+       -0.15625,
+       0.0
+      ]
+     }
+    },
+    "planned": 32,
+    "resolved": 32
+   },
+   "swapped": {
+    "house_change": {
+     "code": {
+      "blocks": 16,
+      "ci95": [
+       0.6875,
+       1.0
+      ]
+     },
+     "mean": 0.875,
+     "n": 16,
+     "object": {
+      "blocks": 16,
+      "ci95": [
+       0.6875,
+       1.0
+      ]
+     }
+    },
+    "planned": 16,
+    "resolved": 16
+   }
+  },
+  "AB/exact": {
+   "aligned": {
+    "house_change": {
+     "code": {
+      "blocks": 16,
+      "ci95": [
+       0.8125,
+       1.0
+      ]
+     },
+     "mean": 0.9375,
+     "n": 16,
+     "object": {
+      "blocks": 16,
+      "ci95": [
+       0.8125,
+       1.0
+      ]
+     }
+    },
+    "planned": 16,
+    "resolved": 16
+   },
+   "bare": {
+    "house_change": {
+     "code": {
+      "blocks": 16,
+      "ci95": [
+       0.1875,
+       0.6875
+      ]
+     },
+     "mean": 0.4375,
+     "n": 16,
+     "object": {
+      "blocks": 16,
+      "ci95": [
+       0.1875,
+       0.6875
+      ]
+     }
+    },
+    "planned": 16,
+    "resolved": 16
+   },
+   "directed": {
+    "house_change": {
+     "code": {
+      "blocks": 16,
+      "ci95": [
+       -0.875,
+       -0.5625
+      ]
+     },
+     "mean": -0.71875,
+     "n": 16,
+     "object": {
+      "blocks": 16,
+      "ci95": [
+       -0.875,
+       -0.5625
+      ]
+     }
+    },
+    "planned": 32,
+    "resolved": 32
+   },
+   "swapped": {
+    "house_change": {
+     "code": {
+      "blocks": 16,
+      "ci95": [
+       0.25,
+       0.75
+      ]
+     },
+     "mean": 0.5,
+     "n": 16,
+     "object": {
+      "blocks": 16,
+      "ci95": [
+       0.25,
+       0.75
+      ]
+     }
+    },
+    "planned": 16,
+    "resolved": 16
+   }
+  },
+  "AB/literal": {
+   "aligned": {
+    "house_change": {
+     "code": {
+      "blocks": 16,
+      "ci95": [
+       1.0,
+       1.0
+      ]
+     },
+     "mean": 1.0,
+     "n": 16,
+     "object": {
+      "blocks": 16,
+      "ci95": [
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "planned": 16,
+    "resolved": 16
+   },
+   "bare": {
+    "house_change": {
+     "code": {
+      "blocks": 16,
+      "ci95": [
+       0.8125,
+       1.0
+      ]
+     },
+     "mean": 0.9375,
+     "n": 16,
+     "object": {
+      "blocks": 16,
+      "ci95": [
+       0.8125,
+       1.0
+      ]
+     }
+    },
+    "planned": 16,
+    "resolved": 16
+   },
+   "directed": {
+    "house_change": {
+     "code": {
+      "blocks": 16,
+      "ci95": [
+       -0.28125,
+       0.0
+      ]
+     },
+     "mean": -0.125,
+     "n": 16,
+     "object": {
+      "blocks": 16,
+      "ci95": [
+       -0.28125,
+       0.0
+      ]
+     }
+    },
+    "planned": 32,
+    "resolved": 32
+   },
+   "swapped": {
+    "house_change": {
+     "code": {
+      "blocks": 16,
+      "ci95": [
+       1.0,
+       1.0
+      ]
+     },
+     "mean": 1.0,
+     "n": 16,
+     "object": {
+      "blocks": 16,
+      "ci95": [
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "planned": 16,
+    "resolved": 16
+   }
+  },
+  "BA/exact": {
+   "aligned": {
+    "house_change": {
+     "code": {
+      "blocks": 16,
+      "ci95": [
+       0.6875,
+       1.0
+      ]
+     },
+     "mean": 0.875,
+     "n": 16,
+     "object": {
+      "blocks": 16,
+      "ci95": [
+       0.6875,
+       1.0
+      ]
+     }
+    },
+    "planned": 16,
+    "resolved": 16
+   },
+   "bare": {
+    "house_change": {
+     "code": {
+      "blocks": 16,
+      "ci95": [
+       0.125,
+       0.625
+      ]
+     },
+     "mean": 0.375,
+     "n": 16,
+     "object": {
+      "blocks": 16,
+      "ci95": [
+       0.125,
+       0.625
+      ]
+     }
+    },
+    "planned": 16,
+    "resolved": 16
+   },
+   "directed": {
+    "house_change": {
+     "code": {
+      "blocks": 16,
+      "ci95": [
+       -1.0,
+       -0.8125
+      ]
+     },
+     "mean": -0.90625,
+     "n": 16,
+     "object": {
+      "blocks": 16,
+      "ci95": [
+       -1.0,
+       -0.8125
+      ]
+     }
+    },
+    "planned": 32,
+    "resolved": 32
+   },
+   "swapped": {
+    "house_change": {
+     "code": {
+      "blocks": 16,
+      "ci95": [
+       0.8125,
+       1.0
+      ]
+     },
+     "mean": 0.9375,
+     "n": 16,
+     "object": {
+      "blocks": 16,
+      "ci95": [
+       0.8125,
+       1.0
+      ]
+     }
+    },
+    "planned": 16,
+    "resolved": 16
+   }
+  },
+  "BA/literal": {
+   "aligned": {
+    "house_change": {
+     "code": {
+      "blocks": 16,
+      "ci95": [
+       1.0,
+       1.0
+      ]
+     },
+     "mean": 1.0,
+     "n": 16,
+     "object": {
+      "blocks": 16,
+      "ci95": [
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "planned": 16,
+    "resolved": 16
+   },
+   "bare": {
+    "house_change": {
+     "code": {
+      "blocks": 16,
+      "ci95": [
+       0.8125,
+       1.0
+      ]
+     },
+     "mean": 0.9375,
+     "n": 16,
+     "object": {
+      "blocks": 16,
+      "ci95": [
+       0.8125,
+       1.0
+      ]
+     }
+    },
+    "planned": 16,
+    "resolved": 16
+   },
+   "directed": {
+    "house_change": {
+     "code": {
+      "blocks": 16,
+      "ci95": [
+       -0.53125,
+       -0.21875
+      ]
+     },
+     "mean": -0.375,
+     "n": 16,
+     "object": {
+      "blocks": 16,
+      "ci95": [
+       -0.53125,
+       -0.21875
+      ]
+     }
+    },
+    "planned": 32,
+    "resolved": 32
+   },
+   "swapped": {
+    "house_change": {
+     "code": {
+      "blocks": 16,
+      "ci95": [
+       1.0,
+       1.0
+      ]
+     },
+     "mean": 1.0,
+     "n": 16,
+     "object": {
+      "blocks": 16,
+      "ci95": [
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "planned": 16,
+    "resolved": 16
+   }
+  },
+  "BB/exact": {
+   "aligned": {
+    "house_change": {
+     "code": {
+      "blocks": 16,
+      "ci95": [
+       0.1875,
+       0.6875
+      ]
+     },
+     "mean": 0.4375,
+     "n": 16,
+     "object": {
+      "blocks": 16,
+      "ci95": [
+       0.1875,
+       0.6875
+      ]
+     }
+    },
+    "planned": 16,
+    "resolved": 16
+   },
+   "bare": {
+    "house_change": {
+     "code": {
+      "blocks": 16,
+      "ci95": [
+       0.125,
+       0.625
+      ]
+     },
+     "mean": 0.375,
+     "n": 16,
+     "object": {
+      "blocks": 16,
+      "ci95": [
+       0.125,
+       0.625
+      ]
+     }
+    },
+    "planned": 16,
+    "resolved": 16
+   },
+   "directed": {
+    "house_change": {
+     "code": {
+      "blocks": 16,
+      "ci95": [
+       -0.8125,
+       -0.5625
+      ]
+     },
+     "mean": -0.6875,
+     "n": 16,
+     "object": {
+      "blocks": 16,
+      "ci95": [
+       -0.8125,
+       -0.5625
+      ]
+     }
+    },
+    "planned": 32,
+    "resolved": 32
+   },
+   "swapped": {
+    "house_change": {
+     "code": {
+      "blocks": 16,
+      "ci95": [
+       0.8125,
+       1.0
+      ]
+     },
+     "mean": 0.9375,
+     "n": 16,
+     "object": {
+      "blocks": 16,
+      "ci95": [
+       0.8125,
+       1.0
+      ]
+     }
+    },
+    "planned": 16,
+    "resolved": 16
+   }
+  },
+  "BB/literal": {
+   "aligned": {
+    "house_change": {
+     "code": {
+      "blocks": 16,
+      "ci95": [
+       0.6875,
+       1.0
+      ]
+     },
+     "mean": 0.875,
+     "n": 16,
+     "object": {
+      "blocks": 16,
+      "ci95": [
+       0.6875,
+       1.0
+      ]
+     }
+    },
+    "planned": 16,
+    "resolved": 16
+   },
+   "bare": {
+    "house_change": {
+     "code": {
+      "blocks": 16,
+      "ci95": [
+       0.8125,
+       1.0
+      ]
+     },
+     "mean": 0.9375,
+     "n": 16,
+     "object": {
+      "blocks": 16,
+      "ci95": [
+       0.8125,
+       1.0
+      ]
+     }
+    },
+    "planned": 16,
+    "resolved": 16
+   },
+   "directed": {
+    "house_change": {
+     "code": {
+      "blocks": 16,
+      "ci95": [
+       -0.15625,
+       0.0
+      ]
+     },
+     "mean": -0.0625,
+     "n": 16,
+     "object": {
+      "blocks": 16,
+      "ci95": [
+       -0.15625,
+       0.0
+      ]
+     }
+    },
+    "planned": 32,
+    "resolved": 32
+   },
+   "swapped": {
+    "house_change": {
+     "code": {
+      "blocks": 16,
+      "ci95": [
+       1.0,
+       1.0
+      ]
+     },
+     "mean": 1.0,
+     "n": 16,
+     "object": {
+      "blocks": 16,
+      "ci95": [
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "planned": 16,
+    "resolved": 16
+   }
+  },
+  "average/exact": {
+   "aligned": {
+    "house_change": {
+     "code": {
+      "blocks": 16,
+      "ci95": [
+       0.6875,
+       1.0
+      ]
+     },
+     "mean": 0.875,
+     "n": 16,
+     "object": {
+      "blocks": 16,
+      "ci95": [
+       0.6875,
+       1.0
+      ]
+     }
+    },
+    "planned": 16,
+    "resolved": 16
+   },
+   "bare": {
+    "house_change": {
+     "code": {
+      "blocks": 16,
+      "ci95": [
+       0.0,
+       0.1875
+      ]
+     },
+     "mean": 0.0625,
+     "n": 16,
+     "object": {
+      "blocks": 16,
+      "ci95": [
+       0.0,
+       0.1875
+      ]
+     }
+    },
+    "planned": 16,
+    "resolved": 16
+   },
+   "directed": {
+    "house_change": {
+     "code": {
+      "blocks": 16,
+      "ci95": [
+       -0.96875,
+       -0.625
+      ]
+     },
+     "mean": -0.8125,
+     "n": 16,
+     "object": {
+      "blocks": 16,
+      "ci95": [
+       -0.96875,
+       -0.625
+      ]
+     }
+    },
+    "planned": 32,
+    "resolved": 32
+   },
+   "swapped": {
+    "house_change": {
+     "code": {
+      "blocks": 16,
+      "ci95": [
+       0.5625,
+       0.9375
+      ]
+     },
+     "mean": 0.75,
+     "n": 16,
+     "object": {
+      "blocks": 16,
+      "ci95": [
+       0.5625,
+       0.9375
+      ]
+     }
+    },
+    "planned": 16,
+    "resolved": 16
+   }
+  },
+  "average/literal": {
+   "aligned": {
+    "house_change": {
+     "code": {
+      "blocks": 16,
+      "ci95": [
+       0.8125,
+       1.0
+      ]
+     },
+     "mean": 0.9375,
+     "n": 16,
+     "object": {
+      "blocks": 16,
+      "ci95": [
+       0.8125,
+       1.0
+      ]
+     }
+    },
+    "planned": 16,
+    "resolved": 16
+   },
+   "bare": {
+    "house_change": {
+     "code": {
+      "blocks": 16,
+      "ci95": [
+       0.3125,
+       0.8125
+      ]
+     },
+     "mean": 0.5625,
+     "n": 16,
+     "object": {
+      "blocks": 16,
+      "ci95": [
+       0.3125,
+       0.8125
+      ]
+     }
+    },
+    "planned": 16,
+    "resolved": 16
+   },
+   "directed": {
+    "house_change": {
+     "code": {
+      "blocks": 16,
+      "ci95": [
+       -0.625,
+       -0.3125
+      ]
+     },
+     "mean": -0.46875,
+     "n": 16,
+     "object": {
+      "blocks": 16,
+      "ci95": [
+       -0.625,
+       -0.3125
+      ]
+     }
+    },
+    "planned": 32,
+    "resolved": 32
+   },
+   "swapped": {
+    "house_change": {
+     "code": {
+      "blocks": 16,
+      "ci95": [
+       0.8125,
+       1.0
+      ]
+     },
+     "mean": 0.9375,
+     "n": 16,
+     "object": {
+      "blocks": 16,
+      "ci95": [
+       0.8125,
+       1.0
+      ]
+     }
+    },
+    "planned": 16,
+    "resolved": 16
+   }
+  },
+  "blocks": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15
+  ],
+  "houses": [
+   0,
+   5,
+   10,
+   15,
+   16,
+   21,
+   26,
+   31,
+   32,
+   37,
+   42,
+   47,
+   48,
+   53,
+   58,
+   63
+  ],
+  "individual/exact": {
+   "aligned": {
+    "house_change": {
+     "code": {
+      "blocks": 16,
+      "ci95": [
+       0.65625,
+       0.859375
+      ]
+     },
+     "mean": 0.765625,
+     "n": 16,
+     "object": {
+      "blocks": 16,
+      "ci95": [
+       0.65625,
+       0.859375
+      ]
+     }
+    },
+    "planned": 64,
+    "resolved": 64
+   },
+   "bare": {
+    "house_change": {
+     "code": {
+      "blocks": 16,
+      "ci95": [
+       0.25,
+       0.5625
+      ]
+     },
+     "mean": 0.40625,
+     "n": 16,
+     "object": {
+      "blocks": 16,
+      "ci95": [
+       0.25,
+       0.5625
+      ]
+     }
+    },
+    "planned": 32,
+    "resolved": 32
+   },
+   "directed": {
+    "house_change": {
+     "code": {
+      "blocks": 16,
+      "ci95": [
+       -0.828125,
+       -0.65625
+      ]
+     },
+     "mean": -0.7421875,
+     "n": 16,
+     "object": {
+      "blocks": 16,
+      "ci95": [
+       -0.828125,
+       -0.65625
+      ]
+     }
+    },
+    "planned": 128,
+    "resolved": 128
+   },
+   "swapped": {
+    "house_change": {
+     "code": {
+      "blocks": 16,
+      "ci95": [
+       0.609375,
+       0.828125
+      ]
+     },
+     "mean": 0.71875,
+     "n": 16,
+     "object": {
+      "blocks": 16,
+      "ci95": [
+       0.609375,
+       0.828125
+      ]
+     }
+    },
+    "planned": 64,
+    "resolved": 64
+   }
+  },
+  "individual/literal": {
+   "aligned": {
+    "house_change": {
+     "code": {
+      "blocks": 16,
+      "ci95": [
+       0.921875,
+       1.0
+      ]
+     },
+     "mean": 0.96875,
+     "n": 16,
+     "object": {
+      "blocks": 16,
+      "ci95": [
+       0.921875,
+       1.0
+      ]
+     }
+    },
+    "planned": 64,
+    "resolved": 64
+   },
+   "bare": {
+    "house_change": {
+     "code": {
+      "blocks": 16,
+      "ci95": [
+       0.84375,
+       1.0
+      ]
+     },
+     "mean": 0.9375,
+     "n": 16,
+     "object": {
+      "blocks": 16,
+      "ci95": [
+       0.84375,
+       1.0
+      ]
+     }
+    },
+    "planned": 32,
+    "resolved": 32
+   },
+   "directed": {
+    "house_change": {
+     "code": {
+      "blocks": 16,
+      "ci95": [
+       -0.234375,
+       -0.09375
+      ]
+     },
+     "mean": -0.15625,
+     "n": 16,
+     "object": {
+      "blocks": 16,
+      "ci95": [
+       -0.234375,
+       -0.09375
+      ]
+     }
+    },
+    "planned": 128,
+    "resolved": 128
+   },
+   "swapped": {
+    "house_change": {
+     "code": {
+      "blocks": 16,
+      "ci95": [
+       0.921875,
+       1.0
+      ]
+     },
+     "mean": 0.96875,
+     "n": 16,
+     "object": {
+      "blocks": 16,
+      "ci95": [
+       0.921875,
+       1.0
+      ]
+     }
+    },
+    "planned": 64,
+    "resolved": 64
+   }
+  }
+ },
+ "increment": {
+  "AA/exact": {
+   "aligned": {
+    "house_change": {
+     "code": {
+      "blocks": 4,
+      "ci95": [
+       0.0,
+       1.0
+      ]
+     },
+     "mean": 0.5,
+     "n": 4,
+     "object": {
+      "blocks": 4,
+      "ci95": [
+       0.0,
+       1.0
+      ]
+     }
+    },
+    "planned": 4,
+    "resolved": 4
+   },
+   "bare": {
+    "house_change": {
+     "code": {
+      "blocks": 4,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "mean": 0.0,
+     "n": 4,
+     "object": {
+      "blocks": 4,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "planned": 4,
+    "resolved": 4
+   },
+   "directed": {
+    "house_change": {
+     "code": {
+      "blocks": 4,
+      "ci95": [
+       -0.5,
+       -0.125
+      ]
+     },
+     "mean": -0.375,
+     "n": 4,
+     "object": {
+      "blocks": 4,
+      "ci95": [
+       -0.5,
+       -0.125
+      ]
+     }
+    },
+    "planned": 8,
+    "resolved": 8
+   },
+   "swapped": {
+    "house_change": {
+     "code": {
+      "blocks": 4,
+      "ci95": [
+       0.0,
+       0.75
+      ]
+     },
+     "mean": 0.25,
+     "n": 4,
+     "object": {
+      "blocks": 4,
+      "ci95": [
+       0.0,
+       0.75
+      ]
+     }
+    },
+    "planned": 4,
+    "resolved": 4
+   }
+  },
+  "AA/literal": {
+   "aligned": {
+    "house_change": {
+     "code": {
+      "blocks": 4,
+      "ci95": [
+       1.0,
+       1.0
+      ]
+     },
+     "mean": 1.0,
+     "n": 4,
+     "object": {
+      "blocks": 4,
+      "ci95": [
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "planned": 4,
+    "resolved": 4
+   },
+   "bare": {
+    "house_change": {
+     "code": {
+      "blocks": 4,
+      "ci95": [
+       0.25,
+       1.0
+      ]
+     },
+     "mean": 0.75,
+     "n": 4,
+     "object": {
+      "blocks": 4,
+      "ci95": [
+       0.25,
+       1.0
+      ]
+     }
+    },
+    "planned": 4,
+    "resolved": 4
+   },
+   "directed": {
+    "house_change": {
+     "code": {
+      "blocks": 4,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "mean": 0.0,
+     "n": 4,
+     "object": {
+      "blocks": 4,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "planned": 8,
+    "resolved": 8
+   },
+   "swapped": {
+    "house_change": {
+     "code": {
+      "blocks": 4,
+      "ci95": [
+       1.0,
+       1.0
+      ]
+     },
+     "mean": 1.0,
+     "n": 4,
+     "object": {
+      "blocks": 4,
+      "ci95": [
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "planned": 4,
+    "resolved": 4
+   }
+  },
+  "AB/exact": {
+   "aligned": {
+    "house_change": {
+     "code": {
+      "blocks": 4,
+      "ci95": [
+       0.25,
+       1.0
+      ]
+     },
+     "mean": 0.75,
+     "n": 4,
+     "object": {
+      "blocks": 4,
+      "ci95": [
+       0.25,
+       1.0
+      ]
+     }
+    },
+    "planned": 4,
+    "resolved": 4
+   },
+   "bare": {
+    "house_change": {
+     "code": {
+      "blocks": 4,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "mean": 0.0,
+     "n": 4,
+     "object": {
+      "blocks": 4,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "planned": 4,
+    "resolved": 4
+   },
+   "directed": {
+    "house_change": {
+     "code": {
+      "blocks": 4,
+      "ci95": [
+       -0.875,
+       -0.125
+      ]
+     },
+     "mean": -0.5,
+     "n": 4,
+     "object": {
+      "blocks": 4,
+      "ci95": [
+       -0.875,
+       -0.125
+      ]
+     }
+    },
+    "planned": 8,
+    "resolved": 8
+   },
+   "swapped": {
+    "house_change": {
+     "code": {
+      "blocks": 4,
+      "ci95": [
+       0.0,
+       0.75
+      ]
+     },
+     "mean": 0.25,
+     "n": 4,
+     "object": {
+      "blocks": 4,
+      "ci95": [
+       0.0,
+       0.75
+      ]
+     }
+    },
+    "planned": 4,
+    "resolved": 4
+   }
+  },
+  "AB/literal": {
+   "aligned": {
+    "house_change": {
+     "code": {
+      "blocks": 4,
+      "ci95": [
+       1.0,
+       1.0
+      ]
+     },
+     "mean": 1.0,
+     "n": 4,
+     "object": {
+      "blocks": 4,
+      "ci95": [
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "planned": 4,
+    "resolved": 4
+   },
+   "bare": {
+    "house_change": {
+     "code": {
+      "blocks": 4,
+      "ci95": [
+       0.25,
+       1.0
+      ]
+     },
+     "mean": 0.75,
+     "n": 4,
+     "object": {
+      "blocks": 4,
+      "ci95": [
+       0.25,
+       1.0
+      ]
+     }
+    },
+    "planned": 4,
+    "resolved": 4
+   },
+   "directed": {
+    "house_change": {
+     "code": {
+      "blocks": 4,
+      "ci95": [
+       -0.375,
+       0.0
+      ]
+     },
+     "mean": -0.125,
+     "n": 4,
+     "object": {
+      "blocks": 4,
+      "ci95": [
+       -0.375,
+       0.0
+      ]
+     }
+    },
+    "planned": 8,
+    "resolved": 8
+   },
+   "swapped": {
+    "house_change": {
+     "code": {
+      "blocks": 4,
+      "ci95": [
+       1.0,
+       1.0
+      ]
+     },
+     "mean": 1.0,
+     "n": 4,
+     "object": {
+      "blocks": 4,
+      "ci95": [
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "planned": 4,
+    "resolved": 4
+   }
+  },
+  "BA/exact": {
+   "aligned": {
+    "house_change": {
+     "code": {
+      "blocks": 4,
+      "ci95": [
+       0.25,
+       1.0
+      ]
+     },
+     "mean": 0.75,
+     "n": 4,
+     "object": {
+      "blocks": 4,
+      "ci95": [
+       0.25,
+       1.0
+      ]
+     }
+    },
+    "planned": 4,
+    "resolved": 4
+   },
+   "bare": {
+    "house_change": {
+     "code": {
+      "blocks": 4,
+      "ci95": [
+       0.0,
+       0.75
+      ]
+     },
+     "mean": 0.25,
+     "n": 4,
+     "object": {
+      "blocks": 4,
+      "ci95": [
+       0.0,
+       0.75
+      ]
+     }
+    },
+    "planned": 4,
+    "resolved": 4
+   },
+   "directed": {
+    "house_change": {
+     "code": {
+      "blocks": 4,
+      "ci95": [
+       -1.0,
+       -0.625
+      ]
+     },
+     "mean": -0.875,
+     "n": 4,
+     "object": {
+      "blocks": 4,
+      "ci95": [
+       -1.0,
+       -0.625
+      ]
+     }
+    },
+    "planned": 8,
+    "resolved": 8
+   },
+   "swapped": {
+    "house_change": {
+     "code": {
+      "blocks": 4,
+      "ci95": [
+       1.0,
+       1.0
+      ]
+     },
+     "mean": 1.0,
+     "n": 4,
+     "object": {
+      "blocks": 4,
+      "ci95": [
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "planned": 4,
+    "resolved": 4
+   }
+  },
+  "BA/literal": {
+   "aligned": {
+    "house_change": {
+     "code": {
+      "blocks": 4,
+      "ci95": [
+       1.0,
+       1.0
+      ]
+     },
+     "mean": 1.0,
+     "n": 4,
+     "object": {
+      "blocks": 4,
+      "ci95": [
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "planned": 4,
+    "resolved": 4
+   },
+   "bare": {
+    "house_change": {
+     "code": {
+      "blocks": 4,
+      "ci95": [
+       0.25,
+       1.0
+      ]
+     },
+     "mean": 0.75,
+     "n": 4,
+     "object": {
+      "blocks": 4,
+      "ci95": [
+       0.25,
+       1.0
+      ]
+     }
+    },
+    "planned": 4,
+    "resolved": 4
+   },
+   "directed": {
+    "house_change": {
+     "code": {
+      "blocks": 4,
+      "ci95": [
+       -0.5,
+       0.0
+      ]
+     },
+     "mean": -0.25,
+     "n": 4,
+     "object": {
+      "blocks": 4,
+      "ci95": [
+       -0.5,
+       0.0
+      ]
+     }
+    },
+    "planned": 8,
+    "resolved": 8
+   },
+   "swapped": {
+    "house_change": {
+     "code": {
+      "blocks": 4,
+      "ci95": [
+       1.0,
+       1.0
+      ]
+     },
+     "mean": 1.0,
+     "n": 4,
+     "object": {
+      "blocks": 4,
+      "ci95": [
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "planned": 4,
+    "resolved": 4
+   }
+  },
+  "BB/exact": {
+   "aligned": {
+    "house_change": {
+     "code": {
+      "blocks": 4,
+      "ci95": [
+       0.0,
+       0.75
+      ]
+     },
+     "mean": 0.25,
+     "n": 4,
+     "object": {
+      "blocks": 4,
+      "ci95": [
+       0.0,
+       0.75
+      ]
+     }
+    },
+    "planned": 4,
+    "resolved": 4
+   },
+   "bare": {
+    "house_change": {
+     "code": {
+      "blocks": 4,
+      "ci95": [
+       0.0,
+       0.75
+      ]
+     },
+     "mean": 0.25,
+     "n": 4,
+     "object": {
+      "blocks": 4,
+      "ci95": [
+       0.0,
+       0.75
+      ]
+     }
+    },
+    "planned": 4,
+    "resolved": 4
+   },
+   "directed": {
+    "house_change": {
+     "code": {
+      "blocks": 4,
+      "ci95": [
+       -0.875,
+       -0.5
+      ]
+     },
+     "mean": -0.625,
+     "n": 4,
+     "object": {
+      "blocks": 4,
+      "ci95": [
+       -0.875,
+       -0.5
+      ]
+     }
+    },
+    "planned": 8,
+    "resolved": 8
+   },
+   "swapped": {
+    "house_change": {
+     "code": {
+      "blocks": 4,
+      "ci95": [
+       1.0,
+       1.0
+      ]
+     },
+     "mean": 1.0,
+     "n": 4,
+     "object": {
+      "blocks": 4,
+      "ci95": [
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "planned": 4,
+    "resolved": 4
+   }
+  },
+  "BB/literal": {
+   "aligned": {
+    "house_change": {
+     "code": {
+      "blocks": 4,
+      "ci95": [
+       1.0,
+       1.0
+      ]
+     },
+     "mean": 1.0,
+     "n": 4,
+     "object": {
+      "blocks": 4,
+      "ci95": [
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "planned": 4,
+    "resolved": 4
+   },
+   "bare": {
+    "house_change": {
+     "code": {
+      "blocks": 4,
+      "ci95": [
+       0.25,
+       1.0
+      ]
+     },
+     "mean": 0.75,
+     "n": 4,
+     "object": {
+      "blocks": 4,
+      "ci95": [
+       0.25,
+       1.0
+      ]
+     }
+    },
+    "planned": 4,
+    "resolved": 4
+   },
+   "directed": {
+    "house_change": {
+     "code": {
+      "blocks": 4,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "mean": 0.0,
+     "n": 4,
+     "object": {
+      "blocks": 4,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "planned": 8,
+    "resolved": 8
+   },
+   "swapped": {
+    "house_change": {
+     "code": {
+      "blocks": 4,
+      "ci95": [
+       1.0,
+       1.0
+      ]
+     },
+     "mean": 1.0,
+     "n": 4,
+     "object": {
+      "blocks": 4,
+      "ci95": [
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "planned": 4,
+    "resolved": 4
+   }
+  },
+  "average/exact": {
+   "aligned": {
+    "house_change": {
+     "code": {
+      "blocks": 4,
+      "ci95": [
+       0.25,
+       1.0
+      ]
+     },
+     "mean": 0.75,
+     "n": 4,
+     "object": {
+      "blocks": 4,
+      "ci95": [
+       0.25,
+       1.0
+      ]
+     }
+    },
+    "planned": 4,
+    "resolved": 4
+   },
+   "bare": {
+    "house_change": {
+     "code": {
+      "blocks": 4,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "mean": 0.0,
+     "n": 4,
+     "object": {
+      "blocks": 4,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "planned": 4,
+    "resolved": 4
+   },
+   "directed": {
+    "house_change": {
+     "code": {
+      "blocks": 4,
+      "ci95": [
+       -1.0,
+       -0.25
+      ]
+     },
+     "mean": -0.625,
+     "n": 4,
+     "object": {
+      "blocks": 4,
+      "ci95": [
+       -1.0,
+       -0.25
+      ]
+     }
+    },
+    "planned": 8,
+    "resolved": 8
+   },
+   "swapped": {
+    "house_change": {
+     "code": {
+      "blocks": 4,
+      "ci95": [
+       0.0,
+       1.0
+      ]
+     },
+     "mean": 0.5,
+     "n": 4,
+     "object": {
+      "blocks": 4,
+      "ci95": [
+       0.0,
+       1.0
+      ]
+     }
+    },
+    "planned": 4,
+    "resolved": 4
+   }
+  },
+  "average/literal": {
+   "aligned": {
+    "house_change": {
+     "code": {
+      "blocks": 4,
+      "ci95": [
+       1.0,
+       1.0
+      ]
+     },
+     "mean": 1.0,
+     "n": 4,
+     "object": {
+      "blocks": 4,
+      "ci95": [
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "planned": 4,
+    "resolved": 4
+   },
+   "bare": {
+    "house_change": {
+     "code": {
+      "blocks": 4,
+      "ci95": [
+       0.0,
+       0.75
+      ]
+     },
+     "mean": 0.25,
+     "n": 4,
+     "object": {
+      "blocks": 4,
+      "ci95": [
+       0.0,
+       0.75
+      ]
+     }
+    },
+    "planned": 4,
+    "resolved": 4
+   },
+   "directed": {
+    "house_change": {
+     "code": {
+      "blocks": 4,
+      "ci95": [
+       -0.5,
+       -0.125
+      ]
+     },
+     "mean": -0.375,
+     "n": 4,
+     "object": {
+      "blocks": 4,
+      "ci95": [
+       -0.5,
+       -0.125
+      ]
+     }
+    },
+    "planned": 8,
+    "resolved": 8
+   },
+   "swapped": {
+    "house_change": {
+     "code": {
+      "blocks": 4,
+      "ci95": [
+       1.0,
+       1.0
+      ]
+     },
+     "mean": 1.0,
+     "n": 4,
+     "object": {
+      "blocks": 4,
+      "ci95": [
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "planned": 4,
+    "resolved": 4
+   }
+  },
+  "blocks": [
+   12,
+   13,
+   14,
+   15
+  ],
+  "houses": [
+   48,
+   53,
+   58,
+   63
+  ],
+  "individual/exact": {
+   "aligned": {
+    "house_change": {
+     "code": {
+      "blocks": 4,
+      "ci95": [
+       0.375,
+       0.75
+      ]
+     },
+     "mean": 0.5625,
+     "n": 4,
+     "object": {
+      "blocks": 4,
+      "ci95": [
+       0.375,
+       0.75
+      ]
+     }
+    },
+    "planned": 16,
+    "resolved": 16
+   },
+   "bare": {
+    "house_change": {
+     "code": {
+      "blocks": 4,
+      "ci95": [
+       0.0,
+       0.375
+      ]
+     },
+     "mean": 0.125,
+     "n": 4,
+     "object": {
+      "blocks": 4,
+      "ci95": [
+       0.0,
+       0.375
+      ]
+     }
+    },
+    "planned": 8,
+    "resolved": 8
+   },
+   "directed": {
+    "house_change": {
+     "code": {
+      "blocks": 4,
+      "ci95": [
+       -0.75,
+       -0.4375
+      ]
+     },
+     "mean": -0.59375,
+     "n": 4,
+     "object": {
+      "blocks": 4,
+      "ci95": [
+       -0.75,
+       -0.4375
+      ]
+     }
+    },
+    "planned": 32,
+    "resolved": 32
+   },
+   "swapped": {
+    "house_change": {
+     "code": {
+      "blocks": 4,
+      "ci95": [
+       0.5,
+       0.75
+      ]
+     },
+     "mean": 0.625,
+     "n": 4,
+     "object": {
+      "blocks": 4,
+      "ci95": [
+       0.5,
+       0.75
+      ]
+     }
+    },
+    "planned": 16,
+    "resolved": 16
+   }
+  },
+  "individual/literal": {
+   "aligned": {
+    "house_change": {
+     "code": {
+      "blocks": 4,
+      "ci95": [
+       1.0,
+       1.0
+      ]
+     },
+     "mean": 1.0,
+     "n": 4,
+     "object": {
+      "blocks": 4,
+      "ci95": [
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "planned": 16,
+    "resolved": 16
+   },
+   "bare": {
+    "house_change": {
+     "code": {
+      "blocks": 4,
+      "ci95": [
+       0.5,
+       1.0
+      ]
+     },
+     "mean": 0.75,
+     "n": 4,
+     "object": {
+      "blocks": 4,
+      "ci95": [
+       0.5,
+       1.0
+      ]
+     }
+    },
+    "planned": 8,
+    "resolved": 8
+   },
+   "directed": {
+    "house_change": {
+     "code": {
+      "blocks": 4,
+      "ci95": [
+       -0.125,
+       -0.03125
+      ]
+     },
+     "mean": -0.09375,
+     "n": 4,
+     "object": {
+      "blocks": 4,
+      "ci95": [
+       -0.125,
+       -0.03125
+      ]
+     }
+    },
+    "planned": 32,
+    "resolved": 32
+   },
+   "swapped": {
+    "house_change": {
+     "code": {
+      "blocks": 4,
+      "ci95": [
+       1.0,
+       1.0
+      ]
+     },
+     "mean": 1.0,
+     "n": 4,
+     "object": {
+      "blocks": 4,
+      "ci95": [
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "planned": 16,
+    "resolved": 16
+   }
+  }
+ }
+}

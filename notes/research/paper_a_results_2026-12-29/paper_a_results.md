@@ -1,5 +1,7 @@
 # Paper A experiments on prediction, goal assignment and reasoning
 
+**[DeepSeek’s 64-house format comparison with resolved switch counts](update_1918/deepseek/report.md)** · [Native reasoning through 109 attempts](deepseek/native_1928/report.md)
+
 **[First matched format reasoning results, DeepSeek and prose updates](update_1918/report.md)**
 
 **[Completed answers across families and a matched Gemma prose update](cross_family/report.md)**
