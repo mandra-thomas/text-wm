@@ -2,7 +2,7 @@
 
 **[30 December results](update_2026-12-30/report.md)** · [Reproduction and anonymized data](update_2026-12-30/reproduce.md)
 
-The update includes the complete five-condition controls, comparative evidence formats, short replies, two interim reasoning studies and a goal-owner pilot. Earlier reports retain the coverage available on their dates.
+The update includes the complete five-condition controls, comparative evidence formats, short replies, two interim reasoning studies and a goal-owner pilot, plus [numerical checks](update_2026-12-30/numerical/report.md). Earlier reports retain the coverage available on their dates.
 
 [Paired short-answer failures](answers/report.md) · [Wording and generation costs](answers/procedure.md) · [Candidate support and rule-specific interactions](answers/dictionary.md)
 

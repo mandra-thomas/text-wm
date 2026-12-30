@@ -78,3 +78,7 @@ The mean mapping shift changed from 6.060 to 2.422 in absolute units for Gemma a
 In an exploratory Gemma pilot we changed the retrieval goal to another player's goal in 1,536 immediate forecasts on eight predetermined factorial houses. The matched reference assigns retrieval to the focal player. Focal minus other increased the mapping shift by 1.356 for pickup forecasts and 0.296 for presence forecasts. The action-minus-state difference was 1.060, positive in six of eight houses, with leave-one-out means from 0.849 to 1.346. Another player's goal remains salient and the focal player now lacks an explicit personal goal. This wording contrast cannot isolate ownership alone. Qwen has no verified result in this pilot yet.
 
 [Data dictionary and reproduction](reproduce.md)
+
+## Separate numerical experiments
+
+[The numerical report](numerical/report.md) covers completed precision comparisons for three additional checkpoints and two Gemma normalization panels. All three sensor studies failed behavioral controls. Their estimates remain diagnostic.

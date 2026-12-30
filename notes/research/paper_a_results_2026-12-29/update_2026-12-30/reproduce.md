@@ -5,11 +5,12 @@ Run the following from this directory in a checkout of the results branch with P
 ```sh
 python3 -B replay.py
 python3 -B role.py
+python3 -B numerical/replay.py
 cd ..
 shasum -a 256 -c SHA256SUMS
 ```
 
-The release preserves numerical measurements and answer categories. It omits generated prose, private reasoning, machine identifiers and operational logs. Model revisions are Gemma 4 31B IT at `842da3794eaa0b77d5f08bae87a17459d91ff475` and Qwen3.8 27B at `37561816e66b5b9153b1b64c10968c18c1e6f4a0`. The release includes verified whole batches available at 00:45 UTC. Float representations may differ across library versions.
+The release preserves numerical measurements and answer categories. It omits generated prose, private reasoning, machine identifiers and operational logs. Model revisions are Gemma 4 31B IT at `842da3794eaa0b77d5f08bae87a17459d91ff475` and Qwen3.8 27B at `37561816e66b5b9153b1b64c10968c18c1e6f4a0`. The release includes verified dictionary batches available at 00:45 UTC and the subsequently verified numerical checks. Float representations may differ across library versions.
 
 ## Comparative responses
 
