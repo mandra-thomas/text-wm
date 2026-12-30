@@ -1,0 +1,1841 @@
+{
+  "table": {
+    "all/all": {
+      "blocks": 16,
+      "changes": {
+        "changed": 494,
+        "same": 530
+      },
+      "houses": 64,
+      "listings": 128,
+      "rules": {
+        "advantage": {
+          "estimate": -0.0361328125,
+          "interval": [
+            -0.064453125,
+            -0.01171875
+          ],
+          "n": 2048,
+          "negative": 9,
+          "positive": 3,
+          "total": -74
+        },
+        "agreement": {
+          "estimate": 0.5537109375,
+          "interval": [
+            0.53125,
+            0.5732421875
+          ],
+          "n": 2048,
+          "negative": 0,
+          "positive": 16,
+          "total": 1134
+        },
+        "code": {
+          "estimate": 0.505859375,
+          "interval": [
+            0.49365234375,
+            0.51806640625
+          ],
+          "n": 2048,
+          "negative": 0,
+          "positive": 16,
+          "total": 1036
+        },
+        "disagreement": {
+          "estimate": -0.072265625,
+          "interval": [
+            -0.12890625,
+            -0.0234375
+          ],
+          "n": 1024,
+          "negative": 9,
+          "positive": 3,
+          "total": -74
+        },
+        "entry": {
+          "estimate": 0.4990234375,
+          "interval": [
+            0.4853515625,
+            0.51318359375
+          ],
+          "n": 2048,
+          "negative": 0,
+          "positive": 16,
+          "total": 1022
+        },
+        "first": {
+          "estimate": 0.517578125,
+          "interval": [
+            0.49853515625,
+            0.53662109375
+          ],
+          "n": 2048,
+          "negative": 0,
+          "positive": 16,
+          "total": 1060
+        },
+        "name": {
+          "estimate": 0.58984375,
+          "interval": [
+            0.57421875,
+            0.60693359375
+          ],
+          "n": 2048,
+          "negative": 0,
+          "positive": 16,
+          "total": 1208
+        },
+        "no": {
+          "estimate": 0.326171875,
+          "interval": [
+            0.29736328125,
+            0.35400390625
+          ],
+          "n": 2048,
+          "negative": 0,
+          "positive": 16,
+          "total": 668
+        },
+        "resolved": {
+          "estimate": 1.0,
+          "interval": [
+            1.0,
+            1.0
+          ],
+          "n": 2048,
+          "negative": 0,
+          "positive": 16,
+          "total": 2048
+        },
+        "stat": {
+          "estimate": 0.5068359375,
+          "interval": [
+            0.4892578125,
+            0.52587890625
+          ],
+          "n": 2048,
+          "negative": 0,
+          "positive": 16,
+          "total": 1038
+        },
+        "yes": {
+          "estimate": 0.673828125,
+          "interval": [
+            0.64599609375,
+            0.70263671875
+          ],
+          "n": 2048,
+          "negative": 0,
+          "positive": 16,
+          "total": 1380
+        }
+      },
+      "transitions": {
+        "NN-NN": 3,
+        "NN-NY": 13,
+        "NN-YN": 8,
+        "NN-YY": 31,
+        "NY-NN": 3,
+        "NY-NY": 15,
+        "NY-YN": 10,
+        "NY-YY": 30,
+        "YN-NN": 26,
+        "YN-NY": 53,
+        "YN-YN": 16,
+        "YN-YY": 61,
+        "YY-NN": 31,
+        "YY-NY": 71,
+        "YY-YN": 32,
+        "YY-YY": 109
+      }
+    },
+    "all/both": {
+      "blocks": 0,
+      "changes": {},
+      "houses": 0,
+      "listings": 0,
+      "rules": {},
+      "transitions": {}
+    },
+    "all/eligible": {
+      "blocks": 5,
+      "changes": {
+        "changed": 19,
+        "same": 29
+      },
+      "houses": 6,
+      "listings": 6,
+      "rules": {
+        "advantage": {
+          "estimate": 0.020833333333333332,
+          "interval": [
+            -0.08333333333333333,
+            0.175
+          ],
+          "n": 96,
+          "negative": 2,
+          "positive": 2,
+          "total": 2
+        },
+        "agreement": {
+          "estimate": 0.5729166666666666,
+          "interval": [
+            0.4583333333333333,
+            0.71875
+          ],
+          "n": 96,
+          "negative": 0,
+          "positive": 5,
+          "total": 55
+        },
+        "code": {
+          "estimate": 0.5104166666666666,
+          "interval": [
+            0.4166666666666667,
+            0.578125
+          ],
+          "n": 96,
+          "negative": 0,
+          "positive": 5,
+          "total": 49
+        },
+        "disagreement": {
+          "estimate": 0.041666666666666664,
+          "interval": [
+            -0.16666666666666666,
+            0.35
+          ],
+          "n": 48,
+          "negative": 2,
+          "positive": 2,
+          "total": 2
+        },
+        "entry": {
+          "estimate": 0.3854166666666667,
+          "interval": [
+            0.25,
+            0.4583333333333333
+          ],
+          "n": 96,
+          "negative": 0,
+          "positive": 5,
+          "total": 37
+        },
+        "first": {
+          "estimate": 0.46875,
+          "interval": [
+            0.4125,
+            0.525
+          ],
+          "n": 96,
+          "negative": 0,
+          "positive": 5,
+          "total": 45
+        },
+        "name": {
+          "estimate": 0.5520833333333334,
+          "interval": [
+            0.4791666666666667,
+            0.6041666666666666
+          ],
+          "n": 96,
+          "negative": 0,
+          "positive": 5,
+          "total": 53
+        },
+        "no": {
+          "estimate": 0.3020833333333333,
+          "interval": [
+            0.21428571428571427,
+            0.4375
+          ],
+          "n": 96,
+          "negative": 0,
+          "positive": 5,
+          "total": 29
+        },
+        "resolved": {
+          "estimate": 1.0,
+          "interval": [
+            1.0,
+            1.0
+          ],
+          "n": 96,
+          "negative": 0,
+          "positive": 5,
+          "total": 96
+        },
+        "stat": {
+          "estimate": 0.46875,
+          "interval": [
+            0.4375,
+            0.5
+          ],
+          "n": 96,
+          "negative": 0,
+          "positive": 5,
+          "total": 45
+        },
+        "yes": {
+          "estimate": 0.6979166666666666,
+          "interval": [
+            0.5625,
+            0.7857142857142857
+          ],
+          "n": 96,
+          "negative": 0,
+          "positive": 5,
+          "total": 67
+        }
+      },
+      "transitions": {
+        "NN-NY": 1,
+        "NN-YY": 1,
+        "NY-NY": 2,
+        "NY-YN": 1,
+        "YN-NN": 1,
+        "YN-NY": 1,
+        "YN-YN": 1,
+        "YN-YY": 3,
+        "YY-NN": 3,
+        "YY-NY": 1,
+        "YY-YN": 1,
+        "YY-YY": 8
+      }
+    },
+    "first/all": {
+      "blocks": 16,
+      "changes": {
+        "changed": 260,
+        "same": 252
+      },
+      "houses": 64,
+      "listings": 64,
+      "rules": {
+        "advantage": {
+          "estimate": -0.021484375,
+          "interval": [
+            -0.0546875,
+            0.013671875
+          ],
+          "n": 1024,
+          "negative": 9,
+          "positive": 5,
+          "total": -22
+        },
+        "agreement": {
+          "estimate": 0.564453125,
+          "interval": [
+            0.533203125,
+            0.59765625
+          ],
+          "n": 1024,
+          "negative": 0,
+          "positive": 16,
+          "total": 578
+        },
+        "code": {
+          "estimate": 0.5234375,
+          "interval": [
+            0.501953125,
+            0.5458984375
+          ],
+          "n": 1024,
+          "negative": 0,
+          "positive": 16,
+          "total": 536
+        },
+        "disagreement": {
+          "estimate": -0.04296875,
+          "interval": [
+            -0.109375,
+            0.02734375
+          ],
+          "n": 512,
+          "negative": 9,
+          "positive": 5,
+          "total": -22
+        },
+        "entry": {
+          "estimate": 0.4921875,
+          "interval": [
+            0.46484375,
+            0.51953125
+          ],
+          "n": 1024,
+          "negative": 0,
+          "positive": 16,
+          "total": 504
+        },
+        "first": {
+          "estimate": 0.5234375,
+          "interval": [
+            0.501953125,
+            0.5458984375
+          ],
+          "n": 1024,
+          "negative": 0,
+          "positive": 16,
+          "total": 536
+        },
+        "name": {
+          "estimate": 0.5859375,
+          "interval": [
+            0.5634765625,
+            0.609375
+          ],
+          "n": 1024,
+          "negative": 0,
+          "positive": 16,
+          "total": 600
+        },
+        "no": {
+          "estimate": 0.3359375,
+          "interval": [
+            0.2998046875,
+            0.3720703125
+          ],
+          "n": 1024,
+          "negative": 0,
+          "positive": 16,
+          "total": 344
+        },
+        "resolved": {
+          "estimate": 1.0,
+          "interval": [
+            1.0,
+            1.0
+          ],
+          "n": 1024,
+          "negative": 0,
+          "positive": 16,
+          "total": 1024
+        },
+        "stat": {
+          "estimate": 0.501953125,
+          "interval": [
+            0.474609375,
+            0.5341796875
+          ],
+          "n": 1024,
+          "negative": 0,
+          "positive": 16,
+          "total": 514
+        },
+        "yes": {
+          "estimate": 0.6640625,
+          "interval": [
+            0.6279296875,
+            0.7001953125
+          ],
+          "n": 1024,
+          "negative": 0,
+          "positive": 16,
+          "total": 680
+        }
+      },
+      "transitions": {
+        "NN-NN": 1,
+        "NN-NY": 4,
+        "NN-YN": 6,
+        "NN-YY": 24,
+        "NY-NN": 2,
+        "NY-NY": 4,
+        "NY-YN": 5,
+        "NY-YY": 21,
+        "YN-NN": 13,
+        "YN-NY": 26,
+        "YN-YN": 11,
+        "YN-YY": 38,
+        "YY-NN": 14,
+        "YY-NY": 29,
+        "YY-YN": 9,
+        "YY-YY": 49
+      }
+    },
+    "first/both": {
+      "blocks": 0,
+      "changes": {},
+      "houses": 0,
+      "listings": 0,
+      "rules": {},
+      "transitions": {}
+    },
+    "first/eligible": {
+      "blocks": 2,
+      "changes": {
+        "changed": 7,
+        "same": 9
+      },
+      "houses": 2,
+      "listings": 2,
+      "rules": {
+        "advantage": {
+          "estimate": -0.0625,
+          "interval": [
+            -0.125,
+            0.0
+          ],
+          "n": 32,
+          "negative": 1,
+          "positive": 0,
+          "total": -2
+        },
+        "agreement": {
+          "estimate": 0.59375,
+          "interval": [
+            0.5625,
+            0.625
+          ],
+          "n": 32,
+          "negative": 0,
+          "positive": 2,
+          "total": 19
+        },
+        "code": {
+          "estimate": 0.46875,
+          "interval": [
+            0.375,
+            0.5625
+          ],
+          "n": 32,
+          "negative": 0,
+          "positive": 2,
+          "total": 15
+        },
+        "disagreement": {
+          "estimate": -0.125,
+          "interval": [
+            -0.25,
+            0.0
+          ],
+          "n": 16,
+          "negative": 1,
+          "positive": 0,
+          "total": -2
+        },
+        "entry": {
+          "estimate": 0.34375,
+          "interval": [
+            0.25,
+            0.4375
+          ],
+          "n": 32,
+          "negative": 0,
+          "positive": 2,
+          "total": 11
+        },
+        "first": {
+          "estimate": 0.46875,
+          "interval": [
+            0.375,
+            0.5625
+          ],
+          "n": 32,
+          "negative": 0,
+          "positive": 2,
+          "total": 15
+        },
+        "name": {
+          "estimate": 0.65625,
+          "interval": [
+            0.625,
+            0.6875
+          ],
+          "n": 32,
+          "negative": 0,
+          "positive": 2,
+          "total": 21
+        },
+        "no": {
+          "estimate": 0.34375,
+          "interval": [
+            0.1875,
+            0.5
+          ],
+          "n": 32,
+          "negative": 0,
+          "positive": 2,
+          "total": 11
+        },
+        "resolved": {
+          "estimate": 1.0,
+          "interval": [
+            1.0,
+            1.0
+          ],
+          "n": 32,
+          "negative": 0,
+          "positive": 2,
+          "total": 32
+        },
+        "stat": {
+          "estimate": 0.46875,
+          "interval": [
+            0.4375,
+            0.5
+          ],
+          "n": 32,
+          "negative": 0,
+          "positive": 2,
+          "total": 15
+        },
+        "yes": {
+          "estimate": 0.65625,
+          "interval": [
+            0.5,
+            0.8125
+          ],
+          "n": 32,
+          "negative": 0,
+          "positive": 2,
+          "total": 21
+        }
+      },
+      "transitions": {
+        "NN-NY": 1,
+        "NY-NY": 1,
+        "YN-NY": 1,
+        "YN-YY": 2,
+        "YY-NN": 1,
+        "YY-YY": 2
+      }
+    },
+    "literal": 2560,
+    "mean_mass": 0.9999907767604924,
+    "min_mass": 0.9999566709154364,
+    "scored": 2560,
+    "second/all": {
+      "blocks": 16,
+      "changes": {
+        "changed": 234,
+        "same": 278
+      },
+      "houses": 64,
+      "listings": 64,
+      "rules": {
+        "advantage": {
+          "estimate": -0.05078125,
+          "interval": [
+            -0.0859375,
+            -0.015625
+          ],
+          "n": 1024,
+          "negative": 11,
+          "positive": 3,
+          "total": -52
+        },
+        "agreement": {
+          "estimate": 0.54296875,
+          "interval": [
+            0.5146484375,
+            0.568359375
+          ],
+          "n": 1024,
+          "negative": 0,
+          "positive": 16,
+          "total": 556
+        },
+        "code": {
+          "estimate": 0.48828125,
+          "interval": [
+            0.4658203125,
+            0.5107421875
+          ],
+          "n": 1024,
+          "negative": 0,
+          "positive": 16,
+          "total": 500
+        },
+        "disagreement": {
+          "estimate": -0.1015625,
+          "interval": [
+            -0.171875,
+            -0.03125
+          ],
+          "n": 512,
+          "negative": 11,
+          "positive": 3,
+          "total": -52
+        },
+        "entry": {
+          "estimate": 0.505859375,
+          "interval": [
+            0.484375,
+            0.5263671875
+          ],
+          "n": 1024,
+          "negative": 0,
+          "positive": 16,
+          "total": 518
+        },
+        "first": {
+          "estimate": 0.51171875,
+          "interval": [
+            0.4892578125,
+            0.5341796875
+          ],
+          "n": 1024,
+          "negative": 0,
+          "positive": 16,
+          "total": 524
+        },
+        "name": {
+          "estimate": 0.59375,
+          "interval": [
+            0.576171875,
+            0.6123046875
+          ],
+          "n": 1024,
+          "negative": 0,
+          "positive": 16,
+          "total": 608
+        },
+        "no": {
+          "estimate": 0.31640625,
+          "interval": [
+            0.283203125,
+            0.3505859375
+          ],
+          "n": 1024,
+          "negative": 0,
+          "positive": 16,
+          "total": 324
+        },
+        "resolved": {
+          "estimate": 1.0,
+          "interval": [
+            1.0,
+            1.0
+          ],
+          "n": 1024,
+          "negative": 0,
+          "positive": 16,
+          "total": 1024
+        },
+        "stat": {
+          "estimate": 0.51171875,
+          "interval": [
+            0.494140625,
+            0.529296875
+          ],
+          "n": 1024,
+          "negative": 0,
+          "positive": 16,
+          "total": 524
+        },
+        "yes": {
+          "estimate": 0.68359375,
+          "interval": [
+            0.6494140625,
+            0.716796875
+          ],
+          "n": 1024,
+          "negative": 0,
+          "positive": 16,
+          "total": 700
+        }
+      },
+      "transitions": {
+        "NN-NN": 2,
+        "NN-NY": 9,
+        "NN-YN": 2,
+        "NN-YY": 7,
+        "NY-NN": 1,
+        "NY-NY": 11,
+        "NY-YN": 5,
+        "NY-YY": 9,
+        "YN-NN": 13,
+        "YN-NY": 27,
+        "YN-YN": 5,
+        "YN-YY": 23,
+        "YY-NN": 17,
+        "YY-NY": 42,
+        "YY-YN": 23,
+        "YY-YY": 60
+      }
+    },
+    "second/both": {
+      "blocks": 0,
+      "changes": {},
+      "houses": 0,
+      "listings": 0,
+      "rules": {},
+      "transitions": {}
+    },
+    "second/eligible": {
+      "blocks": 4,
+      "changes": {
+        "changed": 12,
+        "same": 20
+      },
+      "houses": 4,
+      "listings": 4,
+      "rules": {
+        "advantage": {
+          "estimate": 0.0625,
+          "interval": [
+            -0.125,
+            0.25
+          ],
+          "n": 64,
+          "negative": 1,
+          "positive": 2,
+          "total": 4
+        },
+        "agreement": {
+          "estimate": 0.5625,
+          "interval": [
+            0.375,
+            0.8125
+          ],
+          "n": 64,
+          "negative": 0,
+          "positive": 4,
+          "total": 36
+        },
+        "code": {
+          "estimate": 0.53125,
+          "interval": [
+            0.4375,
+            0.625
+          ],
+          "n": 64,
+          "negative": 0,
+          "positive": 4,
+          "total": 34
+        },
+        "disagreement": {
+          "estimate": 0.125,
+          "interval": [
+            -0.25,
+            0.5
+          ],
+          "n": 32,
+          "negative": 1,
+          "positive": 2,
+          "total": 4
+        },
+        "entry": {
+          "estimate": 0.40625,
+          "interval": [
+            0.25,
+            0.5
+          ],
+          "n": 64,
+          "negative": 0,
+          "positive": 4,
+          "total": 26
+        },
+        "first": {
+          "estimate": 0.46875,
+          "interval": [
+            0.375,
+            0.5625
+          ],
+          "n": 64,
+          "negative": 0,
+          "positive": 4,
+          "total": 30
+        },
+        "name": {
+          "estimate": 0.5,
+          "interval": [
+            0.4375,
+            0.5625
+          ],
+          "n": 64,
+          "negative": 0,
+          "positive": 4,
+          "total": 32
+        },
+        "no": {
+          "estimate": 0.28125,
+          "interval": [
+            0.1875,
+            0.375
+          ],
+          "n": 64,
+          "negative": 0,
+          "positive": 4,
+          "total": 18
+        },
+        "resolved": {
+          "estimate": 1.0,
+          "interval": [
+            1.0,
+            1.0
+          ],
+          "n": 64,
+          "negative": 0,
+          "positive": 4,
+          "total": 64
+        },
+        "stat": {
+          "estimate": 0.46875,
+          "interval": [
+            0.4375,
+            0.5
+          ],
+          "n": 64,
+          "negative": 0,
+          "positive": 4,
+          "total": 30
+        },
+        "yes": {
+          "estimate": 0.71875,
+          "interval": [
+            0.625,
+            0.8125
+          ],
+          "n": 64,
+          "negative": 0,
+          "positive": 4,
+          "total": 46
+        }
+      },
+      "transitions": {
+        "NN-YY": 1,
+        "NY-NY": 1,
+        "NY-YN": 1,
+        "YN-NN": 1,
+        "YN-YN": 1,
+        "YN-YY": 1,
+        "YY-NN": 2,
+        "YY-NY": 1,
+        "YY-YN": 1,
+        "YY-YY": 6
+      }
+    },
+    "tokens": 2560,
+    "top_mismatch": 0
+  },
+  "tickets": {
+    "all/all": {
+      "blocks": 16,
+      "changes": {
+        "changed": 595,
+        "same": 427,
+        "unknown": 2
+      },
+      "houses": 64,
+      "listings": 128,
+      "rules": {
+        "advantage": {
+          "estimate": 0.21240234375,
+          "interval": [
+            0.1875,
+            0.236328125
+          ],
+          "n": 2048,
+          "negative": 0,
+          "positive": 16,
+          "total": 435
+        },
+        "agreement": {
+          "estimate": 0.490234375,
+          "interval": [
+            0.474609375,
+            0.50732421875
+          ],
+          "n": 2048,
+          "negative": 0,
+          "positive": 16,
+          "total": 1004
+        },
+        "code": {
+          "estimate": 0.5107421875,
+          "interval": [
+            0.49072265625,
+            0.53125
+          ],
+          "n": 2048,
+          "negative": 0,
+          "positive": 16,
+          "total": 1046
+        },
+        "disagreement": {
+          "estimate": 0.4248046875,
+          "interval": [
+            0.375,
+            0.47265625
+          ],
+          "n": 1024,
+          "negative": 0,
+          "positive": 16,
+          "total": 435
+        },
+        "entry": {
+          "estimate": 0.5205078125,
+          "interval": [
+            0.4970703125,
+            0.5434692382812498
+          ],
+          "n": 2048,
+          "negative": 0,
+          "positive": 16,
+          "total": 1066
+        },
+        "first": {
+          "estimate": 0.56298828125,
+          "interval": [
+            0.5439453125,
+            0.58056640625
+          ],
+          "n": 2048,
+          "negative": 0,
+          "positive": 16,
+          "total": 1153
+        },
+        "name": {
+          "estimate": 0.70263671875,
+          "interval": [
+            0.68603515625,
+            0.71923828125
+          ],
+          "n": 2048,
+          "negative": 0,
+          "positive": 16,
+          "total": 1439
+        },
+        "no": {
+          "estimate": 0.509765625,
+          "interval": [
+            0.49072265625,
+            0.52880859375
+          ],
+          "n": 2048,
+          "negative": 0,
+          "positive": 16,
+          "total": 1044
+        },
+        "resolved": {
+          "estimate": 0.9990234375,
+          "interval": [
+            0.99755859375,
+            1.0
+          ],
+          "n": 2048,
+          "negative": 0,
+          "positive": 16,
+          "total": 2046
+        },
+        "stat": {
+          "estimate": 0.51708984375,
+          "interval": [
+            0.49658203125,
+            0.53515625
+          ],
+          "n": 2048,
+          "negative": 0,
+          "positive": 16,
+          "total": 1059
+        },
+        "yes": {
+          "estimate": 0.4892578125,
+          "interval": [
+            0.470703125,
+            0.5078125
+          ],
+          "n": 2048,
+          "negative": 0,
+          "positive": 16,
+          "total": 1002
+        }
+      },
+      "transitions": {
+        "NN-NN": 23,
+        "NN-NY": 46,
+        "NN-YN": 12,
+        "NN-YY": 18,
+        "NY-NN": 6,
+        "NY-NY": 26,
+        "NY-YN": 5,
+        "NY-YY": 12,
+        "Y?-YY": 1,
+        "YN-NN": 61,
+        "YN-NY": 133,
+        "YN-Y?": 1,
+        "YN-YN": 27,
+        "YN-YY": 46,
+        "YY-NN": 25,
+        "YY-NY": 43,
+        "YY-YN": 7,
+        "YY-YY": 20
+      }
+    },
+    "all/both": {
+      "blocks": 0,
+      "changes": {},
+      "houses": 0,
+      "listings": 0,
+      "rules": {},
+      "transitions": {}
+    },
+    "all/eligible": {
+      "blocks": 11,
+      "changes": {
+        "changed": 52,
+        "same": 44
+      },
+      "houses": 12,
+      "listings": 12,
+      "rules": {
+        "advantage": {
+          "estimate": 0.13541666666666666,
+          "interval": [
+            0.075,
+            0.20192307692307693
+          ],
+          "n": 192,
+          "negative": 0,
+          "positive": 8,
+          "total": 26
+        },
+        "agreement": {
+          "estimate": 0.53125,
+          "interval": [
+            0.4791666666666667,
+            0.59375
+          ],
+          "n": 192,
+          "negative": 0,
+          "positive": 11,
+          "total": 102
+        },
+        "code": {
+          "estimate": 0.4895833333333333,
+          "interval": [
+            0.44375,
+            0.52734375
+          ],
+          "n": 192,
+          "negative": 0,
+          "positive": 11,
+          "total": 94
+        },
+        "disagreement": {
+          "estimate": 0.2708333333333333,
+          "interval": [
+            0.15,
+            0.40384615384615385
+          ],
+          "n": 96,
+          "negative": 0,
+          "positive": 8,
+          "total": 26
+        },
+        "entry": {
+          "estimate": 0.4375,
+          "interval": [
+            0.359375,
+            0.5104166666666666
+          ],
+          "n": 192,
+          "negative": 0,
+          "positive": 11,
+          "total": 84
+        },
+        "first": {
+          "estimate": 0.5416666666666666,
+          "interval": [
+            0.515625,
+            0.5738636363636364
+          ],
+          "n": 192,
+          "negative": 0,
+          "positive": 11,
+          "total": 104
+        },
+        "name": {
+          "estimate": 0.6666666666666666,
+          "interval": [
+            0.6205357142857143,
+            0.71875
+          ],
+          "n": 192,
+          "negative": 0,
+          "positive": 11,
+          "total": 128
+        },
+        "no": {
+          "estimate": 0.5104166666666666,
+          "interval": [
+            0.4732142857142857,
+            0.55625
+          ],
+          "n": 192,
+          "negative": 0,
+          "positive": 11,
+          "total": 98
+        },
+        "resolved": {
+          "estimate": 1.0,
+          "interval": [
+            1.0,
+            1.0
+          ],
+          "n": 192,
+          "negative": 0,
+          "positive": 11,
+          "total": 192
+        },
+        "stat": {
+          "estimate": 0.5208333333333334,
+          "interval": [
+            0.46153846153846156,
+            0.59375
+          ],
+          "n": 192,
+          "negative": 0,
+          "positive": 11,
+          "total": 100
+        },
+        "yes": {
+          "estimate": 0.4895833333333333,
+          "interval": [
+            0.44375,
+            0.5267857142857143
+          ],
+          "n": 192,
+          "negative": 0,
+          "positive": 11,
+          "total": 94
+        }
+      },
+      "transitions": {
+        "NN-NN": 1,
+        "NN-NY": 8,
+        "NN-YN": 2,
+        "NN-YY": 1,
+        "NY-NY": 3,
+        "NY-YN": 1,
+        "YN-NN": 4,
+        "YN-NY": 9,
+        "YN-YN": 4,
+        "YN-YY": 2,
+        "YY-NN": 5,
+        "YY-NY": 4,
+        "YY-YY": 4
+      }
+    },
+    "first/all": {
+      "blocks": 16,
+      "changes": {
+        "changed": 291,
+        "same": 220,
+        "unknown": 1
+      },
+      "houses": 64,
+      "listings": 64,
+      "rules": {
+        "advantage": {
+          "estimate": 0.2060546875,
+          "interval": [
+            0.16015625,
+            0.2490234375
+          ],
+          "n": 1024,
+          "negative": 0,
+          "positive": 15,
+          "total": 211
+        },
+        "agreement": {
+          "estimate": 0.484375,
+          "interval": [
+            0.4560546875,
+            0.5146484375
+          ],
+          "n": 1024,
+          "negative": 0,
+          "positive": 16,
+          "total": 496
+        },
+        "code": {
+          "estimate": 0.57421875,
+          "interval": [
+            0.5458984375,
+            0.603515625
+          ],
+          "n": 1024,
+          "negative": 0,
+          "positive": 16,
+          "total": 588
+        },
+        "disagreement": {
+          "estimate": 0.412109375,
+          "interval": [
+            0.3203125,
+            0.498046875
+          ],
+          "n": 512,
+          "negative": 0,
+          "positive": 15,
+          "total": 211
+        },
+        "entry": {
+          "estimate": 0.5068359375,
+          "interval": [
+            0.484375,
+            0.529296875
+          ],
+          "n": 1024,
+          "negative": 0,
+          "positive": 16,
+          "total": 519
+        },
+        "first": {
+          "estimate": 0.57421875,
+          "interval": [
+            0.5458984375,
+            0.603515625
+          ],
+          "n": 1024,
+          "negative": 0,
+          "positive": 16,
+          "total": 588
+        },
+        "name": {
+          "estimate": 0.6904296875,
+          "interval": [
+            0.6640625,
+            0.7177734375
+          ],
+          "n": 1024,
+          "negative": 0,
+          "positive": 16,
+          "total": 707
+        },
+        "no": {
+          "estimate": 0.509765625,
+          "interval": [
+            0.4794921875,
+            0.5380859375
+          ],
+          "n": 1024,
+          "negative": 0,
+          "positive": 16,
+          "total": 522
+        },
+        "resolved": {
+          "estimate": 0.9990234375,
+          "interval": [
+            0.9970703125,
+            1.0
+          ],
+          "n": 1024,
+          "negative": 0,
+          "positive": 16,
+          "total": 1023
+        },
+        "stat": {
+          "estimate": 0.513671875,
+          "interval": [
+            0.4873046875,
+            0.5390625
+          ],
+          "n": 1024,
+          "negative": 0,
+          "positive": 16,
+          "total": 526
+        },
+        "yes": {
+          "estimate": 0.4892578125,
+          "interval": [
+            0.4619140625,
+            0.5185546875
+          ],
+          "n": 1024,
+          "negative": 0,
+          "positive": 16,
+          "total": 501
+        }
+      },
+      "transitions": {
+        "NN-NN": 13,
+        "NN-NY": 13,
+        "NN-YN": 9,
+        "NN-YY": 10,
+        "NY-NN": 3,
+        "NY-NY": 8,
+        "NY-YN": 3,
+        "NY-YY": 1,
+        "YN-NN": 35,
+        "YN-NY": 64,
+        "YN-Y?": 1,
+        "YN-YN": 21,
+        "YN-YY": 30,
+        "YY-NN": 13,
+        "YY-NY": 14,
+        "YY-YN": 6,
+        "YY-YY": 12
+      }
+    },
+    "first/both": {
+      "blocks": 0,
+      "changes": {},
+      "houses": 0,
+      "listings": 0,
+      "rules": {},
+      "transitions": {}
+    },
+    "first/eligible": {
+      "blocks": 5,
+      "changes": {
+        "changed": 21,
+        "same": 19
+      },
+      "houses": 5,
+      "listings": 5,
+      "rules": {
+        "advantage": {
+          "estimate": 0.15,
+          "interval": [
+            0.0,
+            0.3125
+          ],
+          "n": 80,
+          "negative": 0,
+          "positive": 3,
+          "total": 12
+        },
+        "agreement": {
+          "estimate": 0.4875,
+          "interval": [
+            0.4375,
+            0.5625
+          ],
+          "n": 80,
+          "negative": 0,
+          "positive": 5,
+          "total": 39
+        },
+        "code": {
+          "estimate": 0.5375,
+          "interval": [
+            0.5,
+            0.5625
+          ],
+          "n": 80,
+          "negative": 0,
+          "positive": 5,
+          "total": 43
+        },
+        "disagreement": {
+          "estimate": 0.3,
+          "interval": [
+            0.0,
+            0.625
+          ],
+          "n": 40,
+          "negative": 0,
+          "positive": 3,
+          "total": 12
+        },
+        "entry": {
+          "estimate": 0.4125,
+          "interval": [
+            0.2916666666666667,
+            0.525
+          ],
+          "n": 80,
+          "negative": 0,
+          "positive": 5,
+          "total": 33
+        },
+        "first": {
+          "estimate": 0.5375,
+          "interval": [
+            0.5,
+            0.5625
+          ],
+          "n": 80,
+          "negative": 0,
+          "positive": 5,
+          "total": 43
+        },
+        "name": {
+          "estimate": 0.6375,
+          "interval": [
+            0.5125,
+            0.75
+          ],
+          "n": 80,
+          "negative": 0,
+          "positive": 5,
+          "total": 51
+        },
+        "no": {
+          "estimate": 0.4875,
+          "interval": [
+            0.4375,
+            0.53125
+          ],
+          "n": 80,
+          "negative": 0,
+          "positive": 5,
+          "total": 39
+        },
+        "resolved": {
+          "estimate": 1.0,
+          "interval": [
+            1.0,
+            1.0
+          ],
+          "n": 80,
+          "negative": 0,
+          "positive": 5,
+          "total": 80
+        },
+        "stat": {
+          "estimate": 0.4625,
+          "interval": [
+            0.35,
+            0.5982142857142857
+          ],
+          "n": 80,
+          "negative": 0,
+          "positive": 5,
+          "total": 37
+        },
+        "yes": {
+          "estimate": 0.5125,
+          "interval": [
+            0.46875,
+            0.5625
+          ],
+          "n": 80,
+          "negative": 0,
+          "positive": 5,
+          "total": 41
+        }
+      },
+      "transitions": {
+        "NN-NY": 2,
+        "NN-YN": 1,
+        "NY-NY": 1,
+        "NY-YN": 1,
+        "YN-NN": 3,
+        "YN-NY": 3,
+        "YN-YN": 2,
+        "YN-YY": 1,
+        "YY-NN": 2,
+        "YY-NY": 2,
+        "YY-YY": 2
+      }
+    },
+    "literal": 2558,
+    "mean_mass": 0.9999837162765887,
+    "min_mass": 0.9999122470512054,
+    "scored": 2559,
+    "second/all": {
+      "blocks": 16,
+      "changes": {
+        "changed": 304,
+        "same": 207,
+        "unknown": 1
+      },
+      "houses": 64,
+      "listings": 64,
+      "rules": {
+        "advantage": {
+          "estimate": 0.21875,
+          "interval": [
+            0.189453125,
+            0.24609375
+          ],
+          "n": 1024,
+          "negative": 0,
+          "positive": 16,
+          "total": 224
+        },
+        "agreement": {
+          "estimate": 0.49609375,
+          "interval": [
+            0.482421875,
+            0.509765625
+          ],
+          "n": 1024,
+          "negative": 0,
+          "positive": 16,
+          "total": 508
+        },
+        "code": {
+          "estimate": 0.447265625,
+          "interval": [
+            0.421875,
+            0.4736328125
+          ],
+          "n": 1024,
+          "negative": 0,
+          "positive": 16,
+          "total": 458
+        },
+        "disagreement": {
+          "estimate": 0.4375,
+          "interval": [
+            0.37890625,
+            0.4921875
+          ],
+          "n": 512,
+          "negative": 0,
+          "positive": 16,
+          "total": 224
+        },
+        "entry": {
+          "estimate": 0.5341796875,
+          "interval": [
+            0.498046875,
+            0.5693359375
+          ],
+          "n": 1024,
+          "negative": 0,
+          "positive": 16,
+          "total": 547
+        },
+        "first": {
+          "estimate": 0.5517578125,
+          "interval": [
+            0.525390625,
+            0.5771484375
+          ],
+          "n": 1024,
+          "negative": 0,
+          "positive": 16,
+          "total": 565
+        },
+        "name": {
+          "estimate": 0.71484375,
+          "interval": [
+            0.68359375,
+            0.7412109375
+          ],
+          "n": 1024,
+          "negative": 0,
+          "positive": 16,
+          "total": 732
+        },
+        "no": {
+          "estimate": 0.509765625,
+          "interval": [
+            0.4775390625,
+            0.541015625
+          ],
+          "n": 1024,
+          "negative": 0,
+          "positive": 16,
+          "total": 522
+        },
+        "resolved": {
+          "estimate": 0.9990234375,
+          "interval": [
+            0.9970703125,
+            1.0
+          ],
+          "n": 1024,
+          "negative": 0,
+          "positive": 16,
+          "total": 1023
+        },
+        "stat": {
+          "estimate": 0.5205078125,
+          "interval": [
+            0.4951171875,
+            0.5458984375
+          ],
+          "n": 1024,
+          "negative": 0,
+          "positive": 16,
+          "total": 533
+        },
+        "yes": {
+          "estimate": 0.4892578125,
+          "interval": [
+            0.45703125,
+            0.5224609375
+          ],
+          "n": 1024,
+          "negative": 0,
+          "positive": 16,
+          "total": 501
+        }
+      },
+      "transitions": {
+        "NN-NN": 10,
+        "NN-NY": 33,
+        "NN-YN": 3,
+        "NN-YY": 8,
+        "NY-NN": 3,
+        "NY-NY": 18,
+        "NY-YN": 2,
+        "NY-YY": 11,
+        "Y?-YY": 1,
+        "YN-NN": 26,
+        "YN-NY": 69,
+        "YN-YN": 6,
+        "YN-YY": 16,
+        "YY-NN": 12,
+        "YY-NY": 29,
+        "YY-YN": 1,
+        "YY-YY": 8
+      }
+    },
+    "second/both": {
+      "blocks": 0,
+      "changes": {},
+      "houses": 0,
+      "listings": 0,
+      "rules": {},
+      "transitions": {}
+    },
+    "second/eligible": {
+      "blocks": 7,
+      "changes": {
+        "changed": 31,
+        "same": 25
+      },
+      "houses": 7,
+      "listings": 7,
+      "rules": {
+        "advantage": {
+          "estimate": 0.125,
+          "interval": [
+            0.05357142857142857,
+            0.2
+          ],
+          "n": 112,
+          "negative": 0,
+          "positive": 5,
+          "total": 14
+        },
+        "agreement": {
+          "estimate": 0.5625,
+          "interval": [
+            0.4895833333333333,
+            0.6375
+          ],
+          "n": 112,
+          "negative": 0,
+          "positive": 7,
+          "total": 63
+        },
+        "code": {
+          "estimate": 0.45535714285714285,
+          "interval": [
+            0.40625,
+            0.5069444444444444
+          ],
+          "n": 112,
+          "negative": 0,
+          "positive": 7,
+          "total": 51
+        },
+        "disagreement": {
+          "estimate": 0.25,
+          "interval": [
+            0.10714285714285714,
+            0.4
+          ],
+          "n": 56,
+          "negative": 0,
+          "positive": 5,
+          "total": 14
+        },
+        "entry": {
+          "estimate": 0.45535714285714285,
+          "interval": [
+            0.3541666666666667,
+            0.5625
+          ],
+          "n": 112,
+          "negative": 0,
+          "positive": 7,
+          "total": 51
+        },
+        "first": {
+          "estimate": 0.5446428571428571,
+          "interval": [
+            0.4930555555555556,
+            0.59375
+          ],
+          "n": 112,
+          "negative": 0,
+          "positive": 7,
+          "total": 61
+        },
+        "name": {
+          "estimate": 0.6875,
+          "interval": [
+            0.65,
+            0.725
+          ],
+          "n": 112,
+          "negative": 0,
+          "positive": 7,
+          "total": 77
+        },
+        "no": {
+          "estimate": 0.5267857142857143,
+          "interval": [
+            0.46875,
+            0.5833333333333334
+          ],
+          "n": 112,
+          "negative": 0,
+          "positive": 7,
+          "total": 59
+        },
+        "resolved": {
+          "estimate": 1.0,
+          "interval": [
+            1.0,
+            1.0
+          ],
+          "n": 112,
+          "negative": 0,
+          "positive": 7,
+          "total": 112
+        },
+        "stat": {
+          "estimate": 0.5625,
+          "interval": [
+            0.5,
+            0.640625
+          ],
+          "n": 112,
+          "negative": 0,
+          "positive": 7,
+          "total": 63
+        },
+        "yes": {
+          "estimate": 0.4732142857142857,
+          "interval": [
+            0.4166666666666667,
+            0.53125
+          ],
+          "n": 112,
+          "negative": 0,
+          "positive": 7,
+          "total": 53
+        }
+      },
+      "transitions": {
+        "NN-NN": 1,
+        "NN-NY": 6,
+        "NN-YN": 1,
+        "NN-YY": 1,
+        "NY-NY": 2,
+        "YN-NN": 1,
+        "YN-NY": 6,
+        "YN-YN": 2,
+        "YN-YY": 1,
+        "YY-NN": 3,
+        "YY-NY": 2,
+        "YY-YY": 2
+      }
+    },
+    "tokens": 2560,
+    "top_mismatch": 0
+  }
+}

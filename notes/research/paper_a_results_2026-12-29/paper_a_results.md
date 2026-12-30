@@ -1,5 +1,7 @@
 # Paper A experiments on prediction, goal assignment and reasoning
 
+**[First matched format reasoning results, DeepSeek and prose updates](update_1918/report.md)**
+
 **[Completed answers across families and a matched Gemma prose update](cross_family/report.md)**
 
 **[How a dictionary changes individual forecasts and pair rankings](behavioral_rules/report.md)**
