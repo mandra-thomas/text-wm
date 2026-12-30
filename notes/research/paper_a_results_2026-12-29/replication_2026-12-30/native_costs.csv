@@ -1,0 +1,9 @@
+model,cohort,mode,houses,blocks,prompts,literal,explicit,missing,malformed,truncated,tokens,median_tokens,max_tokens,seconds
+qwen,native,short,56,16,2240,2240,2240,0,0,0,4480,2.0,2,369.4144780882634
+qwen,native,native,56,16,2240,2240,2240,0,0,0,1217324,536.0,884,55281.54317954229
+qwen,native-qwen-04,short,8,4,320,320,320,0,0,0,640,2.0,2,52.789921002229676
+qwen,native-qwen-04,native,8,4,320,320,320,0,0,0,176470,542.5,884,8050.966154840076
+qwen,native-qwen-05,short,8,4,320,320,320,0,0,0,640,2.0,2,52.62941988185048
+qwen,native-qwen-05,native,8,4,320,320,320,0,0,0,170240,530.0,833,7991.610431785462
+qwen,native-qwen-06,short,8,4,320,320,320,0,0,0,640,2.0,2,52.88796564540826
+qwen,native-qwen-06,native,8,4,320,320,320,0,0,0,177883,551.0,807,7842.747818069765
