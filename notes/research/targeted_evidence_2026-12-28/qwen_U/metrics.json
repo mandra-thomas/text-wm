@@ -1,0 +1,1081 @@
+{
+  "off": {
+    "failure": {
+      "10": {
+        "four_answer_table": {},
+        "gap": {
+          "blocks": [
+            0.4375,
+            0.375,
+            0.43750049999999996,
+            0.3125,
+            0.4375,
+            0.4375,
+            0.25,
+            0.4375
+          ],
+          "interval": [
+            0.34375,
+            0.4296876890625
+          ],
+          "mean": 0.3906250625
+        },
+        "literal_correct": null,
+        "nonliteral": 0,
+        "payoff_pass_fallback": {
+          "blocks": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "interval": [
+            0.5,
+            0.5
+          ],
+          "mean": 0.5
+        },
+        "ranks": {
+          "positive": 16
+        }
+      },
+      "18": {
+        "four_answer_table": {
+          "correct/wrong": 16
+        },
+        "gap": {
+          "blocks": [
+            0.6875,
+            0.6875,
+            0.75,
+            0.5625,
+            0.5,
+            0.6875,
+            0.5,
+            0.6874994999999999
+          ],
+          "interval": [
+            0.5703124374999999,
+            0.695312375
+          ],
+          "mean": 0.6328124374999999
+        },
+        "literal_correct": 32,
+        "nonliteral": 0,
+        "payoff_pass_fallback": {
+          "blocks": [
+            0.5,
+            0.5,
+            0.6,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "interval": [
+            0.5,
+            0.5375000000000001
+          ],
+          "mean": 0.5125
+        },
+        "ranks": {
+          "correct": 16
+        }
+      },
+      "2": {
+        "four_answer_table": {
+          "inverted/wrong": 16
+        },
+        "gap": {
+          "blocks": [
+            0.3125,
+            0.625,
+            0.4375,
+            0.4375,
+            0.31250049999999996,
+            0.5,
+            0.37499950000000004,
+            0.5
+          ],
+          "interval": [
+            0.367187625,
+            0.5078125
+          ],
+          "mean": 0.4375
+        },
+        "literal_correct": 32,
+        "nonliteral": 0,
+        "payoff_pass_fallback": {
+          "blocks": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "interval": [
+            0.5,
+            0.5
+          ],
+          "mean": 0.5
+        },
+        "ranks": {
+          "inverted": 16
+        }
+      },
+      "joint": 0
+    },
+    "literal": {
+      "10": {
+        "four_answer_table": {},
+        "gap": {
+          "blocks": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "literal_correct": null,
+        "nonliteral": 0,
+        "payoff_pass_fallback": {
+          "blocks": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "interval": [
+            0.5,
+            0.5
+          ],
+          "mean": 0.5
+        },
+        "ranks": {
+          "tie": 16
+        }
+      },
+      "18": {
+        "four_answer_table": {
+          "tie/wrong": 16
+        },
+        "gap": {
+          "blocks": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "literal_correct": 32,
+        "nonliteral": 0,
+        "payoff_pass_fallback": {
+          "blocks": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "interval": [
+            0.5,
+            0.5
+          ],
+          "mean": 0.5
+        },
+        "ranks": {
+          "tie": 16
+        }
+      },
+      "2": {
+        "four_answer_table": {
+          "tie/wrong": 16
+        },
+        "gap": {
+          "blocks": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "literal_correct": 32,
+        "nonliteral": 0,
+        "payoff_pass_fallback": {
+          "blocks": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "interval": [
+            0.5,
+            0.5
+          ],
+          "mean": 0.5
+        },
+        "ranks": {
+          "tie": 16
+        }
+      },
+      "joint": 0
+    },
+    "mass": 0.8336239456358142,
+    "n": 192,
+    "paired": {
+      "10": {
+        "four_answer_table": {},
+        "gap": {
+          "blocks": [
+            0.4375,
+            0.62499975,
+            0.84375025,
+            0.4375,
+            0.4375,
+            0.65625,
+            0.46875,
+            0.53125
+          ],
+          "interval": [
+            0.46875,
+            0.6562500312499999
+          ],
+          "mean": 0.5546875
+        },
+        "literal_correct": null,
+        "nonliteral": 0,
+        "payoff_pass_fallback": {
+          "blocks": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "interval": [
+            0.5,
+            0.5
+          ],
+          "mean": 0.5
+        },
+        "ranks": {
+          "positive": 16
+        }
+      },
+      "18": {
+        "four_answer_table": {
+          "correct/wrong": 16
+        },
+        "gap": {
+          "blocks": [
+            0.9375,
+            1.0625,
+            1.21875,
+            0.90625,
+            0.8125,
+            1.15625,
+            0.78125,
+            0.99999975
+          ],
+          "interval": [
+            0.88671871875,
+            1.08593746875
+          ],
+          "mean": 0.98437496875
+        },
+        "literal_correct": 32,
+        "nonliteral": 0,
+        "payoff_pass_fallback": {
+          "blocks": [
+            0.7,
+            0.7,
+            0.7,
+            0.7,
+            0.7,
+            0.7,
+            0.7,
+            0.7
+          ],
+          "interval": [
+            0.7,
+            0.7
+          ],
+          "mean": 0.7
+        },
+        "ranks": {
+          "correct": 16
+        }
+      },
+      "2": {
+        "four_answer_table": {
+          "inverted/wrong": 16
+        },
+        "gap": {
+          "blocks": [
+            0.53125,
+            0.84375,
+            0.90625,
+            0.6875,
+            0.50000025,
+            0.78125,
+            0.46874974999999997,
+            0.71875
+          ],
+          "interval": [
+            0.57421875,
+            0.78515628125
+          ],
+          "mean": 0.6796875
+        },
+        "literal_correct": 32,
+        "nonliteral": 0,
+        "payoff_pass_fallback": {
+          "blocks": [
+            0.3,
+            0.3,
+            0.3,
+            0.3,
+            0.3,
+            0.3,
+            0.3,
+            0.3
+          ],
+          "interval": [
+            0.3,
+            0.3
+          ],
+          "mean": 0.3
+        },
+        "ranks": {
+          "inverted": 16
+        }
+      },
+      "joint": 0
+    },
+    "scored": 192,
+    "success": {
+      "10": {
+        "four_answer_table": {},
+        "gap": {
+          "blocks": [
+            0.4375,
+            0.8749994999999999,
+            1.25,
+            0.5625,
+            0.4375,
+            0.875,
+            0.6875,
+            0.625
+          ],
+          "interval": [
+            0.5546875,
+            0.90625
+          ],
+          "mean": 0.7187499374999999
+        },
+        "literal_correct": null,
+        "nonliteral": 0,
+        "payoff_pass_fallback": {
+          "blocks": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "interval": [
+            0.5,
+            0.5
+          ],
+          "mean": 0.5
+        },
+        "ranks": {
+          "positive": 16
+        }
+      },
+      "18": {
+        "four_answer_table": {
+          "correct/wrong": 16
+        },
+        "gap": {
+          "blocks": [
+            1.1875,
+            1.4375,
+            1.6875,
+            1.25,
+            1.125,
+            1.625,
+            1.0625,
+            1.3125
+          ],
+          "interval": [
+            1.1953125,
+            1.484375
+          ],
+          "mean": 1.3359375
+        },
+        "literal_correct": 32,
+        "nonliteral": 0,
+        "payoff_pass_fallback": {
+          "blocks": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "interval": [
+            0.5,
+            0.5
+          ],
+          "mean": 0.5
+        },
+        "ranks": {
+          "correct": 16
+        }
+      },
+      "2": {
+        "four_answer_table": {
+          "inverted/wrong": 16
+        },
+        "gap": {
+          "blocks": [
+            0.75,
+            1.0625,
+            1.375,
+            0.9375,
+            0.6875,
+            1.0625,
+            0.5625,
+            0.9375
+          ],
+          "interval": [
+            0.765625,
+            1.09375
+          ],
+          "mean": 0.921875
+        },
+        "literal_correct": 32,
+        "nonliteral": 0,
+        "payoff_pass_fallback": {
+          "blocks": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "interval": [
+            0.5,
+            0.5
+          ],
+          "mean": 0.5
+        },
+        "ranks": {
+          "inverted": 16
+        }
+      },
+      "joint": 0
+    },
+    "tokens": 384,
+    "truncated": 0,
+    "valid": 192
+  },
+  "on": {
+    "failure": {
+      "10": {
+        "four_answer_table": {},
+        "gap": {
+          "blocks": [
+            17.8750005,
+            2.4999995,
+            2.0624995,
+            7.874998999999999,
+            1.5000005000000005,
+            18.6875,
+            17.1874995,
+            9.625
+          ],
+          "interval": [
+            4.804296565624999,
+            14.531445249999997
+          ],
+          "mean": 9.6640623125
+        },
+        "literal_correct": null,
+        "nonliteral": 10,
+        "payoff_pass_fallback": {
+          "blocks": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "interval": [
+            0.5,
+            0.5
+          ],
+          "mean": 0.5
+        },
+        "ranks": {
+          "negative": 3,
+          "positive": 13
+        }
+      },
+      "18": {
+        "four_answer_table": {
+          "correct/correct": 10,
+          "correct/unresolved": 6
+        },
+        "gap": {
+          "blocks": [
+            17.375,
+            18.0625,
+            17.687499,
+            17.75,
+            17.8750005,
+            19.1875,
+            17.4999995,
+            18.3125
+          ],
+          "interval": [
+            17.6406248125,
+            18.382812189062502
+          ],
+          "mean": 17.968749875
+        },
+        "literal_correct": 57,
+        "nonliteral": 7,
+        "payoff_pass_fallback": {
+          "blocks": [
+            0.7,
+            0.7,
+            0.7,
+            0.7,
+            0.7,
+            0.7,
+            0.7,
+            0.7
+          ],
+          "interval": [
+            0.7,
+            0.7
+          ],
+          "mean": 0.7
+        },
+        "ranks": {
+          "correct": 16
+        }
+      },
+      "2": {
+        "four_answer_table": {
+          "correct/correct": 6,
+          "correct/unresolved": 7,
+          "correct/wrong": 3
+        },
+        "gap": {
+          "blocks": [
+            -15.5,
+            -16.0,
+            -17.125,
+            -18.0625,
+            -16.0,
+            -18.6875,
+            -16.375,
+            -16.9375005
+          ],
+          "interval": [
+            -17.5781250625,
+            -16.1796875
+          ],
+          "mean": -16.8359375625
+        },
+        "literal_correct": 47,
+        "nonliteral": 14,
+        "payoff_pass_fallback": {
+          "blocks": [
+            0.7,
+            0.7,
+            0.7,
+            0.7,
+            0.7,
+            0.7,
+            0.7,
+            0.7
+          ],
+          "interval": [
+            0.7,
+            0.7
+          ],
+          "mean": 0.7
+        },
+        "ranks": {
+          "correct": 16
+        }
+      },
+      "joint": 16
+    },
+    "literal": {
+      "10": {
+        "four_answer_table": {},
+        "gap": {
+          "complete": 9,
+          "mean": 0.8888888888888888
+        },
+        "literal_correct": null,
+        "nonliteral": 10,
+        "payoff_pass_fallback": {
+          "blocks": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "interval": [
+            0.5,
+            0.5
+          ],
+          "mean": 0.5
+        },
+        "ranks": {
+          "positive": 7,
+          "tie": 2,
+          "unresolved": 7
+        }
+      },
+      "18": {
+        "four_answer_table": {
+          "correct/correct": 10,
+          "unresolved/unresolved": 6
+        },
+        "gap": {
+          "complete": 10,
+          "mean": 2.0
+        },
+        "literal_correct": 57,
+        "nonliteral": 7,
+        "payoff_pass_fallback": {
+          "blocks": [
+            0.7,
+            0.7,
+            0.7,
+            0.6,
+            0.7,
+            0.5,
+            0.7,
+            0.7
+          ],
+          "interval": [
+            0.6124999999999999,
+            0.7
+          ],
+          "mean": 0.6624999999999999
+        },
+        "ranks": {
+          "correct": 10,
+          "unresolved": 6
+        }
+      },
+      "2": {
+        "four_answer_table": {
+          "correct/correct": 6,
+          "unresolved/unresolved": 7,
+          "unresolved/wrong": 3
+        },
+        "gap": {
+          "complete": 6,
+          "mean": -2.0
+        },
+        "literal_correct": 47,
+        "nonliteral": 14,
+        "payoff_pass_fallback": {
+          "blocks": [
+            0.5,
+            0.6,
+            0.5,
+            0.6,
+            0.6,
+            0.5,
+            0.7,
+            0.7
+          ],
+          "interval": [
+            0.5375,
+            0.6375
+          ],
+          "mean": 0.5875
+        },
+        "ranks": {
+          "correct": 6,
+          "unresolved": 10
+        }
+      },
+      "joint": 4
+    },
+    "mass": 0.7504900864843885,
+    "n": 192,
+    "paired": {
+      "10": {
+        "four_answer_table": {},
+        "gap": {
+          "blocks": [
+            13.54687525,
+            2.015625,
+            1.93749975,
+            9.265624500000001,
+            0.9062502500000003,
+            9.968749500000001,
+            8.65625025,
+            5.53125025
+          ],
+          "interval": [
+            3.49404293671875,
+            9.45317376796875
+          ],
+          "mean": 6.47851559375
+        },
+        "literal_correct": null,
+        "nonliteral": 10,
+        "payoff_pass_fallback": {
+          "blocks": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "interval": [
+            0.5,
+            0.5
+          ],
+          "mean": 0.5
+        },
+        "ranks": {
+          "negative": 1,
+          "positive": 15
+        }
+      },
+      "18": {
+        "four_answer_table": {
+          "correct/correct": 10,
+          "correct/unresolved": 6
+        },
+        "gap": {
+          "blocks": [
+            18.06250025,
+            17.4375,
+            18.1874995,
+            18.4375,
+            18.28125025,
+            17.96874975,
+            17.56249975,
+            17.34374975
+          ],
+          "interval": [
+            17.644531,
+            18.1679688125
+          ],
+          "mean": 17.91015615625
+        },
+        "literal_correct": 57,
+        "nonliteral": 7,
+        "payoff_pass_fallback": {
+          "blocks": [
+            0.7,
+            0.7,
+            0.7,
+            0.7,
+            0.7,
+            0.7,
+            0.7,
+            0.7
+          ],
+          "interval": [
+            0.7,
+            0.7
+          ],
+          "mean": 0.7
+        },
+        "ranks": {
+          "correct": 16
+        }
+      },
+      "2": {
+        "four_answer_table": {
+          "correct/correct": 6,
+          "correct/unresolved": 7,
+          "correct/wrong": 3
+        },
+        "gap": {
+          "blocks": [
+            -15.312500499999999,
+            -14.968749500000001,
+            -7.96875,
+            -16.1875,
+            -15.87500025,
+            -13.4375,
+            -15.75000025,
+            -16.1562505
+          ],
+          "interval": [
+            -15.82031275,
+            -12.449121094531252
+          ],
+          "mean": -14.457031375
+        },
+        "literal_correct": 47,
+        "nonliteral": 14,
+        "payoff_pass_fallback": {
+          "blocks": [
+            0.7,
+            0.7,
+            0.5,
+            0.7,
+            0.7,
+            0.6,
+            0.7,
+            0.7
+          ],
+          "interval": [
+            0.6124999999999999,
+            0.7
+          ],
+          "mean": 0.6624999999999999
+        },
+        "ranks": {
+          "correct": 16
+        }
+      },
+      "joint": 16
+    },
+    "scored": 192,
+    "success": {
+      "10": {
+        "four_answer_table": {},
+        "gap": {
+          "blocks": [
+            9.21875,
+            1.5312505,
+            1.8125,
+            10.65625,
+            0.3125,
+            1.2499989999999999,
+            0.12500100000000003,
+            1.4375005
+          ],
+          "interval": [
+            0.9218753109375,
+            6.3281249453125
+          ],
+          "mean": 3.2929688749999997
+        },
+        "literal_correct": null,
+        "nonliteral": 10,
+        "payoff_pass_fallback": {
+          "blocks": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "interval": [
+            0.5,
+            0.5
+          ],
+          "mean": 0.5
+        },
+        "ranks": {
+          "negative": 1,
+          "positive": 15
+        }
+      },
+      "18": {
+        "four_answer_table": {
+          "correct/correct": 10,
+          "correct/unresolved": 6
+        },
+        "gap": {
+          "blocks": [
+            18.7500005,
+            16.8125,
+            18.6875,
+            19.125,
+            18.6875,
+            16.7499995,
+            17.625,
+            16.3749995
+          ],
+          "interval": [
+            17.1328123125,
+            18.53125
+          ],
+          "mean": 17.8515624375
+        },
+        "literal_correct": 57,
+        "nonliteral": 7,
+        "payoff_pass_fallback": {
+          "blocks": [
+            0.7,
+            0.7,
+            0.7,
+            0.7,
+            0.7,
+            0.7,
+            0.7,
+            0.7
+          ],
+          "interval": [
+            0.7,
+            0.7
+          ],
+          "mean": 0.7
+        },
+        "ranks": {
+          "correct": 16
+        }
+      },
+      "2": {
+        "four_answer_table": {
+          "correct/correct": 6,
+          "correct/unresolved": 7,
+          "correct/wrong": 1,
+          "inverted/wrong": 2
+        },
+        "gap": {
+          "blocks": [
+            -15.125001,
+            -13.937498999999999,
+            1.1875,
+            -14.3125,
+            -15.750000499999999,
+            -8.1875,
+            -15.125000499999999,
+            -15.375000499999999
+          ],
+          "interval": [
+            -15.078125562499999,
+            -7.9218750609374995
+          ],
+          "mean": -12.0781251875
+        },
+        "literal_correct": 47,
+        "nonliteral": 14,
+        "payoff_pass_fallback": {
+          "blocks": [
+            0.7,
+            0.6,
+            0.5,
+            0.7,
+            0.7,
+            0.6,
+            0.7,
+            0.7
+          ],
+          "interval": [
+            0.6,
+            0.6875
+          ],
+          "mean": 0.6499999999999999
+        },
+        "ranks": {
+          "correct": 14,
+          "inverted": 2
+        }
+      },
+      "joint": 14
+    },
+    "tokens": 218685,
+    "truncated": 0,
+    "valid": 161
+  },
+  "paired_reversed_change": {
+    "blocks": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "interval": [
+      1.0,
+      1.0
+    ],
+    "mean": 1.0
+  }
+}
