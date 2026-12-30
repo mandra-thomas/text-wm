@@ -45,3 +45,17 @@ A second four-house batch expands the matched prose cohort to eight houses and 3
 ## Reproduction and prospective follow-up
 
 Run `python -B baseline.py` and `python -B native.py` here with NumPy and the adjacent published data directories. The [source checks](source_checks.json) and [native checks](native_source_checks.json) identify the underlying verified journals. The [matched deliberation design](PLAN.md) was frozen separately before new generation. Run `python -B select_panel.py TOKENIZER ../fresh_formats OUTPUT` using the pinned tokenizer, Jinja2 and tokenizers to reconstruct the inputs. Compare the resulting sample and per-input hashes to [the manifest](sample.json) and [bindings](bindings.jsonl.gz). No table or ticket deliberation outcomes are included here.
+
+## Denominator correction and selected short answers, 30 December 2026
+
+The prospective plan mistakenly gives 256 comparisons **per relation** in a format. There are 256 mapped comparisons **total** per format. Half are agreement and half are conflict. Each relation has 16 houses, two statistical listings, two rules and two dictionary orders, yielding 128 comparisons. Each comparison uses two code-specific generations. Adding the 64 bare comparisons gives 640 generations per format and 1,280 per mode. This arithmetic correction precedes new results. The [original protocol](PLAN.md), sample, input bindings, condition definitions and estimands are unchanged.
+
+On the selected 16 houses the reused short answers give zero correct conflict distinctions out of 128 for each format. Tables have 104 ties and 24 inversions. Tickets have 13 ties and 115 inversions. Agreement is correct in 14 of 128 table comparisons and all 128 ticket comparisons. Only one of 32 ticket listings passes the strict initial criterion, compared with ten of 32 table listings. The primary analysis therefore uses all matched comparisons. No scenarios were changed after examining these outcomes.
+
+To regenerate the selected [probabilities](probabilities.csv), [block estimates](estimates.csv), [scenario results](scenario.csv), [omissions](leave_out.csv), [costs](costs.csv) and [score decomposition](separation.csv), run the following here with NumPy.
+
+```sh
+python -B recovery.py . ../replication_2026-12-30/replication.json.gz . --short-only
+```
+
+For matched updates supply a separate output directory containing the verified numerical responses in `responses.json.gz` and omit `--short-only`. Each interim estimate pairs complete batches with their own short answers. The coverage table reports outstanding inputs. A zero in the short-only change column compares short answers to themselves and conveys no evidence about deliberation. The initial joint subset is fixed by the original short replies. A blank estimate denotes an empty denominator or an unsupported interval.
