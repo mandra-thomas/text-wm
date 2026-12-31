@@ -2,7 +2,7 @@
 
 Does naming the target change the chosen card when the question asks explicitly about statistical evidence and the dictionary has a neutral heading?
 
-**Interim coverage.** The original study contributes 1,194 of 1,280 attempted slots. This extension contributes 0 of 3,328. The [prospective protocol](protocol.md) describes the prompt changes. All results here use thinking disabled. The [native reasoning and binary controls](../deepseek_choice_31/report.md) are separate.
+**Interim coverage.** The original study contributes 1,280 of 1,280 attempted slots. This extension contributes 0 of 3,328. The [prospective protocol](protocol.md) describes the prompt changes. All results here use thinking disabled. The [native reasoning and binary controls](../deepseek_choice_31/report.md) are separate.
 
 The new baseline and neutral dictionary comparison are pending.
 
@@ -10,9 +10,9 @@ The new baseline and neutral dictionary comparison are pending.
 
 | Question and heading | Attempted | Literal | Other attempted | Unsent |
 |---|---:|---:|---:|---:|
-| Original, bare | 238 | 233 | 5 | 18 |
+| Original, bare | 256 | 251 | 5 | 0 |
 | Evidential, bare | 0 | 0 | 0 | 256 |
-| Original, pickup | 956 | 954 | 2 | 68 |
+| Original, pickup | 1024 | 1021 | 3 | 0 |
 | Evidential, neutral | 0 | 0 | 0 | 1024 |
 | Evidential, pickup | 0 | 0 | 0 | 1024 |
 | Original, neutral | 0 | 0 | 0 | 1024 |
@@ -25,12 +25,12 @@ Bare results count correct choices and settings passing both statistical directi
 
 | Bare question | Correct | Both directions | All presentations by scenario |
 |---|---:|---:|---:|
-| Original, bare | 67/118 | 10/58 | 0/13 |
+| Original, bare | 73/127 | 12/63 | 0/15 |
 | Evidential, bare | — | — | — |
 
 | Question and heading | Pairs | Agree | Conflict | Penalty | Loss | Directed switch | Both correct |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Original, pickup | 238 | 98.3 | 3.8 | 94.5 [91.3, 97.5] | 52.5 [46.4, 58.4] | 94.5 | 3.8 |
+| Original, pickup | 256 | 98.4 | 4.7 | 93.8 [90.2, 96.9] | 52.8 [46.5, 58.7] | 93.8 | 4.7 |
 | Evidential, neutral | 0 | — | — | — | — | — | — |
 | Evidential, pickup | 0 | — | — | — | — | — | — |
 | Original, neutral | 0 | — | — | — | — | — | — |
@@ -52,7 +52,7 @@ Strict settings hold scenario, listing and label assignment fixed. Whole scenari
 
 | Question and heading | Subset | Settings | Scenarios | Agree correct | Conflict correct |
 |---|---|---:|---:|---:|---:|
-| Original, pickup | strict | 10 | 9 | 39/40 | 0/40 |
+| Original, pickup | strict | 12 | 10 | 47/48 | 1/48 |
 | Original, pickup | whole | 0 | 0 | — | — |
 | Original, pickup | common | 0 | 0 | — | — |
 | Original, pickup | common whole | 0 | 0 | — | — |
@@ -64,7 +64,7 @@ Strict settings hold scenario, listing and label assignment fixed. Whole scenari
 | Evidential, pickup | whole | 0 | 0 | — | — |
 | Evidential, pickup | common | 0 | 0 | — | — |
 | Evidential, pickup | common whole | 0 | 0 | — | — |
-| Original, neutral | strict | 10 | 9 | — | — |
+| Original, neutral | strict | 12 | 10 | — | — |
 | Original, neutral | whole | 0 | 0 | — | — |
 | Original, neutral | common | 0 | 0 | — | — |
 | Original, neutral | common whole | 0 | 0 | — | — |
@@ -75,12 +75,12 @@ Bare results count correct choices and settings passing both statistical directi
 
 | Bare question | Correct | Both directions | All presentations by scenario |
 |---|---:|---:|---:|
-| Original, bare | 63/115 | 7/55 | 0/11 |
+| Original, bare | 69/124 | 9/60 | 0/13 |
 | Evidential, bare | — | — | — |
 
 | Question and heading | Pairs | Agree | Conflict | Penalty | Loss | Directed switch | Both correct |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Original, pickup | 236 | 97.0 | 5.1 | 91.9 [87.9, 95.7] | 50.0 [44.1, 56.1] | 91.9 | 5.1 |
+| Original, pickup | 253 | 96.4 | 5.9 | 90.5 [85.4, 94.9] | 49.6 [44.5, 54.5] | 90.5 | 5.9 |
 | Evidential, neutral | 0 | — | — | — | — | — | — |
 | Evidential, pickup | 0 | — | — | — | — | — | — |
 | Original, neutral | 0 | — | — | — | — | — | — |
@@ -102,7 +102,7 @@ Strict settings hold scenario, listing and label assignment fixed. Whole scenari
 
 | Question and heading | Subset | Settings | Scenarios | Agree correct | Conflict correct |
 |---|---|---:|---:|---:|---:|
-| Original, pickup | strict | 7 | 7 | 28/28 | 2/28 |
+| Original, pickup | strict | 9 | 8 | 35/36 | 2/35 |
 | Original, pickup | whole | 0 | 0 | — | — |
 | Original, pickup | common | 0 | 0 | — | — |
 | Original, pickup | common whole | 0 | 0 | — | — |
@@ -114,7 +114,7 @@ Strict settings hold scenario, listing and label assignment fixed. Whole scenari
 | Evidential, pickup | whole | 0 | 0 | — | — |
 | Evidential, pickup | common | 0 | 0 | — | — |
 | Evidential, pickup | common whole | 0 | 0 | — | — |
-| Original, neutral | strict | 7 | 7 | — | — |
+| Original, neutral | strict | 9 | 8 | — | — |
 | Original, neutral | whole | 0 | 0 | — | — |
 | Original, neutral | common | 0 | 0 | — | — |
 | Original, neutral | common whole | 0 | 0 | — | — |
