@@ -2,11 +2,11 @@
 
 Does naming the target change the chosen card when the question asks explicitly about statistical evidence and the dictionary has a neutral heading?
 
-**Interim coverage.** The original study contributes 1,280 of 1,280 attempted slots. This extension contributes 667 of 3,328. The [prospective protocol](protocol.md) describes the prompt changes. All results here use thinking disabled. The [native reasoning and binary controls](../deepseek_choice_31/report.md) are separate.
+**Interim coverage.** The original study contributes 1,280 of 1,280 attempted slots. This extension contributes 831 of 3,328. The [prospective protocol](protocol.md) describes the prompt changes. All results here use thinking disabled. The [native reasoning and binary controls](../deepseek_choice_31/report.md) are separate.
 
-Table. On matched bare choices, evidential wording changed accuracy by -7.9 points across 127 choices. Conflict accuracy on matched presentations changed from 3.8% to 29.5%. Neutral agreement accuracy was 89.5% on this support. On settings passing both bare directions, neutral conflict choices were correct in 1/4 presentations.
+Table. On matched bare choices, evidential wording changed accuracy by -7.9 points across 127 choices. Conflict accuracy on matched presentations changed from 3.6% to 29.3%. Neutral agreement accuracy was 87.9% on this support. On settings passing both bare directions, neutral conflict choices were correct in 1/4 presentations.
 
-Tickets. On matched bare choices, evidential wording changed accuracy by -0.8 points across 120 choices. Conflict accuracy on matched presentations changed from 1.1% to 20.4%. Neutral agreement accuracy was 84.9% on this support. On settings passing both bare directions, neutral conflict choices were correct in 0/8 presentations.
+Tickets. On matched bare choices, evidential wording changed accuracy by -0.8 points across 120 choices. Conflict accuracy on matched presentations changed from 3.6% to 18.2%. Neutral agreement accuracy was 83.2% on this support. On settings passing both bare directions, neutral conflict choices were correct in 1/12 presentations.
 
 ## Coverage
 
@@ -15,7 +15,7 @@ Tickets. On matched bare choices, evidential wording changed accuracy by -0.8 po
 | Original, bare | 256 | 251 | 5 | 0 |
 | Evidential, bare | 256 | 252 | 4 | 0 |
 | Original, pickup | 1024 | 1021 | 3 | 0 |
-| Evidential, neutral | 411 | 403 | 8 | 613 |
+| Evidential, neutral | 575 | 566 | 9 | 449 |
 | Evidential, pickup | 0 | 0 | 0 | 1024 |
 | Original, neutral | 0 | 0 | 0 | 1024 |
 
@@ -33,7 +33,7 @@ Bare results count correct choices and settings passing both statistical directi
 | Question and heading | Pairs | Agree | Conflict | Penalty | Loss | Directed switch | Both correct |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Original, pickup | 256 | 98.4 | 4.7 | 93.8 [90.2, 96.9] | 52.8 [46.5, 58.7] | 93.8 | 4.7 |
-| Evidential, neutral | 105 | 89.5 | 29.5 | 60.0 [46.2, 71.3] | 19.8 [10.3, 30.3] | 60.0 | 29.5 |
+| Evidential, neutral | 140 | 87.9 | 29.3 | 58.6 [48.8, 67.7] | 20.4 [13.3, 28.1] | 58.6 | 29.3 |
 | Evidential, pickup | 0 | — | — | — | — | — | — |
 | Original, neutral | 0 | — | — | — | — | — | — |
 
@@ -41,7 +41,7 @@ Each change below compares the same presentations throughout. A negative change 
 
 | Change | Matched | Agreement and conflict before | Agreement and conflict after | Penalty change |
 |---|---:|---|---|---:|
-| Both changes | 105 | 99.0 / 3.8 | 89.5 / 29.5 | -35.2 [-44.4, -26.7] |
+| Both changes | 140 | 98.6 / 3.6 | 87.9 / 29.3 | -36.4 [-43.1, -29.4] |
 | Question with pickup heading | 0 | — / — | — / — | — |
 | Question with neutral heading | 0 | — / — | — / — | — |
 | Heading with original question | 0 | — / — | — / — | — |
@@ -83,7 +83,7 @@ Bare results count correct choices and settings passing both statistical directi
 | Question and heading | Pairs | Agree | Conflict | Penalty | Loss | Directed switch | Both correct |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Original, pickup | 253 | 96.4 | 5.9 | 90.5 [85.4, 94.9] | 49.6 [44.5, 54.5] | 90.5 | 5.9 |
-| Evidential, neutral | 94 | 85.1 | 20.2 | 64.9 [50.0, 79.4] | 29.1 [7.4, 48.8] | 64.9 | 20.2 |
+| Evidential, neutral | 138 | 83.3 | 18.1 | 65.2 [55.7, 74.5] | 32.8 [18.4, 45.3] | 65.2 | 18.1 |
 | Evidential, pickup | 0 | — | — | — | — | — | — |
 | Original, neutral | 0 | — | — | — | — | — | — |
 
@@ -91,7 +91,7 @@ Each change below compares the same presentations throughout. A negative change 
 
 | Change | Matched | Agreement and conflict before | Agreement and conflict after | Penalty change |
 |---|---:|---|---|---:|
-| Both changes | 93 | 95.7 / 1.1 | 84.9 / 20.4 | -30.1 [-41.9, -17.8] |
+| Both changes | 137 | 96.4 / 3.6 | 83.2 / 18.2 | -27.7 [-36.6, -18.8] |
 | Question with pickup heading | 0 | — / — | — / — | — |
 | Question with neutral heading | 0 | — / — | — / — | — |
 | Heading with original question | 0 | — / — | — / — | — |
@@ -108,7 +108,7 @@ Strict settings hold scenario, listing and label assignment fixed. Whole scenari
 | Original, pickup | whole | 0 | 0 | — | — |
 | Original, pickup | common | 0 | 0 | — | — |
 | Original, pickup | common whole | 0 | 0 | — | — |
-| Evidential, neutral | strict | 6 | 6 | 6/8 | 0/8 |
+| Evidential, neutral | strict | 6 | 6 | 10/12 | 1/12 |
 | Evidential, neutral | whole | 0 | 0 | — | — |
 | Evidential, neutral | common | 0 | 0 | — | — |
 | Evidential, neutral | common whole | 0 | 0 | — | — |
