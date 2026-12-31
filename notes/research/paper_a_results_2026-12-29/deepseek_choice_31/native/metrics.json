@@ -1,5 +1,5 @@
 {
-  "attempted": 409,
+  "attempted": 421,
   "attempted_by_rule": {
     "10": {
       "completed": 3,
@@ -7,16 +7,16 @@
       "uncertain_charge": 1
     },
     "18": {
-      "completed": 129,
+      "completed": 140,
       "truncated": 3,
       "uncertain_charge": 1
     },
     "2": {
-      "completed": 141,
+      "completed": 142,
       "truncated": 3
     }
   },
-  "houses_attempted": 6,
+  "houses_attempted": 7,
   "relaxed": {
     "disabled_full": {
       "available": 576,
@@ -48,54 +48,54 @@
       }
     },
     "native": {
-      "available": 265,
+      "available": 277,
       "directed_count_bounds": [
         0,
-        18
+        15
       ],
-      "disabled_available_on_attempted": 409,
+      "disabled_available_on_attempted": 421,
       "distinctions": {
         "agreement": {
-          "correct": 36,
-          "unavailable": 28
+          "correct": 38,
+          "unavailable": 26
         },
         "bare": {
-          "correct": 44,
-          "unavailable": 20
+          "correct": 46,
+          "unavailable": 18
         },
         "conflict": {
-          "correct": 43,
-          "unavailable": 21
+          "correct": 45,
+          "unavailable": 19
         }
       },
       "informative_answers": {
-        "correct": 262,
-        "unavailable": 122
+        "correct": 274,
+        "unavailable": 110
       },
       "paired_distinctions": {
         "agreement": {
           "correct_to_correct": 11,
           "incorrect_to_correct": 2,
-          "tie_to_correct": 23
+          "tie_to_correct": 25
         },
         "bare": {
           "correct_to_correct": 2,
           "incorrect_to_correct": 5,
-          "tie_to_correct": 37
+          "tie_to_correct": 39
         },
         "conflict": {
           "correct_to_correct": 1,
           "incorrect_to_correct": 4,
-          "tie_to_correct": 38
+          "tie_to_correct": 40
         }
       },
       "paired_exchange": {
         "directed_to_stable_correct": 1,
-        "tie_to_stable_correct": 33
+        "tie_to_stable_correct": 35
       },
       "switches": {
-        "stable_correct": 34,
-        "unavailable": 30
+        "stable_correct": 36,
+        "unavailable": 28
       }
     }
   },
@@ -128,60 +128,60 @@
       }
     },
     "native": {
-      "available": 273,
+      "available": 285,
       "directed_count_bounds": [
         0,
-        20
+        18
       ],
-      "disabled_available_on_attempted": 409,
+      "disabled_available_on_attempted": 421,
       "distinctions": {
         "agreement": {
-          "correct": 41,
-          "unavailable": 23
+          "correct": 43,
+          "unavailable": 21
         },
         "bare": {
-          "correct": 46,
-          "unavailable": 18
+          "correct": 48,
+          "unavailable": 16
         },
         "conflict": {
-          "correct": 44,
-          "unavailable": 20
+          "correct": 46,
+          "unavailable": 18
         }
       },
       "informative_answers": {
-        "correct": 270,
-        "unavailable": 114
+        "correct": 282,
+        "unavailable": 102
       },
       "paired_distinctions": {
         "agreement": {
-          "correct_to_correct": 37,
-          "incorrect_to_correct": 4
+          "correct_to_correct": 38,
+          "incorrect_to_correct": 5
         },
         "bare": {
           "correct_to_correct": 26,
-          "incorrect_to_correct": 20
+          "incorrect_to_correct": 22
         },
         "conflict": {
           "correct_to_correct": 8,
-          "incorrect_to_correct": 36
+          "incorrect_to_correct": 38
         }
       },
       "paired_exchange": {
-        "directed_to_stable_correct": 29,
+        "directed_to_stable_correct": 30,
         "stable_correct_to_stable_correct": 6,
-        "stable_incorrect_to_stable_correct": 4
+        "stable_incorrect_to_stable_correct": 5
       },
       "switches": {
-        "stable_correct": 39,
-        "unavailable": 25
+        "stable_correct": 41,
+        "unavailable": 23
       }
     }
   },
   "status": {
-    "completed": 273,
+    "completed": 285,
     "truncated": 134,
     "uncertain_charge": 2,
-    "unsent": 167
+    "unsent": 155
   },
   "strict": {
     "disabled_full": {
@@ -218,20 +218,20 @@
       }
     },
     "native": {
-      "available": 213,
+      "available": 220,
       "directed_count_bounds": [
         0,
-        22
+        21
       ],
-      "disabled_available_on_attempted": 408,
+      "disabled_available_on_attempted": 420,
       "distinctions": {
         "agreement": {
-          "correct": 26,
-          "unavailable": 38
+          "correct": 28,
+          "unavailable": 36
         },
         "bare": {
-          "correct": 21,
-          "unavailable": 43
+          "correct": 22,
+          "unavailable": 42
         },
         "conflict": {
           "correct": 32,
@@ -239,18 +239,18 @@
         }
       },
       "informative_answers": {
-        "correct": 210,
-        "unavailable": 174
+        "correct": 217,
+        "unavailable": 167
       },
       "paired_distinctions": {
         "agreement": {
           "correct_to_correct": 9,
           "incorrect_to_correct": 2,
-          "tie_to_correct": 15
+          "tie_to_correct": 17
         },
         "bare": {
           "incorrect_to_correct": 4,
-          "tie_to_correct": 17
+          "tie_to_correct": 18
         },
         "conflict": {
           "correct_to_correct": 1,
@@ -269,7 +269,7 @@
     }
   },
   "token_usage": {
-    "output_tokens": 2085025,
-    "reasoning_tokens": 2084172
+    "output_tokens": 2127871,
+    "reasoning_tokens": 2126989
   }
 }

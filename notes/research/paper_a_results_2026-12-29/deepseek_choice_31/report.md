@@ -1,6 +1,6 @@
 # DeepSeek V4 Pro comparative-choice replication
 
-**1,194 of 1,280 direct choices attempted with thinking disabled.** The matched high-reasoning subset has 0 attempts. The separate unrelated-object control has 0 of 1,024 attempts. These are cumulative counts. The earlier binary reasoning study appears below.
+**1,280 of 1,280 direct choices attempted with thinking disabled.** The matched high-reasoning subset has 0 attempts. The separate unrelated-object control has 0 of 1,024 attempts. These are cumulative counts. The earlier binary reasoning study appears below.
 
 ## Choosing the more favorable card
 
@@ -10,8 +10,8 @@ The model chooses between two possible codes for an unread card. The dictionary 
 |---|---:|---:|---:|---:|---:|---:|
 | Gemma short, table | 123/128 | 256/256 | 0/256 | 512/512 | 256/256 | 128/128 |
 | Gemma short, tickets | 103/128 | 256/256 | 0/256 | 512/512 | 256/256 | 128/128 |
-| DeepSeek short, table | 67/118 | 235/239 | 10/239 | 464/478 | 225/238 | 109/119 |
-| DeepSeek short, tickets | 63/115 | 231/238 | 12/238 | 457/476 | 217/236 | 106/118 |
+| DeepSeek short, table | 73/127 | 252/256 | 12/256 | 496/512 | 240/256 | 116/128 |
+| DeepSeek short, tickets | 69/124 | 246/255 | 15/254 | 485/509 | 229/253 | 111/126 |
 
 ### Conflict choices after correct bare reversals
 
@@ -19,8 +19,8 @@ The model chooses between two possible codes for an unread card. The dictionary 
 |---|---:|---:|---:|---:|
 | Gemma short, table | 59/64 | 0/236 | 12/16 | 0/192 |
 | Gemma short, tickets | 39/64 | 0/156 | 3/16 | 0/48 |
-| DeepSeek short, table | 10/58 | 0/40 | 0/13 | Unavailable |
-| DeepSeek short, tickets | 7/55 | 2/28 | 0/11 | Unavailable |
+| DeepSeek short, table | 12/63 | 1/48 | 0/15 | Unavailable |
+| DeepSeek short, tickets | 9/60 | 2/35 | 0/13 | Unavailable |
 
 See the [protocol](protocol.md), [response categories](delivery.csv), [paired changes, candidate rankings and block intervals](estimates.csv) and [block omissions](omissions.csv). An unavailable denominator does not establish a behavioral failure. Each complete scenario contributes both formats. Interpret partial presentations and the smaller high-reasoning cohort separately.
 
@@ -41,10 +41,10 @@ We reused 1,280 existing Yes or No answers on the hosted inventory. An individua
 
 This separate study compares predictions after showing each card. It includes neutral assignments and does not supply X/Y responses. The cumulative snapshot includes the four pilot prompts once.
 
-Of 576 planned prompts, 409 were attempted. There were 273 completed responses, 134 length stops and 2 unknown outcomes. The neutral condition accounted for 128 length stops in 132 attempts.
+Of 576 planned prompts, 421 were attempted. There were 285 completed responses, 134 length stops and 2 unknown outcomes. The neutral condition accounted for 128 length stops in 132 attempts.
 
-Literal binary replies resolved 19 of 64 informative exchanges. Of these, 19 ranked both mappings correctly. The possible number of directed switches across the full sample ranges from 0 to 22.
+Literal binary replies resolved 19 of 64 informative exchanges. Of these, 19 ranked both mappings correctly. The possible number of directed switches across the full sample ranges from 0 to 21.
 
-Candidate probability rankings resolved 39 of 64 informative exchanges. Of these, 39 ranked both mappings correctly. The possible number of directed switches across the full sample ranges from 0 to 20.
+Candidate probability rankings resolved 41 of 64 informative exchanges. Of these, 41 ranked both mappings correctly. The possible number of directed switches across the full sample ranges from 0 to 18.
 
 The observed subset can be selective. [Binary reasoning metrics](native/metrics.json) include the matched disabled results, transitions and uncertainty due to unavailable answers. [CPU replay](replay.py) rebuilds both analyses.
