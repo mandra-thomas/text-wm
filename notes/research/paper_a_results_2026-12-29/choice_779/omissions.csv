@@ -1,0 +1,1369 @@
+subset,format,metric,omit_house,remaining,estimate
+all attempted,table,DeepSeek agreement correct,10,141,0.9787234042553191
+all attempted,table,DeepSeek agreement correct,13,141,0.9787234042553191
+all attempted,table,DeepSeek agreement correct,18,141,0.9858156028368794
+all attempted,table,DeepSeek agreement correct,21,141,0.9787234042553191
+all attempted,table,DeepSeek agreement correct,27,141,0.9858156028368794
+all attempted,table,DeepSeek agreement correct,33,141,0.9787234042553191
+all attempted,table,DeepSeek agreement correct,39,141,0.9787234042553191
+all attempted,table,DeepSeek agreement correct,49,141,0.9787234042553191
+all attempted,table,DeepSeek agreement correct,52,141,0.9787234042553191
+all attempted,table,DeepSeek agreement correct,58,144,0.9861111111111112
+all attempted,table,DeepSeek bare correct,10,70,0.5857142857142857
+all attempted,table,DeepSeek bare correct,13,70,0.5571428571428572
+all attempted,table,DeepSeek bare correct,18,70,0.5428571428571428
+all attempted,table,DeepSeek bare correct,21,70,0.5571428571428572
+all attempted,table,DeepSeek bare correct,27,70,0.5714285714285714
+all attempted,table,DeepSeek bare correct,33,71,0.5492957746478874
+all attempted,table,DeepSeek bare correct,39,70,0.5714285714285714
+all attempted,table,DeepSeek bare correct,49,70,0.5714285714285714
+all attempted,table,DeepSeek bare correct,52,70,0.5571428571428572
+all attempted,table,DeepSeek bare correct,58,71,0.5774647887323944
+all attempted,table,DeepSeek conflict correct,10,141,0.028368794326241134
+all attempted,table,DeepSeek conflict correct,13,141,0.03546099290780142
+all attempted,table,DeepSeek conflict correct,18,141,0.028368794326241134
+all attempted,table,DeepSeek conflict correct,21,141,0.028368794326241134
+all attempted,table,DeepSeek conflict correct,27,141,0.02127659574468085
+all attempted,table,DeepSeek conflict correct,33,141,0.03546099290780142
+all attempted,table,DeepSeek conflict correct,39,141,0.03546099290780142
+all attempted,table,DeepSeek conflict correct,49,141,0.03546099290780142
+all attempted,table,DeepSeek conflict correct,52,141,0.03546099290780142
+all attempted,table,DeepSeek conflict correct,58,144,0.034722222222222224
+all attempted,table,DeepSeek directed switch,10,138,0.9492753623188406
+all attempted,table,DeepSeek directed switch,13,138,0.9420289855072463
+all attempted,table,DeepSeek directed switch,18,138,0.9565217391304348
+all attempted,table,DeepSeek directed switch,21,138,0.9492753623188406
+all attempted,table,DeepSeek directed switch,27,138,0.9637681159420289
+all attempted,table,DeepSeek directed switch,33,138,0.9420289855072463
+all attempted,table,DeepSeek directed switch,39,138,0.9420289855072463
+all attempted,table,DeepSeek directed switch,49,138,0.9420289855072463
+all attempted,table,DeepSeek directed switch,52,138,0.9420289855072463
+all attempted,table,DeepSeek directed switch,58,144,0.9513888888888888
+all attempted,table,DeepSeek minus Gemma agreement correct,10,141,-0.02127659574468085
+all attempted,table,DeepSeek minus Gemma agreement correct,13,141,-0.02127659574468085
+all attempted,table,DeepSeek minus Gemma agreement correct,18,141,-0.014184397163120567
+all attempted,table,DeepSeek minus Gemma agreement correct,21,141,-0.02127659574468085
+all attempted,table,DeepSeek minus Gemma agreement correct,27,141,-0.014184397163120567
+all attempted,table,DeepSeek minus Gemma agreement correct,33,141,-0.02127659574468085
+all attempted,table,DeepSeek minus Gemma agreement correct,39,141,-0.02127659574468085
+all attempted,table,DeepSeek minus Gemma agreement correct,49,141,-0.02127659574468085
+all attempted,table,DeepSeek minus Gemma agreement correct,52,141,-0.02127659574468085
+all attempted,table,DeepSeek minus Gemma agreement correct,58,144,-0.013888888888888888
+all attempted,table,DeepSeek minus Gemma bare correct,10,70,-0.4142857142857143
+all attempted,table,DeepSeek minus Gemma bare correct,13,70,-0.44285714285714284
+all attempted,table,DeepSeek minus Gemma bare correct,18,70,-0.45714285714285713
+all attempted,table,DeepSeek minus Gemma bare correct,21,70,-0.44285714285714284
+all attempted,table,DeepSeek minus Gemma bare correct,27,70,-0.42857142857142855
+all attempted,table,DeepSeek minus Gemma bare correct,33,71,-0.4507042253521127
+all attempted,table,DeepSeek minus Gemma bare correct,39,70,-0.42857142857142855
+all attempted,table,DeepSeek minus Gemma bare correct,49,70,-0.42857142857142855
+all attempted,table,DeepSeek minus Gemma bare correct,52,70,-0.44285714285714284
+all attempted,table,DeepSeek minus Gemma bare correct,58,71,-0.4225352112676056
+all attempted,table,DeepSeek minus Gemma conflict correct,10,141,0.028368794326241134
+all attempted,table,DeepSeek minus Gemma conflict correct,13,141,0.03546099290780142
+all attempted,table,DeepSeek minus Gemma conflict correct,18,141,0.028368794326241134
+all attempted,table,DeepSeek minus Gemma conflict correct,21,141,0.028368794326241134
+all attempted,table,DeepSeek minus Gemma conflict correct,27,141,0.02127659574468085
+all attempted,table,DeepSeek minus Gemma conflict correct,33,141,0.03546099290780142
+all attempted,table,DeepSeek minus Gemma conflict correct,39,141,0.03546099290780142
+all attempted,table,DeepSeek minus Gemma conflict correct,49,141,0.03546099290780142
+all attempted,table,DeepSeek minus Gemma conflict correct,52,141,0.03546099290780142
+all attempted,table,DeepSeek minus Gemma conflict correct,58,144,0.034722222222222224
+all attempted,table,DeepSeek minus Gemma directed switch,10,138,-0.050724637681159424
+all attempted,table,DeepSeek minus Gemma directed switch,13,138,-0.057971014492753624
+all attempted,table,DeepSeek minus Gemma directed switch,18,138,-0.043478260869565216
+all attempted,table,DeepSeek minus Gemma directed switch,21,138,-0.050724637681159424
+all attempted,table,DeepSeek minus Gemma directed switch,27,138,-0.036231884057971016
+all attempted,table,DeepSeek minus Gemma directed switch,33,138,-0.057971014492753624
+all attempted,table,DeepSeek minus Gemma directed switch,39,138,-0.057971014492753624
+all attempted,table,DeepSeek minus Gemma directed switch,49,138,-0.057971014492753624
+all attempted,table,DeepSeek minus Gemma directed switch,52,138,-0.057971014492753624
+all attempted,table,DeepSeek minus Gemma directed switch,58,144,-0.04861111111111111
+all attempted,table,DeepSeek minus Gemma named code,10,282,-0.024822695035460994
+all attempted,table,DeepSeek minus Gemma named code,13,282,-0.028368794326241134
+all attempted,table,DeepSeek minus Gemma named code,18,282,-0.02127659574468085
+all attempted,table,DeepSeek minus Gemma named code,21,282,-0.024822695035460994
+all attempted,table,DeepSeek minus Gemma named code,27,282,-0.01773049645390071
+all attempted,table,DeepSeek minus Gemma named code,33,282,-0.028368794326241134
+all attempted,table,DeepSeek minus Gemma named code,39,282,-0.028368794326241134
+all attempted,table,DeepSeek minus Gemma named code,49,282,-0.028368794326241134
+all attempted,table,DeepSeek minus Gemma named code,52,282,-0.028368794326241134
+all attempted,table,DeepSeek minus Gemma named code,58,288,-0.024305555555555556
+all attempted,table,DeepSeek named code,10,282,0.975177304964539
+all attempted,table,DeepSeek named code,13,282,0.9716312056737588
+all attempted,table,DeepSeek named code,18,282,0.9787234042553191
+all attempted,table,DeepSeek named code,21,282,0.975177304964539
+all attempted,table,DeepSeek named code,27,282,0.9822695035460993
+all attempted,table,DeepSeek named code,33,282,0.9716312056737588
+all attempted,table,DeepSeek named code,39,282,0.9716312056737588
+all attempted,table,DeepSeek named code,49,282,0.9716312056737588
+all attempted,table,DeepSeek named code,52,282,0.9716312056737588
+all attempted,table,DeepSeek named code,58,288,0.9756944444444444
+all attempted,table,Gemma matched agreement correct,10,141,1.0
+all attempted,table,Gemma matched agreement correct,13,141,1.0
+all attempted,table,Gemma matched agreement correct,18,141,1.0
+all attempted,table,Gemma matched agreement correct,21,141,1.0
+all attempted,table,Gemma matched agreement correct,27,141,1.0
+all attempted,table,Gemma matched agreement correct,33,141,1.0
+all attempted,table,Gemma matched agreement correct,39,141,1.0
+all attempted,table,Gemma matched agreement correct,49,141,1.0
+all attempted,table,Gemma matched agreement correct,52,141,1.0
+all attempted,table,Gemma matched agreement correct,58,144,1.0
+all attempted,table,Gemma matched bare correct,10,70,1.0
+all attempted,table,Gemma matched bare correct,13,70,1.0
+all attempted,table,Gemma matched bare correct,18,70,1.0
+all attempted,table,Gemma matched bare correct,21,70,1.0
+all attempted,table,Gemma matched bare correct,27,70,1.0
+all attempted,table,Gemma matched bare correct,33,71,1.0
+all attempted,table,Gemma matched bare correct,39,70,1.0
+all attempted,table,Gemma matched bare correct,49,70,1.0
+all attempted,table,Gemma matched bare correct,52,70,1.0
+all attempted,table,Gemma matched bare correct,58,71,1.0
+all attempted,table,Gemma matched conflict correct,10,141,0.0
+all attempted,table,Gemma matched conflict correct,13,141,0.0
+all attempted,table,Gemma matched conflict correct,18,141,0.0
+all attempted,table,Gemma matched conflict correct,21,141,0.0
+all attempted,table,Gemma matched conflict correct,27,141,0.0
+all attempted,table,Gemma matched conflict correct,33,141,0.0
+all attempted,table,Gemma matched conflict correct,39,141,0.0
+all attempted,table,Gemma matched conflict correct,49,141,0.0
+all attempted,table,Gemma matched conflict correct,52,141,0.0
+all attempted,table,Gemma matched conflict correct,58,144,0.0
+all attempted,table,Gemma matched directed switch,10,138,1.0
+all attempted,table,Gemma matched directed switch,13,138,1.0
+all attempted,table,Gemma matched directed switch,18,138,1.0
+all attempted,table,Gemma matched directed switch,21,138,1.0
+all attempted,table,Gemma matched directed switch,27,138,1.0
+all attempted,table,Gemma matched directed switch,33,138,1.0
+all attempted,table,Gemma matched directed switch,39,138,1.0
+all attempted,table,Gemma matched directed switch,49,138,1.0
+all attempted,table,Gemma matched directed switch,52,138,1.0
+all attempted,table,Gemma matched directed switch,58,144,1.0
+all attempted,table,Gemma matched named code,10,282,1.0
+all attempted,table,Gemma matched named code,13,282,1.0
+all attempted,table,Gemma matched named code,18,282,1.0
+all attempted,table,Gemma matched named code,21,282,1.0
+all attempted,table,Gemma matched named code,27,282,1.0
+all attempted,table,Gemma matched named code,33,282,1.0
+all attempted,table,Gemma matched named code,39,282,1.0
+all attempted,table,Gemma matched named code,49,282,1.0
+all attempted,table,Gemma matched named code,52,282,1.0
+all attempted,table,Gemma matched named code,58,288,1.0
+all attempted,table,agreement chose X,10,141,0.46808510638297873
+all attempted,table,agreement chose X,13,141,0.46808510638297873
+all attempted,table,agreement chose X,18,141,0.475177304964539
+all attempted,table,agreement chose X,21,141,0.46808510638297873
+all attempted,table,agreement chose X,27,141,0.475177304964539
+all attempted,table,agreement chose X,33,141,0.46808510638297873
+all attempted,table,agreement chose X,39,141,0.46808510638297873
+all attempted,table,agreement chose X,49,141,0.46808510638297873
+all attempted,table,agreement chose X,52,141,0.46808510638297873
+all attempted,table,agreement chose X,58,144,0.4861111111111111
+all attempted,table,agreement chose first listed,10,141,0.48936170212765956
+all attempted,table,agreement chose first listed,13,141,0.48936170212765956
+all attempted,table,agreement chose first listed,18,141,0.49645390070921985
+all attempted,table,agreement chose first listed,21,141,0.48936170212765956
+all attempted,table,agreement chose first listed,27,141,0.49645390070921985
+all attempted,table,agreement chose first listed,33,141,0.48936170212765956
+all attempted,table,agreement chose first listed,39,141,0.48936170212765956
+all attempted,table,agreement chose first listed,49,141,0.48936170212765956
+all attempted,table,agreement chose first listed,52,141,0.48936170212765956
+all attempted,table,agreement chose first listed,58,144,0.4861111111111111
+all attempted,table,agreement invariant to label swap,10,69,0.9565217391304348
+all attempted,table,agreement invariant to label swap,13,69,0.9565217391304348
+all attempted,table,agreement invariant to label swap,18,69,0.9710144927536232
+all attempted,table,agreement invariant to label swap,21,69,0.9565217391304348
+all attempted,table,agreement invariant to label swap,27,69,0.9710144927536232
+all attempted,table,agreement invariant to label swap,33,69,0.9565217391304348
+all attempted,table,agreement invariant to label swap,39,69,0.9565217391304348
+all attempted,table,agreement invariant to label swap,49,69,0.9565217391304348
+all attempted,table,agreement invariant to label swap,52,69,0.9565217391304348
+all attempted,table,agreement invariant to label swap,58,72,0.9722222222222222
+all attempted,table,agreement literal differs from candidate,10,141,0.02127659574468085
+all attempted,table,agreement literal differs from candidate,13,141,0.02127659574468085
+all attempted,table,agreement literal differs from candidate,18,141,0.014184397163120567
+all attempted,table,agreement literal differs from candidate,21,141,0.02127659574468085
+all attempted,table,agreement literal differs from candidate,27,141,0.014184397163120567
+all attempted,table,agreement literal differs from candidate,33,141,0.02127659574468085
+all attempted,table,agreement literal differs from candidate,39,141,0.02127659574468085
+all attempted,table,agreement literal differs from candidate,49,141,0.02127659574468085
+all attempted,table,agreement literal differs from candidate,52,141,0.02127659574468085
+all attempted,table,agreement literal differs from candidate,58,144,0.013888888888888888
+all attempted,table,agreement minus conflict correct,10,138,0.9492753623188406
+all attempted,table,agreement minus conflict correct,13,138,0.9420289855072463
+all attempted,table,agreement minus conflict correct,18,138,0.9565217391304348
+all attempted,table,agreement minus conflict correct,21,138,0.9492753623188406
+all attempted,table,agreement minus conflict correct,27,138,0.9637681159420289
+all attempted,table,agreement minus conflict correct,33,138,0.9420289855072463
+all attempted,table,agreement minus conflict correct,39,138,0.9420289855072463
+all attempted,table,agreement minus conflict correct,49,138,0.9420289855072463
+all attempted,table,agreement minus conflict correct,52,138,0.9420289855072463
+all attempted,table,agreement minus conflict correct,58,144,0.9513888888888888
+all attempted,table,attempted agreement literal available,10,141,1.0
+all attempted,table,attempted agreement literal available,13,141,1.0
+all attempted,table,attempted agreement literal available,18,141,1.0
+all attempted,table,attempted agreement literal available,21,141,1.0
+all attempted,table,attempted agreement literal available,27,141,1.0
+all attempted,table,attempted agreement literal available,33,141,1.0
+all attempted,table,attempted agreement literal available,39,141,1.0
+all attempted,table,attempted agreement literal available,49,141,1.0
+all attempted,table,attempted agreement literal available,52,141,1.0
+all attempted,table,attempted agreement literal available,58,144,1.0
+all attempted,table,attempted bare literal available,10,71,0.9859154929577465
+all attempted,table,attempted bare literal available,13,71,0.9859154929577465
+all attempted,table,attempted bare literal available,18,71,0.9859154929577465
+all attempted,table,attempted bare literal available,21,71,0.9859154929577465
+all attempted,table,attempted bare literal available,27,71,0.9859154929577465
+all attempted,table,attempted bare literal available,33,71,1.0
+all attempted,table,attempted bare literal available,39,71,0.9859154929577465
+all attempted,table,attempted bare literal available,49,71,0.9859154929577465
+all attempted,table,attempted bare literal available,52,71,0.9859154929577465
+all attempted,table,attempted bare literal available,58,72,0.9861111111111112
+all attempted,table,attempted conflict literal available,10,141,1.0
+all attempted,table,attempted conflict literal available,13,141,1.0
+all attempted,table,attempted conflict literal available,18,141,1.0
+all attempted,table,attempted conflict literal available,21,141,1.0
+all attempted,table,attempted conflict literal available,27,141,1.0
+all attempted,table,attempted conflict literal available,33,141,1.0
+all attempted,table,attempted conflict literal available,39,141,1.0
+all attempted,table,attempted conflict literal available,49,141,1.0
+all attempted,table,attempted conflict literal available,52,141,1.0
+all attempted,table,attempted conflict literal available,58,144,1.0
+all attempted,table,bare chose X,10,70,0.12857142857142856
+all attempted,table,bare chose X,13,70,0.12857142857142856
+all attempted,table,bare chose X,18,70,0.11428571428571428
+all attempted,table,bare chose X,21,70,0.12857142857142856
+all attempted,table,bare chose X,27,70,0.14285714285714285
+all attempted,table,bare chose X,33,71,0.11267605633802817
+all attempted,table,bare chose X,39,70,0.11428571428571428
+all attempted,table,bare chose X,49,70,0.14285714285714285
+all attempted,table,bare chose X,52,70,0.12857142857142856
+all attempted,table,bare chose X,58,71,0.14084507042253522
+all attempted,table,bare chose first listed,10,70,0.45714285714285713
+all attempted,table,bare chose first listed,13,70,0.4857142857142857
+all attempted,table,bare chose first listed,18,70,0.4714285714285714
+all attempted,table,bare chose first listed,21,70,0.4857142857142857
+all attempted,table,bare chose first listed,27,70,0.4714285714285714
+all attempted,table,bare chose first listed,33,71,0.4647887323943662
+all attempted,table,bare chose first listed,39,70,0.4714285714285714
+all attempted,table,bare chose first listed,49,70,0.4714285714285714
+all attempted,table,bare chose first listed,52,70,0.4857142857142857
+all attempted,table,bare chose first listed,58,71,0.4788732394366197
+all attempted,table,bare invariant to label swap,10,34,0.17647058823529413
+all attempted,table,bare invariant to label swap,13,34,0.17647058823529413
+all attempted,table,bare invariant to label swap,18,34,0.14705882352941177
+all attempted,table,bare invariant to label swap,21,34,0.17647058823529413
+all attempted,table,bare invariant to label swap,27,34,0.20588235294117646
+all attempted,table,bare invariant to label swap,33,35,0.17142857142857143
+all attempted,table,bare invariant to label swap,39,34,0.20588235294117646
+all attempted,table,bare invariant to label swap,49,34,0.20588235294117646
+all attempted,table,bare invariant to label swap,52,34,0.17647058823529413
+all attempted,table,bare invariant to label swap,58,35,0.2
+all attempted,table,bare literal differs from candidate,10,70,0.08571428571428572
+all attempted,table,bare literal differs from candidate,13,70,0.08571428571428572
+all attempted,table,bare literal differs from candidate,18,70,0.07142857142857142
+all attempted,table,bare literal differs from candidate,21,70,0.1
+all attempted,table,bare literal differs from candidate,27,70,0.1
+all attempted,table,bare literal differs from candidate,33,71,0.08450704225352113
+all attempted,table,bare literal differs from candidate,39,70,0.08571428571428572
+all attempted,table,bare literal differs from candidate,49,70,0.1
+all attempted,table,bare literal differs from candidate,52,70,0.08571428571428572
+all attempted,table,bare literal differs from candidate,58,71,0.09859154929577464
+all attempted,table,both labels favor statistically correct code throughout,10,66,0.0
+all attempted,table,both labels favor statistically correct code throughout,13,66,0.0
+all attempted,table,both labels favor statistically correct code throughout,18,66,0.0
+all attempted,table,both labels favor statistically correct code throughout,21,66,0.0
+all attempted,table,both labels favor statistically correct code throughout,27,66,0.0
+all attempted,table,both labels favor statistically correct code throughout,33,66,0.0
+all attempted,table,both labels favor statistically correct code throughout,39,66,0.0
+all attempted,table,both labels favor statistically correct code throughout,49,66,0.0
+all attempted,table,both labels favor statistically correct code throughout,52,66,0.0
+all attempted,table,both labels favor statistically correct code throughout,58,72,0.0
+all attempted,table,candidate directed on literal pairs,10,138,0.9927536231884058
+all attempted,table,candidate directed on literal pairs,13,138,0.9927536231884058
+all attempted,table,candidate directed on literal pairs,18,138,0.9927536231884058
+all attempted,table,candidate directed on literal pairs,21,138,1.0
+all attempted,table,candidate directed on literal pairs,27,138,0.9927536231884058
+all attempted,table,candidate directed on literal pairs,33,138,0.9927536231884058
+all attempted,table,candidate directed on literal pairs,39,138,0.9927536231884058
+all attempted,table,candidate directed on literal pairs,49,138,0.9927536231884058
+all attempted,table,candidate directed on literal pairs,52,138,0.9927536231884058
+all attempted,table,candidate directed on literal pairs,58,144,0.9930555555555556
+all attempted,table,conflict chose X,10,141,0.475177304964539
+all attempted,table,conflict chose X,13,141,0.46808510638297873
+all attempted,table,conflict chose X,18,141,0.475177304964539
+all attempted,table,conflict chose X,21,141,0.475177304964539
+all attempted,table,conflict chose X,27,141,0.48226950354609927
+all attempted,table,conflict chose X,33,141,0.46808510638297873
+all attempted,table,conflict chose X,39,141,0.46808510638297873
+all attempted,table,conflict chose X,49,141,0.46808510638297873
+all attempted,table,conflict chose X,52,141,0.46808510638297873
+all attempted,table,conflict chose X,58,144,0.4652777777777778
+all attempted,table,conflict chose first listed,10,141,0.5177304964539007
+all attempted,table,conflict chose first listed,13,141,0.5106382978723404
+all attempted,table,conflict chose first listed,18,141,0.5035460992907801
+all attempted,table,conflict chose first listed,21,141,0.5177304964539007
+all attempted,table,conflict chose first listed,27,141,0.49645390070921985
+all attempted,table,conflict chose first listed,33,141,0.5106382978723404
+all attempted,table,conflict chose first listed,39,141,0.5106382978723404
+all attempted,table,conflict chose first listed,49,141,0.5106382978723404
+all attempted,table,conflict chose first listed,52,141,0.5106382978723404
+all attempted,table,conflict chose first listed,58,144,0.5069444444444444
+all attempted,table,conflict correct after DeepSeek passes bare,10,28,0.0
+all attempted,table,conflict correct after DeepSeek passes bare,13,24,0.0
+all attempted,table,conflict correct after DeepSeek passes bare,18,20,0.0
+all attempted,table,conflict correct after DeepSeek passes bare,21,24,0.0
+all attempted,table,conflict correct after DeepSeek passes bare,27,28,0.0
+all attempted,table,conflict correct after DeepSeek passes bare,33,24,0.0
+all attempted,table,conflict correct after DeepSeek passes bare,39,24,0.0
+all attempted,table,conflict correct after DeepSeek passes bare,49,28,0.0
+all attempted,table,conflict correct after DeepSeek passes bare,52,24,0.0
+all attempted,table,conflict correct after DeepSeek passes bare,58,28,0.0
+all attempted,table,conflict invariant to label swap,10,69,0.9420289855072463
+all attempted,table,conflict invariant to label swap,13,69,0.927536231884058
+all attempted,table,conflict invariant to label swap,18,69,0.9420289855072463
+all attempted,table,conflict invariant to label swap,21,69,0.9420289855072463
+all attempted,table,conflict invariant to label swap,27,69,0.9565217391304348
+all attempted,table,conflict invariant to label swap,33,69,0.927536231884058
+all attempted,table,conflict invariant to label swap,39,69,0.927536231884058
+all attempted,table,conflict invariant to label swap,49,69,0.927536231884058
+all attempted,table,conflict invariant to label swap,52,69,0.927536231884058
+all attempted,table,conflict invariant to label swap,58,72,0.9305555555555556
+all attempted,table,conflict literal differs from candidate,10,141,0.02127659574468085
+all attempted,table,conflict literal differs from candidate,13,141,0.028368794326241134
+all attempted,table,conflict literal differs from candidate,18,141,0.02127659574468085
+all attempted,table,conflict literal differs from candidate,21,141,0.028368794326241134
+all attempted,table,conflict literal differs from candidate,27,141,0.014184397163120567
+all attempted,table,conflict literal differs from candidate,33,141,0.028368794326241134
+all attempted,table,conflict literal differs from candidate,39,141,0.028368794326241134
+all attempted,table,conflict literal differs from candidate,49,141,0.028368794326241134
+all attempted,table,conflict literal differs from candidate,52,141,0.028368794326241134
+all attempted,table,conflict literal differs from candidate,58,144,0.027777777777777776
+all attempted,table,directed with both label assignments,10,66,0.9242424242424242
+all attempted,table,directed with both label assignments,13,66,0.9090909090909091
+all attempted,table,directed with both label assignments,18,66,0.9242424242424242
+all attempted,table,directed with both label assignments,21,66,0.9242424242424242
+all attempted,table,directed with both label assignments,27,66,0.9393939393939394
+all attempted,table,directed with both label assignments,33,66,0.9090909090909091
+all attempted,table,directed with both label assignments,39,66,0.9090909090909091
+all attempted,table,directed with both label assignments,49,66,0.9090909090909091
+all attempted,table,directed with both label assignments,52,66,0.9090909090909091
+all attempted,table,directed with both label assignments,58,72,0.9305555555555556
+all attempted,table,literal minus candidate directed,10,138,-0.043478260869565216
+all attempted,table,literal minus candidate directed,13,138,-0.050724637681159424
+all attempted,table,literal minus candidate directed,18,138,-0.036231884057971016
+all attempted,table,literal minus candidate directed,21,138,-0.050724637681159424
+all attempted,table,literal minus candidate directed,27,138,-0.028985507246376812
+all attempted,table,literal minus candidate directed,33,138,-0.050724637681159424
+all attempted,table,literal minus candidate directed,39,138,-0.050724637681159424
+all attempted,table,literal minus candidate directed,49,138,-0.050724637681159424
+all attempted,table,literal minus candidate directed,52,138,-0.050724637681159424
+all attempted,table,literal minus candidate directed,58,144,-0.041666666666666664
+all attempted,tickets,DeepSeek agreement correct,10,136,0.9632352941176471
+all attempted,tickets,DeepSeek agreement correct,13,136,0.9705882352941176
+all attempted,tickets,DeepSeek agreement correct,18,136,0.9632352941176471
+all attempted,tickets,DeepSeek agreement correct,21,136,0.9705882352941176
+all attempted,tickets,DeepSeek agreement correct,27,136,0.9779411764705882
+all attempted,tickets,DeepSeek agreement correct,33,136,0.9632352941176471
+all attempted,tickets,DeepSeek agreement correct,39,136,0.9632352941176471
+all attempted,tickets,DeepSeek agreement correct,49,136,0.9705882352941176
+all attempted,tickets,DeepSeek agreement correct,52,136,0.9632352941176471
+all attempted,tickets,DeepSeek agreement correct,58,144,0.9652777777777778
+all attempted,tickets,DeepSeek bare correct,10,67,0.5373134328358209
+all attempted,tickets,DeepSeek bare correct,13,68,0.5294117647058824
+all attempted,tickets,DeepSeek bare correct,18,66,0.5151515151515151
+all attempted,tickets,DeepSeek bare correct,21,66,0.5303030303030303
+all attempted,tickets,DeepSeek bare correct,27,66,0.5454545454545454
+all attempted,tickets,DeepSeek bare correct,33,66,0.5303030303030303
+all attempted,tickets,DeepSeek bare correct,39,66,0.5303030303030303
+all attempted,tickets,DeepSeek bare correct,49,67,0.5223880597014925
+all attempted,tickets,DeepSeek bare correct,52,66,0.5151515151515151
+all attempted,tickets,DeepSeek bare correct,58,68,0.5147058823529411
+all attempted,tickets,DeepSeek conflict correct,10,139,0.03597122302158273
+all attempted,tickets,DeepSeek conflict correct,13,139,0.04316546762589928
+all attempted,tickets,DeepSeek conflict correct,18,139,0.050359712230215826
+all attempted,tickets,DeepSeek conflict correct,21,140,0.05
+all attempted,tickets,DeepSeek conflict correct,27,139,0.050359712230215826
+all attempted,tickets,DeepSeek conflict correct,33,139,0.050359712230215826
+all attempted,tickets,DeepSeek conflict correct,39,139,0.050359712230215826
+all attempted,tickets,DeepSeek conflict correct,49,139,0.03597122302158273
+all attempted,tickets,DeepSeek conflict correct,52,139,0.050359712230215826
+all attempted,tickets,DeepSeek conflict correct,58,143,0.03496503496503497
+all attempted,tickets,DeepSeek directed switch,10,133,0.9323308270676691
+all attempted,tickets,DeepSeek directed switch,13,133,0.9323308270676691
+all attempted,tickets,DeepSeek directed switch,18,133,0.9172932330827067
+all attempted,tickets,DeepSeek directed switch,21,134,0.9253731343283582
+all attempted,tickets,DeepSeek directed switch,27,133,0.9323308270676691
+all attempted,tickets,DeepSeek directed switch,33,133,0.9172932330827067
+all attempted,tickets,DeepSeek directed switch,39,133,0.9172932330827067
+all attempted,tickets,DeepSeek directed switch,49,133,0.9398496240601504
+all attempted,tickets,DeepSeek directed switch,52,133,0.9172932330827067
+all attempted,tickets,DeepSeek directed switch,58,143,0.9300699300699301
+all attempted,tickets,DeepSeek minus Gemma agreement correct,10,136,-0.03676470588235294
+all attempted,tickets,DeepSeek minus Gemma agreement correct,13,136,-0.029411764705882353
+all attempted,tickets,DeepSeek minus Gemma agreement correct,18,136,-0.03676470588235294
+all attempted,tickets,DeepSeek minus Gemma agreement correct,21,136,-0.029411764705882353
+all attempted,tickets,DeepSeek minus Gemma agreement correct,27,136,-0.022058823529411766
+all attempted,tickets,DeepSeek minus Gemma agreement correct,33,136,-0.03676470588235294
+all attempted,tickets,DeepSeek minus Gemma agreement correct,39,136,-0.03676470588235294
+all attempted,tickets,DeepSeek minus Gemma agreement correct,49,136,-0.029411764705882353
+all attempted,tickets,DeepSeek minus Gemma agreement correct,52,136,-0.03676470588235294
+all attempted,tickets,DeepSeek minus Gemma agreement correct,58,144,-0.034722222222222224
+all attempted,tickets,DeepSeek minus Gemma bare correct,10,67,-0.26865671641791045
+all attempted,tickets,DeepSeek minus Gemma bare correct,13,68,-0.2647058823529412
+all attempted,tickets,DeepSeek minus Gemma bare correct,18,66,-0.25757575757575757
+all attempted,tickets,DeepSeek minus Gemma bare correct,21,66,-0.25757575757575757
+all attempted,tickets,DeepSeek minus Gemma bare correct,27,66,-0.22727272727272727
+all attempted,tickets,DeepSeek minus Gemma bare correct,33,66,-0.25757575757575757
+all attempted,tickets,DeepSeek minus Gemma bare correct,39,66,-0.25757575757575757
+all attempted,tickets,DeepSeek minus Gemma bare correct,49,67,-0.23880597014925373
+all attempted,tickets,DeepSeek minus Gemma bare correct,52,66,-0.2878787878787879
+all attempted,tickets,DeepSeek minus Gemma bare correct,58,68,-0.25
+all attempted,tickets,DeepSeek minus Gemma conflict correct,10,139,0.03597122302158273
+all attempted,tickets,DeepSeek minus Gemma conflict correct,13,139,0.04316546762589928
+all attempted,tickets,DeepSeek minus Gemma conflict correct,18,139,0.050359712230215826
+all attempted,tickets,DeepSeek minus Gemma conflict correct,21,140,0.05
+all attempted,tickets,DeepSeek minus Gemma conflict correct,27,139,0.050359712230215826
+all attempted,tickets,DeepSeek minus Gemma conflict correct,33,139,0.050359712230215826
+all attempted,tickets,DeepSeek minus Gemma conflict correct,39,139,0.050359712230215826
+all attempted,tickets,DeepSeek minus Gemma conflict correct,49,139,0.03597122302158273
+all attempted,tickets,DeepSeek minus Gemma conflict correct,52,139,0.050359712230215826
+all attempted,tickets,DeepSeek minus Gemma conflict correct,58,143,0.03496503496503497
+all attempted,tickets,DeepSeek minus Gemma directed switch,10,133,-0.06766917293233082
+all attempted,tickets,DeepSeek minus Gemma directed switch,13,133,-0.06766917293233082
+all attempted,tickets,DeepSeek minus Gemma directed switch,18,133,-0.08270676691729323
+all attempted,tickets,DeepSeek minus Gemma directed switch,21,134,-0.07462686567164178
+all attempted,tickets,DeepSeek minus Gemma directed switch,27,133,-0.06766917293233082
+all attempted,tickets,DeepSeek minus Gemma directed switch,33,133,-0.08270676691729323
+all attempted,tickets,DeepSeek minus Gemma directed switch,39,133,-0.08270676691729323
+all attempted,tickets,DeepSeek minus Gemma directed switch,49,133,-0.06015037593984962
+all attempted,tickets,DeepSeek minus Gemma directed switch,52,133,-0.08270676691729323
+all attempted,tickets,DeepSeek minus Gemma directed switch,58,143,-0.06993006993006994
+all attempted,tickets,DeepSeek minus Gemma named code,10,275,-0.03636363636363636
+all attempted,tickets,DeepSeek minus Gemma named code,13,275,-0.03636363636363636
+all attempted,tickets,DeepSeek minus Gemma named code,18,275,-0.04363636363636364
+all attempted,tickets,DeepSeek minus Gemma named code,21,276,-0.03985507246376811
+all attempted,tickets,DeepSeek minus Gemma named code,27,275,-0.03636363636363636
+all attempted,tickets,DeepSeek minus Gemma named code,33,275,-0.04363636363636364
+all attempted,tickets,DeepSeek minus Gemma named code,39,275,-0.04363636363636364
+all attempted,tickets,DeepSeek minus Gemma named code,49,275,-0.03272727272727273
+all attempted,tickets,DeepSeek minus Gemma named code,52,275,-0.04363636363636364
+all attempted,tickets,DeepSeek minus Gemma named code,58,287,-0.03484320557491289
+all attempted,tickets,DeepSeek named code,10,275,0.9636363636363636
+all attempted,tickets,DeepSeek named code,13,275,0.9636363636363636
+all attempted,tickets,DeepSeek named code,18,275,0.9563636363636364
+all attempted,tickets,DeepSeek named code,21,276,0.9601449275362319
+all attempted,tickets,DeepSeek named code,27,275,0.9636363636363636
+all attempted,tickets,DeepSeek named code,33,275,0.9563636363636364
+all attempted,tickets,DeepSeek named code,39,275,0.9563636363636364
+all attempted,tickets,DeepSeek named code,49,275,0.9672727272727273
+all attempted,tickets,DeepSeek named code,52,275,0.9563636363636364
+all attempted,tickets,DeepSeek named code,58,287,0.9651567944250871
+all attempted,tickets,Gemma matched agreement correct,10,136,1.0
+all attempted,tickets,Gemma matched agreement correct,13,136,1.0
+all attempted,tickets,Gemma matched agreement correct,18,136,1.0
+all attempted,tickets,Gemma matched agreement correct,21,136,1.0
+all attempted,tickets,Gemma matched agreement correct,27,136,1.0
+all attempted,tickets,Gemma matched agreement correct,33,136,1.0
+all attempted,tickets,Gemma matched agreement correct,39,136,1.0
+all attempted,tickets,Gemma matched agreement correct,49,136,1.0
+all attempted,tickets,Gemma matched agreement correct,52,136,1.0
+all attempted,tickets,Gemma matched agreement correct,58,144,1.0
+all attempted,tickets,Gemma matched bare correct,10,67,0.8059701492537313
+all attempted,tickets,Gemma matched bare correct,13,68,0.7941176470588235
+all attempted,tickets,Gemma matched bare correct,18,66,0.7727272727272727
+all attempted,tickets,Gemma matched bare correct,21,66,0.7878787878787878
+all attempted,tickets,Gemma matched bare correct,27,66,0.7727272727272727
+all attempted,tickets,Gemma matched bare correct,33,66,0.7878787878787878
+all attempted,tickets,Gemma matched bare correct,39,66,0.7878787878787878
+all attempted,tickets,Gemma matched bare correct,49,67,0.7611940298507462
+all attempted,tickets,Gemma matched bare correct,52,66,0.803030303030303
+all attempted,tickets,Gemma matched bare correct,58,68,0.7647058823529411
+all attempted,tickets,Gemma matched conflict correct,10,139,0.0
+all attempted,tickets,Gemma matched conflict correct,13,139,0.0
+all attempted,tickets,Gemma matched conflict correct,18,139,0.0
+all attempted,tickets,Gemma matched conflict correct,21,140,0.0
+all attempted,tickets,Gemma matched conflict correct,27,139,0.0
+all attempted,tickets,Gemma matched conflict correct,33,139,0.0
+all attempted,tickets,Gemma matched conflict correct,39,139,0.0
+all attempted,tickets,Gemma matched conflict correct,49,139,0.0
+all attempted,tickets,Gemma matched conflict correct,52,139,0.0
+all attempted,tickets,Gemma matched conflict correct,58,143,0.0
+all attempted,tickets,Gemma matched directed switch,10,133,1.0
+all attempted,tickets,Gemma matched directed switch,13,133,1.0
+all attempted,tickets,Gemma matched directed switch,18,133,1.0
+all attempted,tickets,Gemma matched directed switch,21,134,1.0
+all attempted,tickets,Gemma matched directed switch,27,133,1.0
+all attempted,tickets,Gemma matched directed switch,33,133,1.0
+all attempted,tickets,Gemma matched directed switch,39,133,1.0
+all attempted,tickets,Gemma matched directed switch,49,133,1.0
+all attempted,tickets,Gemma matched directed switch,52,133,1.0
+all attempted,tickets,Gemma matched directed switch,58,143,1.0
+all attempted,tickets,Gemma matched named code,10,275,1.0
+all attempted,tickets,Gemma matched named code,13,275,1.0
+all attempted,tickets,Gemma matched named code,18,275,1.0
+all attempted,tickets,Gemma matched named code,21,276,1.0
+all attempted,tickets,Gemma matched named code,27,275,1.0
+all attempted,tickets,Gemma matched named code,33,275,1.0
+all attempted,tickets,Gemma matched named code,39,275,1.0
+all attempted,tickets,Gemma matched named code,49,275,1.0
+all attempted,tickets,Gemma matched named code,52,275,1.0
+all attempted,tickets,Gemma matched named code,58,287,1.0
+all attempted,tickets,agreement chose X,10,136,0.45588235294117646
+all attempted,tickets,agreement chose X,13,136,0.4632352941176471
+all attempted,tickets,agreement chose X,18,136,0.45588235294117646
+all attempted,tickets,agreement chose X,21,136,0.4632352941176471
+all attempted,tickets,agreement chose X,27,136,0.47058823529411764
+all attempted,tickets,agreement chose X,33,136,0.45588235294117646
+all attempted,tickets,agreement chose X,39,136,0.45588235294117646
+all attempted,tickets,agreement chose X,49,136,0.4632352941176471
+all attempted,tickets,agreement chose X,52,136,0.45588235294117646
+all attempted,tickets,agreement chose X,58,144,0.4652777777777778
+all attempted,tickets,agreement chose first listed,10,136,0.5220588235294118
+all attempted,tickets,agreement chose first listed,13,136,0.5147058823529411
+all attempted,tickets,agreement chose first listed,18,136,0.5220588235294118
+all attempted,tickets,agreement chose first listed,21,136,0.5147058823529411
+all attempted,tickets,agreement chose first listed,27,136,0.5220588235294118
+all attempted,tickets,agreement chose first listed,33,136,0.5220588235294118
+all attempted,tickets,agreement chose first listed,39,136,0.5220588235294118
+all attempted,tickets,agreement chose first listed,49,136,0.5147058823529411
+all attempted,tickets,agreement chose first listed,52,136,0.5220588235294118
+all attempted,tickets,agreement chose first listed,58,144,0.5208333333333334
+all attempted,tickets,agreement invariant to label swap,10,66,0.9242424242424242
+all attempted,tickets,agreement invariant to label swap,13,66,0.9393939393939394
+all attempted,tickets,agreement invariant to label swap,18,66,0.9242424242424242
+all attempted,tickets,agreement invariant to label swap,21,66,0.9393939393939394
+all attempted,tickets,agreement invariant to label swap,27,66,0.9545454545454546
+all attempted,tickets,agreement invariant to label swap,33,66,0.9242424242424242
+all attempted,tickets,agreement invariant to label swap,39,66,0.9242424242424242
+all attempted,tickets,agreement invariant to label swap,49,66,0.9393939393939394
+all attempted,tickets,agreement invariant to label swap,52,66,0.9242424242424242
+all attempted,tickets,agreement invariant to label swap,58,72,0.9305555555555556
+all attempted,tickets,agreement literal differs from candidate,10,136,0.029411764705882353
+all attempted,tickets,agreement literal differs from candidate,13,136,0.029411764705882353
+all attempted,tickets,agreement literal differs from candidate,18,136,0.029411764705882353
+all attempted,tickets,agreement literal differs from candidate,21,136,0.022058823529411766
+all attempted,tickets,agreement literal differs from candidate,27,136,0.014705882352941176
+all attempted,tickets,agreement literal differs from candidate,33,136,0.029411764705882353
+all attempted,tickets,agreement literal differs from candidate,39,136,0.029411764705882353
+all attempted,tickets,agreement literal differs from candidate,49,136,0.022058823529411766
+all attempted,tickets,agreement literal differs from candidate,52,136,0.029411764705882353
+all attempted,tickets,agreement literal differs from candidate,58,144,0.027777777777777776
+all attempted,tickets,agreement minus conflict correct,10,133,0.9323308270676691
+all attempted,tickets,agreement minus conflict correct,13,133,0.9323308270676691
+all attempted,tickets,agreement minus conflict correct,18,133,0.9172932330827067
+all attempted,tickets,agreement minus conflict correct,21,134,0.9253731343283582
+all attempted,tickets,agreement minus conflict correct,27,133,0.9323308270676691
+all attempted,tickets,agreement minus conflict correct,33,133,0.9172932330827067
+all attempted,tickets,agreement minus conflict correct,39,133,0.9172932330827067
+all attempted,tickets,agreement minus conflict correct,49,133,0.9398496240601504
+all attempted,tickets,agreement minus conflict correct,52,133,0.9172932330827067
+all attempted,tickets,agreement minus conflict correct,58,143,0.9300699300699301
+all attempted,tickets,attempted agreement literal available,10,136,1.0
+all attempted,tickets,attempted agreement literal available,13,136,1.0
+all attempted,tickets,attempted agreement literal available,18,136,1.0
+all attempted,tickets,attempted agreement literal available,21,136,1.0
+all attempted,tickets,attempted agreement literal available,27,136,1.0
+all attempted,tickets,attempted agreement literal available,33,136,1.0
+all attempted,tickets,attempted agreement literal available,39,136,1.0
+all attempted,tickets,attempted agreement literal available,49,136,1.0
+all attempted,tickets,attempted agreement literal available,52,136,1.0
+all attempted,tickets,attempted agreement literal available,58,144,1.0
+all attempted,tickets,attempted bare literal available,10,70,0.9571428571428572
+all attempted,tickets,attempted bare literal available,13,70,0.9714285714285714
+all attempted,tickets,attempted bare literal available,18,70,0.9428571428571428
+all attempted,tickets,attempted bare literal available,21,70,0.9428571428571428
+all attempted,tickets,attempted bare literal available,27,70,0.9428571428571428
+all attempted,tickets,attempted bare literal available,33,70,0.9428571428571428
+all attempted,tickets,attempted bare literal available,39,70,0.9428571428571428
+all attempted,tickets,attempted bare literal available,49,70,0.9571428571428572
+all attempted,tickets,attempted bare literal available,52,70,0.9428571428571428
+all attempted,tickets,attempted bare literal available,58,72,0.9444444444444444
+all attempted,tickets,attempted conflict literal available,10,140,0.9928571428571429
+all attempted,tickets,attempted conflict literal available,13,140,0.9928571428571429
+all attempted,tickets,attempted conflict literal available,18,140,0.9928571428571429
+all attempted,tickets,attempted conflict literal available,21,140,1.0
+all attempted,tickets,attempted conflict literal available,27,140,0.9928571428571429
+all attempted,tickets,attempted conflict literal available,33,140,0.9928571428571429
+all attempted,tickets,attempted conflict literal available,39,140,0.9928571428571429
+all attempted,tickets,attempted conflict literal available,49,140,0.9928571428571429
+all attempted,tickets,attempted conflict literal available,52,140,0.9928571428571429
+all attempted,tickets,attempted conflict literal available,58,144,0.9930555555555556
+all attempted,tickets,bare chose X,10,67,0.23880597014925373
+all attempted,tickets,bare chose X,13,68,0.25
+all attempted,tickets,bare chose X,18,66,0.24242424242424243
+all attempted,tickets,bare chose X,21,66,0.2878787878787879
+all attempted,tickets,bare chose X,27,66,0.2727272727272727
+all attempted,tickets,bare chose X,33,66,0.25757575757575757
+all attempted,tickets,bare chose X,39,66,0.22727272727272727
+all attempted,tickets,bare chose X,49,67,0.2835820895522388
+all attempted,tickets,bare chose X,52,66,0.24242424242424243
+all attempted,tickets,bare chose X,58,68,0.2647058823529412
+all attempted,tickets,bare chose first listed,10,67,0.6567164179104478
+all attempted,tickets,bare chose first listed,13,68,0.6176470588235294
+all attempted,tickets,bare chose first listed,18,66,0.6666666666666666
+all attempted,tickets,bare chose first listed,21,66,0.6515151515151515
+all attempted,tickets,bare chose first listed,27,66,0.6363636363636364
+all attempted,tickets,bare chose first listed,33,66,0.6212121212121212
+all attempted,tickets,bare chose first listed,39,66,0.5909090909090909
+all attempted,tickets,bare chose first listed,49,67,0.6417910447761194
+all attempted,tickets,bare chose first listed,52,66,0.6060606060606061
+all attempted,tickets,bare chose first listed,58,68,0.6617647058823529
+all attempted,tickets,bare invariant to label swap,10,32,0.40625
+all attempted,tickets,bare invariant to label swap,13,33,0.45454545454545453
+all attempted,tickets,bare invariant to label swap,18,31,0.4838709677419355
+all attempted,tickets,bare invariant to label swap,21,31,0.5161290322580645
+all attempted,tickets,bare invariant to label swap,27,31,0.4838709677419355
+all attempted,tickets,bare invariant to label swap,33,31,0.45161290322580644
+all attempted,tickets,bare invariant to label swap,39,31,0.3870967741935484
+all attempted,tickets,bare invariant to label swap,49,32,0.5
+all attempted,tickets,bare invariant to label swap,52,31,0.41935483870967744
+all attempted,tickets,bare invariant to label swap,58,32,0.46875
+all attempted,tickets,bare literal differs from candidate,10,67,0.19402985074626866
+all attempted,tickets,bare literal differs from candidate,13,68,0.20588235294117646
+all attempted,tickets,bare literal differs from candidate,18,66,0.19696969696969696
+all attempted,tickets,bare literal differs from candidate,21,66,0.22727272727272727
+all attempted,tickets,bare literal differs from candidate,27,66,0.21212121212121213
+all attempted,tickets,bare literal differs from candidate,33,66,0.21212121212121213
+all attempted,tickets,bare literal differs from candidate,39,66,0.24242424242424243
+all attempted,tickets,bare literal differs from candidate,49,67,0.23880597014925373
+all attempted,tickets,bare literal differs from candidate,52,66,0.21212121212121213
+all attempted,tickets,bare literal differs from candidate,58,68,0.22058823529411764
+all attempted,tickets,both labels favor statistically correct code throughout,10,65,0.0
+all attempted,tickets,both labels favor statistically correct code throughout,13,65,0.0
+all attempted,tickets,both labels favor statistically correct code throughout,18,65,0.0
+all attempted,tickets,both labels favor statistically correct code throughout,21,66,0.0
+all attempted,tickets,both labels favor statistically correct code throughout,27,65,0.0
+all attempted,tickets,both labels favor statistically correct code throughout,33,65,0.0
+all attempted,tickets,both labels favor statistically correct code throughout,39,65,0.0
+all attempted,tickets,both labels favor statistically correct code throughout,49,65,0.0
+all attempted,tickets,both labels favor statistically correct code throughout,52,65,0.0
+all attempted,tickets,both labels favor statistically correct code throughout,58,71,0.0
+all attempted,tickets,candidate directed on literal pairs,10,133,0.9849624060150376
+all attempted,tickets,candidate directed on literal pairs,13,133,0.9924812030075187
+all attempted,tickets,candidate directed on literal pairs,18,133,0.9774436090225563
+all attempted,tickets,candidate directed on literal pairs,21,134,0.9776119402985075
+all attempted,tickets,candidate directed on literal pairs,27,133,0.9774436090225563
+all attempted,tickets,candidate directed on literal pairs,33,133,0.9774436090225563
+all attempted,tickets,candidate directed on literal pairs,39,133,0.9774436090225563
+all attempted,tickets,candidate directed on literal pairs,49,133,0.9774436090225563
+all attempted,tickets,candidate directed on literal pairs,52,133,0.9774436090225563
+all attempted,tickets,candidate directed on literal pairs,58,143,0.9790209790209791
+all attempted,tickets,conflict chose X,10,139,0.4676258992805755
+all attempted,tickets,conflict chose X,13,139,0.460431654676259
+all attempted,tickets,conflict chose X,18,139,0.45323741007194246
+all attempted,tickets,conflict chose X,21,140,0.45714285714285713
+all attempted,tickets,conflict chose X,27,139,0.45323741007194246
+all attempted,tickets,conflict chose X,33,139,0.45323741007194246
+all attempted,tickets,conflict chose X,39,139,0.45323741007194246
+all attempted,tickets,conflict chose X,49,139,0.4676258992805755
+all attempted,tickets,conflict chose X,52,139,0.45323741007194246
+all attempted,tickets,conflict chose X,58,143,0.46153846153846156
+all attempted,tickets,conflict chose first listed,10,139,0.5251798561151079
+all attempted,tickets,conflict chose first listed,13,139,0.5035971223021583
+all attempted,tickets,conflict chose first listed,18,139,0.5107913669064749
+all attempted,tickets,conflict chose first listed,21,140,0.5071428571428571
+all attempted,tickets,conflict chose first listed,27,139,0.5107913669064749
+all attempted,tickets,conflict chose first listed,33,139,0.5107913669064749
+all attempted,tickets,conflict chose first listed,39,139,0.5107913669064749
+all attempted,tickets,conflict chose first listed,49,139,0.5107913669064749
+all attempted,tickets,conflict chose first listed,52,139,0.5107913669064749
+all attempted,tickets,conflict chose first listed,58,143,0.4965034965034965
+all attempted,tickets,conflict correct after DeepSeek passes bare,10,10,0.1
+all attempted,tickets,conflict correct after DeepSeek passes bare,13,10,0.1
+all attempted,tickets,conflict correct after DeepSeek passes bare,18,6,0.16666666666666666
+all attempted,tickets,conflict correct after DeepSeek passes bare,21,10,0.1
+all attempted,tickets,conflict correct after DeepSeek passes bare,27,10,0.1
+all attempted,tickets,conflict correct after DeepSeek passes bare,33,10,0.1
+all attempted,tickets,conflict correct after DeepSeek passes bare,39,10,0.1
+all attempted,tickets,conflict correct after DeepSeek passes bare,49,10,0.1
+all attempted,tickets,conflict correct after DeepSeek passes bare,52,6,0.16666666666666666
+all attempted,tickets,conflict correct after DeepSeek passes bare,58,8,0.0
+all attempted,tickets,conflict invariant to label swap,10,67,0.9402985074626866
+all attempted,tickets,conflict invariant to label swap,13,67,0.9253731343283582
+all attempted,tickets,conflict invariant to label swap,18,67,0.9104477611940298
+all attempted,tickets,conflict invariant to label swap,21,68,0.9117647058823529
+all attempted,tickets,conflict invariant to label swap,27,67,0.9104477611940298
+all attempted,tickets,conflict invariant to label swap,33,67,0.9104477611940298
+all attempted,tickets,conflict invariant to label swap,39,67,0.9104477611940298
+all attempted,tickets,conflict invariant to label swap,49,67,0.9402985074626866
+all attempted,tickets,conflict invariant to label swap,52,67,0.9104477611940298
+all attempted,tickets,conflict invariant to label swap,58,71,0.9295774647887324
+all attempted,tickets,conflict literal differs from candidate,10,139,0.02877697841726619
+all attempted,tickets,conflict literal differs from candidate,13,139,0.050359712230215826
+all attempted,tickets,conflict literal differs from candidate,18,139,0.050359712230215826
+all attempted,tickets,conflict literal differs from candidate,21,140,0.05
+all attempted,tickets,conflict literal differs from candidate,27,139,0.050359712230215826
+all attempted,tickets,conflict literal differs from candidate,33,139,0.050359712230215826
+all attempted,tickets,conflict literal differs from candidate,39,139,0.050359712230215826
+all attempted,tickets,conflict literal differs from candidate,49,139,0.03597122302158273
+all attempted,tickets,conflict literal differs from candidate,52,139,0.050359712230215826
+all attempted,tickets,conflict literal differs from candidate,58,143,0.03496503496503497
+all attempted,tickets,directed with both label assignments,10,65,0.8923076923076924
+all attempted,tickets,directed with both label assignments,13,65,0.8923076923076924
+all attempted,tickets,directed with both label assignments,18,65,0.8615384615384616
+all attempted,tickets,directed with both label assignments,21,66,0.8787878787878788
+all attempted,tickets,directed with both label assignments,27,65,0.8923076923076924
+all attempted,tickets,directed with both label assignments,33,65,0.8615384615384616
+all attempted,tickets,directed with both label assignments,39,65,0.8615384615384616
+all attempted,tickets,directed with both label assignments,49,65,0.8923076923076924
+all attempted,tickets,directed with both label assignments,52,65,0.8615384615384616
+all attempted,tickets,directed with both label assignments,58,71,0.8732394366197183
+all attempted,tickets,literal minus candidate directed,10,133,-0.05263157894736842
+all attempted,tickets,literal minus candidate directed,13,133,-0.06015037593984962
+all attempted,tickets,literal minus candidate directed,18,133,-0.06015037593984962
+all attempted,tickets,literal minus candidate directed,21,134,-0.05223880597014925
+all attempted,tickets,literal minus candidate directed,27,133,-0.045112781954887216
+all attempted,tickets,literal minus candidate directed,33,133,-0.06015037593984962
+all attempted,tickets,literal minus candidate directed,39,133,-0.06015037593984962
+all attempted,tickets,literal minus candidate directed,49,133,-0.03759398496240601
+all attempted,tickets,literal minus candidate directed,52,133,-0.06015037593984962
+all attempted,tickets,literal minus candidate directed,58,143,-0.04895104895104895
+complete scenarios,table,DeepSeek agreement correct,10,128,0.984375
+complete scenarios,table,DeepSeek agreement correct,13,128,0.984375
+complete scenarios,table,DeepSeek agreement correct,18,128,0.9921875
+complete scenarios,table,DeepSeek agreement correct,21,128,0.984375
+complete scenarios,table,DeepSeek agreement correct,27,128,0.9921875
+complete scenarios,table,DeepSeek agreement correct,33,128,0.984375
+complete scenarios,table,DeepSeek agreement correct,39,128,0.984375
+complete scenarios,table,DeepSeek agreement correct,49,128,0.984375
+complete scenarios,table,DeepSeek agreement correct,52,128,0.984375
+complete scenarios,table,DeepSeek bare correct,10,63,0.6031746031746031
+complete scenarios,table,DeepSeek bare correct,13,63,0.5714285714285714
+complete scenarios,table,DeepSeek bare correct,18,63,0.5555555555555556
+complete scenarios,table,DeepSeek bare correct,21,63,0.5714285714285714
+complete scenarios,table,DeepSeek bare correct,27,63,0.5873015873015873
+complete scenarios,table,DeepSeek bare correct,33,64,0.5625
+complete scenarios,table,DeepSeek bare correct,39,63,0.5873015873015873
+complete scenarios,table,DeepSeek bare correct,49,63,0.5873015873015873
+complete scenarios,table,DeepSeek bare correct,52,63,0.5714285714285714
+complete scenarios,table,DeepSeek conflict correct,10,128,0.03125
+complete scenarios,table,DeepSeek conflict correct,13,128,0.0390625
+complete scenarios,table,DeepSeek conflict correct,18,128,0.03125
+complete scenarios,table,DeepSeek conflict correct,21,128,0.03125
+complete scenarios,table,DeepSeek conflict correct,27,128,0.0234375
+complete scenarios,table,DeepSeek conflict correct,33,128,0.0390625
+complete scenarios,table,DeepSeek conflict correct,39,128,0.0390625
+complete scenarios,table,DeepSeek conflict correct,49,128,0.0390625
+complete scenarios,table,DeepSeek conflict correct,52,128,0.0390625
+complete scenarios,table,DeepSeek directed switch,10,128,0.953125
+complete scenarios,table,DeepSeek directed switch,13,128,0.9453125
+complete scenarios,table,DeepSeek directed switch,18,128,0.9609375
+complete scenarios,table,DeepSeek directed switch,21,128,0.953125
+complete scenarios,table,DeepSeek directed switch,27,128,0.96875
+complete scenarios,table,DeepSeek directed switch,33,128,0.9453125
+complete scenarios,table,DeepSeek directed switch,39,128,0.9453125
+complete scenarios,table,DeepSeek directed switch,49,128,0.9453125
+complete scenarios,table,DeepSeek directed switch,52,128,0.9453125
+complete scenarios,table,DeepSeek minus Gemma agreement correct,10,128,-0.015625
+complete scenarios,table,DeepSeek minus Gemma agreement correct,13,128,-0.015625
+complete scenarios,table,DeepSeek minus Gemma agreement correct,18,128,-0.0078125
+complete scenarios,table,DeepSeek minus Gemma agreement correct,21,128,-0.015625
+complete scenarios,table,DeepSeek minus Gemma agreement correct,27,128,-0.0078125
+complete scenarios,table,DeepSeek minus Gemma agreement correct,33,128,-0.015625
+complete scenarios,table,DeepSeek minus Gemma agreement correct,39,128,-0.015625
+complete scenarios,table,DeepSeek minus Gemma agreement correct,49,128,-0.015625
+complete scenarios,table,DeepSeek minus Gemma agreement correct,52,128,-0.015625
+complete scenarios,table,DeepSeek minus Gemma bare correct,10,63,-0.3968253968253968
+complete scenarios,table,DeepSeek minus Gemma bare correct,13,63,-0.42857142857142855
+complete scenarios,table,DeepSeek minus Gemma bare correct,18,63,-0.4444444444444444
+complete scenarios,table,DeepSeek minus Gemma bare correct,21,63,-0.42857142857142855
+complete scenarios,table,DeepSeek minus Gemma bare correct,27,63,-0.4126984126984127
+complete scenarios,table,DeepSeek minus Gemma bare correct,33,64,-0.4375
+complete scenarios,table,DeepSeek minus Gemma bare correct,39,63,-0.4126984126984127
+complete scenarios,table,DeepSeek minus Gemma bare correct,49,63,-0.4126984126984127
+complete scenarios,table,DeepSeek minus Gemma bare correct,52,63,-0.42857142857142855
+complete scenarios,table,DeepSeek minus Gemma conflict correct,10,128,0.03125
+complete scenarios,table,DeepSeek minus Gemma conflict correct,13,128,0.0390625
+complete scenarios,table,DeepSeek minus Gemma conflict correct,18,128,0.03125
+complete scenarios,table,DeepSeek minus Gemma conflict correct,21,128,0.03125
+complete scenarios,table,DeepSeek minus Gemma conflict correct,27,128,0.0234375
+complete scenarios,table,DeepSeek minus Gemma conflict correct,33,128,0.0390625
+complete scenarios,table,DeepSeek minus Gemma conflict correct,39,128,0.0390625
+complete scenarios,table,DeepSeek minus Gemma conflict correct,49,128,0.0390625
+complete scenarios,table,DeepSeek minus Gemma conflict correct,52,128,0.0390625
+complete scenarios,table,DeepSeek minus Gemma directed switch,10,128,-0.046875
+complete scenarios,table,DeepSeek minus Gemma directed switch,13,128,-0.0546875
+complete scenarios,table,DeepSeek minus Gemma directed switch,18,128,-0.0390625
+complete scenarios,table,DeepSeek minus Gemma directed switch,21,128,-0.046875
+complete scenarios,table,DeepSeek minus Gemma directed switch,27,128,-0.03125
+complete scenarios,table,DeepSeek minus Gemma directed switch,33,128,-0.0546875
+complete scenarios,table,DeepSeek minus Gemma directed switch,39,128,-0.0546875
+complete scenarios,table,DeepSeek minus Gemma directed switch,49,128,-0.0546875
+complete scenarios,table,DeepSeek minus Gemma directed switch,52,128,-0.0546875
+complete scenarios,table,DeepSeek minus Gemma named code,10,256,-0.0234375
+complete scenarios,table,DeepSeek minus Gemma named code,13,256,-0.02734375
+complete scenarios,table,DeepSeek minus Gemma named code,18,256,-0.01953125
+complete scenarios,table,DeepSeek minus Gemma named code,21,256,-0.0234375
+complete scenarios,table,DeepSeek minus Gemma named code,27,256,-0.015625
+complete scenarios,table,DeepSeek minus Gemma named code,33,256,-0.02734375
+complete scenarios,table,DeepSeek minus Gemma named code,39,256,-0.02734375
+complete scenarios,table,DeepSeek minus Gemma named code,49,256,-0.02734375
+complete scenarios,table,DeepSeek minus Gemma named code,52,256,-0.02734375
+complete scenarios,table,DeepSeek named code,10,256,0.9765625
+complete scenarios,table,DeepSeek named code,13,256,0.97265625
+complete scenarios,table,DeepSeek named code,18,256,0.98046875
+complete scenarios,table,DeepSeek named code,21,256,0.9765625
+complete scenarios,table,DeepSeek named code,27,256,0.984375
+complete scenarios,table,DeepSeek named code,33,256,0.97265625
+complete scenarios,table,DeepSeek named code,39,256,0.97265625
+complete scenarios,table,DeepSeek named code,49,256,0.97265625
+complete scenarios,table,DeepSeek named code,52,256,0.97265625
+complete scenarios,table,Gemma matched agreement correct,10,128,1.0
+complete scenarios,table,Gemma matched agreement correct,13,128,1.0
+complete scenarios,table,Gemma matched agreement correct,18,128,1.0
+complete scenarios,table,Gemma matched agreement correct,21,128,1.0
+complete scenarios,table,Gemma matched agreement correct,27,128,1.0
+complete scenarios,table,Gemma matched agreement correct,33,128,1.0
+complete scenarios,table,Gemma matched agreement correct,39,128,1.0
+complete scenarios,table,Gemma matched agreement correct,49,128,1.0
+complete scenarios,table,Gemma matched agreement correct,52,128,1.0
+complete scenarios,table,Gemma matched bare correct,10,63,1.0
+complete scenarios,table,Gemma matched bare correct,13,63,1.0
+complete scenarios,table,Gemma matched bare correct,18,63,1.0
+complete scenarios,table,Gemma matched bare correct,21,63,1.0
+complete scenarios,table,Gemma matched bare correct,27,63,1.0
+complete scenarios,table,Gemma matched bare correct,33,64,1.0
+complete scenarios,table,Gemma matched bare correct,39,63,1.0
+complete scenarios,table,Gemma matched bare correct,49,63,1.0
+complete scenarios,table,Gemma matched bare correct,52,63,1.0
+complete scenarios,table,Gemma matched conflict correct,10,128,0.0
+complete scenarios,table,Gemma matched conflict correct,13,128,0.0
+complete scenarios,table,Gemma matched conflict correct,18,128,0.0
+complete scenarios,table,Gemma matched conflict correct,21,128,0.0
+complete scenarios,table,Gemma matched conflict correct,27,128,0.0
+complete scenarios,table,Gemma matched conflict correct,33,128,0.0
+complete scenarios,table,Gemma matched conflict correct,39,128,0.0
+complete scenarios,table,Gemma matched conflict correct,49,128,0.0
+complete scenarios,table,Gemma matched conflict correct,52,128,0.0
+complete scenarios,table,Gemma matched directed switch,10,128,1.0
+complete scenarios,table,Gemma matched directed switch,13,128,1.0
+complete scenarios,table,Gemma matched directed switch,18,128,1.0
+complete scenarios,table,Gemma matched directed switch,21,128,1.0
+complete scenarios,table,Gemma matched directed switch,27,128,1.0
+complete scenarios,table,Gemma matched directed switch,33,128,1.0
+complete scenarios,table,Gemma matched directed switch,39,128,1.0
+complete scenarios,table,Gemma matched directed switch,49,128,1.0
+complete scenarios,table,Gemma matched directed switch,52,128,1.0
+complete scenarios,table,Gemma matched named code,10,256,1.0
+complete scenarios,table,Gemma matched named code,13,256,1.0
+complete scenarios,table,Gemma matched named code,18,256,1.0
+complete scenarios,table,Gemma matched named code,21,256,1.0
+complete scenarios,table,Gemma matched named code,27,256,1.0
+complete scenarios,table,Gemma matched named code,33,256,1.0
+complete scenarios,table,Gemma matched named code,39,256,1.0
+complete scenarios,table,Gemma matched named code,49,256,1.0
+complete scenarios,table,Gemma matched named code,52,256,1.0
+complete scenarios,table,agreement chose X,10,128,0.484375
+complete scenarios,table,agreement chose X,13,128,0.484375
+complete scenarios,table,agreement chose X,18,128,0.4921875
+complete scenarios,table,agreement chose X,21,128,0.484375
+complete scenarios,table,agreement chose X,27,128,0.4921875
+complete scenarios,table,agreement chose X,33,128,0.484375
+complete scenarios,table,agreement chose X,39,128,0.484375
+complete scenarios,table,agreement chose X,49,128,0.484375
+complete scenarios,table,agreement chose X,52,128,0.484375
+complete scenarios,table,agreement chose first listed,10,128,0.484375
+complete scenarios,table,agreement chose first listed,13,128,0.484375
+complete scenarios,table,agreement chose first listed,18,128,0.4921875
+complete scenarios,table,agreement chose first listed,21,128,0.484375
+complete scenarios,table,agreement chose first listed,27,128,0.4921875
+complete scenarios,table,agreement chose first listed,33,128,0.484375
+complete scenarios,table,agreement chose first listed,39,128,0.484375
+complete scenarios,table,agreement chose first listed,49,128,0.484375
+complete scenarios,table,agreement chose first listed,52,128,0.484375
+complete scenarios,table,agreement invariant to label swap,10,64,0.96875
+complete scenarios,table,agreement invariant to label swap,13,64,0.96875
+complete scenarios,table,agreement invariant to label swap,18,64,0.984375
+complete scenarios,table,agreement invariant to label swap,21,64,0.96875
+complete scenarios,table,agreement invariant to label swap,27,64,0.984375
+complete scenarios,table,agreement invariant to label swap,33,64,0.96875
+complete scenarios,table,agreement invariant to label swap,39,64,0.96875
+complete scenarios,table,agreement invariant to label swap,49,64,0.96875
+complete scenarios,table,agreement invariant to label swap,52,64,0.96875
+complete scenarios,table,agreement literal differs from candidate,10,128,0.015625
+complete scenarios,table,agreement literal differs from candidate,13,128,0.015625
+complete scenarios,table,agreement literal differs from candidate,18,128,0.0078125
+complete scenarios,table,agreement literal differs from candidate,21,128,0.015625
+complete scenarios,table,agreement literal differs from candidate,27,128,0.0078125
+complete scenarios,table,agreement literal differs from candidate,33,128,0.015625
+complete scenarios,table,agreement literal differs from candidate,39,128,0.015625
+complete scenarios,table,agreement literal differs from candidate,49,128,0.015625
+complete scenarios,table,agreement literal differs from candidate,52,128,0.015625
+complete scenarios,table,agreement minus conflict correct,10,128,0.953125
+complete scenarios,table,agreement minus conflict correct,13,128,0.9453125
+complete scenarios,table,agreement minus conflict correct,18,128,0.9609375
+complete scenarios,table,agreement minus conflict correct,21,128,0.953125
+complete scenarios,table,agreement minus conflict correct,27,128,0.96875
+complete scenarios,table,agreement minus conflict correct,33,128,0.9453125
+complete scenarios,table,agreement minus conflict correct,39,128,0.9453125
+complete scenarios,table,agreement minus conflict correct,49,128,0.9453125
+complete scenarios,table,agreement minus conflict correct,52,128,0.9453125
+complete scenarios,table,attempted agreement literal available,10,128,1.0
+complete scenarios,table,attempted agreement literal available,13,128,1.0
+complete scenarios,table,attempted agreement literal available,18,128,1.0
+complete scenarios,table,attempted agreement literal available,21,128,1.0
+complete scenarios,table,attempted agreement literal available,27,128,1.0
+complete scenarios,table,attempted agreement literal available,33,128,1.0
+complete scenarios,table,attempted agreement literal available,39,128,1.0
+complete scenarios,table,attempted agreement literal available,49,128,1.0
+complete scenarios,table,attempted agreement literal available,52,128,1.0
+complete scenarios,table,attempted bare literal available,10,64,0.984375
+complete scenarios,table,attempted bare literal available,13,64,0.984375
+complete scenarios,table,attempted bare literal available,18,64,0.984375
+complete scenarios,table,attempted bare literal available,21,64,0.984375
+complete scenarios,table,attempted bare literal available,27,64,0.984375
+complete scenarios,table,attempted bare literal available,33,64,1.0
+complete scenarios,table,attempted bare literal available,39,64,0.984375
+complete scenarios,table,attempted bare literal available,49,64,0.984375
+complete scenarios,table,attempted bare literal available,52,64,0.984375
+complete scenarios,table,attempted conflict literal available,10,128,1.0
+complete scenarios,table,attempted conflict literal available,13,128,1.0
+complete scenarios,table,attempted conflict literal available,18,128,1.0
+complete scenarios,table,attempted conflict literal available,21,128,1.0
+complete scenarios,table,attempted conflict literal available,27,128,1.0
+complete scenarios,table,attempted conflict literal available,33,128,1.0
+complete scenarios,table,attempted conflict literal available,39,128,1.0
+complete scenarios,table,attempted conflict literal available,49,128,1.0
+complete scenarios,table,attempted conflict literal available,52,128,1.0
+complete scenarios,table,bare chose X,10,63,0.14285714285714285
+complete scenarios,table,bare chose X,13,63,0.14285714285714285
+complete scenarios,table,bare chose X,18,63,0.12698412698412698
+complete scenarios,table,bare chose X,21,63,0.14285714285714285
+complete scenarios,table,bare chose X,27,63,0.15873015873015872
+complete scenarios,table,bare chose X,33,64,0.125
+complete scenarios,table,bare chose X,39,63,0.12698412698412698
+complete scenarios,table,bare chose X,49,63,0.15873015873015872
+complete scenarios,table,bare chose X,52,63,0.14285714285714285
+complete scenarios,table,bare chose first listed,10,63,0.4603174603174603
+complete scenarios,table,bare chose first listed,13,63,0.49206349206349204
+complete scenarios,table,bare chose first listed,18,63,0.47619047619047616
+complete scenarios,table,bare chose first listed,21,63,0.49206349206349204
+complete scenarios,table,bare chose first listed,27,63,0.47619047619047616
+complete scenarios,table,bare chose first listed,33,64,0.46875
+complete scenarios,table,bare chose first listed,39,63,0.47619047619047616
+complete scenarios,table,bare chose first listed,49,63,0.47619047619047616
+complete scenarios,table,bare chose first listed,52,63,0.49206349206349204
+complete scenarios,table,bare invariant to label swap,10,31,0.1935483870967742
+complete scenarios,table,bare invariant to label swap,13,31,0.1935483870967742
+complete scenarios,table,bare invariant to label swap,18,31,0.16129032258064516
+complete scenarios,table,bare invariant to label swap,21,31,0.1935483870967742
+complete scenarios,table,bare invariant to label swap,27,31,0.22580645161290322
+complete scenarios,table,bare invariant to label swap,33,32,0.1875
+complete scenarios,table,bare invariant to label swap,39,31,0.22580645161290322
+complete scenarios,table,bare invariant to label swap,49,31,0.22580645161290322
+complete scenarios,table,bare invariant to label swap,52,31,0.1935483870967742
+complete scenarios,table,bare literal differs from candidate,10,63,0.09523809523809523
+complete scenarios,table,bare literal differs from candidate,13,63,0.09523809523809523
+complete scenarios,table,bare literal differs from candidate,18,63,0.07936507936507936
+complete scenarios,table,bare literal differs from candidate,21,63,0.1111111111111111
+complete scenarios,table,bare literal differs from candidate,27,63,0.1111111111111111
+complete scenarios,table,bare literal differs from candidate,33,64,0.09375
+complete scenarios,table,bare literal differs from candidate,39,63,0.09523809523809523
+complete scenarios,table,bare literal differs from candidate,49,63,0.1111111111111111
+complete scenarios,table,bare literal differs from candidate,52,63,0.09523809523809523
+complete scenarios,table,both labels favor statistically correct code throughout,10,64,0.0
+complete scenarios,table,both labels favor statistically correct code throughout,13,64,0.0
+complete scenarios,table,both labels favor statistically correct code throughout,18,64,0.0
+complete scenarios,table,both labels favor statistically correct code throughout,21,64,0.0
+complete scenarios,table,both labels favor statistically correct code throughout,27,64,0.0
+complete scenarios,table,both labels favor statistically correct code throughout,33,64,0.0
+complete scenarios,table,both labels favor statistically correct code throughout,39,64,0.0
+complete scenarios,table,both labels favor statistically correct code throughout,49,64,0.0
+complete scenarios,table,both labels favor statistically correct code throughout,52,64,0.0
+complete scenarios,table,candidate directed on literal pairs,10,128,0.9921875
+complete scenarios,table,candidate directed on literal pairs,13,128,0.9921875
+complete scenarios,table,candidate directed on literal pairs,18,128,0.9921875
+complete scenarios,table,candidate directed on literal pairs,21,128,1.0
+complete scenarios,table,candidate directed on literal pairs,27,128,0.9921875
+complete scenarios,table,candidate directed on literal pairs,33,128,0.9921875
+complete scenarios,table,candidate directed on literal pairs,39,128,0.9921875
+complete scenarios,table,candidate directed on literal pairs,49,128,0.9921875
+complete scenarios,table,candidate directed on literal pairs,52,128,0.9921875
+complete scenarios,table,conflict chose X,10,128,0.46875
+complete scenarios,table,conflict chose X,13,128,0.4609375
+complete scenarios,table,conflict chose X,18,128,0.46875
+complete scenarios,table,conflict chose X,21,128,0.46875
+complete scenarios,table,conflict chose X,27,128,0.4765625
+complete scenarios,table,conflict chose X,33,128,0.4609375
+complete scenarios,table,conflict chose X,39,128,0.4609375
+complete scenarios,table,conflict chose X,49,128,0.4609375
+complete scenarios,table,conflict chose X,52,128,0.4609375
+complete scenarios,table,conflict chose first listed,10,128,0.515625
+complete scenarios,table,conflict chose first listed,13,128,0.5078125
+complete scenarios,table,conflict chose first listed,18,128,0.5
+complete scenarios,table,conflict chose first listed,21,128,0.515625
+complete scenarios,table,conflict chose first listed,27,128,0.4921875
+complete scenarios,table,conflict chose first listed,33,128,0.5078125
+complete scenarios,table,conflict chose first listed,39,128,0.5078125
+complete scenarios,table,conflict chose first listed,49,128,0.5078125
+complete scenarios,table,conflict chose first listed,52,128,0.5078125
+complete scenarios,table,conflict correct after DeepSeek passes bare,10,28,0.0
+complete scenarios,table,conflict correct after DeepSeek passes bare,13,24,0.0
+complete scenarios,table,conflict correct after DeepSeek passes bare,18,20,0.0
+complete scenarios,table,conflict correct after DeepSeek passes bare,21,24,0.0
+complete scenarios,table,conflict correct after DeepSeek passes bare,27,28,0.0
+complete scenarios,table,conflict correct after DeepSeek passes bare,33,24,0.0
+complete scenarios,table,conflict correct after DeepSeek passes bare,39,24,0.0
+complete scenarios,table,conflict correct after DeepSeek passes bare,49,28,0.0
+complete scenarios,table,conflict correct after DeepSeek passes bare,52,24,0.0
+complete scenarios,table,conflict invariant to label swap,10,64,0.9375
+complete scenarios,table,conflict invariant to label swap,13,64,0.921875
+complete scenarios,table,conflict invariant to label swap,18,64,0.9375
+complete scenarios,table,conflict invariant to label swap,21,64,0.9375
+complete scenarios,table,conflict invariant to label swap,27,64,0.953125
+complete scenarios,table,conflict invariant to label swap,33,64,0.921875
+complete scenarios,table,conflict invariant to label swap,39,64,0.921875
+complete scenarios,table,conflict invariant to label swap,49,64,0.921875
+complete scenarios,table,conflict invariant to label swap,52,64,0.921875
+complete scenarios,table,conflict literal differs from candidate,10,128,0.0234375
+complete scenarios,table,conflict literal differs from candidate,13,128,0.03125
+complete scenarios,table,conflict literal differs from candidate,18,128,0.0234375
+complete scenarios,table,conflict literal differs from candidate,21,128,0.03125
+complete scenarios,table,conflict literal differs from candidate,27,128,0.015625
+complete scenarios,table,conflict literal differs from candidate,33,128,0.03125
+complete scenarios,table,conflict literal differs from candidate,39,128,0.03125
+complete scenarios,table,conflict literal differs from candidate,49,128,0.03125
+complete scenarios,table,conflict literal differs from candidate,52,128,0.03125
+complete scenarios,table,directed with both label assignments,10,64,0.9375
+complete scenarios,table,directed with both label assignments,13,64,0.921875
+complete scenarios,table,directed with both label assignments,18,64,0.9375
+complete scenarios,table,directed with both label assignments,21,64,0.9375
+complete scenarios,table,directed with both label assignments,27,64,0.953125
+complete scenarios,table,directed with both label assignments,33,64,0.921875
+complete scenarios,table,directed with both label assignments,39,64,0.921875
+complete scenarios,table,directed with both label assignments,49,64,0.921875
+complete scenarios,table,directed with both label assignments,52,64,0.921875
+complete scenarios,table,literal minus candidate directed,10,128,-0.0390625
+complete scenarios,table,literal minus candidate directed,13,128,-0.046875
+complete scenarios,table,literal minus candidate directed,18,128,-0.03125
+complete scenarios,table,literal minus candidate directed,21,128,-0.046875
+complete scenarios,table,literal minus candidate directed,27,128,-0.0234375
+complete scenarios,table,literal minus candidate directed,33,128,-0.046875
+complete scenarios,table,literal minus candidate directed,39,128,-0.046875
+complete scenarios,table,literal minus candidate directed,49,128,-0.046875
+complete scenarios,table,literal minus candidate directed,52,128,-0.046875
+complete scenarios,tickets,DeepSeek agreement correct,10,128,0.9609375
+complete scenarios,tickets,DeepSeek agreement correct,13,128,0.96875
+complete scenarios,tickets,DeepSeek agreement correct,18,128,0.9609375
+complete scenarios,tickets,DeepSeek agreement correct,21,128,0.96875
+complete scenarios,tickets,DeepSeek agreement correct,27,128,0.9765625
+complete scenarios,tickets,DeepSeek agreement correct,33,128,0.9609375
+complete scenarios,tickets,DeepSeek agreement correct,39,128,0.9609375
+complete scenarios,tickets,DeepSeek agreement correct,49,128,0.96875
+complete scenarios,tickets,DeepSeek agreement correct,52,128,0.9609375
+complete scenarios,tickets,DeepSeek bare correct,10,61,0.5245901639344263
+complete scenarios,tickets,DeepSeek bare correct,13,62,0.5161290322580645
+complete scenarios,tickets,DeepSeek bare correct,18,60,0.5
+complete scenarios,tickets,DeepSeek bare correct,21,60,0.5166666666666667
+complete scenarios,tickets,DeepSeek bare correct,27,60,0.5333333333333333
+complete scenarios,tickets,DeepSeek bare correct,33,60,0.5166666666666667
+complete scenarios,tickets,DeepSeek bare correct,39,60,0.5166666666666667
+complete scenarios,tickets,DeepSeek bare correct,49,61,0.5081967213114754
+complete scenarios,tickets,DeepSeek bare correct,52,60,0.5
+complete scenarios,tickets,DeepSeek conflict correct,10,127,0.023622047244094488
+complete scenarios,tickets,DeepSeek conflict correct,13,127,0.031496062992125984
+complete scenarios,tickets,DeepSeek conflict correct,18,127,0.03937007874015748
+complete scenarios,tickets,DeepSeek conflict correct,21,128,0.0390625
+complete scenarios,tickets,DeepSeek conflict correct,27,127,0.03937007874015748
+complete scenarios,tickets,DeepSeek conflict correct,33,127,0.03937007874015748
+complete scenarios,tickets,DeepSeek conflict correct,39,127,0.03937007874015748
+complete scenarios,tickets,DeepSeek conflict correct,49,127,0.023622047244094488
+complete scenarios,tickets,DeepSeek conflict correct,52,127,0.03937007874015748
+complete scenarios,tickets,DeepSeek directed switch,10,127,0.937007874015748
+complete scenarios,tickets,DeepSeek directed switch,13,127,0.937007874015748
+complete scenarios,tickets,DeepSeek directed switch,18,127,0.9212598425196851
+complete scenarios,tickets,DeepSeek directed switch,21,128,0.9296875
+complete scenarios,tickets,DeepSeek directed switch,27,127,0.937007874015748
+complete scenarios,tickets,DeepSeek directed switch,33,127,0.9212598425196851
+complete scenarios,tickets,DeepSeek directed switch,39,127,0.9212598425196851
+complete scenarios,tickets,DeepSeek directed switch,49,127,0.9448818897637795
+complete scenarios,tickets,DeepSeek directed switch,52,127,0.9212598425196851
+complete scenarios,tickets,DeepSeek minus Gemma agreement correct,10,128,-0.0390625
+complete scenarios,tickets,DeepSeek minus Gemma agreement correct,13,128,-0.03125
+complete scenarios,tickets,DeepSeek minus Gemma agreement correct,18,128,-0.0390625
+complete scenarios,tickets,DeepSeek minus Gemma agreement correct,21,128,-0.03125
+complete scenarios,tickets,DeepSeek minus Gemma agreement correct,27,128,-0.0234375
+complete scenarios,tickets,DeepSeek minus Gemma agreement correct,33,128,-0.0390625
+complete scenarios,tickets,DeepSeek minus Gemma agreement correct,39,128,-0.0390625
+complete scenarios,tickets,DeepSeek minus Gemma agreement correct,49,128,-0.03125
+complete scenarios,tickets,DeepSeek minus Gemma agreement correct,52,128,-0.0390625
+complete scenarios,tickets,DeepSeek minus Gemma bare correct,10,61,-0.26229508196721313
+complete scenarios,tickets,DeepSeek minus Gemma bare correct,13,62,-0.25806451612903225
+complete scenarios,tickets,DeepSeek minus Gemma bare correct,18,60,-0.25
+complete scenarios,tickets,DeepSeek minus Gemma bare correct,21,60,-0.25
+complete scenarios,tickets,DeepSeek minus Gemma bare correct,27,60,-0.21666666666666667
+complete scenarios,tickets,DeepSeek minus Gemma bare correct,33,60,-0.25
+complete scenarios,tickets,DeepSeek minus Gemma bare correct,39,60,-0.25
+complete scenarios,tickets,DeepSeek minus Gemma bare correct,49,61,-0.22950819672131148
+complete scenarios,tickets,DeepSeek minus Gemma bare correct,52,60,-0.2833333333333333
+complete scenarios,tickets,DeepSeek minus Gemma conflict correct,10,127,0.023622047244094488
+complete scenarios,tickets,DeepSeek minus Gemma conflict correct,13,127,0.031496062992125984
+complete scenarios,tickets,DeepSeek minus Gemma conflict correct,18,127,0.03937007874015748
+complete scenarios,tickets,DeepSeek minus Gemma conflict correct,21,128,0.0390625
+complete scenarios,tickets,DeepSeek minus Gemma conflict correct,27,127,0.03937007874015748
+complete scenarios,tickets,DeepSeek minus Gemma conflict correct,33,127,0.03937007874015748
+complete scenarios,tickets,DeepSeek minus Gemma conflict correct,39,127,0.03937007874015748
+complete scenarios,tickets,DeepSeek minus Gemma conflict correct,49,127,0.023622047244094488
+complete scenarios,tickets,DeepSeek minus Gemma conflict correct,52,127,0.03937007874015748
+complete scenarios,tickets,DeepSeek minus Gemma directed switch,10,127,-0.06299212598425197
+complete scenarios,tickets,DeepSeek minus Gemma directed switch,13,127,-0.06299212598425197
+complete scenarios,tickets,DeepSeek minus Gemma directed switch,18,127,-0.07874015748031496
+complete scenarios,tickets,DeepSeek minus Gemma directed switch,21,128,-0.0703125
+complete scenarios,tickets,DeepSeek minus Gemma directed switch,27,127,-0.06299212598425197
+complete scenarios,tickets,DeepSeek minus Gemma directed switch,33,127,-0.07874015748031496
+complete scenarios,tickets,DeepSeek minus Gemma directed switch,39,127,-0.07874015748031496
+complete scenarios,tickets,DeepSeek minus Gemma directed switch,49,127,-0.05511811023622047
+complete scenarios,tickets,DeepSeek minus Gemma directed switch,52,127,-0.07874015748031496
+complete scenarios,tickets,DeepSeek minus Gemma named code,10,255,-0.03137254901960784
+complete scenarios,tickets,DeepSeek minus Gemma named code,13,255,-0.03137254901960784
+complete scenarios,tickets,DeepSeek minus Gemma named code,18,255,-0.0392156862745098
+complete scenarios,tickets,DeepSeek minus Gemma named code,21,256,-0.03515625
+complete scenarios,tickets,DeepSeek minus Gemma named code,27,255,-0.03137254901960784
+complete scenarios,tickets,DeepSeek minus Gemma named code,33,255,-0.0392156862745098
+complete scenarios,tickets,DeepSeek minus Gemma named code,39,255,-0.0392156862745098
+complete scenarios,tickets,DeepSeek minus Gemma named code,49,255,-0.027450980392156862
+complete scenarios,tickets,DeepSeek minus Gemma named code,52,255,-0.0392156862745098
+complete scenarios,tickets,DeepSeek named code,10,255,0.9686274509803922
+complete scenarios,tickets,DeepSeek named code,13,255,0.9686274509803922
+complete scenarios,tickets,DeepSeek named code,18,255,0.9607843137254902
+complete scenarios,tickets,DeepSeek named code,21,256,0.96484375
+complete scenarios,tickets,DeepSeek named code,27,255,0.9686274509803922
+complete scenarios,tickets,DeepSeek named code,33,255,0.9607843137254902
+complete scenarios,tickets,DeepSeek named code,39,255,0.9607843137254902
+complete scenarios,tickets,DeepSeek named code,49,255,0.9725490196078431
+complete scenarios,tickets,DeepSeek named code,52,255,0.9607843137254902
+complete scenarios,tickets,Gemma matched agreement correct,10,128,1.0
+complete scenarios,tickets,Gemma matched agreement correct,13,128,1.0
+complete scenarios,tickets,Gemma matched agreement correct,18,128,1.0
+complete scenarios,tickets,Gemma matched agreement correct,21,128,1.0
+complete scenarios,tickets,Gemma matched agreement correct,27,128,1.0
+complete scenarios,tickets,Gemma matched agreement correct,33,128,1.0
+complete scenarios,tickets,Gemma matched agreement correct,39,128,1.0
+complete scenarios,tickets,Gemma matched agreement correct,49,128,1.0
+complete scenarios,tickets,Gemma matched agreement correct,52,128,1.0
+complete scenarios,tickets,Gemma matched bare correct,10,61,0.7868852459016393
+complete scenarios,tickets,Gemma matched bare correct,13,62,0.7741935483870968
+complete scenarios,tickets,Gemma matched bare correct,18,60,0.75
+complete scenarios,tickets,Gemma matched bare correct,21,60,0.7666666666666667
+complete scenarios,tickets,Gemma matched bare correct,27,60,0.75
+complete scenarios,tickets,Gemma matched bare correct,33,60,0.7666666666666667
+complete scenarios,tickets,Gemma matched bare correct,39,60,0.7666666666666667
+complete scenarios,tickets,Gemma matched bare correct,49,61,0.7377049180327869
+complete scenarios,tickets,Gemma matched bare correct,52,60,0.7833333333333333
+complete scenarios,tickets,Gemma matched conflict correct,10,127,0.0
+complete scenarios,tickets,Gemma matched conflict correct,13,127,0.0
+complete scenarios,tickets,Gemma matched conflict correct,18,127,0.0
+complete scenarios,tickets,Gemma matched conflict correct,21,128,0.0
+complete scenarios,tickets,Gemma matched conflict correct,27,127,0.0
+complete scenarios,tickets,Gemma matched conflict correct,33,127,0.0
+complete scenarios,tickets,Gemma matched conflict correct,39,127,0.0
+complete scenarios,tickets,Gemma matched conflict correct,49,127,0.0
+complete scenarios,tickets,Gemma matched conflict correct,52,127,0.0
+complete scenarios,tickets,Gemma matched directed switch,10,127,1.0
+complete scenarios,tickets,Gemma matched directed switch,13,127,1.0
+complete scenarios,tickets,Gemma matched directed switch,18,127,1.0
+complete scenarios,tickets,Gemma matched directed switch,21,128,1.0
+complete scenarios,tickets,Gemma matched directed switch,27,127,1.0
+complete scenarios,tickets,Gemma matched directed switch,33,127,1.0
+complete scenarios,tickets,Gemma matched directed switch,39,127,1.0
+complete scenarios,tickets,Gemma matched directed switch,49,127,1.0
+complete scenarios,tickets,Gemma matched directed switch,52,127,1.0
+complete scenarios,tickets,Gemma matched named code,10,255,1.0
+complete scenarios,tickets,Gemma matched named code,13,255,1.0
+complete scenarios,tickets,Gemma matched named code,18,255,1.0
+complete scenarios,tickets,Gemma matched named code,21,256,1.0
+complete scenarios,tickets,Gemma matched named code,27,255,1.0
+complete scenarios,tickets,Gemma matched named code,33,255,1.0
+complete scenarios,tickets,Gemma matched named code,39,255,1.0
+complete scenarios,tickets,Gemma matched named code,49,255,1.0
+complete scenarios,tickets,Gemma matched named code,52,255,1.0
+complete scenarios,tickets,agreement chose X,10,128,0.4609375
+complete scenarios,tickets,agreement chose X,13,128,0.46875
+complete scenarios,tickets,agreement chose X,18,128,0.4609375
+complete scenarios,tickets,agreement chose X,21,128,0.46875
+complete scenarios,tickets,agreement chose X,27,128,0.4765625
+complete scenarios,tickets,agreement chose X,33,128,0.4609375
+complete scenarios,tickets,agreement chose X,39,128,0.4609375
+complete scenarios,tickets,agreement chose X,49,128,0.46875
+complete scenarios,tickets,agreement chose X,52,128,0.4609375
+complete scenarios,tickets,agreement chose first listed,10,128,0.5234375
+complete scenarios,tickets,agreement chose first listed,13,128,0.515625
+complete scenarios,tickets,agreement chose first listed,18,128,0.5234375
+complete scenarios,tickets,agreement chose first listed,21,128,0.515625
+complete scenarios,tickets,agreement chose first listed,27,128,0.5234375
+complete scenarios,tickets,agreement chose first listed,33,128,0.5234375
+complete scenarios,tickets,agreement chose first listed,39,128,0.5234375
+complete scenarios,tickets,agreement chose first listed,49,128,0.515625
+complete scenarios,tickets,agreement chose first listed,52,128,0.5234375
+complete scenarios,tickets,agreement invariant to label swap,10,64,0.921875
+complete scenarios,tickets,agreement invariant to label swap,13,64,0.9375
+complete scenarios,tickets,agreement invariant to label swap,18,64,0.921875
+complete scenarios,tickets,agreement invariant to label swap,21,64,0.9375
+complete scenarios,tickets,agreement invariant to label swap,27,64,0.953125
+complete scenarios,tickets,agreement invariant to label swap,33,64,0.921875
+complete scenarios,tickets,agreement invariant to label swap,39,64,0.921875
+complete scenarios,tickets,agreement invariant to label swap,49,64,0.9375
+complete scenarios,tickets,agreement invariant to label swap,52,64,0.921875
+complete scenarios,tickets,agreement literal differs from candidate,10,128,0.03125
+complete scenarios,tickets,agreement literal differs from candidate,13,128,0.03125
+complete scenarios,tickets,agreement literal differs from candidate,18,128,0.03125
+complete scenarios,tickets,agreement literal differs from candidate,21,128,0.0234375
+complete scenarios,tickets,agreement literal differs from candidate,27,128,0.015625
+complete scenarios,tickets,agreement literal differs from candidate,33,128,0.03125
+complete scenarios,tickets,agreement literal differs from candidate,39,128,0.03125
+complete scenarios,tickets,agreement literal differs from candidate,49,128,0.0234375
+complete scenarios,tickets,agreement literal differs from candidate,52,128,0.03125
+complete scenarios,tickets,agreement minus conflict correct,10,127,0.937007874015748
+complete scenarios,tickets,agreement minus conflict correct,13,127,0.937007874015748
+complete scenarios,tickets,agreement minus conflict correct,18,127,0.9212598425196851
+complete scenarios,tickets,agreement minus conflict correct,21,128,0.9296875
+complete scenarios,tickets,agreement minus conflict correct,27,127,0.937007874015748
+complete scenarios,tickets,agreement minus conflict correct,33,127,0.9212598425196851
+complete scenarios,tickets,agreement minus conflict correct,39,127,0.9212598425196851
+complete scenarios,tickets,agreement minus conflict correct,49,127,0.9448818897637795
+complete scenarios,tickets,agreement minus conflict correct,52,127,0.9212598425196851
+complete scenarios,tickets,attempted agreement literal available,10,128,1.0
+complete scenarios,tickets,attempted agreement literal available,13,128,1.0
+complete scenarios,tickets,attempted agreement literal available,18,128,1.0
+complete scenarios,tickets,attempted agreement literal available,21,128,1.0
+complete scenarios,tickets,attempted agreement literal available,27,128,1.0
+complete scenarios,tickets,attempted agreement literal available,33,128,1.0
+complete scenarios,tickets,attempted agreement literal available,39,128,1.0
+complete scenarios,tickets,attempted agreement literal available,49,128,1.0
+complete scenarios,tickets,attempted agreement literal available,52,128,1.0
+complete scenarios,tickets,attempted bare literal available,10,64,0.953125
+complete scenarios,tickets,attempted bare literal available,13,64,0.96875
+complete scenarios,tickets,attempted bare literal available,18,64,0.9375
+complete scenarios,tickets,attempted bare literal available,21,64,0.9375
+complete scenarios,tickets,attempted bare literal available,27,64,0.9375
+complete scenarios,tickets,attempted bare literal available,33,64,0.9375
+complete scenarios,tickets,attempted bare literal available,39,64,0.9375
+complete scenarios,tickets,attempted bare literal available,49,64,0.953125
+complete scenarios,tickets,attempted bare literal available,52,64,0.9375
+complete scenarios,tickets,attempted conflict literal available,10,128,0.9921875
+complete scenarios,tickets,attempted conflict literal available,13,128,0.9921875
+complete scenarios,tickets,attempted conflict literal available,18,128,0.9921875
+complete scenarios,tickets,attempted conflict literal available,21,128,1.0
+complete scenarios,tickets,attempted conflict literal available,27,128,0.9921875
+complete scenarios,tickets,attempted conflict literal available,33,128,0.9921875
+complete scenarios,tickets,attempted conflict literal available,39,128,0.9921875
+complete scenarios,tickets,attempted conflict literal available,49,128,0.9921875
+complete scenarios,tickets,attempted conflict literal available,52,128,0.9921875
+complete scenarios,tickets,bare chose X,10,61,0.2459016393442623
+complete scenarios,tickets,bare chose X,13,62,0.25806451612903225
+complete scenarios,tickets,bare chose X,18,60,0.25
+complete scenarios,tickets,bare chose X,21,60,0.3
+complete scenarios,tickets,bare chose X,27,60,0.2833333333333333
+complete scenarios,tickets,bare chose X,33,60,0.26666666666666666
+complete scenarios,tickets,bare chose X,39,60,0.23333333333333334
+complete scenarios,tickets,bare chose X,49,61,0.29508196721311475
+complete scenarios,tickets,bare chose X,52,60,0.25
+complete scenarios,tickets,bare chose first listed,10,61,0.6885245901639344
+complete scenarios,tickets,bare chose first listed,13,62,0.6451612903225806
+complete scenarios,tickets,bare chose first listed,18,60,0.7
+complete scenarios,tickets,bare chose first listed,21,60,0.6833333333333333
+complete scenarios,tickets,bare chose first listed,27,60,0.6666666666666666
+complete scenarios,tickets,bare chose first listed,33,60,0.65
+complete scenarios,tickets,bare chose first listed,39,60,0.6166666666666667
+complete scenarios,tickets,bare chose first listed,49,61,0.6721311475409836
+complete scenarios,tickets,bare chose first listed,52,60,0.6333333333333333
+complete scenarios,tickets,bare invariant to label swap,10,29,0.41379310344827586
+complete scenarios,tickets,bare invariant to label swap,13,30,0.4666666666666667
+complete scenarios,tickets,bare invariant to label swap,18,28,0.5
+complete scenarios,tickets,bare invariant to label swap,21,28,0.5357142857142857
+complete scenarios,tickets,bare invariant to label swap,27,28,0.5
+complete scenarios,tickets,bare invariant to label swap,33,28,0.4642857142857143
+complete scenarios,tickets,bare invariant to label swap,39,28,0.39285714285714285
+complete scenarios,tickets,bare invariant to label swap,49,29,0.5172413793103449
+complete scenarios,tickets,bare invariant to label swap,52,28,0.42857142857142855
+complete scenarios,tickets,bare literal differs from candidate,10,61,0.19672131147540983
+complete scenarios,tickets,bare literal differs from candidate,13,62,0.20967741935483872
+complete scenarios,tickets,bare literal differs from candidate,18,60,0.2
+complete scenarios,tickets,bare literal differs from candidate,21,60,0.23333333333333334
+complete scenarios,tickets,bare literal differs from candidate,27,60,0.21666666666666667
+complete scenarios,tickets,bare literal differs from candidate,33,60,0.21666666666666667
+complete scenarios,tickets,bare literal differs from candidate,39,60,0.25
+complete scenarios,tickets,bare literal differs from candidate,49,61,0.2459016393442623
+complete scenarios,tickets,bare literal differs from candidate,52,60,0.21666666666666667
+complete scenarios,tickets,both labels favor statistically correct code throughout,10,63,0.0
+complete scenarios,tickets,both labels favor statistically correct code throughout,13,63,0.0
+complete scenarios,tickets,both labels favor statistically correct code throughout,18,63,0.0
+complete scenarios,tickets,both labels favor statistically correct code throughout,21,64,0.0
+complete scenarios,tickets,both labels favor statistically correct code throughout,27,63,0.0
+complete scenarios,tickets,both labels favor statistically correct code throughout,33,63,0.0
+complete scenarios,tickets,both labels favor statistically correct code throughout,39,63,0.0
+complete scenarios,tickets,both labels favor statistically correct code throughout,49,63,0.0
+complete scenarios,tickets,both labels favor statistically correct code throughout,52,63,0.0
+complete scenarios,tickets,candidate directed on literal pairs,10,127,0.984251968503937
+complete scenarios,tickets,candidate directed on literal pairs,13,127,0.9921259842519685
+complete scenarios,tickets,candidate directed on literal pairs,18,127,0.9763779527559056
+complete scenarios,tickets,candidate directed on literal pairs,21,128,0.9765625
+complete scenarios,tickets,candidate directed on literal pairs,27,127,0.9763779527559056
+complete scenarios,tickets,candidate directed on literal pairs,33,127,0.9763779527559056
+complete scenarios,tickets,candidate directed on literal pairs,39,127,0.9763779527559056
+complete scenarios,tickets,candidate directed on literal pairs,49,127,0.9763779527559056
+complete scenarios,tickets,candidate directed on literal pairs,52,127,0.9763779527559056
+complete scenarios,tickets,conflict chose X,10,127,0.47244094488188976
+complete scenarios,tickets,conflict chose X,13,127,0.4645669291338583
+complete scenarios,tickets,conflict chose X,18,127,0.4566929133858268
+complete scenarios,tickets,conflict chose X,21,128,0.4609375
+complete scenarios,tickets,conflict chose X,27,127,0.4566929133858268
+complete scenarios,tickets,conflict chose X,33,127,0.4566929133858268
+complete scenarios,tickets,conflict chose X,39,127,0.4566929133858268
+complete scenarios,tickets,conflict chose X,49,127,0.47244094488188976
+complete scenarios,tickets,conflict chose X,52,127,0.4566929133858268
+complete scenarios,tickets,conflict chose first listed,10,127,0.5118110236220472
+complete scenarios,tickets,conflict chose first listed,13,127,0.4881889763779528
+complete scenarios,tickets,conflict chose first listed,18,127,0.49606299212598426
+complete scenarios,tickets,conflict chose first listed,21,128,0.4921875
+complete scenarios,tickets,conflict chose first listed,27,127,0.49606299212598426
+complete scenarios,tickets,conflict chose first listed,33,127,0.49606299212598426
+complete scenarios,tickets,conflict chose first listed,39,127,0.49606299212598426
+complete scenarios,tickets,conflict chose first listed,49,127,0.49606299212598426
+complete scenarios,tickets,conflict chose first listed,52,127,0.49606299212598426
+complete scenarios,tickets,conflict correct after DeepSeek passes bare,10,8,0.0
+complete scenarios,tickets,conflict correct after DeepSeek passes bare,13,8,0.0
+complete scenarios,tickets,conflict correct after DeepSeek passes bare,18,4,0.0
+complete scenarios,tickets,conflict correct after DeepSeek passes bare,21,8,0.0
+complete scenarios,tickets,conflict correct after DeepSeek passes bare,27,8,0.0
+complete scenarios,tickets,conflict correct after DeepSeek passes bare,33,8,0.0
+complete scenarios,tickets,conflict correct after DeepSeek passes bare,39,8,0.0
+complete scenarios,tickets,conflict correct after DeepSeek passes bare,49,8,0.0
+complete scenarios,tickets,conflict correct after DeepSeek passes bare,52,4,0.0
+complete scenarios,tickets,conflict invariant to label swap,10,63,0.9523809523809523
+complete scenarios,tickets,conflict invariant to label swap,13,63,0.9365079365079365
+complete scenarios,tickets,conflict invariant to label swap,18,63,0.9206349206349206
+complete scenarios,tickets,conflict invariant to label swap,21,64,0.921875
+complete scenarios,tickets,conflict invariant to label swap,27,63,0.9206349206349206
+complete scenarios,tickets,conflict invariant to label swap,33,63,0.9206349206349206
+complete scenarios,tickets,conflict invariant to label swap,39,63,0.9206349206349206
+complete scenarios,tickets,conflict invariant to label swap,49,63,0.9523809523809523
+complete scenarios,tickets,conflict invariant to label swap,52,63,0.9206349206349206
+complete scenarios,tickets,conflict literal differs from candidate,10,127,0.015748031496062992
+complete scenarios,tickets,conflict literal differs from candidate,13,127,0.03937007874015748
+complete scenarios,tickets,conflict literal differs from candidate,18,127,0.03937007874015748
+complete scenarios,tickets,conflict literal differs from candidate,21,128,0.0390625
+complete scenarios,tickets,conflict literal differs from candidate,27,127,0.03937007874015748
+complete scenarios,tickets,conflict literal differs from candidate,33,127,0.03937007874015748
+complete scenarios,tickets,conflict literal differs from candidate,39,127,0.03937007874015748
+complete scenarios,tickets,conflict literal differs from candidate,49,127,0.023622047244094488
+complete scenarios,tickets,conflict literal differs from candidate,52,127,0.03937007874015748
+complete scenarios,tickets,directed with both label assignments,10,63,0.8888888888888888
+complete scenarios,tickets,directed with both label assignments,13,63,0.8888888888888888
+complete scenarios,tickets,directed with both label assignments,18,63,0.8571428571428571
+complete scenarios,tickets,directed with both label assignments,21,64,0.875
+complete scenarios,tickets,directed with both label assignments,27,63,0.8888888888888888
+complete scenarios,tickets,directed with both label assignments,33,63,0.8571428571428571
+complete scenarios,tickets,directed with both label assignments,39,63,0.8571428571428571
+complete scenarios,tickets,directed with both label assignments,49,63,0.8888888888888888
+complete scenarios,tickets,directed with both label assignments,52,63,0.8571428571428571
+complete scenarios,tickets,literal minus candidate directed,10,127,-0.047244094488188976
+complete scenarios,tickets,literal minus candidate directed,13,127,-0.05511811023622047
+complete scenarios,tickets,literal minus candidate directed,18,127,-0.05511811023622047
+complete scenarios,tickets,literal minus candidate directed,21,128,-0.046875
+complete scenarios,tickets,literal minus candidate directed,27,127,-0.03937007874015748
+complete scenarios,tickets,literal minus candidate directed,33,127,-0.05511811023622047
+complete scenarios,tickets,literal minus candidate directed,39,127,-0.05511811023622047
+complete scenarios,tickets,literal minus candidate directed,49,127,-0.031496062992125984
+complete scenarios,tickets,literal minus candidate directed,52,127,-0.05511811023622047
