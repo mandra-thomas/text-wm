@@ -2,16 +2,18 @@
 
 Does naming the target change the chosen card when the question asks explicitly about statistical evidence and the dictionary has a neutral heading?
 
-**Interim coverage.** The original study contributes 1,280 of 1,280 attempted slots. This extension contributes 0 of 3,328. The [prospective protocol](protocol.md) describes the prompt changes. All results here use thinking disabled. The [native reasoning and binary controls](../deepseek_choice_31/report.md) are separate.
+**Interim coverage.** The original study contributes 1,280 of 1,280 attempted slots. This extension contributes 256 of 3,328. The [prospective protocol](protocol.md) describes the prompt changes. All results here use thinking disabled. The [native reasoning and binary controls](../deepseek_choice_31/report.md) are separate.
 
-The new baseline and neutral dictionary comparison are pending.
+Table. On matched bare choices, evidential wording changed accuracy by -7.9 points across 127 choices. The matched neutral comparison is pending.
+
+Tickets. On matched bare choices, evidential wording changed accuracy by +0.0 points across 117 choices. The matched neutral comparison is pending.
 
 ## Coverage
 
 | Question and heading | Attempted | Literal | Other attempted | Unsent |
 |---|---:|---:|---:|---:|
 | Original, bare | 256 | 251 | 5 | 0 |
-| Evidential, bare | 0 | 0 | 0 | 256 |
+| Evidential, bare | 256 | 249 | 7 | 0 |
 | Original, pickup | 1024 | 1021 | 3 | 0 |
 | Evidential, neutral | 0 | 0 | 0 | 1024 |
 | Evidential, pickup | 0 | 0 | 0 | 1024 |
@@ -26,7 +28,7 @@ Bare results count correct choices and settings passing both statistical directi
 | Bare question | Correct | Both directions | All presentations by scenario |
 |---|---:|---:|---:|
 | Original, bare | 73/127 | 12/63 | 0/15 |
-| Evidential, bare | — | — | — |
+| Evidential, bare | 64/128 | 2/64 | 0/16 |
 
 | Question and heading | Pairs | Agree | Conflict | Penalty | Loss | Directed switch | Both correct |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -56,11 +58,11 @@ Strict settings hold scenario, listing and label assignment fixed. Whole scenari
 | Original, pickup | whole | 0 | 0 | — | — |
 | Original, pickup | common | 0 | 0 | — | — |
 | Original, pickup | common whole | 0 | 0 | — | — |
-| Evidential, neutral | strict | 0 | 0 | — | — |
+| Evidential, neutral | strict | 2 | 2 | — | — |
 | Evidential, neutral | whole | 0 | 0 | — | — |
 | Evidential, neutral | common | 0 | 0 | — | — |
 | Evidential, neutral | common whole | 0 | 0 | — | — |
-| Evidential, pickup | strict | 0 | 0 | — | — |
+| Evidential, pickup | strict | 2 | 2 | — | — |
 | Evidential, pickup | whole | 0 | 0 | — | — |
 | Evidential, pickup | common | 0 | 0 | — | — |
 | Evidential, pickup | common whole | 0 | 0 | — | — |
@@ -76,7 +78,7 @@ Bare results count correct choices and settings passing both statistical directi
 | Bare question | Correct | Both directions | All presentations by scenario |
 |---|---:|---:|---:|
 | Original, bare | 69/124 | 9/60 | 0/13 |
-| Evidential, bare | — | — | — |
+| Evidential, bare | 64/121 | 6/58 | 0/12 |
 
 | Question and heading | Pairs | Agree | Conflict | Penalty | Loss | Directed switch | Both correct |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -106,11 +108,11 @@ Strict settings hold scenario, listing and label assignment fixed. Whole scenari
 | Original, pickup | whole | 0 | 0 | — | — |
 | Original, pickup | common | 0 | 0 | — | — |
 | Original, pickup | common whole | 0 | 0 | — | — |
-| Evidential, neutral | strict | 0 | 0 | — | — |
+| Evidential, neutral | strict | 6 | 6 | — | — |
 | Evidential, neutral | whole | 0 | 0 | — | — |
 | Evidential, neutral | common | 0 | 0 | — | — |
 | Evidential, neutral | common whole | 0 | 0 | — | — |
-| Evidential, pickup | strict | 0 | 0 | — | — |
+| Evidential, pickup | strict | 6 | 6 | — | — |
 | Evidential, pickup | whole | 0 | 0 | — | — |
 | Evidential, pickup | common | 0 | 0 | — | — |
 | Evidential, pickup | common whole | 0 | 0 | — | — |

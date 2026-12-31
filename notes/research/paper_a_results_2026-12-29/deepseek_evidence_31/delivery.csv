@@ -13,5 +13,7 @@ cell,format,status,kind,slots
 10,tickets,unsent,unsent,512
 11,table,unsent,unsent,512
 11,tickets,unsent,unsent,512
-1B,table,unsent,unsent,128
-1B,tickets,unsent,unsent,128
+1B,table,completed,literal,128
+1B,tickets,completed,literal,121
+1B,tickets,in_flight,in_flight,3
+1B,tickets,truncated,truncated,4
