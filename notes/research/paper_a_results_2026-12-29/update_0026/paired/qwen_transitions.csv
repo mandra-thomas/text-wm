@@ -1,0 +1,12 @@
+model,comparison,readout,before,after,n,total
+qwen,native,score,directed,correct,507,512
+qwen,native,score,directed,directed,2,512
+qwen,native,score,directed,tie,2,512
+qwen,native,score,tie,correct,1,512
+qwen,native,unrounded,directed,correct,509,512
+qwen,native,unrounded,directed,directed,2,512
+qwen,native,unrounded,tie,correct,1,512
+qwen,native,literal,tie,correct,507,512
+qwen,native,literal,tie,tie,5,512
+qwen,worked,literal,tie,correct,339,384
+qwen,worked,literal,tie,unresolved,45,384

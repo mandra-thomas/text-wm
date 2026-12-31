@@ -1,0 +1,32 @@
+{
+ "U-gemma": {
+  "journal": "318a271dd846fe6821bee5db37c0cfdd799febef89a2d80929c317577cc65c7f",
+  "snapshot": "890e47f7e9753608243647ac309b5d26d33aa27060f9c039599cc6ac7388199b",
+  "rows": 192
+ },
+ "V-gemma": {
+  "journal": "521f73cf0bf462afce09c3c1256659757780d4c7f817120f785f1a7280040d4e",
+  "snapshot": "4887279d91a6b92af4972d43adcb329f50c57b3f993461d4976ee1ee1b93422c",
+  "rows": 192
+ },
+ "W-gemma": {
+  "journal": "ed3fc36143462fd8db101fa0ccca6446efbcd012f3860f8aad53901ba95d29bc",
+  "snapshot": "d14c5e8242f2cba795d1a80d8e266a595a697b99973965f3f3f9627d73123156",
+  "rows": 192
+ },
+ "U-qwen": {
+  "journal": "1ce37c14edcc4602a9d13bc0fdc964dcd52d5f59a67cd778296f7fb6f0499b91",
+  "snapshot": "890e47f7e9753608243647ac309b5d26d33aa27060f9c039599cc6ac7388199b",
+  "rows": 192
+ },
+ "V-qwen": {
+  "journal": "81465771ce68ab767ca95582597f153087789f381eceb8ec100e5f675ab17235",
+  "snapshot": "4887279d91a6b92af4972d43adcb329f50c57b3f993461d4976ee1ee1b93422c",
+  "rows": 192
+ },
+ "W-qwen": {
+  "journal": "3934ffdd3b84af1df44c16666fdb77496b28de4cda1266288a573824190252e2",
+  "snapshot": "d14c5e8242f2cba795d1a80d8e266a595a697b99973965f3f3f9627d73123156",
+  "rows": 192
+ }
+}

@@ -1,0 +1,4 @@
+mode,houses,observed,planned,missing,complete
+native,14,1120,1280,160,False
+short,16,1280,1280,0,True
+worked,2,160,1280,1120,False

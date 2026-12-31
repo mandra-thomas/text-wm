@@ -1,0 +1,275 @@
+{
+  "attempted": 389,
+  "attempted_by_rule": {
+    "10": {
+      "completed": 3,
+      "truncated": 125,
+      "uncertain_charge": 1
+    },
+    "18": {
+      "completed": 124,
+      "truncated": 3,
+      "uncertain_charge": 1
+    },
+    "2": {
+      "completed": 129,
+      "truncated": 3
+    }
+  },
+  "houses_attempted": 6,
+  "relaxed": {
+    "disabled_full": {
+      "available": 576,
+      "distinctions": {
+        "agreement": {
+          "correct": 14,
+          "incorrect": 3,
+          "tie": 47
+        },
+        "bare": {
+          "correct": 6,
+          "incorrect": 6,
+          "tie": 52
+        },
+        "conflict": {
+          "correct": 3,
+          "incorrect": 6,
+          "tie": 55
+        }
+      },
+      "informative_answers": {
+        "correct": 200,
+        "incorrect": 184
+      },
+      "switches": {
+        "directed": 1,
+        "stable_incorrect": 1,
+        "tie": 62
+      }
+    },
+    "native": {
+      "available": 248,
+      "directed_count_bounds": [
+        0,
+        21
+      ],
+      "disabled_available_on_attempted": 389,
+      "distinctions": {
+        "agreement": {
+          "correct": 33,
+          "unavailable": 31
+        },
+        "bare": {
+          "correct": 42,
+          "unavailable": 22
+        },
+        "conflict": {
+          "correct": 40,
+          "unavailable": 24
+        }
+      },
+      "informative_answers": {
+        "correct": 245,
+        "unavailable": 139
+      },
+      "paired_distinctions": {
+        "agreement": {
+          "correct_to_correct": 9,
+          "incorrect_to_correct": 2,
+          "tie_to_correct": 22
+        },
+        "bare": {
+          "correct_to_correct": 2,
+          "incorrect_to_correct": 5,
+          "tie_to_correct": 35
+        },
+        "conflict": {
+          "correct_to_correct": 1,
+          "incorrect_to_correct": 4,
+          "tie_to_correct": 35
+        }
+      },
+      "paired_exchange": {
+        "directed_to_stable_correct": 1,
+        "tie_to_stable_correct": 30
+      },
+      "switches": {
+        "stable_correct": 31,
+        "unavailable": 33
+      }
+    }
+  },
+  "scheduled": 576,
+  "score": {
+    "disabled_full": {
+      "available": 576,
+      "distinctions": {
+        "agreement": {
+          "correct": 59,
+          "incorrect": 5
+        },
+        "bare": {
+          "correct": 37,
+          "incorrect": 27
+        },
+        "conflict": {
+          "correct": 10,
+          "incorrect": 54
+        }
+      },
+      "informative_answers": {
+        "correct": 194,
+        "incorrect": 190
+      },
+      "switches": {
+        "directed": 49,
+        "stable_correct": 10,
+        "stable_incorrect": 5
+      }
+    },
+    "native": {
+      "available": 256,
+      "directed_count_bounds": [
+        0,
+        23
+      ],
+      "disabled_available_on_attempted": 389,
+      "distinctions": {
+        "agreement": {
+          "correct": 38,
+          "unavailable": 26
+        },
+        "bare": {
+          "correct": 44,
+          "unavailable": 20
+        },
+        "conflict": {
+          "correct": 41,
+          "unavailable": 23
+        }
+      },
+      "informative_answers": {
+        "correct": 253,
+        "unavailable": 131
+      },
+      "paired_distinctions": {
+        "agreement": {
+          "correct_to_correct": 34,
+          "incorrect_to_correct": 4
+        },
+        "bare": {
+          "correct_to_correct": 25,
+          "incorrect_to_correct": 19
+        },
+        "conflict": {
+          "correct_to_correct": 7,
+          "incorrect_to_correct": 34
+        }
+      },
+      "paired_exchange": {
+        "directed_to_stable_correct": 27,
+        "stable_correct_to_stable_correct": 5,
+        "stable_incorrect_to_stable_correct": 4
+      },
+      "switches": {
+        "stable_correct": 36,
+        "unavailable": 28
+      }
+    }
+  },
+  "status": {
+    "completed": 256,
+    "truncated": 131,
+    "uncertain_charge": 2,
+    "unsent": 187
+  },
+  "strict": {
+    "disabled_full": {
+      "available": 574,
+      "distinctions": {
+        "agreement": {
+          "correct": 14,
+          "incorrect": 3,
+          "tie": 47
+        },
+        "bare": {
+          "correct": 6,
+          "incorrect": 6,
+          "tie": 51,
+          "unavailable": 1
+        },
+        "conflict": {
+          "correct": 3,
+          "incorrect": 6,
+          "tie": 54,
+          "unavailable": 1
+        }
+      },
+      "informative_answers": {
+        "correct": 198,
+        "incorrect": 184,
+        "unavailable": 2
+      },
+      "switches": {
+        "directed": 1,
+        "stable_incorrect": 1,
+        "tie": 61,
+        "unavailable": 1
+      }
+    },
+    "native": {
+      "available": 199,
+      "directed_count_bounds": [
+        0,
+        25
+      ],
+      "disabled_available_on_attempted": 388,
+      "distinctions": {
+        "agreement": {
+          "correct": 24,
+          "unavailable": 40
+        },
+        "bare": {
+          "correct": 20,
+          "unavailable": 44
+        },
+        "conflict": {
+          "correct": 29,
+          "unavailable": 35
+        }
+      },
+      "informative_answers": {
+        "correct": 196,
+        "unavailable": 188
+      },
+      "paired_distinctions": {
+        "agreement": {
+          "correct_to_correct": 7,
+          "incorrect_to_correct": 2,
+          "tie_to_correct": 15
+        },
+        "bare": {
+          "incorrect_to_correct": 4,
+          "tie_to_correct": 16
+        },
+        "conflict": {
+          "correct_to_correct": 1,
+          "incorrect_to_correct": 3,
+          "tie_to_correct": 25
+        }
+      },
+      "paired_exchange": {
+        "directed_to_stable_correct": 1,
+        "tie_to_stable_correct": 16
+      },
+      "switches": {
+        "stable_correct": 17,
+        "unavailable": 47
+      }
+    }
+  },
+  "token_usage": {
+    "output_tokens": 1993280,
+    "reasoning_tokens": 1992464
+  }
+}
