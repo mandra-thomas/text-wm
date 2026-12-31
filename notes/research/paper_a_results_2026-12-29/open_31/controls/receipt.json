@@ -1,0 +1,10 @@
+{
+ "checkpoint": "gemma",
+ "rows": 3072,
+ "manifest_sha256": "2b777c8ab58172a0b1ec280b1656de46f2a7b4e81842bb913f7949262ebfb6e5",
+ "journal_sha256": "54911a93d2b5912c8a91f6655427e86a0bcdb3082d0e94375ab613bf13c3d61b",
+ "snapshot_sha256": "4f901704099334a4c5f7e43fb2f64ed0c4a4e7e4178005ad986c584efacc30f6",
+ "precision": "FP32",
+ "generation": "greedy thinking off, 128 tokens",
+ "gpu_seconds": 2145
+}

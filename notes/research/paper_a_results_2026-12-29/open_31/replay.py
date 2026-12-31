@@ -93,3 +93,6 @@ for m in csv.DictReader((root/'models.csv').open()):
         assert bool(v['native'])==l
 save('paired.csv','model panel format restriction blocks complete agreement_correct conflict_correct directed stable_correct',out)
 save('terminal_diagnostic.csv','model panel arm attempts literal_correct extractable extracted_correct',terminal)
+
+import subprocess,sys
+subprocess.run([sys.executable,'-B',root/'controls/replay_controls.py'],check=True)

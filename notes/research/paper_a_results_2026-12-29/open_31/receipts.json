@@ -40,6 +40,11 @@
    "journal_sha256": "2240e04108b291cd136860a0e61a70598ea23cf34b87ad4cd2ce82e4e9f8c3ca",
    "snapshot_sha256": "5557c04317e50d4adc82a2b49520a28dc09a708d4528a33fdf00f009a94eeb29"
   },
+  "strong31/short-ex-01": {
+   "input_file_sha256": "fc43b1ed61a41d035defaeecf6eead97e9bcaff53fb992e0a61f7fc225e0a3b6",
+   "journal_sha256": "66f0c7b1b76646429de1426847bf52288a110c2b03d32b5ffbd56abea24fba26",
+   "snapshot_sha256": "5557c04317e50d4adc82a2b49520a28dc09a708d4528a33fdf00f009a94eeb29"
+  },
   "strong31/short-gl-00": {
    "input_file_sha256": "3249f518af7ed275041202a4e1c36e2f96260d3e6e0edbd7812fd52f6b199eec",
    "journal_sha256": "d4f345e9401bd7ff87c27104d19517beecdd5fca86e30af6b127f70b0e0fd598",

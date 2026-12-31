@@ -1,5 +1,7 @@
 # Does explicitly asking about evidence change the choice?
 
+[Matched Gemma filler and unrelated definitions](controls/report.md)
+
 We asked which of two possible cards would give a higher probability of pickup success. The statistical rule favors one code. A dictionary can assign the target object's name either to that code (agreement) or to the other code (conflict). Swapping the definitions preserves the evidence and the two names. A bare prompt gives the statistics without definitions.
 
 Gemma 4 31B chose the statistically favored code in **24 of 512 conflicts** with both wording changes, compared with **0 of 512** originally. It followed the name in 1,000 of 1,024 choices under the new formulation and changed its choice toward the new name in 488 of 512 paired exchanges. Even on presentations where Gemma demonstrably used the statistics in both directions under both questions, it chose correctly in just 4 of 204 conflicts with the new formulation and 0 of 204 originally. The result survives this change in wording on these 16 scenarios. The explicit question also impaired bare performance, especially on tickets.
@@ -46,9 +48,11 @@ A separate [retrospective diagnostic](terminal_diagnostic.csv) accepts a literal
 
 See [all formats and restrictions](comparison.csv) for planned denominators including the all-presentations test, and [complete literal pairs](paired.csv) for the matched counts. [Baseline results](baseline.csv) also include EXAONE, GLM and Nemotron. A missing dictionary panel is not a null effect.
 
+EXAONE 4.5 33B answered 473 of 512 agreements and 46 of 512 conflicts correctly under the explicit question and neutral heading. It switched toward the named object 427 times in 512 exchanges. Only 14 of 128 bare settings passed in both directions. On those settings it answered 2 of 56 conflicts correctly. The small conditional sample limits generalization. All 2,560 choices were literal.
+
 ## Independent model baselines
 
-Each checkpoint completed 512 bare trials. Each strict column counts settings correct in both directions out of 64. Invalid responses count against planned accuracy. The models below have no mapped outcomes in this release.
+Each checkpoint completed 512 bare trials. Each strict column counts settings correct in both directions out of 64. Invalid responses count against planned accuracy. The three 7B and 8B checkpoints have baseline results only. Mistral Small also has mapped results above.
 
 | Model | Correct | Valid | Original table | Original tickets | Explicit table | Explicit tickets |
 |---|---|---|---|---|---|---|
