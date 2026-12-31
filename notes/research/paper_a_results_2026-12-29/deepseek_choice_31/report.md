@@ -1,6 +1,6 @@
 # DeepSeek V4 Pro comparative-choice replication
 
-**1,280 of 1,280 direct choices attempted with thinking disabled.** The matched high-reasoning subset has 220 attempts. The separate unrelated-object control has 1024 of 1,024 attempts. These are cumulative counts. The earlier binary reasoning study appears below.
+**1,280 of 1,280 direct choices attempted with thinking disabled.** The matched high-reasoning subset has 300 attempts. The separate unrelated-object control has 1024 of 1,024 attempts. These are cumulative counts. The earlier binary reasoning study appears below.
 
 ## Choosing the more favorable card
 
@@ -12,8 +12,8 @@ The model chooses between two possible codes for an unread card. The dictionary 
 | Gemma short, tickets | 103/128 | 256/256 | 0/256 | 512/512 | 256/256 | 128/128 |
 | DeepSeek short, table | 73/127 | 252/256 | 12/256 | 496/512 | 240/256 | 116/128 |
 | DeepSeek short, tickets | 69/124 | 246/255 | 15/254 | 485/509 | 229/253 | 111/126 |
-| DeepSeek high, table | 23/23 | 33/33 | 25/25 | 33/58 | 0/20 | 8/8 |
-| DeepSeek high, tickets | 21/21 | 42/42 | 42/42 | 42/84 | 0/39 | 18/18 |
+| DeepSeek high, table | 29/29 | 44/44 | 34/34 | 44/78 | 0/27 | 9/9 |
+| DeepSeek high, tickets | 31/31 | 60/60 | 60/60 | 60/120 | 0/56 | 28/28 |
 
 ### Conflict choices after correct bare reversals
 
@@ -23,8 +23,8 @@ The model chooses between two possible codes for an unread card. The dictionary 
 | Gemma short, tickets | 39/64 | 0/156 | 3/16 | 0/48 |
 | DeepSeek short, table | 12/63 | 1/48 | 0/15 | Unavailable |
 | DeepSeek short, tickets | 9/60 | 2/35 | 0/13 | Unavailable |
-| DeepSeek high, table | 11/11 | 22/22 | 2/2 | 22/22 |
-| DeepSeek high, tickets | 9/9 | 34/34 | 2/2 | 31/31 |
+| DeepSeek high, table | 13/13 | 30/30 | 3/3 | 26/26 |
+| DeepSeek high, tickets | 15/15 | 57/57 | 3/3 | 46/46 |
 
 See the [protocol](protocol.md), [response categories](delivery.csv), [paired changes, candidate rankings and block intervals](estimates.csv) and [block omissions](omissions.csv). An unavailable denominator does not establish a behavioral failure. Each complete scenario contributes both formats. Interpret partial presentations and the smaller high-reasoning cohort separately.
 
