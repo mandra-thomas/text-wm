@@ -1,5 +1,7 @@
 # Paper A experiments on prediction, goal assignment and reasoning
 
+**[Goal direction, wording, matched reasoning and fresh search decisions](supplement_31/report.md)**
+
 **[DeepSeek and Gemma on the same direct choices, with X and Y reversed](choice_779/report.md)**
 
 **[Matched Gemma calculations, native choices and independent pilots](morning_31/report.md)**
