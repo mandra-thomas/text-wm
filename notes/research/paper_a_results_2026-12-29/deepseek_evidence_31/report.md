@@ -2,7 +2,7 @@
 
 Does naming the target change the chosen card when the question asks explicitly about statistical evidence and the dictionary has a neutral heading?
 
-**Interim coverage.** The original study contributes 1,280 of 1,280 attempted slots. This extension contributes 1,280 of 3,328. The [prospective protocol](protocol.md) describes the prompt changes. All results here use thinking disabled. The [native reasoning and binary controls](../deepseek_choice_31/report.md) are separate.
+**Interim coverage.** The original study contributes 1,280 of 1,280 attempted slots. This extension contributes 1,513 of 3,328. The [prospective protocol](protocol.md) describes the prompt changes. All results here use thinking disabled. The [native reasoning and binary controls](../deepseek_choice_31/report.md) are separate.
 
 Table. On matched bare choices, evidential wording changed accuracy by -7.9 points across 127 choices. Conflict accuracy on matched presentations changed from 4.8% to 28.0%. Neutral agreement accuracy was 88.0% on this support. On settings passing both bare directions, neutral conflict choices were correct in 3/8 presentations.
 
@@ -16,7 +16,7 @@ Tickets. On matched bare choices, evidential wording changed accuracy by -0.8 po
 | Evidential, bare | 256 | 252 | 4 | 0 |
 | Original, pickup | 1024 | 1021 | 3 | 0 |
 | Evidential, neutral | 1024 | 1012 | 12 | 0 |
-| Evidential, pickup | 0 | 0 | 0 | 1024 |
+| Evidential, pickup | 233 | 228 | 5 | 791 |
 | Original, neutral | 0 | 0 | 0 | 1024 |
 
 The tables use completed literal choices. A dash means no matched observation. Accuracy and switch rates are percentages. Penalties, losses and contrasts are percentage points with 95% scenario bootstrap intervals where at least two blocks contribute. Interim comparisons may have different support.
@@ -34,7 +34,7 @@ Bare results count correct choices and settings passing both statistical directi
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Original, pickup | 256 | 98.4 | 4.7 | 93.8 [90.2, 96.9] | 52.8 [46.5, 58.7] | 93.8 | 4.7 |
 | Evidential, neutral | 250 | 88.0 | 28.0 | 60.0 [51.6, 68.0] | 21.8 [15.4, 28.3] | 60.0 | 28.0 |
-| Evidential, pickup | 0 | — | — | — | — | — | — |
+| Evidential, pickup | 63 | 88.9 | 28.6 | 60.3 [25.0, 79.7] | 21.9 [6.2, 31.2] | 60.3 | 28.6 |
 | Original, neutral | 0 | — | — | — | — | — | — |
 
 Each change below compares the same presentations throughout. A negative change means the penalty shrank. The interaction measures how much more the neutral heading changes the penalty with the evidential question. Its four constituent pairs appear in order of original pickup, original neutral, evidential pickup and evidential neutral.
@@ -42,10 +42,10 @@ Each change below compares the same presentations throughout. A negative change 
 | Change | Matched | Agreement and conflict before | Agreement and conflict after | Penalty change |
 |---|---:|---|---|---:|
 | Both changes | 250 | 98.4 / 4.8 | 88.0 / 28.0 | -33.6 [-40.1, -27.1] |
-| Question with pickup heading | 0 | — / — | — / — | — |
+| Question with pickup heading | 63 | 100.0 / 1.6 | 88.9 / 28.6 | -38.1 [-75.0, -19.0] |
 | Question with neutral heading | 0 | — / — | — / — | — |
 | Heading with original question | 0 | — / — | — / — | — |
-| Heading with evidential question | 0 | — / — | — / — | — |
+| Heading with evidential question | 60 | 88.3 / 28.3 | 91.7 / 25.0 | 6.7 [-16.2, 31.2] |
 | Interaction | 0 | — / —, — / — | — / —, — / — | — |
 
 ### When the model was correct in both bare directions
@@ -62,7 +62,7 @@ Strict settings hold scenario, listing and label assignment fixed. Whole scenari
 | Evidential, neutral | whole | 0 | 0 | — | — |
 | Evidential, neutral | common | 0 | 0 | — | — |
 | Evidential, neutral | common whole | 0 | 0 | — | — |
-| Evidential, pickup | strict | 2 | 2 | — | — |
+| Evidential, pickup | strict | 2 | 2 | 4/4 | 0/4 |
 | Evidential, pickup | whole | 0 | 0 | — | — |
 | Evidential, pickup | common | 0 | 0 | — | — |
 | Evidential, pickup | common whole | 0 | 0 | — | — |
@@ -84,7 +84,7 @@ Bare results count correct choices and settings passing both statistical directi
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Original, pickup | 253 | 96.4 | 5.9 | 90.5 [85.4, 94.9] | 49.6 [44.5, 54.5] | 90.5 | 5.9 |
 | Evidential, neutral | 250 | 81.2 | 22.4 | 58.8 [51.8, 66.3] | 30.6 [22.1, 38.4] | 59.6 | 21.6 |
-| Evidential, pickup | 0 | — | — | — | — | — | — |
+| Evidential, pickup | 50 | 88.0 | 24.0 | 64.0 [56.2, 100.0] | 26.7 [0.0, 43.9] | 64.0 | 24.0 |
 | Original, neutral | 0 | — | — | — | — | — | — |
 
 Each change below compares the same presentations throughout. A negative change means the penalty shrank. The interaction measures how much more the neutral heading changes the penalty with the evidential question. Its four constituent pairs appear in order of original pickup, original neutral, evidential pickup and evidential neutral.
@@ -92,10 +92,10 @@ Each change below compares the same presentations throughout. A negative change 
 | Change | Matched | Agreement and conflict before | Agreement and conflict after | Penalty change |
 |---|---:|---|---|---:|
 | Both changes | 247 | 96.4 / 6.1 | 81.0 / 22.3 | -31.6 [-38.9, -24.7] |
-| Question with pickup heading | 0 | — / — | — / — | — |
+| Question with pickup heading | 49 | 98.0 / 0.0 | 87.8 / 22.4 | -32.7 [-43.8, 0.0] |
 | Question with neutral heading | 0 | — / — | — / — | — |
 | Heading with original question | 0 | — / — | — / — | — |
-| Heading with evidential question | 0 | — / — | — / — | — |
+| Heading with evidential question | 49 | 87.8 / 24.5 | 89.8 / 20.4 | 6.1 [-66.7, 22.2] |
 | Interaction | 0 | — / —, — / — | — / —, — / — | — |
 
 ### When the model was correct in both bare directions
@@ -112,7 +112,7 @@ Strict settings hold scenario, listing and label assignment fixed. Whole scenari
 | Evidential, neutral | whole | 0 | 0 | — | — |
 | Evidential, neutral | common | 0 | 0 | — | — |
 | Evidential, neutral | common whole | 0 | 0 | — | — |
-| Evidential, pickup | strict | 6 | 6 | — | — |
+| Evidential, pickup | strict | 6 | 6 | 4/4 | 1/4 |
 | Evidential, pickup | whole | 0 | 0 | — | — |
 | Evidential, pickup | common | 0 | 0 | — | — |
 | Evidential, pickup | common whole | 0 | 0 | — | — |
