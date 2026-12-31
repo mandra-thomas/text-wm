@@ -1,5 +1,7 @@
 # Paper A experiments on prediction, goal assignment and reasoning
 
+**[Direct choices under evidential wording and independent model baselines](open_31/report.md)**
+
 **[Why glossary rankings and direct choices differ](glossary_31/report.md)**
 
 **[Matched reasoning audit and prospective evidential wording study](direct_31/report.md)**
