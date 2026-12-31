@@ -41,7 +41,7 @@ We reused 1,280 existing Yes or No answers on the hosted inventory. An individua
 
 This separate study compares predictions after showing each card. It includes neutral assignments and does not supply X/Y responses. The cumulative snapshot includes the four pilot prompts once.
 
-Of 576 planned prompts, 529 were attempted. There were 378 completed responses, 149 length stops and 2 unknown outcomes. The neutral condition accounted for 141 length stops in 145 attempts.
+Of 576 planned prompts, 565 were attempted. There were 380 completed responses, 183 length stops and 2 unknown outcomes. The neutral condition accounted for 175 length stops in 181 attempts.
 
 Literal binary replies resolved 24 of 64 informative exchanges. Of these, 24 ranked both mappings correctly. The possible number of directed switches across the full sample ranges from 0 to 6.
 
