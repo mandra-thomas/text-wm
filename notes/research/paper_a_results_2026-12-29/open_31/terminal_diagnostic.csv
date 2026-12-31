@@ -1,0 +1,7 @@
+model,panel,arm,attempts,literal_correct,extractable,extracted_correct
+ms,q0b,bare,256,169,256,169
+ms,q0h0,agreement,512,500,512,500
+ms,q0h0,conflict,512,55,511,55
+ms,q1b,bare,256,140,227,166
+ms,q1h1,agreement,512,424,500,474
+ms,q1h1,conflict,512,147,480,153

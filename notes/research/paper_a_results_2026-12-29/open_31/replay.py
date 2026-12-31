@@ -22,7 +22,7 @@ for model in csv.DictReader((root/'models.csv').open()):
     assert totals['q0b']==totals['q1b']==256
     assert totals['q0h0']==totals['q1h1'] in (0,1024)
     assert totals['q1h0']==totals['q0h1'] in (0,1024)
-    assert set(totals)<={'q0b','q1b','q0h0','q1h1','q1h0','q0h1'}
+    assert set(totals)<={'q0b','q1b','q0h0','q1h1','q1h0','q0h1','c00','c01','c10','c11'}
     assert all((v['y'] in (1,-1))==(v['kind']=='literal') for v in rows)
     assert all(len({v['h']//4 for v in rows if v['p']==p})==16 for p in totals)
     st=estimate.analyze(rows,{})
@@ -51,3 +51,45 @@ for model in csv.DictReader((root/'models.csv').open()):
                     mapped.append(prefix+[heading,sub]+[count(p,t,sub) for t in 'agreement conflict wrong_literal invalid penalty names_target follows_exchange stable_correct switch'.split()])
 save('baseline.csv','model format question correct strict all_presentations valid malformed truncated unresolved X code_A first_listed label_consistency label_pair_unresolved',base)
 save('comparison.csv','model format question heading subset agreement conflict conflict_wrong conflict_invalid penalty names_target follows_exchange stable_correct switch',mapped)
+
+# Descriptive literal-pair comparison and separate retrospective terminal extraction.
+aux=json.load(gzip.open(root/'final_letters.json.gz'))
+bind=json.load(gzip.open(root/'bindings.json.gz'))
+out=[];terminal=[]
+for m in csv.DictReader((root/'models.csv').open()):
+ model=m['folder']
+ if not int(m['included_rows']):continue
+ rows=json.load(gzip.open(root/model/'observations.json.gz'))
+ for v in rows:assert bind[model+'/'+v['id']][1]==v['token']
+ for p in ('q0h0','q0h1','q1h0','q1h1'):
+    def setting(v):return (v['h'],v['f'],v['l'],v['x'])
+    def passes(q):
+        c=Counter(setting(v) for v in rows if v['p']==q+'b' and v['r']==v['y'])
+        return {k for k,n in c.items() if n==2}
+    own=passes(p[:2]);common=own&passes('q'+str(1-int(p[1])))
+    pairs=defaultdict(dict)
+    for v in rows:
+        if v['p']!=p:continue
+        pairs[setting(v)+(v['d'],v['r'])][v['m']==v['r']]=v['y']
+    if not pairs:continue
+    assert len(pairs)==512
+    for fmt in ('table','tickets','both'):
+        for sub,keep in [('all',None),('own',own),('common',common)]:
+            t=[(i[0],v[True]==i[-1],v[False]==i[-1]) for i,v in pairs.items() if (fmt=='both' or i[1]==fmt) and (keep is None or i[:4] in keep) and None not in v.values()]
+            out.append([model,p,fmt,sub,len({h for h,u,v in t}),len(t),sum(u for h,u,v in t),sum(v for h,u,v in t),sum(u and not v for h,u,v in t),sum(u and v for h,u,v in t)])
+ if model=='ms':
+    for panel in sorted({v['p'] for v in rows}):
+        for arm in ['bare','agreement','conflict']:
+            z=[v for v in rows if v['p']==panel and ('bare' if not v['m'] else 'agreement' if v['m']==v['r'] else 'conflict')==arm]
+            if not z:continue
+            letters=[aux['ms/'+v['id']] for v in z]
+            terminal.append([model,panel,arm,len(z),sum(v['y']==v['r'] for v in z),sum(bool(x) for x in letters),sum(x==('X' if v['x']==v['r'] else 'Y') for v,x in zip(z,letters))])
+ if model=='gemma':
+    orig=[v for v in rows if v['p'] in ('q0b','q0h0')]
+    assert len(orig)==1280
+    for v in orig:
+        x,l,_,_=aux['native/'+v['id'].split('/',1)[1]]
+        assert x==('X' if v['x']==v['r'] else 'Y')
+        assert bool(v['native'])==l
+save('paired.csv','model panel format restriction blocks complete agreement_correct conflict_correct directed stable_correct',out)
+save('terminal_diagnostic.csv','model panel arm attempts literal_correct extractable extracted_correct',terminal)

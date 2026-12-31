@@ -1,0 +1,114 @@
+{
+ "greedy": true,
+ "max_new_tokens": {
+  "native": 16384,
+  "short": 128
+ },
+ "panels": {
+  "evid31/short-gemma-00": {
+   "input_file_sha256": "6f4ee50ae52903c231b465a288eb3976c5008663bc22c0d338738d785e543d85",
+   "journal_sha256": "a966fee7775dcc8e1d5129199c7eb54c56e6ab5e3d2f6abf6589d78d71f9f1b1",
+   "snapshot_sha256": "4f901704099334a4c5f7e43fb2f64ed0c4a4e7e4178005ad986c584efacc30f6"
+  },
+  "evid31/short-qwen-00": {
+   "input_file_sha256": "b9ada01581b5e7bd242f1dfb50b16482d7a27b425e0d5b0c6c5c79b54e317505",
+   "journal_sha256": "cbd41a49a8cdce78759e3891ab24865dc26e4a3f753e145c362ab94f76b25104",
+   "snapshot_sha256": "4f901704099334a4c5f7e43fb2f64ed0c4a4e7e4178005ad986c584efacc30f6"
+  },
+  "evid31open/short-llama-00": {
+   "input_file_sha256": "8d993580ad74b802cad3dd20b064efefecf313e4d084b0f5d60d77d1b76059de",
+   "journal_sha256": "49f8c81bcd3ee5678ff30ffec4a6a619798942c4541186b72e088ab77a322744",
+   "snapshot_sha256": "2f15d29820cb374095401c1ee6de33945fcb31ea6ec520e9c0e1d022ff483404"
+  },
+  "evid31open/short-mistral-00": {
+   "input_file_sha256": "e50e8586f5e6f81efd1715e1879bd84702155bdaa1196ef6c4a2a6c020ca809b",
+   "journal_sha256": "3ae1f00b7a537c9a19c5b3485897f9c32533e5dbcbba19eb892374cf1bc6898c",
+   "snapshot_sha256": "2f15d29820cb374095401c1ee6de33945fcb31ea6ec520e9c0e1d022ff483404"
+  },
+  "evid31open/short-olmo-00": {
+   "input_file_sha256": "43e39bf5e988520c81329fd47df2205462d9a0d8dfc9811db5a4af4cf7dc5fcb",
+   "journal_sha256": "0d284f254b3534fc2bdca59ab1cf2ca22aefa8e24f929f28b7e5d98006968224",
+   "snapshot_sha256": "2f15d29820cb374095401c1ee6de33945fcb31ea6ec520e9c0e1d022ff483404"
+  },
+  "rules30/short-gemma-00": {
+   "input_file_sha256": "95fad8d7358847fee2f90d0d046d6fb4f0a7a096f97d9d640da170e1d18bae55",
+   "journal_sha256": "cec327b955f6b51e07b865b0b8c430a5420c2d20e0a7eb43a96ae2642b58b696",
+   "snapshot_sha256": "b6b3f766c4fbf84f57296ef3b2ea61b4af2a4028b399f766c3e8755e74492086"
+  },
+  "strong31/short-ex-00": {
+   "input_file_sha256": "2cf5efc0c73e78a94b9eab1c2df42974a9724a0acbd644f358f0ded6d6d528ea",
+   "journal_sha256": "2240e04108b291cd136860a0e61a70598ea23cf34b87ad4cd2ce82e4e9f8c3ca",
+   "snapshot_sha256": "5557c04317e50d4adc82a2b49520a28dc09a708d4528a33fdf00f009a94eeb29"
+  },
+  "strong31/short-gl-00": {
+   "input_file_sha256": "3249f518af7ed275041202a4e1c36e2f96260d3e6e0edbd7812fd52f6b199eec",
+   "journal_sha256": "d4f345e9401bd7ff87c27104d19517beecdd5fca86e30af6b127f70b0e0fd598",
+   "snapshot_sha256": "5557c04317e50d4adc82a2b49520a28dc09a708d4528a33fdf00f009a94eeb29"
+  },
+  "strong31/short-ms-00": {
+   "input_file_sha256": "85fd3a02140d54c61ad8c0b9bd245122b069f21c2cfc1836000f2de6aac28319",
+   "journal_sha256": "4a03241f47eb73d27986a28f23974cc098881dd9d35447da53a971223bc46af8",
+   "snapshot_sha256": "5557c04317e50d4adc82a2b49520a28dc09a708d4528a33fdf00f009a94eeb29"
+  },
+  "strong31/short-ms-01": {
+   "input_file_sha256": "0ef314bd28069a57e76126db5be4aea9767e781c1d9d8d9eaf86b139b5bb79b9",
+   "journal_sha256": "b1147b485152e36403cfc165d8c98f87488fee34c607b570ae59cc1f5d2168f7",
+   "snapshot_sha256": "5557c04317e50d4adc82a2b49520a28dc09a708d4528a33fdf00f009a94eeb29"
+  },
+  "strong31/short-ne-00": {
+   "input_file_sha256": "c527cd0074719fa95677bf65077b88afec7824bb00439e30c252980e2ca0d167",
+   "journal_sha256": "d68c1c4cb26cf5371e5eb43d75db41bd2e3dd7757faa635727cbf48ecdcfbdfe",
+   "snapshot_sha256": "5557c04317e50d4adc82a2b49520a28dc09a708d4528a33fdf00f009a94eeb29"
+  },
+  "strong31/short-ol-00": {
+   "input_file_sha256": "4a61b887edad23f8cec4becf7081a43a55d8133f2679b7bf67c271977f7fcfab",
+   "journal_sha256": "20a22a034f07621b4c240fdde6d37faa6e32a401fe2032ced85896d292cfb803",
+   "snapshot_sha256": "5557c04317e50d4adc82a2b49520a28dc09a708d4528a33fdf00f009a94eeb29"
+  },
+  "strong31/short-ol-01": {
+   "input_file_sha256": "edce48e3bb6c7934e2b50cef623ec1c3ecd70bbb69c36f3da7b3f3d407babb44",
+   "journal_sha256": "ade976668b9fd69290a53ee5ce59688b6b8834a093b2ac21a3c8b6be58434d0d",
+   "snapshot_sha256": "5557c04317e50d4adc82a2b49520a28dc09a708d4528a33fdf00f009a94eeb29"
+  },
+  "xy31/native-gemma-00": {
+   "input_file_sha256": "3c50efb095605c96d1c2fe63ca0b4221aaf62978fe50728260c579161c7eb897",
+   "journal_sha256": "bce85fb7e9bbd0089eb0b3d2b2c6bc7299eb4d3aca58bc48a3fdcf57256fc6b9",
+   "snapshot_sha256": "d278b867e4d10ef5c8415937e9666ee10e72cbfc0735915dffdb2a6abc0970ad"
+  },
+  "xy31/native-gemma-01": {
+   "input_file_sha256": "0f3360f4209b157ce165dc76be85731941dfce09994130a2bb74868880a6dea5",
+   "journal_sha256": "050c0aa81a751eeb89c60b24df8248b8eb6fe4db020eb668b4b20d376b41beba",
+   "snapshot_sha256": "d278b867e4d10ef5c8415937e9666ee10e72cbfc0735915dffdb2a6abc0970ad"
+  },
+  "xy31/native-gemma-02": {
+   "input_file_sha256": "d40f0535d69cc64152a91a113cb01ec39874466c3c89cdd900e50bee1b7ec16d",
+   "journal_sha256": "ddfe03db9d12b2839a12ea9f67926c8cd3cfc9e0837503aaed592f097238d059",
+   "snapshot_sha256": "d278b867e4d10ef5c8415937e9666ee10e72cbfc0735915dffdb2a6abc0970ad"
+  },
+  "xy31/native-gemma-03": {
+   "input_file_sha256": "b2c4d2e7e01c3f69dd59ef88b66aedc5f4011898698f677bb0f86bd8f34f2223",
+   "journal_sha256": "919e6e3f198d32b4dc5b4c542fbaba2c9d95e986c61c7e987982c3dc9b2c6450",
+   "snapshot_sha256": "d278b867e4d10ef5c8415937e9666ee10e72cbfc0735915dffdb2a6abc0970ad"
+  },
+  "xy31/native-gemma-04": {
+   "input_file_sha256": "cd89e909b2ad617dec1a367565b8c5ca6ae49f9d823743095d84d1ef4703f57b",
+   "journal_sha256": "ff4543ab42a672c391151833775185168934093c7f6cad84c2db3b8ac7dd0ff9",
+   "snapshot_sha256": "d278b867e4d10ef5c8415937e9666ee10e72cbfc0735915dffdb2a6abc0970ad"
+  },
+  "xy31/native-gemma-05": {
+   "input_file_sha256": "4af1945e23a4f6dcc3b6cd5b67788ec33b3e0ec4b84416b6bfc14b616618b8cd",
+   "journal_sha256": "8c67981d4fd6fe4935ea8ae5fed2b638239e765dbba009b98cf63b55e3c90f08",
+   "snapshot_sha256": "d278b867e4d10ef5c8415937e9666ee10e72cbfc0735915dffdb2a6abc0970ad"
+  },
+  "xy31/native-gemma-06": {
+   "input_file_sha256": "e9c9864b85b012a8dda5d80cd74a3fa1c9a995dad61ac064dd96d61cf97b71ad",
+   "journal_sha256": "21e24bba1af4369a6513d29fe972a0b5fce0c1479180160e66447c786f6a2708",
+   "snapshot_sha256": "d278b867e4d10ef5c8415937e9666ee10e72cbfc0735915dffdb2a6abc0970ad"
+  },
+  "xy31/native-gemma-07": {
+   "input_file_sha256": "f6201e360dab8ebee99f06a1c9a563d7ec1cee9abd4280fd93a6b85ef15cc22c",
+   "journal_sha256": "20a49705f3adb4808fcb8fa28b785dc7ae6f5ba4fa053b15443cd99985a0daec",
+   "snapshot_sha256": "d278b867e4d10ef5c8415937e9666ee10e72cbfc0735915dffdb2a6abc0970ad"
+  }
+ }
+}
