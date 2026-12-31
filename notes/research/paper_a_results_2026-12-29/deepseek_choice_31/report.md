@@ -1,6 +1,6 @@
 # DeepSeek V4 Pro comparative-choice replication
 
-**1,190 of 1,280 direct choices attempted with thinking disabled.** The matched high-reasoning subset has 0 attempts. The separate unrelated-object control has 0 of 1,024 attempts. These are cumulative counts. The earlier binary reasoning study appears below.
+**1,192 of 1,280 direct choices attempted with thinking disabled.** The matched high-reasoning subset has 0 attempts. The separate unrelated-object control has 0 of 1,024 attempts. These are cumulative counts. The earlier binary reasoning study appears below.
 
 ## Choosing the more favorable card
 
@@ -10,7 +10,7 @@ The model chooses between two possible codes for an unread card. The dictionary 
 |---|---:|---:|---:|---:|---:|---:|
 | Gemma short, table | 123/128 | 256/256 | 0/256 | 512/512 | 256/256 | 128/128 |
 | Gemma short, tickets | 103/128 | 256/256 | 0/256 | 512/512 | 256/256 | 128/128 |
-| DeepSeek short, table | 67/117 | 233/237 | 10/238 | 461/475 | 222/235 | 109/118 |
+| DeepSeek short, table | 67/117 | 235/239 | 10/238 | 463/477 | 224/237 | 109/118 |
 | DeepSeek short, tickets | 63/115 | 231/238 | 12/238 | 457/476 | 217/236 | 106/118 |
 
 ### Conflict choices after correct bare reversals

@@ -1,0 +1,7 @@
+format,condition,attempts,short_correct,literal,strict_correct,nonliteral,multiline,truncated,additional_correct,final_correct,unresolved,tokens,seconds
+table,agreement,256,256,230,230,26,26,0,26,256,0,278214,13493.723
+table,bare,128,123,128,128,0,0,0,0,128,0,99243,4773.454
+table,conflict,256,0,171,171,85,85,0,85,256,0,352679,17160.944
+tickets,agreement,256,256,251,251,5,4,0,5,256,0,240396,11664.139
+tickets,bare,128,103,128,128,0,0,0,0,128,0,114267,5526.07
+tickets,conflict,256,0,234,234,22,22,0,22,256,0,270549,13149.074

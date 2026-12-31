@@ -1,7 +1,7 @@
 condition,readout,format,scope,metric,eligible,resolved,missing,numerator,estimate,lo,hi,blocks_with_data,empty_draws
-DeepSeek short,candidate,table,agreement,available,256,256,0,237,0.92578125,0.7890625,1.0,16,0
-DeepSeek short,candidate,table,agreement,correct,256,237,19,237,1.0,1.0,1.0,15,0
-DeepSeek short,candidate,table,agreement,label invariant,128,117,11,117,1.0,1.0,1.0,15,0
+DeepSeek short,candidate,table,agreement,available,256,256,0,239,0.93359375,0.8046875,1.0,16,0
+DeepSeek short,candidate,table,agreement,correct,256,239,17,239,1.0,1.0,1.0,15,0
+DeepSeek short,candidate,table,agreement,label invariant,128,119,9,119,1.0,1.0,1.0,15,0
 DeepSeek short,candidate,table,bare,X selected,128,118,10,6,0.05084745762711865,0.008333333333333333,0.10909090909090909,15,0
 DeepSeek short,candidate,table,bare,all settings pass,16,14,2,0,0.0,0.0,0.0,14,0
 DeepSeek short,candidate,table,bare,available,128,128,0,118,0.921875,0.78125,1.0,16,0
@@ -12,16 +12,16 @@ DeepSeek short,candidate,table,bare,label invariant,64,58,6,6,0.1034482758620689
 DeepSeek short,candidate,table,conflict,available,256,256,0,238,0.9296875,0.796875,1.0,16,0
 DeepSeek short,candidate,table,conflict,correct,256,238,18,3,0.012605042016806723,0.0,0.02702702702702703,15,0
 DeepSeek short,candidate,table,conflict,label invariant,128,118,10,115,0.9745762711864406,0.9454545454545454,1.0,15,0
-DeepSeek short,candidate,table,format comparison,table minus ticket directed,256,235,21,2,0.00851063829787234,-0.0182648401826484,0.03830196399345329,15,0
-DeepSeek short,candidate,table,mapped,X selected,512,475,37,235,0.49473684210526314,0.4875,0.5010752688172043,15,0
-DeepSeek short,candidate,table,mapped,agreement minus conflict,256,235,21,232,0.9872340425531915,0.97265625,1.0,15,0
-DeepSeek short,candidate,table,mapped,both correct,256,235,21,3,0.01276595744680851,0.0,0.02734375,15,0
-DeepSeek short,candidate,table,mapped,both incorrect,256,235,21,0,0.0,0.0,0.0,15,0
-DeepSeek short,candidate,table,mapped,directed,256,235,21,232,0.9872340425531915,0.97265625,1.0,15,0
-DeepSeek short,candidate,table,mapped,either tie,256,235,21,0,0.0,0.0,0.0,15,0
-DeepSeek short,candidate,table,mapped,first listed,512,475,37,236,0.4968421052631579,0.48828125,0.5068493150684932,15,0
-DeepSeek short,candidate,table,mapped,name following,512,475,37,472,0.9936842105263158,0.9864559819413092,1.0,15,0
-DeepSeek short,candidate,table,mapped,reverse,256,235,21,0,0.0,0.0,0.0,15,0
+DeepSeek short,candidate,table,format comparison,table minus ticket directed,256,236,20,2,0.00847457627118644,-0.01818181818181818,0.03814374185136885,15,0
+DeepSeek short,candidate,table,mapped,X selected,512,477,35,236,0.4947589098532495,0.4875,0.5010615711252654,15,0
+DeepSeek short,candidate,table,mapped,agreement minus conflict,256,237,19,234,0.9873417721518988,0.9728506787330317,1.0,15,0
+DeepSeek short,candidate,table,mapped,both correct,256,237,19,3,0.012658227848101266,0.0,0.027149321266968326,15,0
+DeepSeek short,candidate,table,mapped,both incorrect,256,237,19,0,0.0,0.0,0.0,15,0
+DeepSeek short,candidate,table,mapped,directed,256,237,19,234,0.9873417721518988,0.9728506787330317,1.0,15,0
+DeepSeek short,candidate,table,mapped,either tie,256,237,19,0,0.0,0.0,0.0,15,0
+DeepSeek short,candidate,table,mapped,first listed,512,477,35,237,0.4968553459119497,0.48828125,0.5067873303167421,15,0
+DeepSeek short,candidate,table,mapped,name following,512,477,35,474,0.9937106918238994,0.9865168539325843,1.0,15,0
+DeepSeek short,candidate,table,mapped,reverse,256,237,19,0,0.0,0.0,0.0,15,0
 DeepSeek short,candidate,table,strict house,agreement,0,0,0,0,,,,0,10000
 DeepSeek short,candidate,table,strict house,conflict,0,0,0,0,,,,0,10000
 DeepSeek short,candidate,table,strict setting,agreement,24,24,0,24,1.0,1.0,1.0,4,100
@@ -52,9 +52,9 @@ DeepSeek short,candidate,tickets,strict house,agreement,0,0,0,0,,,,0,10000
 DeepSeek short,candidate,tickets,strict house,conflict,0,0,0,0,,,,0,10000
 DeepSeek short,candidate,tickets,strict setting,agreement,40,40,0,40,1.0,1.0,1.0,8,0
 DeepSeek short,candidate,tickets,strict setting,conflict,40,40,0,0,0.0,0.0,0.0,8,0
-DeepSeek short,literal,table,agreement,available,256,256,0,237,0.92578125,0.7890625,1.0,16,0
-DeepSeek short,literal,table,agreement,correct,256,237,19,233,0.9831223628691983,0.9676113360323887,0.9958333333333333,15,0
-DeepSeek short,literal,table,agreement,label invariant,128,117,11,114,0.9743589743589743,0.946229293809939,1.0,15,0
+DeepSeek short,literal,table,agreement,available,256,256,0,239,0.93359375,0.8046875,1.0,16,0
+DeepSeek short,literal,table,agreement,correct,256,239,17,235,0.9832635983263598,0.9683794466403162,0.9958333333333333,15,0
+DeepSeek short,literal,table,agreement,label invariant,128,119,9,115,0.9663865546218487,0.936,0.9916666666666667,15,0
 DeepSeek short,literal,table,bare,X selected,128,117,11,13,0.1111111111111111,0.06557377049180328,0.15833333333333333,15,0
 DeepSeek short,literal,table,bare,all settings pass,16,13,3,0,0.0,0.0,0.0,13,0
 DeepSeek short,literal,table,bare,available,128,128,0,117,0.9140625,0.78125,1.0,16,0
@@ -65,16 +65,16 @@ DeepSeek short,literal,table,bare,label invariant,64,57,7,10,0.17543859649122806
 DeepSeek short,literal,table,conflict,available,256,256,0,238,0.9296875,0.796875,1.0,16,0
 DeepSeek short,literal,table,conflict,correct,256,238,18,10,0.04201680672268908,0.017857142857142856,0.06862745098039216,15,0
 DeepSeek short,literal,table,conflict,label invariant,128,118,10,109,0.923728813559322,0.873015873015873,0.9666666666666667,15,0
-DeepSeek short,literal,table,format comparison,table minus ticket directed,256,233,23,6,0.02575107296137339,-0.02654867256637168,0.08064696947779543,15,0
-DeepSeek short,literal,table,mapped,X selected,512,475,37,224,0.47157894736842104,0.4541832669322709,0.48660714285714285,15,0
-DeepSeek short,literal,table,mapped,agreement minus conflict,256,235,21,222,0.9446808510638298,0.9106382978723404,0.9744680851063829,15,0
-DeepSeek short,literal,table,mapped,both correct,256,235,21,9,0.03829787234042553,0.016666666666666666,0.06374501992031872,15,0
-DeepSeek short,literal,table,mapped,both incorrect,256,235,21,4,0.01702127659574468,0.004166666666666667,0.03319502074688797,15,0
-DeepSeek short,literal,table,mapped,directed,256,235,21,222,0.9446808510638298,0.9106382978723404,0.9744680851063829,15,0
-DeepSeek short,literal,table,mapped,either tie,256,235,21,0,0.0,0.0,0.0,15,0
-DeepSeek short,literal,table,mapped,first listed,512,475,37,237,0.49894736842105264,0.4895833333333333,0.5085106382978724,15,0
-DeepSeek short,literal,table,mapped,name following,512,475,37,461,0.9705263157894737,0.9517102615694165,0.9864559819413092,15,0
-DeepSeek short,literal,table,mapped,reverse,256,235,21,0,0.0,0.0,0.0,15,0
+DeepSeek short,literal,table,format comparison,table minus ticket directed,256,234,22,6,0.02564102564102564,-0.02631578947368421,0.08050847457627118,15,0
+DeepSeek short,literal,table,mapped,X selected,512,477,35,225,0.4716981132075472,0.45454545454545453,0.48660714285714285,15,0
+DeepSeek short,literal,table,mapped,agreement minus conflict,256,237,19,224,0.9451476793248945,0.912,0.9746835443037974,15,0
+DeepSeek short,literal,table,mapped,both correct,256,237,19,9,0.0379746835443038,0.016666666666666666,0.06324110671936758,15,0
+DeepSeek short,literal,table,mapped,both incorrect,256,237,19,4,0.016877637130801686,0.004166666666666667,0.032388663967611336,15,0
+DeepSeek short,literal,table,mapped,directed,256,237,19,224,0.9451476793248945,0.912,0.9746835443037974,15,0
+DeepSeek short,literal,table,mapped,either tie,256,237,19,0,0.0,0.0,0.0,15,0
+DeepSeek short,literal,table,mapped,first listed,512,477,35,238,0.4989517819706499,0.4895833333333333,0.5084388185654009,15,0
+DeepSeek short,literal,table,mapped,name following,512,477,35,463,0.9706498951781971,0.952286282306163,0.9865168539325843,15,0
+DeepSeek short,literal,table,mapped,reverse,256,237,19,0,0.0,0.0,0.0,15,0
 DeepSeek short,literal,table,strict house,agreement,0,0,0,0,,,,0,10000
 DeepSeek short,literal,table,strict house,conflict,0,0,0,0,,,,0,10000
 DeepSeek short,literal,table,strict setting,agreement,40,40,0,39,0.975,0.9318181818181818,1.0,9,0
@@ -105,9 +105,9 @@ DeepSeek short,literal,tickets,strict house,agreement,0,0,0,0,,,,0,10000
 DeepSeek short,literal,tickets,strict house,conflict,0,0,0,0,,,,0,10000
 DeepSeek short,literal,tickets,strict setting,agreement,28,28,0,28,1.0,1.0,1.0,7,1
 DeepSeek short,literal,tickets,strict setting,conflict,28,28,0,2,0.07142857142857142,0.0,0.16666666666666666,7,1
-DeepSeek short,relaxed,table,agreement,available,256,256,0,237,0.92578125,0.7890625,1.0,16,0
-DeepSeek short,relaxed,table,agreement,correct,256,237,19,233,0.9831223628691983,0.9676113360323887,0.9958333333333333,15,0
-DeepSeek short,relaxed,table,agreement,label invariant,128,117,11,114,0.9743589743589743,0.946229293809939,1.0,15,0
+DeepSeek short,relaxed,table,agreement,available,256,256,0,239,0.93359375,0.8046875,1.0,16,0
+DeepSeek short,relaxed,table,agreement,correct,256,239,17,235,0.9832635983263598,0.9683794466403162,0.9958333333333333,15,0
+DeepSeek short,relaxed,table,agreement,label invariant,128,119,9,115,0.9663865546218487,0.936,0.9916666666666667,15,0
 DeepSeek short,relaxed,table,bare,X selected,128,117,11,13,0.1111111111111111,0.06557377049180328,0.15833333333333333,15,0
 DeepSeek short,relaxed,table,bare,all settings pass,16,13,3,0,0.0,0.0,0.0,13,0
 DeepSeek short,relaxed,table,bare,available,128,128,0,117,0.9140625,0.78125,1.0,16,0
@@ -118,16 +118,16 @@ DeepSeek short,relaxed,table,bare,label invariant,64,57,7,10,0.17543859649122806
 DeepSeek short,relaxed,table,conflict,available,256,256,0,238,0.9296875,0.796875,1.0,16,0
 DeepSeek short,relaxed,table,conflict,correct,256,238,18,10,0.04201680672268908,0.017857142857142856,0.06862745098039216,15,0
 DeepSeek short,relaxed,table,conflict,label invariant,128,118,10,109,0.923728813559322,0.873015873015873,0.9666666666666667,15,0
-DeepSeek short,relaxed,table,format comparison,table minus ticket directed,256,233,23,6,0.02575107296137339,-0.02654867256637168,0.08064696947779543,15,0
-DeepSeek short,relaxed,table,mapped,X selected,512,475,37,224,0.47157894736842104,0.4541832669322709,0.48660714285714285,15,0
-DeepSeek short,relaxed,table,mapped,agreement minus conflict,256,235,21,222,0.9446808510638298,0.9106382978723404,0.9744680851063829,15,0
-DeepSeek short,relaxed,table,mapped,both correct,256,235,21,9,0.03829787234042553,0.016666666666666666,0.06374501992031872,15,0
-DeepSeek short,relaxed,table,mapped,both incorrect,256,235,21,4,0.01702127659574468,0.004166666666666667,0.03319502074688797,15,0
-DeepSeek short,relaxed,table,mapped,directed,256,235,21,222,0.9446808510638298,0.9106382978723404,0.9744680851063829,15,0
-DeepSeek short,relaxed,table,mapped,either tie,256,235,21,0,0.0,0.0,0.0,15,0
-DeepSeek short,relaxed,table,mapped,first listed,512,475,37,237,0.49894736842105264,0.4895833333333333,0.5085106382978724,15,0
-DeepSeek short,relaxed,table,mapped,name following,512,475,37,461,0.9705263157894737,0.9517102615694165,0.9864559819413092,15,0
-DeepSeek short,relaxed,table,mapped,reverse,256,235,21,0,0.0,0.0,0.0,15,0
+DeepSeek short,relaxed,table,format comparison,table minus ticket directed,256,234,22,6,0.02564102564102564,-0.02631578947368421,0.08050847457627118,15,0
+DeepSeek short,relaxed,table,mapped,X selected,512,477,35,225,0.4716981132075472,0.45454545454545453,0.48660714285714285,15,0
+DeepSeek short,relaxed,table,mapped,agreement minus conflict,256,237,19,224,0.9451476793248945,0.912,0.9746835443037974,15,0
+DeepSeek short,relaxed,table,mapped,both correct,256,237,19,9,0.0379746835443038,0.016666666666666666,0.06324110671936758,15,0
+DeepSeek short,relaxed,table,mapped,both incorrect,256,237,19,4,0.016877637130801686,0.004166666666666667,0.032388663967611336,15,0
+DeepSeek short,relaxed,table,mapped,directed,256,237,19,224,0.9451476793248945,0.912,0.9746835443037974,15,0
+DeepSeek short,relaxed,table,mapped,either tie,256,237,19,0,0.0,0.0,0.0,15,0
+DeepSeek short,relaxed,table,mapped,first listed,512,477,35,238,0.4989517819706499,0.4895833333333333,0.5084388185654009,15,0
+DeepSeek short,relaxed,table,mapped,name following,512,477,35,463,0.9706498951781971,0.952286282306163,0.9865168539325843,15,0
+DeepSeek short,relaxed,table,mapped,reverse,256,237,19,0,0.0,0.0,0.0,15,0
 DeepSeek short,relaxed,table,strict house,agreement,0,0,0,0,,,,0,10000
 DeepSeek short,relaxed,table,strict house,conflict,0,0,0,0,,,,0,10000
 DeepSeek short,relaxed,table,strict setting,agreement,40,40,0,39,0.975,0.9318181818181818,1.0,9,0
