@@ -41,10 +41,10 @@ We reused 1,280 existing Yes or No answers on the hosted inventory. An individua
 
 This separate study compares predictions after showing each card. It includes neutral assignments and does not supply X/Y responses. The cumulative snapshot includes the four pilot prompts once.
 
-Of 576 planned prompts, 421 were attempted. There were 285 completed responses, 134 length stops and 2 unknown outcomes. The neutral condition accounted for 128 length stops in 132 attempts.
+Of 576 planned prompts, 433 were attempted. There were 297 completed responses, 134 length stops and 2 unknown outcomes. The neutral condition accounted for 128 length stops in 132 attempts.
 
-Literal binary replies resolved 19 of 64 informative exchanges. Of these, 19 ranked both mappings correctly. The possible number of directed switches across the full sample ranges from 0 to 21.
+Literal binary replies resolved 19 of 64 informative exchanges. Of these, 19 ranked both mappings correctly. The possible number of directed switches across the full sample ranges from 0 to 19.
 
-Candidate probability rankings resolved 41 of 64 informative exchanges. Of these, 41 ranked both mappings correctly. The possible number of directed switches across the full sample ranges from 0 to 18.
+Candidate probability rankings resolved 43 of 64 informative exchanges. Of these, 43 ranked both mappings correctly. The possible number of directed switches across the full sample ranges from 0 to 16.
 
 The observed subset can be selective. [Binary reasoning metrics](native/metrics.json) include the matched disabled results, transitions and uncertainty due to unavailable answers. [CPU replay](replay.py) rebuilds both analyses.
