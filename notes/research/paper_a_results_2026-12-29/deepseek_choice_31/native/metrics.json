@@ -1,9 +1,9 @@
 {
-  "attempted": 565,
+  "attempted": 576,
   "attempted_by_rule": {
     "10": {
       "completed": 5,
-      "truncated": 175,
+      "truncated": 186,
       "uncertain_charge": 1
     },
     "18": {
@@ -53,7 +53,7 @@
         0,
         0
       ],
-      "disabled_available_on_attempted": 565,
+      "disabled_available_on_attempted": 576,
       "distinctions": {
         "agreement": {
           "correct": 54,
@@ -134,7 +134,7 @@
         0,
         4
       ],
-      "disabled_available_on_attempted": 565,
+      "disabled_available_on_attempted": 576,
       "distinctions": {
         "agreement": {
           "correct": 59,
@@ -179,9 +179,8 @@
   },
   "status": {
     "completed": 380,
-    "truncated": 183,
-    "uncertain_charge": 2,
-    "unsent": 11
+    "truncated": 194,
+    "uncertain_charge": 2
   },
   "strict": {
     "disabled_full": {
@@ -223,7 +222,7 @@
         0,
         6
       ],
-      "disabled_available_on_attempted": 563,
+      "disabled_available_on_attempted": 574,
       "distinctions": {
         "agreement": {
           "correct": 39,
@@ -270,7 +269,7 @@
     }
   },
   "token_usage": {
-    "output_tokens": 2865531,
-    "reasoning_tokens": 2864319
+    "output_tokens": 2955643,
+    "reasoning_tokens": 2954431
   }
 }

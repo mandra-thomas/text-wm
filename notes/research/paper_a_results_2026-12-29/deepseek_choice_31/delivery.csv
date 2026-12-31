@@ -1,4 +1,10 @@
 condition,format,status,kind,count
+DeepSeek high,table,completed,literal,5
+DeepSeek high,table,truncated,truncated,1
+DeepSeek high,table,unsent,unsent,34
+DeepSeek high,tickets,completed,literal,9
+DeepSeek high,tickets,completed,malformed,1
+DeepSeek high,tickets,unsent,unsent,30
 DeepSeek short,table,completed,literal,639
 DeepSeek short,table,completed,malformed,1
 DeepSeek short,tickets,completed,literal,633
