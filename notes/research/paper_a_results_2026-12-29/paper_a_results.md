@@ -1,5 +1,7 @@
 # Paper A experiments on prediction, goal assignment and reasoning
 
+**[Gemma on dictionary choice, row order and unrelated definitions](rule_controls/report.md)**
+
 **[Gemma native reasoning on all 16 matched houses](overnight_31/report.md)**
 
 **[Gemma across 14 houses, complementary questions and 389 DeepSeek attempts](update_0026/report.md)**
