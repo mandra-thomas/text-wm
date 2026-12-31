@@ -1,0 +1,7 @@
+format,outcome,n,follows_name,opposite,stable,unresolved
+table,choice,128,128,0,0,0
+table,reply,128,0,0,0,128
+table,score,128,119,2,7,0
+tickets,choice,128,128,0,0,0
+tickets,reply,128,115,0,0,13
+tickets,score,128,125,0,3,0
