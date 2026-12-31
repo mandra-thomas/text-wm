@@ -2,8 +2,8 @@ cell,format,status,kind,slots
 00,table,completed,literal,512
 00,tickets,completed,literal,509
 00,tickets,truncated,truncated,3
-01,table,completed,literal,310
-01,table,unsent,unsent,202
+01,table,completed,literal,316
+01,table,unsent,unsent,196
 01,tickets,completed,literal,287
 01,tickets,completed,malformed,1
 01,tickets,unsent,unsent,224

@@ -2,7 +2,7 @@
 
 Does naming the target change the chosen card when the question asks explicitly about statistical evidence and the dictionary has a neutral heading?
 
-**Interim coverage.** The original study contributes 1,280 of 1,280 attempted slots. This extension contributes 2,902 of 3,328. The [prospective protocol](protocol.md) describes the prompt changes. All results here use thinking disabled. The [native reasoning and binary controls](../deepseek_choice_31/report.md) are separate.
+**Interim coverage.** The original study contributes 1,280 of 1,280 attempted slots. This extension contributes 2,908 of 3,328. The [prospective protocol](protocol.md) describes the prompt changes. All results here use thinking disabled. The [native reasoning and binary controls](../deepseek_choice_31/report.md) are separate.
 
 Table. On matched bare choices, evidential wording changed accuracy by -7.9 points across 127 choices. Conflict accuracy on matched presentations changed from 4.8% to 28.0%. Neutral agreement accuracy was 88.0% on this support. On settings passing both bare directions, neutral conflict choices were correct in 3/8 presentations.
 
@@ -17,7 +17,7 @@ Tickets. On matched bare choices, evidential wording changed accuracy by -0.8 po
 | Original, pickup | 1024 | 1021 | 3 | 0 |
 | Evidential, neutral | 1024 | 1012 | 12 | 0 |
 | Evidential, pickup | 1024 | 1012 | 12 | 0 |
-| Original, neutral | 598 | 597 | 1 | 426 |
+| Original, neutral | 604 | 603 | 1 | 420 |
 
 The tables use completed literal choices. A dash means no matched observation. Accuracy and switch rates are percentages. Penalties, losses and contrasts are percentage points with 95% scenario bootstrap intervals where at least two blocks contribute. Interim comparisons may have different support.
 
@@ -35,7 +35,7 @@ Bare results count correct choices and settings passing both statistical directi
 | Original, pickup | 256 | 98.4 | 4.7 | 93.8 [90.2, 96.9] | 52.8 [46.5, 58.7] | 93.8 | 4.7 |
 | Evidential, neutral | 250 | 88.0 | 28.0 | 60.0 [51.6, 68.0] | 21.8 [15.4, 28.3] | 60.0 | 28.0 |
 | Evidential, pickup | 251 | 83.3 | 28.3 | 55.0 [46.6, 62.8] | 21.3 [15.9, 26.6] | 55.4 | 27.9 |
-| Original, neutral | 155 | 99.4 | 9.7 | 89.7 [80.6, 96.4] | 47.1 [36.4, 56.7] | 89.7 | 9.7 |
+| Original, neutral | 158 | 99.4 | 10.1 | 89.2 [80.3, 96.1] | 46.8 [36.4, 56.4] | 89.2 | 10.1 |
 
 Each change below compares the same presentations throughout. A negative change means the penalty shrank. The interaction measures how much more the neutral heading changes the penalty with the evidential question. Its four constituent pairs appear in order of original pickup, original neutral, evidential pickup and evidential neutral.
 
@@ -43,10 +43,10 @@ Each change below compares the same presentations throughout. A negative change 
 |---|---:|---|---|---:|
 | Both changes | 250 | 98.4 / 4.8 | 88.0 / 28.0 | -33.6 [-40.1, -27.1] |
 | Question with pickup heading | 251 | 98.4 / 4.8 | 83.3 / 28.3 | -38.6 [-47.0, -31.0] |
-| Question with neutral heading | 151 | 99.3 / 9.9 | 88.1 / 30.5 | -31.8 [-40.5, -24.0] |
-| Heading with original question | 155 | 98.1 / 3.2 | 99.4 / 9.7 | -5.2 [-11.7, 0.7] |
+| Question with neutral heading | 154 | 99.4 / 10.4 | 87.7 / 31.2 | -32.5 [-41.3, -24.3] |
+| Heading with original question | 158 | 98.1 / 3.2 | 99.4 / 10.1 | -5.7 [-12.0, 0.0] |
 | Heading with evidential question | 245 | 83.7 / 28.2 | 87.8 / 28.2 | 4.1 [-3.6, 12.7] |
-| Interaction | 148 | 98.0 / 3.4, 99.3 / 10.1 | 83.1 / 27.0, 87.8 / 31.1 | 6.1 [-6.6, 19.9] |
+| Interaction | 151 | 98.0 / 3.3, 99.3 / 10.6 | 83.4 / 27.8, 87.4 / 31.8 | 6.0 [-6.4, 19.6] |
 
 ### When the model was correct in both bare directions
 
