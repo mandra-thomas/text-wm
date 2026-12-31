@@ -9,13 +9,10 @@ cell,format,status,kind,slots
 0B,tickets,completed,literal,124
 0B,tickets,completed,malformed,1
 0B,tickets,truncated,truncated,3
-10,table,completed,literal,412
-10,table,truncated,truncated,4
-10,table,unsent,unsent,96
-10,tickets,completed,literal,387
-10,tickets,in_flight,in_flight,4
-10,tickets,truncated,truncated,6
-10,tickets,unsent,unsent,115
+10,table,completed,literal,507
+10,table,truncated,truncated,5
+10,tickets,completed,literal,505
+10,tickets,truncated,truncated,7
 11,table,completed,decorated,1
 11,table,completed,literal,506
 11,table,truncated,truncated,5
