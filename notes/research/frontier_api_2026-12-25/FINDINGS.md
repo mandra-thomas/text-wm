@@ -5,7 +5,7 @@ The core release contains 16,730 attempted panel items across 125 model, effort 
 | Provider | Unique calls | Unresolved charges | Estimated usage cost | Conservative liability |
 |---|---:|---:|---:|---:|
 | openai | 21,475 | 4 | 41.376925 | 97.049541 |
-| deepseek | 42,913 | 11 | 20.194897 | 49.196178 |
+| deepseek | 42,981 | 11 | 20.758881 | 50.345051 |
 
 ## Main experimental comparisons
 
@@ -368,4 +368,4 @@ For settled retrieval and workshop failures, a positive contrast means the indic
 
 The [live matrix](MATRIX.md) records which gates passed for each setting. The [full estimates](estimates.json) include all released endpoints and the [evidence guide](RESULTS_GUIDE.md) describes the observation data and offline checks.
 
-Core scientific checkpoint `6797e07a68822676c93ba964968647425e25ff88084ba984174e168ed39ee3e3`.
+Core scientific checkpoint `baedffa481aa98996762607164ce122f0b5a61daa95310c6f569ed68d175a2f8`.
