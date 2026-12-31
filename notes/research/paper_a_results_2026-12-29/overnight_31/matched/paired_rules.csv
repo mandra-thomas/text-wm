@@ -1,0 +1,9 @@
+cohort,mode,form,houses,individual,mapped,exchanges,correct,statistical,name,agreement,together,directed,individual_changes,conflict_pairs_correct
+native,short,table,0 7 10 13 18 21 27 28 33 39 40 46 49 52 58 63,640,512,128,348,246,294,470,88,0,214,0
+native,short,tickets,0 7 10 13 18 21 27 28 33 39 40 46 49 52 58 63,640,512,128,345,269,499,243,0,115,243,0
+native,native,table,0 7 10 13 18 21 27 28 33 39 40 46 49 52 58 63,640,512,128,639,512,256,256,0,0,0,128
+native,native,tickets,0 7 10 13 18 21 27 28 33 39 40 46 49 52 58 63,640,512,128,640,512,256,256,0,0,0,128
+worked,short,table,0 7 10 13,160,128,32,86,62,72,116,22,0,52,0
+worked,short,tickets,0 7 10 13,160,128,32,85,66,126,62,0,30,62,0
+worked,worked,table,0 7 10 13,160,128,32,155,123,61,65,0,0,5,31
+worked,worked,tickets,0 7 10 13,160,128,32,160,128,64,64,0,0,0,32

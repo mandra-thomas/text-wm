@@ -1,5 +1,7 @@
 # Paper A experiments on prediction, goal assignment and reasoning
 
+**[Gemma native reasoning on all 16 matched houses](overnight_31/report.md)**
+
 **[Gemma across 14 houses, complementary questions and 389 DeepSeek attempts](update_0026/report.md)**
 
 **[Which comparisons improved with reasoning? Paired results for Qwen, Gemma and DeepSeek](paired_2252/report.md)**
