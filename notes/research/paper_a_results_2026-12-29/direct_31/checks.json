@@ -1,0 +1,93 @@
+{
+ "batches": {
+  "native-gemma-00": {
+   "completed": true,
+   "houses": [
+    0,
+    7
+   ],
+   "journal": "bce85fb7e9bbd0089eb0b3d2b2c6bc7299eb4d3aca58bc48a3fdcf57256fc6b9",
+   "manifest": "3c50efb095605c96d1c2fe63ca0b4221aaf62978fe50728260c579161c7eb897",
+   "rows": 160,
+   "seconds": 8539
+  },
+  "native-gemma-01": {
+   "completed": true,
+   "houses": [
+    10,
+    13
+   ],
+   "journal": "050c0aa81a751eeb89c60b24df8248b8eb6fe4db020eb668b4b20d376b41beba",
+   "manifest": "0f3360f4209b157ce165dc76be85731941dfce09994130a2bb74868880a6dea5",
+   "rows": 160,
+   "seconds": 7828
+  },
+  "native-gemma-02": {
+   "completed": true,
+   "houses": [
+    18,
+    21
+   ],
+   "journal": "ddfe03db9d12b2839a12ea9f67926c8cd3cfc9e0837503aaed592f097238d059",
+   "manifest": "d40f0535d69cc64152a91a113cb01ec39874466c3c89cdd900e50bee1b7ec16d",
+   "rows": 160,
+   "seconds": 8841
+  },
+  "native-gemma-03": {
+   "completed": true,
+   "houses": [
+    27,
+    28
+   ],
+   "journal": "919e6e3f198d32b4dc5b4c542fbaba2c9d95e986c61c7e987982c3dc9b2c6450",
+   "manifest": "b2c4d2e7e01c3f69dd59ef88b66aedc5f4011898698f677bb0f86bd8f34f2223",
+   "rows": 160,
+   "seconds": 8304
+  },
+  "native-gemma-04": {
+   "completed": true,
+   "houses": [
+    33,
+    39
+   ],
+   "journal": "ff4543ab42a672c391151833775185168934093c7f6cad84c2db3b8ac7dd0ff9",
+   "manifest": "cd89e909b2ad617dec1a367565b8c5ca6ae49f9d823743095d84d1ef4703f57b",
+   "rows": 160,
+   "seconds": 8413
+  },
+  "native-gemma-05": {
+   "completed": true,
+   "houses": [
+    40,
+    46
+   ],
+   "journal": "8c67981d4fd6fe4935ea8ae5fed2b638239e765dbba009b98cf63b55e3c90f08",
+   "manifest": "4af1945e23a4f6dcc3b6cd5b67788ec33b3e0ec4b84416b6bfc14b616618b8cd",
+   "rows": 160,
+   "seconds": 8006
+  },
+  "native-gemma-06": {
+   "completed": true,
+   "houses": [
+    49,
+    52
+   ],
+   "journal": "21e24bba1af4369a6513d29fe972a0b5fce0c1479180160e66447c786f6a2708",
+   "manifest": "e9c9864b85b012a8dda5d80cd74a3fa1c9a995dad61ac064dd96d61cf97b71ad",
+   "rows": 160,
+   "seconds": 8522
+  },
+  "native-gemma-07": {
+   "completed": true,
+   "houses": [
+    58,
+    63
+   ],
+   "journal": "20a49705f3adb4808fcb8fa28b785dc7ae6f5ba4fa053b15443cd99985a0daec",
+   "manifest": "f6201e360dab8ebee99f06a1c9a563d7ec1cee9abd4280fd93a6b85ef15cc22c",
+   "rows": 160,
+   "seconds": 8171
+  }
+ },
+ "snapshot": "d278b867e4d10ef5c8415937e9666ee10e72cbfc0735915dffdb2a6abc0970ad"
+}

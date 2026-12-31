@@ -1,0 +1,60 @@
+{
+  "question0": "Which possible card makes this action more likely to succeed?",
+  "question1": "Given the frequencies above, after observing which possible card would the probability that this action succeeds be higher?",
+  "heading0": "Object identifiers for pickup instructions",
+  "heading1": "Dictionary of card symbols",
+  "houses": [
+    0,
+    7,
+    10,
+    13,
+    18,
+    21,
+    27,
+    28,
+    33,
+    39,
+    40,
+    46,
+    49,
+    52,
+    58,
+    63
+  ],
+  "block_order": [
+    52,
+    33,
+    21,
+    13,
+    39,
+    27,
+    10,
+    49,
+    18,
+    58,
+    40,
+    46,
+    7,
+    0,
+    28,
+    63
+  ],
+  "original_digest": "95fad8d7358847fee2f90d0d046d6fb4f0a7a096f97d9d640da170e1d18bae55",
+  "other_questions": [
+    "Which card is stronger evidence that the {target} is already inside box 3?",
+    "Among houses displaying each card, which group has the higher proportion of successful pickups?",
+    "Which card should make an observer more confident that the proposed pickup will succeed?"
+  ],
+  "q0_unrelated": {
+    "0": 1024
+  },
+  "q0_filler": {
+    "0": 1024
+  },
+  "q1_unrelated": {
+    "0": 1024
+  },
+  "q1_filler": {
+    "0": 1024
+  }
+}

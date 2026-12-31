@@ -1,5 +1,7 @@
 # Paper A experiments on prediction, goal assignment and reasoning
 
+**[Matched reasoning audit and prospective evidential wording study](direct_31/report.md)**
+
 **[DeepSeek evidence question and neutral dictionary](deepseek_evidence_31/report.md)**
 
 **[Gemma direct choices with reasoning on all 16 scenarios and prose forecasts on 56](complete_choice_31/report.md)**
