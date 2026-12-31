@@ -1,9 +1,9 @@
 condition,format,status,kind,count
 DeepSeek high,table,completed,ambiguous,1
-DeepSeek high,table,completed,literal,139
-DeepSeek high,table,truncated,truncated,48
+DeepSeek high,table,completed,literal,160
+DeepSeek high,table,truncated,truncated,67
 DeepSeek high,table,unsent,unsent,12
-DeepSeek high,tickets,completed,literal,190
+DeepSeek high,tickets,completed,literal,230
 DeepSeek high,tickets,completed,malformed,1
 DeepSeek high,tickets,truncated,truncated,1
 DeepSeek high,tickets,unsent,unsent,8
