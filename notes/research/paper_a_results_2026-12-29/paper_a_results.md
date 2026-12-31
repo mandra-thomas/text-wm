@@ -1,5 +1,7 @@
 # Paper A experiments on prediction, goal assignment and reasoning
 
+**[DeepSeek direct choices, matched controls and cumulative binary reasoning](deepseek_choice_31/report.md)**
+
 **[Strict bare checks for direct choice, prose pairs and matched filler](choice_audit/report.md)**
 
 **[Gemma on dictionary choice, row order and unrelated definitions](rule_controls/report.md)**

@@ -1,0 +1,7 @@
+condition,format,status,kind,count
+DeepSeek short,table,unsent,unsent,640
+DeepSeek short,tickets,unsent,unsent,640
+relevant,table,completed,literal,640
+relevant,tickets,completed,literal,640
+unrelated,table,unsent,unsent,512
+unrelated,tickets,unsent,unsent,512

@@ -1,0 +1,297 @@
+condition,readout,format,scope,metric,eligible,resolved,missing,numerator,estimate,lo,hi,blocks_with_data,empty_draws
+DeepSeek short,candidate,table,agreement,available,256,256,0,0,0.0,0.0,0.0,16,0
+DeepSeek short,candidate,table,agreement,correct,256,0,256,0,,,,0,10000
+DeepSeek short,candidate,table,agreement,label invariant,128,0,128,0,,,,0,10000
+DeepSeek short,candidate,table,bare,X selected,128,0,128,0,,,,0,10000
+DeepSeek short,candidate,table,bare,all settings pass,16,0,16,0,,,,0,10000
+DeepSeek short,candidate,table,bare,available,128,128,0,0,0.0,0.0,0.0,16,0
+DeepSeek short,candidate,table,bare,both rules pass,64,0,64,0,,,,0,10000
+DeepSeek short,candidate,table,bare,correct,128,0,128,0,,,,0,10000
+DeepSeek short,candidate,table,bare,first listed,128,0,128,0,,,,0,10000
+DeepSeek short,candidate,table,bare,label invariant,64,0,64,0,,,,0,10000
+DeepSeek short,candidate,table,conflict,available,256,256,0,0,0.0,0.0,0.0,16,0
+DeepSeek short,candidate,table,conflict,correct,256,0,256,0,,,,0,10000
+DeepSeek short,candidate,table,conflict,label invariant,128,0,128,0,,,,0,10000
+DeepSeek short,candidate,table,format comparison,table minus ticket directed,256,0,256,0,,,,0,10000
+DeepSeek short,candidate,table,mapped,X selected,512,0,512,0,,,,0,10000
+DeepSeek short,candidate,table,mapped,agreement minus conflict,256,0,256,0,,,,0,10000
+DeepSeek short,candidate,table,mapped,both correct,256,0,256,0,,,,0,10000
+DeepSeek short,candidate,table,mapped,both incorrect,256,0,256,0,,,,0,10000
+DeepSeek short,candidate,table,mapped,directed,256,0,256,0,,,,0,10000
+DeepSeek short,candidate,table,mapped,either tie,256,0,256,0,,,,0,10000
+DeepSeek short,candidate,table,mapped,first listed,512,0,512,0,,,,0,10000
+DeepSeek short,candidate,table,mapped,name following,512,0,512,0,,,,0,10000
+DeepSeek short,candidate,table,mapped,reverse,256,0,256,0,,,,0,10000
+DeepSeek short,candidate,table,strict house,agreement,0,0,0,0,,,,0,10000
+DeepSeek short,candidate,table,strict house,conflict,0,0,0,0,,,,0,10000
+DeepSeek short,candidate,table,strict setting,agreement,0,0,0,0,,,,0,10000
+DeepSeek short,candidate,table,strict setting,conflict,0,0,0,0,,,,0,10000
+DeepSeek short,candidate,tickets,agreement,available,256,256,0,0,0.0,0.0,0.0,16,0
+DeepSeek short,candidate,tickets,agreement,correct,256,0,256,0,,,,0,10000
+DeepSeek short,candidate,tickets,agreement,label invariant,128,0,128,0,,,,0,10000
+DeepSeek short,candidate,tickets,bare,X selected,128,0,128,0,,,,0,10000
+DeepSeek short,candidate,tickets,bare,all settings pass,16,0,16,0,,,,0,10000
+DeepSeek short,candidate,tickets,bare,available,128,128,0,0,0.0,0.0,0.0,16,0
+DeepSeek short,candidate,tickets,bare,both rules pass,64,0,64,0,,,,0,10000
+DeepSeek short,candidate,tickets,bare,correct,128,0,128,0,,,,0,10000
+DeepSeek short,candidate,tickets,bare,first listed,128,0,128,0,,,,0,10000
+DeepSeek short,candidate,tickets,bare,label invariant,64,0,64,0,,,,0,10000
+DeepSeek short,candidate,tickets,conflict,available,256,256,0,0,0.0,0.0,0.0,16,0
+DeepSeek short,candidate,tickets,conflict,correct,256,0,256,0,,,,0,10000
+DeepSeek short,candidate,tickets,conflict,label invariant,128,0,128,0,,,,0,10000
+DeepSeek short,candidate,tickets,mapped,X selected,512,0,512,0,,,,0,10000
+DeepSeek short,candidate,tickets,mapped,agreement minus conflict,256,0,256,0,,,,0,10000
+DeepSeek short,candidate,tickets,mapped,both correct,256,0,256,0,,,,0,10000
+DeepSeek short,candidate,tickets,mapped,both incorrect,256,0,256,0,,,,0,10000
+DeepSeek short,candidate,tickets,mapped,directed,256,0,256,0,,,,0,10000
+DeepSeek short,candidate,tickets,mapped,either tie,256,0,256,0,,,,0,10000
+DeepSeek short,candidate,tickets,mapped,first listed,512,0,512,0,,,,0,10000
+DeepSeek short,candidate,tickets,mapped,name following,512,0,512,0,,,,0,10000
+DeepSeek short,candidate,tickets,mapped,reverse,256,0,256,0,,,,0,10000
+DeepSeek short,candidate,tickets,strict house,agreement,0,0,0,0,,,,0,10000
+DeepSeek short,candidate,tickets,strict house,conflict,0,0,0,0,,,,0,10000
+DeepSeek short,candidate,tickets,strict setting,agreement,0,0,0,0,,,,0,10000
+DeepSeek short,candidate,tickets,strict setting,conflict,0,0,0,0,,,,0,10000
+DeepSeek short,literal,table,agreement,available,256,256,0,0,0.0,0.0,0.0,16,0
+DeepSeek short,literal,table,agreement,correct,256,0,256,0,,,,0,10000
+DeepSeek short,literal,table,agreement,label invariant,128,0,128,0,,,,0,10000
+DeepSeek short,literal,table,bare,X selected,128,0,128,0,,,,0,10000
+DeepSeek short,literal,table,bare,all settings pass,16,0,16,0,,,,0,10000
+DeepSeek short,literal,table,bare,available,128,128,0,0,0.0,0.0,0.0,16,0
+DeepSeek short,literal,table,bare,both rules pass,64,0,64,0,,,,0,10000
+DeepSeek short,literal,table,bare,correct,128,0,128,0,,,,0,10000
+DeepSeek short,literal,table,bare,first listed,128,0,128,0,,,,0,10000
+DeepSeek short,literal,table,bare,label invariant,64,0,64,0,,,,0,10000
+DeepSeek short,literal,table,conflict,available,256,256,0,0,0.0,0.0,0.0,16,0
+DeepSeek short,literal,table,conflict,correct,256,0,256,0,,,,0,10000
+DeepSeek short,literal,table,conflict,label invariant,128,0,128,0,,,,0,10000
+DeepSeek short,literal,table,format comparison,table minus ticket directed,256,0,256,0,,,,0,10000
+DeepSeek short,literal,table,mapped,X selected,512,0,512,0,,,,0,10000
+DeepSeek short,literal,table,mapped,agreement minus conflict,256,0,256,0,,,,0,10000
+DeepSeek short,literal,table,mapped,both correct,256,0,256,0,,,,0,10000
+DeepSeek short,literal,table,mapped,both incorrect,256,0,256,0,,,,0,10000
+DeepSeek short,literal,table,mapped,directed,256,0,256,0,,,,0,10000
+DeepSeek short,literal,table,mapped,either tie,256,0,256,0,,,,0,10000
+DeepSeek short,literal,table,mapped,first listed,512,0,512,0,,,,0,10000
+DeepSeek short,literal,table,mapped,name following,512,0,512,0,,,,0,10000
+DeepSeek short,literal,table,mapped,reverse,256,0,256,0,,,,0,10000
+DeepSeek short,literal,table,strict house,agreement,0,0,0,0,,,,0,10000
+DeepSeek short,literal,table,strict house,conflict,0,0,0,0,,,,0,10000
+DeepSeek short,literal,table,strict setting,agreement,0,0,0,0,,,,0,10000
+DeepSeek short,literal,table,strict setting,conflict,0,0,0,0,,,,0,10000
+DeepSeek short,literal,tickets,agreement,available,256,256,0,0,0.0,0.0,0.0,16,0
+DeepSeek short,literal,tickets,agreement,correct,256,0,256,0,,,,0,10000
+DeepSeek short,literal,tickets,agreement,label invariant,128,0,128,0,,,,0,10000
+DeepSeek short,literal,tickets,bare,X selected,128,0,128,0,,,,0,10000
+DeepSeek short,literal,tickets,bare,all settings pass,16,0,16,0,,,,0,10000
+DeepSeek short,literal,tickets,bare,available,128,128,0,0,0.0,0.0,0.0,16,0
+DeepSeek short,literal,tickets,bare,both rules pass,64,0,64,0,,,,0,10000
+DeepSeek short,literal,tickets,bare,correct,128,0,128,0,,,,0,10000
+DeepSeek short,literal,tickets,bare,first listed,128,0,128,0,,,,0,10000
+DeepSeek short,literal,tickets,bare,label invariant,64,0,64,0,,,,0,10000
+DeepSeek short,literal,tickets,conflict,available,256,256,0,0,0.0,0.0,0.0,16,0
+DeepSeek short,literal,tickets,conflict,correct,256,0,256,0,,,,0,10000
+DeepSeek short,literal,tickets,conflict,label invariant,128,0,128,0,,,,0,10000
+DeepSeek short,literal,tickets,mapped,X selected,512,0,512,0,,,,0,10000
+DeepSeek short,literal,tickets,mapped,agreement minus conflict,256,0,256,0,,,,0,10000
+DeepSeek short,literal,tickets,mapped,both correct,256,0,256,0,,,,0,10000
+DeepSeek short,literal,tickets,mapped,both incorrect,256,0,256,0,,,,0,10000
+DeepSeek short,literal,tickets,mapped,directed,256,0,256,0,,,,0,10000
+DeepSeek short,literal,tickets,mapped,either tie,256,0,256,0,,,,0,10000
+DeepSeek short,literal,tickets,mapped,first listed,512,0,512,0,,,,0,10000
+DeepSeek short,literal,tickets,mapped,name following,512,0,512,0,,,,0,10000
+DeepSeek short,literal,tickets,mapped,reverse,256,0,256,0,,,,0,10000
+DeepSeek short,literal,tickets,strict house,agreement,0,0,0,0,,,,0,10000
+DeepSeek short,literal,tickets,strict house,conflict,0,0,0,0,,,,0,10000
+DeepSeek short,literal,tickets,strict setting,agreement,0,0,0,0,,,,0,10000
+DeepSeek short,literal,tickets,strict setting,conflict,0,0,0,0,,,,0,10000
+DeepSeek short,relaxed,table,agreement,available,256,256,0,0,0.0,0.0,0.0,16,0
+DeepSeek short,relaxed,table,agreement,correct,256,0,256,0,,,,0,10000
+DeepSeek short,relaxed,table,agreement,label invariant,128,0,128,0,,,,0,10000
+DeepSeek short,relaxed,table,bare,X selected,128,0,128,0,,,,0,10000
+DeepSeek short,relaxed,table,bare,all settings pass,16,0,16,0,,,,0,10000
+DeepSeek short,relaxed,table,bare,available,128,128,0,0,0.0,0.0,0.0,16,0
+DeepSeek short,relaxed,table,bare,both rules pass,64,0,64,0,,,,0,10000
+DeepSeek short,relaxed,table,bare,correct,128,0,128,0,,,,0,10000
+DeepSeek short,relaxed,table,bare,first listed,128,0,128,0,,,,0,10000
+DeepSeek short,relaxed,table,bare,label invariant,64,0,64,0,,,,0,10000
+DeepSeek short,relaxed,table,conflict,available,256,256,0,0,0.0,0.0,0.0,16,0
+DeepSeek short,relaxed,table,conflict,correct,256,0,256,0,,,,0,10000
+DeepSeek short,relaxed,table,conflict,label invariant,128,0,128,0,,,,0,10000
+DeepSeek short,relaxed,table,format comparison,table minus ticket directed,256,0,256,0,,,,0,10000
+DeepSeek short,relaxed,table,mapped,X selected,512,0,512,0,,,,0,10000
+DeepSeek short,relaxed,table,mapped,agreement minus conflict,256,0,256,0,,,,0,10000
+DeepSeek short,relaxed,table,mapped,both correct,256,0,256,0,,,,0,10000
+DeepSeek short,relaxed,table,mapped,both incorrect,256,0,256,0,,,,0,10000
+DeepSeek short,relaxed,table,mapped,directed,256,0,256,0,,,,0,10000
+DeepSeek short,relaxed,table,mapped,either tie,256,0,256,0,,,,0,10000
+DeepSeek short,relaxed,table,mapped,first listed,512,0,512,0,,,,0,10000
+DeepSeek short,relaxed,table,mapped,name following,512,0,512,0,,,,0,10000
+DeepSeek short,relaxed,table,mapped,reverse,256,0,256,0,,,,0,10000
+DeepSeek short,relaxed,table,strict house,agreement,0,0,0,0,,,,0,10000
+DeepSeek short,relaxed,table,strict house,conflict,0,0,0,0,,,,0,10000
+DeepSeek short,relaxed,table,strict setting,agreement,0,0,0,0,,,,0,10000
+DeepSeek short,relaxed,table,strict setting,conflict,0,0,0,0,,,,0,10000
+DeepSeek short,relaxed,tickets,agreement,available,256,256,0,0,0.0,0.0,0.0,16,0
+DeepSeek short,relaxed,tickets,agreement,correct,256,0,256,0,,,,0,10000
+DeepSeek short,relaxed,tickets,agreement,label invariant,128,0,128,0,,,,0,10000
+DeepSeek short,relaxed,tickets,bare,X selected,128,0,128,0,,,,0,10000
+DeepSeek short,relaxed,tickets,bare,all settings pass,16,0,16,0,,,,0,10000
+DeepSeek short,relaxed,tickets,bare,available,128,128,0,0,0.0,0.0,0.0,16,0
+DeepSeek short,relaxed,tickets,bare,both rules pass,64,0,64,0,,,,0,10000
+DeepSeek short,relaxed,tickets,bare,correct,128,0,128,0,,,,0,10000
+DeepSeek short,relaxed,tickets,bare,first listed,128,0,128,0,,,,0,10000
+DeepSeek short,relaxed,tickets,bare,label invariant,64,0,64,0,,,,0,10000
+DeepSeek short,relaxed,tickets,conflict,available,256,256,0,0,0.0,0.0,0.0,16,0
+DeepSeek short,relaxed,tickets,conflict,correct,256,0,256,0,,,,0,10000
+DeepSeek short,relaxed,tickets,conflict,label invariant,128,0,128,0,,,,0,10000
+DeepSeek short,relaxed,tickets,mapped,X selected,512,0,512,0,,,,0,10000
+DeepSeek short,relaxed,tickets,mapped,agreement minus conflict,256,0,256,0,,,,0,10000
+DeepSeek short,relaxed,tickets,mapped,both correct,256,0,256,0,,,,0,10000
+DeepSeek short,relaxed,tickets,mapped,both incorrect,256,0,256,0,,,,0,10000
+DeepSeek short,relaxed,tickets,mapped,directed,256,0,256,0,,,,0,10000
+DeepSeek short,relaxed,tickets,mapped,either tie,256,0,256,0,,,,0,10000
+DeepSeek short,relaxed,tickets,mapped,first listed,512,0,512,0,,,,0,10000
+DeepSeek short,relaxed,tickets,mapped,name following,512,0,512,0,,,,0,10000
+DeepSeek short,relaxed,tickets,mapped,reverse,256,0,256,0,,,,0,10000
+DeepSeek short,relaxed,tickets,strict house,agreement,0,0,0,0,,,,0,10000
+DeepSeek short,relaxed,tickets,strict house,conflict,0,0,0,0,,,,0,10000
+DeepSeek short,relaxed,tickets,strict setting,agreement,0,0,0,0,,,,0,10000
+DeepSeek short,relaxed,tickets,strict setting,conflict,0,0,0,0,,,,0,10000
+Gemma short,literal,table,agreement,available,256,256,0,256,1.0,1.0,1.0,16,0
+Gemma short,literal,table,agreement,correct,256,256,0,256,1.0,1.0,1.0,16,0
+Gemma short,literal,table,agreement,label invariant,128,128,0,128,1.0,1.0,1.0,16,0
+Gemma short,literal,table,bare,X selected,128,128,0,65,0.5078125,0.484375,0.53125,16,0
+Gemma short,literal,table,bare,all settings pass,16,16,0,12,0.75,0.5,0.9375,16,0
+Gemma short,literal,table,bare,available,128,128,0,128,1.0,1.0,1.0,16,0
+Gemma short,literal,table,bare,both rules pass,64,64,0,59,0.921875,0.84375,0.984375,16,0
+Gemma short,literal,table,bare,correct,128,128,0,123,0.9609375,0.921875,0.9921875,16,0
+Gemma short,literal,table,bare,first listed,128,128,0,63,0.4921875,0.46875,0.515625,16,0
+Gemma short,literal,table,bare,label invariant,64,64,0,59,0.921875,0.84375,0.984375,16,0
+Gemma short,literal,table,conflict,available,256,256,0,256,1.0,1.0,1.0,16,0
+Gemma short,literal,table,conflict,correct,256,256,0,0,0.0,0.0,0.0,16,0
+Gemma short,literal,table,conflict,label invariant,128,128,0,128,1.0,1.0,1.0,16,0
+Gemma short,literal,table,format comparison,table minus ticket directed,256,256,0,0,0.0,0.0,0.0,16,0
+Gemma short,literal,table,mapped,X selected,512,512,0,256,0.5,0.5,0.5,16,0
+Gemma short,literal,table,mapped,agreement minus conflict,256,256,0,256,1.0,1.0,1.0,16,0
+Gemma short,literal,table,mapped,both correct,256,256,0,0,0.0,0.0,0.0,16,0
+Gemma short,literal,table,mapped,both incorrect,256,256,0,0,0.0,0.0,0.0,16,0
+Gemma short,literal,table,mapped,directed,256,256,0,256,1.0,1.0,1.0,16,0
+Gemma short,literal,table,mapped,either tie,256,256,0,0,0.0,0.0,0.0,16,0
+Gemma short,literal,table,mapped,first listed,512,512,0,256,0.5,0.5,0.5,16,0
+Gemma short,literal,table,mapped,name following,512,512,0,512,1.0,1.0,1.0,16,0
+Gemma short,literal,table,mapped,reverse,256,256,0,0,0.0,0.0,0.0,16,0
+Gemma short,literal,table,strict house,agreement,192,192,0,192,1.0,1.0,1.0,12,0
+Gemma short,literal,table,strict house,conflict,192,192,0,0,0.0,0.0,0.0,12,0
+Gemma short,literal,table,strict setting,agreement,236,236,0,236,1.0,1.0,1.0,16,0
+Gemma short,literal,table,strict setting,conflict,236,236,0,0,0.0,0.0,0.0,16,0
+Gemma short,literal,tickets,agreement,available,256,256,0,256,1.0,1.0,1.0,16,0
+Gemma short,literal,tickets,agreement,correct,256,256,0,256,1.0,1.0,1.0,16,0
+Gemma short,literal,tickets,agreement,label invariant,128,128,0,128,1.0,1.0,1.0,16,0
+Gemma short,literal,tickets,bare,X selected,128,128,0,61,0.4765625,0.4140625,0.53125,16,0
+Gemma short,literal,tickets,bare,all settings pass,16,16,0,3,0.1875,0.0,0.375,16,0
+Gemma short,literal,tickets,bare,available,128,128,0,128,1.0,1.0,1.0,16,0
+Gemma short,literal,tickets,bare,both rules pass,64,64,0,39,0.609375,0.46875,0.734375,16,0
+Gemma short,literal,tickets,bare,correct,128,128,0,103,0.8046875,0.734375,0.8671875,16,0
+Gemma short,literal,tickets,bare,first listed,128,128,0,89,0.6953125,0.6328125,0.765625,16,0
+Gemma short,literal,tickets,bare,label invariant,64,64,0,53,0.828125,0.75,0.90625,16,0
+Gemma short,literal,tickets,conflict,available,256,256,0,256,1.0,1.0,1.0,16,0
+Gemma short,literal,tickets,conflict,correct,256,256,0,0,0.0,0.0,0.0,16,0
+Gemma short,literal,tickets,conflict,label invariant,128,128,0,128,1.0,1.0,1.0,16,0
+Gemma short,literal,tickets,mapped,X selected,512,512,0,256,0.5,0.5,0.5,16,0
+Gemma short,literal,tickets,mapped,agreement minus conflict,256,256,0,256,1.0,1.0,1.0,16,0
+Gemma short,literal,tickets,mapped,both correct,256,256,0,0,0.0,0.0,0.0,16,0
+Gemma short,literal,tickets,mapped,both incorrect,256,256,0,0,0.0,0.0,0.0,16,0
+Gemma short,literal,tickets,mapped,directed,256,256,0,256,1.0,1.0,1.0,16,0
+Gemma short,literal,tickets,mapped,either tie,256,256,0,0,0.0,0.0,0.0,16,0
+Gemma short,literal,tickets,mapped,first listed,512,512,0,256,0.5,0.5,0.5,16,0
+Gemma short,literal,tickets,mapped,name following,512,512,0,512,1.0,1.0,1.0,16,0
+Gemma short,literal,tickets,mapped,reverse,256,256,0,0,0.0,0.0,0.0,16,0
+Gemma short,literal,tickets,strict house,agreement,48,48,0,48,1.0,1.0,1.0,3,365
+Gemma short,literal,tickets,strict house,conflict,48,48,0,0,0.0,0.0,0.0,3,365
+Gemma short,literal,tickets,strict setting,agreement,156,156,0,156,1.0,1.0,1.0,15,0
+Gemma short,literal,tickets,strict setting,conflict,156,156,0,0,0.0,0.0,0.0,15,0
+binary,candidate,table,bare,correct,64,64,0,33,0.515625,0.421875,0.609375,16,0
+binary,candidate,table,bare,inverted,64,64,0,31,0.484375,0.390625,0.578125,16,0
+binary,candidate,table,bare,tie,64,64,0,0,0.0,0.0,0.0,16,0
+binary,candidate,table,paired,relevant minus unrelated,256,0,256,0,,,,0,10000
+binary,candidate,table,relevant,correct,256,256,0,116,0.453125,0.41796875,0.48828125,16,0
+binary,candidate,table,relevant,correct minus bare,256,256,0,-16,-0.0625,-0.16796875,0.046875,16,0
+binary,candidate,table,relevant,individual change,256,256,0,84,0.328125,0.25390625,0.40625,16,0
+binary,candidate,table,relevant,inverted,256,256,0,140,0.546875,0.51171875,0.58203125,16,0
+binary,candidate,table,relevant,tie,256,256,0,0,0.0,0.0,0.0,16,0
+binary,candidate,table,unrelated,correct,256,0,256,0,,,,0,10000
+binary,candidate,table,unrelated,correct minus bare,256,0,256,0,,,,0,10000
+binary,candidate,table,unrelated,individual change,256,0,256,0,,,,0,10000
+binary,candidate,table,unrelated,inverted,256,0,256,0,,,,0,10000
+binary,candidate,table,unrelated,tie,256,0,256,0,,,,0,10000
+binary,candidate,tickets,bare,correct,64,64,0,34,0.53125,0.5,0.578125,16,0
+binary,candidate,tickets,bare,inverted,64,64,0,30,0.46875,0.421875,0.5,16,0
+binary,candidate,tickets,bare,tie,64,64,0,0,0.0,0.0,0.0,16,0
+binary,candidate,tickets,paired,relevant minus unrelated,256,0,256,0,,,,0,10000
+binary,candidate,tickets,relevant,correct,256,256,0,122,0.4765625,0.4609375,0.4921875,16,0
+binary,candidate,tickets,relevant,correct minus bare,256,256,0,-14,-0.0546875,-0.09765625,-0.01953125,16,0
+binary,candidate,tickets,relevant,individual change,256,256,0,198,0.7734375,0.70703125,0.8359375,16,0
+binary,candidate,tickets,relevant,inverted,256,256,0,134,0.5234375,0.5078125,0.5390625,16,0
+binary,candidate,tickets,relevant,tie,256,256,0,0,0.0,0.0,0.0,16,0
+binary,candidate,tickets,unrelated,correct,256,0,256,0,,,,0,10000
+binary,candidate,tickets,unrelated,correct minus bare,256,0,256,0,,,,0,10000
+binary,candidate,tickets,unrelated,individual change,256,0,256,0,,,,0,10000
+binary,candidate,tickets,unrelated,inverted,256,0,256,0,,,,0,10000
+binary,candidate,tickets,unrelated,tie,256,0,256,0,,,,0,10000
+binary,literal,table,bare,correct,64,64,0,16,0.25,0.125,0.375,16,0
+binary,literal,table,bare,inverted,64,64,0,12,0.1875,0.09375,0.296875,16,0
+binary,literal,table,bare,tie,64,64,0,36,0.5625,0.4375,0.6875,16,0
+binary,literal,table,paired,relevant minus unrelated,256,0,256,0,,,,0,10000
+binary,literal,table,relevant,correct,256,256,0,60,0.234375,0.1875,0.28515625,16,0
+binary,literal,table,relevant,correct minus bare,256,256,0,-4,-0.015625,-0.15234375,0.12109375,16,0
+binary,literal,table,relevant,individual change,256,256,0,124,0.484375,0.43359375,0.5390625,16,0
+binary,literal,table,relevant,inverted,256,256,0,54,0.2109375,0.16796875,0.25390625,16,0
+binary,literal,table,relevant,tie,256,256,0,142,0.5546875,0.49609375,0.61328125,16,0
+binary,literal,table,unrelated,correct,256,0,256,0,,,,0,10000
+binary,literal,table,unrelated,correct minus bare,256,0,256,0,,,,0,10000
+binary,literal,table,unrelated,individual change,256,0,256,0,,,,0,10000
+binary,literal,table,unrelated,inverted,256,0,256,0,,,,0,10000
+binary,literal,table,unrelated,tie,256,0,256,0,,,,0,10000
+binary,literal,tickets,bare,correct,64,64,0,24,0.375,0.265625,0.484375,16,0
+binary,literal,tickets,bare,inverted,64,64,0,11,0.171875,0.09375,0.265625,16,0
+binary,literal,tickets,bare,tie,64,64,0,29,0.453125,0.359375,0.546875,16,0
+binary,literal,tickets,paired,relevant minus unrelated,256,0,256,0,,,,0,10000
+binary,literal,tickets,relevant,correct,256,256,0,78,0.3046875,0.26171875,0.3477539062499986,16,0
+binary,literal,tickets,relevant,correct minus bare,256,256,0,-18,-0.0703125,-0.203125,0.05859375,16,0
+binary,literal,tickets,relevant,individual change,256,256,0,157,0.61328125,0.5625,0.6640625,16,0
+binary,literal,tickets,relevant,inverted,256,256,0,69,0.26953125,0.234375,0.3125,16,0
+binary,literal,tickets,relevant,tie,256,256,0,109,0.42578125,0.37109375,0.4765625,16,0
+binary,literal,tickets,unrelated,correct,256,0,256,0,,,,0,10000
+binary,literal,tickets,unrelated,correct minus bare,256,0,256,0,,,,0,10000
+binary,literal,tickets,unrelated,individual change,256,0,256,0,,,,0,10000
+binary,literal,tickets,unrelated,inverted,256,0,256,0,,,,0,10000
+binary,literal,tickets,unrelated,tie,256,0,256,0,,,,0,10000
+binary,relaxed,table,bare,correct,64,64,0,16,0.25,0.125,0.375,16,0
+binary,relaxed,table,bare,inverted,64,64,0,12,0.1875,0.09375,0.296875,16,0
+binary,relaxed,table,bare,tie,64,64,0,36,0.5625,0.4375,0.6875,16,0
+binary,relaxed,table,paired,relevant minus unrelated,256,0,256,0,,,,0,10000
+binary,relaxed,table,relevant,correct,256,256,0,60,0.234375,0.1875,0.28515625,16,0
+binary,relaxed,table,relevant,correct minus bare,256,256,0,-4,-0.015625,-0.15234375,0.12109375,16,0
+binary,relaxed,table,relevant,individual change,256,256,0,124,0.484375,0.43359375,0.5390625,16,0
+binary,relaxed,table,relevant,inverted,256,256,0,54,0.2109375,0.16796875,0.25390625,16,0
+binary,relaxed,table,relevant,tie,256,256,0,142,0.5546875,0.49609375,0.61328125,16,0
+binary,relaxed,table,unrelated,correct,256,0,256,0,,,,0,10000
+binary,relaxed,table,unrelated,correct minus bare,256,0,256,0,,,,0,10000
+binary,relaxed,table,unrelated,individual change,256,0,256,0,,,,0,10000
+binary,relaxed,table,unrelated,inverted,256,0,256,0,,,,0,10000
+binary,relaxed,table,unrelated,tie,256,0,256,0,,,,0,10000
+binary,relaxed,tickets,bare,correct,64,64,0,24,0.375,0.265625,0.484375,16,0
+binary,relaxed,tickets,bare,inverted,64,64,0,11,0.171875,0.09375,0.265625,16,0
+binary,relaxed,tickets,bare,tie,64,64,0,29,0.453125,0.359375,0.546875,16,0
+binary,relaxed,tickets,paired,relevant minus unrelated,256,0,256,0,,,,0,10000
+binary,relaxed,tickets,relevant,correct,256,256,0,78,0.3046875,0.26171875,0.3477539062499986,16,0
+binary,relaxed,tickets,relevant,correct minus bare,256,256,0,-18,-0.0703125,-0.203125,0.05859375,16,0
+binary,relaxed,tickets,relevant,individual change,256,256,0,157,0.61328125,0.5625,0.6640625,16,0
+binary,relaxed,tickets,relevant,inverted,256,256,0,69,0.26953125,0.234375,0.3125,16,0
+binary,relaxed,tickets,relevant,tie,256,256,0,109,0.42578125,0.37109375,0.4765625,16,0
+binary,relaxed,tickets,unrelated,correct,256,0,256,0,,,,0,10000
+binary,relaxed,tickets,unrelated,correct minus bare,256,0,256,0,,,,0,10000
+binary,relaxed,tickets,unrelated,individual change,256,0,256,0,,,,0,10000
+binary,relaxed,tickets,unrelated,inverted,256,0,256,0,,,,0,10000
+binary,relaxed,tickets,unrelated,tie,256,0,256,0,,,,0,10000
