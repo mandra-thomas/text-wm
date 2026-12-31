@@ -1,5 +1,7 @@
 # Paper A experiments on prediction, goal assignment and reasoning
 
+**[Strict bare checks for direct choice, prose pairs and matched filler](choice_audit/report.md)**
+
 **[Gemma on dictionary choice, row order and unrelated definitions](rule_controls/report.md)**
 
 **[Gemma native reasoning on all 16 matched houses](overnight_31/report.md)**

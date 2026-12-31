@@ -1,0 +1,7 @@
+format,scope,settings,excluded_settings,eligible_houses,agreement,conflict,excluded_mapped,missing_replies
+table,all,64,0,16,256,256,0,0
+table,strict_setting,59,5,16,236,236,40,0
+table,all_presentations,48,16,12,192,192,128,0
+tickets,all,64,0,16,256,256,0,0
+tickets,strict_setting,39,25,15,156,156,200,0
+tickets,all_presentations,12,52,3,48,48,416,0
