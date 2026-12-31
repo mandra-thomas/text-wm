@@ -1,7 +1,7 @@
 condition,format,status,kind,count
-DeepSeek short,table,completed,literal,594
+DeepSeek short,table,completed,literal,596
 DeepSeek short,table,completed,malformed,1
-DeepSeek short,table,unsent,unsent,45
+DeepSeek short,table,unsent,unsent,43
 DeepSeek short,tickets,completed,literal,591
 DeepSeek short,tickets,completed,malformed,1
 DeepSeek short,tickets,truncated,truncated,5
