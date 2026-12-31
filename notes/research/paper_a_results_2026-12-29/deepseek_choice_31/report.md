@@ -1,6 +1,6 @@
 # DeepSeek V4 Pro comparative-choice replication
 
-**1,280 of 1,280 direct choices attempted with thinking disabled.** The matched high-reasoning subset has 80 attempts. The separate unrelated-object control has 0 of 1,024 attempts. These are cumulative counts. The earlier binary reasoning study appears below.
+**1,280 of 1,280 direct choices attempted with thinking disabled.** The matched high-reasoning subset has 80 attempts. The separate unrelated-object control has 964 of 1,024 attempts. These are cumulative counts. The earlier binary reasoning study appears below.
 
 ## Choosing the more favorable card
 
@@ -36,10 +36,10 @@ We reused 1,280 existing Yes or No answers on the hosted inventory. An individua
 |---|---:|---:|---:|---:|
 | table, bare | Inapplicable | 16/64 | 36/64 | 12/64 |
 | table, relevant | 124/256 | 60/256 | 142/256 | 54/256 |
-| table, unrelated | Unavailable | Unavailable | Unavailable | Unavailable |
+| table, unrelated | 123/240 | 53/240 | 129/240 | 58/240 |
 | tickets, bare | Inapplicable | 24/64 | 29/64 | 11/64 |
 | tickets, relevant | 157/256 | 78/256 | 109/256 | 69/256 |
-| tickets, unrelated | Unavailable | Unavailable | Unavailable | Unavailable |
+| tickets, unrelated | 107/240 | 68/240 | 107/240 | 65/240 |
 
 ## Earlier binary reasoning study
 

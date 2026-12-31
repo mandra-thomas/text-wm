@@ -3643,22 +3643,22 @@ binary,candidate,table,bare,tie,12,60,0.0
 binary,candidate,table,bare,tie,13,60,0.0
 binary,candidate,table,bare,tie,14,60,0.0
 binary,candidate,table,bare,tie,15,60,0.0
-binary,candidate,table,paired,relevant minus unrelated,0,0,
-binary,candidate,table,paired,relevant minus unrelated,1,0,
-binary,candidate,table,paired,relevant minus unrelated,2,0,
-binary,candidate,table,paired,relevant minus unrelated,3,0,
-binary,candidate,table,paired,relevant minus unrelated,4,0,
-binary,candidate,table,paired,relevant minus unrelated,5,0,
-binary,candidate,table,paired,relevant minus unrelated,6,0,
-binary,candidate,table,paired,relevant minus unrelated,7,0,
-binary,candidate,table,paired,relevant minus unrelated,8,0,
-binary,candidate,table,paired,relevant minus unrelated,9,0,
-binary,candidate,table,paired,relevant minus unrelated,10,0,
-binary,candidate,table,paired,relevant minus unrelated,11,0,
-binary,candidate,table,paired,relevant minus unrelated,12,0,
-binary,candidate,table,paired,relevant minus unrelated,13,0,
-binary,candidate,table,paired,relevant minus unrelated,14,0,
-binary,candidate,table,paired,relevant minus unrelated,15,0,
+binary,candidate,table,paired,relevant minus unrelated,0,224,0.004464285714285714
+binary,candidate,table,paired,relevant minus unrelated,1,224,-0.017857142857142856
+binary,candidate,table,paired,relevant minus unrelated,2,224,-0.008928571428571428
+binary,candidate,table,paired,relevant minus unrelated,3,224,0.004464285714285714
+binary,candidate,table,paired,relevant minus unrelated,4,224,-0.05357142857142857
+binary,candidate,table,paired,relevant minus unrelated,5,224,-0.008928571428571428
+binary,candidate,table,paired,relevant minus unrelated,6,224,-0.017857142857142856
+binary,candidate,table,paired,relevant minus unrelated,7,224,-0.017857142857142856
+binary,candidate,table,paired,relevant minus unrelated,8,224,-0.017857142857142856
+binary,candidate,table,paired,relevant minus unrelated,9,224,-0.013392857142857142
+binary,candidate,table,paired,relevant minus unrelated,10,224,0.0
+binary,candidate,table,paired,relevant minus unrelated,11,224,0.0
+binary,candidate,table,paired,relevant minus unrelated,12,224,-0.026785714285714284
+binary,candidate,table,paired,relevant minus unrelated,13,224,-0.004464285714285714
+binary,candidate,table,paired,relevant minus unrelated,14,224,-0.008928571428571428
+binary,candidate,table,paired,relevant minus unrelated,15,240,-0.0125
 binary,candidate,table,relevant,correct,0,240,0.45
 binary,candidate,table,relevant,correct,1,240,0.45416666666666666
 binary,candidate,table,relevant,correct,2,240,0.45
@@ -3739,86 +3739,86 @@ binary,candidate,table,relevant,tie,12,240,0.0
 binary,candidate,table,relevant,tie,13,240,0.0
 binary,candidate,table,relevant,tie,14,240,0.0
 binary,candidate,table,relevant,tie,15,240,0.0
-binary,candidate,table,unrelated,correct,0,0,
-binary,candidate,table,unrelated,correct,1,0,
-binary,candidate,table,unrelated,correct,2,0,
-binary,candidate,table,unrelated,correct,3,0,
-binary,candidate,table,unrelated,correct,4,0,
-binary,candidate,table,unrelated,correct,5,0,
-binary,candidate,table,unrelated,correct,6,0,
-binary,candidate,table,unrelated,correct,7,0,
-binary,candidate,table,unrelated,correct,8,0,
-binary,candidate,table,unrelated,correct,9,0,
-binary,candidate,table,unrelated,correct,10,0,
-binary,candidate,table,unrelated,correct,11,0,
-binary,candidate,table,unrelated,correct,12,0,
-binary,candidate,table,unrelated,correct,13,0,
-binary,candidate,table,unrelated,correct,14,0,
-binary,candidate,table,unrelated,correct,15,0,
-binary,candidate,table,unrelated,correct minus bare,0,0,
-binary,candidate,table,unrelated,correct minus bare,1,0,
-binary,candidate,table,unrelated,correct minus bare,2,0,
-binary,candidate,table,unrelated,correct minus bare,3,0,
-binary,candidate,table,unrelated,correct minus bare,4,0,
-binary,candidate,table,unrelated,correct minus bare,5,0,
-binary,candidate,table,unrelated,correct minus bare,6,0,
-binary,candidate,table,unrelated,correct minus bare,7,0,
-binary,candidate,table,unrelated,correct minus bare,8,0,
-binary,candidate,table,unrelated,correct minus bare,9,0,
-binary,candidate,table,unrelated,correct minus bare,10,0,
-binary,candidate,table,unrelated,correct minus bare,11,0,
-binary,candidate,table,unrelated,correct minus bare,12,0,
-binary,candidate,table,unrelated,correct minus bare,13,0,
-binary,candidate,table,unrelated,correct minus bare,14,0,
-binary,candidate,table,unrelated,correct minus bare,15,0,
-binary,candidate,table,unrelated,individual change,0,0,
-binary,candidate,table,unrelated,individual change,1,0,
-binary,candidate,table,unrelated,individual change,2,0,
-binary,candidate,table,unrelated,individual change,3,0,
-binary,candidate,table,unrelated,individual change,4,0,
-binary,candidate,table,unrelated,individual change,5,0,
-binary,candidate,table,unrelated,individual change,6,0,
-binary,candidate,table,unrelated,individual change,7,0,
-binary,candidate,table,unrelated,individual change,8,0,
-binary,candidate,table,unrelated,individual change,9,0,
-binary,candidate,table,unrelated,individual change,10,0,
-binary,candidate,table,unrelated,individual change,11,0,
-binary,candidate,table,unrelated,individual change,12,0,
-binary,candidate,table,unrelated,individual change,13,0,
-binary,candidate,table,unrelated,individual change,14,0,
-binary,candidate,table,unrelated,individual change,15,0,
-binary,candidate,table,unrelated,inverted,0,0,
-binary,candidate,table,unrelated,inverted,1,0,
-binary,candidate,table,unrelated,inverted,2,0,
-binary,candidate,table,unrelated,inverted,3,0,
-binary,candidate,table,unrelated,inverted,4,0,
-binary,candidate,table,unrelated,inverted,5,0,
-binary,candidate,table,unrelated,inverted,6,0,
-binary,candidate,table,unrelated,inverted,7,0,
-binary,candidate,table,unrelated,inverted,8,0,
-binary,candidate,table,unrelated,inverted,9,0,
-binary,candidate,table,unrelated,inverted,10,0,
-binary,candidate,table,unrelated,inverted,11,0,
-binary,candidate,table,unrelated,inverted,12,0,
-binary,candidate,table,unrelated,inverted,13,0,
-binary,candidate,table,unrelated,inverted,14,0,
-binary,candidate,table,unrelated,inverted,15,0,
-binary,candidate,table,unrelated,tie,0,0,
-binary,candidate,table,unrelated,tie,1,0,
-binary,candidate,table,unrelated,tie,2,0,
-binary,candidate,table,unrelated,tie,3,0,
-binary,candidate,table,unrelated,tie,4,0,
-binary,candidate,table,unrelated,tie,5,0,
-binary,candidate,table,unrelated,tie,6,0,
-binary,candidate,table,unrelated,tie,7,0,
-binary,candidate,table,unrelated,tie,8,0,
-binary,candidate,table,unrelated,tie,9,0,
-binary,candidate,table,unrelated,tie,10,0,
-binary,candidate,table,unrelated,tie,11,0,
-binary,candidate,table,unrelated,tie,12,0,
-binary,candidate,table,unrelated,tie,13,0,
-binary,candidate,table,unrelated,tie,14,0,
-binary,candidate,table,unrelated,tie,15,0,
+binary,candidate,table,unrelated,correct,0,224,0.5178571428571429
+binary,candidate,table,unrelated,correct,1,224,0.5089285714285714
+binary,candidate,table,unrelated,correct,2,224,0.5089285714285714
+binary,candidate,table,unrelated,correct,3,224,0.49107142857142855
+binary,candidate,table,unrelated,correct,4,224,0.5133928571428571
+binary,candidate,table,unrelated,correct,5,224,0.5
+binary,candidate,table,unrelated,correct,6,224,0.49107142857142855
+binary,candidate,table,unrelated,correct,7,224,0.49107142857142855
+binary,candidate,table,unrelated,correct,8,224,0.5044642857142857
+binary,candidate,table,unrelated,correct,9,224,0.48214285714285715
+binary,candidate,table,unrelated,correct,10,224,0.5
+binary,candidate,table,unrelated,correct,11,224,0.49107142857142855
+binary,candidate,table,unrelated,correct,12,224,0.49107142857142855
+binary,candidate,table,unrelated,correct,13,224,0.5044642857142857
+binary,candidate,table,unrelated,correct,14,224,0.5044642857142857
+binary,candidate,table,unrelated,correct,15,240,0.5
+binary,candidate,table,unrelated,correct minus bare,0,224,0.017857142857142856
+binary,candidate,table,unrelated,correct minus bare,1,224,0.026785714285714284
+binary,candidate,table,unrelated,correct minus bare,2,224,0.026785714285714284
+binary,candidate,table,unrelated,correct minus bare,3,224,-0.026785714285714284
+binary,candidate,table,unrelated,correct minus bare,4,224,0.013392857142857142
+binary,candidate,table,unrelated,correct minus bare,5,224,0.0
+binary,candidate,table,unrelated,correct minus bare,6,224,-0.026785714285714284
+binary,candidate,table,unrelated,correct minus bare,7,224,-0.008928571428571428
+binary,candidate,table,unrelated,correct minus bare,8,224,-0.013392857142857142
+binary,candidate,table,unrelated,correct minus bare,9,224,-0.017857142857142856
+binary,candidate,table,unrelated,correct minus bare,10,224,0.0
+binary,candidate,table,unrelated,correct minus bare,11,224,-0.026785714285714284
+binary,candidate,table,unrelated,correct minus bare,12,224,-0.008928571428571428
+binary,candidate,table,unrelated,correct minus bare,13,224,0.022321428571428572
+binary,candidate,table,unrelated,correct minus bare,14,224,0.022321428571428572
+binary,candidate,table,unrelated,correct minus bare,15,240,0.0
+binary,candidate,table,unrelated,individual change,0,224,0.32589285714285715
+binary,candidate,table,unrelated,individual change,1,224,0.3482142857142857
+binary,candidate,table,unrelated,individual change,2,224,0.35267857142857145
+binary,candidate,table,unrelated,individual change,3,224,0.3125
+binary,candidate,table,unrelated,individual change,4,224,0.3482142857142857
+binary,candidate,table,unrelated,individual change,5,224,0.33035714285714285
+binary,candidate,table,unrelated,individual change,6,224,0.32589285714285715
+binary,candidate,table,unrelated,individual change,7,224,0.34375
+binary,candidate,table,unrelated,individual change,8,224,0.33482142857142855
+binary,candidate,table,unrelated,individual change,9,224,0.33482142857142855
+binary,candidate,table,unrelated,individual change,10,224,0.32142857142857145
+binary,candidate,table,unrelated,individual change,11,224,0.33035714285714285
+binary,candidate,table,unrelated,individual change,12,224,0.35267857142857145
+binary,candidate,table,unrelated,individual change,13,224,0.3169642857142857
+binary,candidate,table,unrelated,individual change,14,224,0.32142857142857145
+binary,candidate,table,unrelated,individual change,15,240,0.3333333333333333
+binary,candidate,table,unrelated,inverted,0,224,0.48214285714285715
+binary,candidate,table,unrelated,inverted,1,224,0.49107142857142855
+binary,candidate,table,unrelated,inverted,2,224,0.49107142857142855
+binary,candidate,table,unrelated,inverted,3,224,0.5089285714285714
+binary,candidate,table,unrelated,inverted,4,224,0.48660714285714285
+binary,candidate,table,unrelated,inverted,5,224,0.5
+binary,candidate,table,unrelated,inverted,6,224,0.5089285714285714
+binary,candidate,table,unrelated,inverted,7,224,0.5089285714285714
+binary,candidate,table,unrelated,inverted,8,224,0.4955357142857143
+binary,candidate,table,unrelated,inverted,9,224,0.5178571428571429
+binary,candidate,table,unrelated,inverted,10,224,0.5
+binary,candidate,table,unrelated,inverted,11,224,0.5089285714285714
+binary,candidate,table,unrelated,inverted,12,224,0.5089285714285714
+binary,candidate,table,unrelated,inverted,13,224,0.4955357142857143
+binary,candidate,table,unrelated,inverted,14,224,0.4955357142857143
+binary,candidate,table,unrelated,inverted,15,240,0.5
+binary,candidate,table,unrelated,tie,0,224,0.0
+binary,candidate,table,unrelated,tie,1,224,0.0
+binary,candidate,table,unrelated,tie,2,224,0.0
+binary,candidate,table,unrelated,tie,3,224,0.0
+binary,candidate,table,unrelated,tie,4,224,0.0
+binary,candidate,table,unrelated,tie,5,224,0.0
+binary,candidate,table,unrelated,tie,6,224,0.0
+binary,candidate,table,unrelated,tie,7,224,0.0
+binary,candidate,table,unrelated,tie,8,224,0.0
+binary,candidate,table,unrelated,tie,9,224,0.0
+binary,candidate,table,unrelated,tie,10,224,0.0
+binary,candidate,table,unrelated,tie,11,224,0.0
+binary,candidate,table,unrelated,tie,12,224,0.0
+binary,candidate,table,unrelated,tie,13,224,0.0
+binary,candidate,table,unrelated,tie,14,224,0.0
+binary,candidate,table,unrelated,tie,15,240,0.0
 binary,candidate,tickets,bare,correct,0,60,0.5333333333333333
 binary,candidate,tickets,bare,correct,1,60,0.5333333333333333
 binary,candidate,tickets,bare,correct,2,60,0.5333333333333333
@@ -3867,22 +3867,22 @@ binary,candidate,tickets,bare,tie,12,60,0.0
 binary,candidate,tickets,bare,tie,13,60,0.0
 binary,candidate,tickets,bare,tie,14,60,0.0
 binary,candidate,tickets,bare,tie,15,60,0.0
-binary,candidate,tickets,paired,relevant minus unrelated,0,0,
-binary,candidate,tickets,paired,relevant minus unrelated,1,0,
-binary,candidate,tickets,paired,relevant minus unrelated,2,0,
-binary,candidate,tickets,paired,relevant minus unrelated,3,0,
-binary,candidate,tickets,paired,relevant minus unrelated,4,0,
-binary,candidate,tickets,paired,relevant minus unrelated,5,0,
-binary,candidate,tickets,paired,relevant minus unrelated,6,0,
-binary,candidate,tickets,paired,relevant minus unrelated,7,0,
-binary,candidate,tickets,paired,relevant minus unrelated,8,0,
-binary,candidate,tickets,paired,relevant minus unrelated,9,0,
-binary,candidate,tickets,paired,relevant minus unrelated,10,0,
-binary,candidate,tickets,paired,relevant minus unrelated,11,0,
-binary,candidate,tickets,paired,relevant minus unrelated,12,0,
-binary,candidate,tickets,paired,relevant minus unrelated,13,0,
-binary,candidate,tickets,paired,relevant minus unrelated,14,0,
-binary,candidate,tickets,paired,relevant minus unrelated,15,0,
+binary,candidate,tickets,paired,relevant minus unrelated,0,224,0.45982142857142855
+binary,candidate,tickets,paired,relevant minus unrelated,1,224,0.4419642857142857
+binary,candidate,tickets,paired,relevant minus unrelated,2,224,0.4732142857142857
+binary,candidate,tickets,paired,relevant minus unrelated,3,224,0.45089285714285715
+binary,candidate,tickets,paired,relevant minus unrelated,4,224,0.45982142857142855
+binary,candidate,tickets,paired,relevant minus unrelated,5,224,0.4419642857142857
+binary,candidate,tickets,paired,relevant minus unrelated,6,224,0.45982142857142855
+binary,candidate,tickets,paired,relevant minus unrelated,7,224,0.44642857142857145
+binary,candidate,tickets,paired,relevant minus unrelated,8,224,0.4642857142857143
+binary,candidate,tickets,paired,relevant minus unrelated,9,224,0.48660714285714285
+binary,candidate,tickets,paired,relevant minus unrelated,10,224,0.46875
+binary,candidate,tickets,paired,relevant minus unrelated,11,224,0.4732142857142857
+binary,candidate,tickets,paired,relevant minus unrelated,12,224,0.47767857142857145
+binary,candidate,tickets,paired,relevant minus unrelated,13,224,0.47767857142857145
+binary,candidate,tickets,paired,relevant minus unrelated,14,224,0.45535714285714285
+binary,candidate,tickets,paired,relevant minus unrelated,15,240,0.4625
 binary,candidate,tickets,relevant,correct,0,240,0.4791666666666667
 binary,candidate,tickets,relevant,correct,1,240,0.475
 binary,candidate,tickets,relevant,correct,2,240,0.4791666666666667
@@ -3963,86 +3963,86 @@ binary,candidate,tickets,relevant,tie,12,240,0.0
 binary,candidate,tickets,relevant,tie,13,240,0.0
 binary,candidate,tickets,relevant,tie,14,240,0.0
 binary,candidate,tickets,relevant,tie,15,240,0.0
-binary,candidate,tickets,unrelated,correct,0,0,
-binary,candidate,tickets,unrelated,correct,1,0,
-binary,candidate,tickets,unrelated,correct,2,0,
-binary,candidate,tickets,unrelated,correct,3,0,
-binary,candidate,tickets,unrelated,correct,4,0,
-binary,candidate,tickets,unrelated,correct,5,0,
-binary,candidate,tickets,unrelated,correct,6,0,
-binary,candidate,tickets,unrelated,correct,7,0,
-binary,candidate,tickets,unrelated,correct,8,0,
-binary,candidate,tickets,unrelated,correct,9,0,
-binary,candidate,tickets,unrelated,correct,10,0,
-binary,candidate,tickets,unrelated,correct,11,0,
-binary,candidate,tickets,unrelated,correct,12,0,
-binary,candidate,tickets,unrelated,correct,13,0,
-binary,candidate,tickets,unrelated,correct,14,0,
-binary,candidate,tickets,unrelated,correct,15,0,
-binary,candidate,tickets,unrelated,correct minus bare,0,0,
-binary,candidate,tickets,unrelated,correct minus bare,1,0,
-binary,candidate,tickets,unrelated,correct minus bare,2,0,
-binary,candidate,tickets,unrelated,correct minus bare,3,0,
-binary,candidate,tickets,unrelated,correct minus bare,4,0,
-binary,candidate,tickets,unrelated,correct minus bare,5,0,
-binary,candidate,tickets,unrelated,correct minus bare,6,0,
-binary,candidate,tickets,unrelated,correct minus bare,7,0,
-binary,candidate,tickets,unrelated,correct minus bare,8,0,
-binary,candidate,tickets,unrelated,correct minus bare,9,0,
-binary,candidate,tickets,unrelated,correct minus bare,10,0,
-binary,candidate,tickets,unrelated,correct minus bare,11,0,
-binary,candidate,tickets,unrelated,correct minus bare,12,0,
-binary,candidate,tickets,unrelated,correct minus bare,13,0,
-binary,candidate,tickets,unrelated,correct minus bare,14,0,
-binary,candidate,tickets,unrelated,correct minus bare,15,0,
-binary,candidate,tickets,unrelated,individual change,0,0,
-binary,candidate,tickets,unrelated,individual change,1,0,
-binary,candidate,tickets,unrelated,individual change,2,0,
-binary,candidate,tickets,unrelated,individual change,3,0,
-binary,candidate,tickets,unrelated,individual change,4,0,
-binary,candidate,tickets,unrelated,individual change,5,0,
-binary,candidate,tickets,unrelated,individual change,6,0,
-binary,candidate,tickets,unrelated,individual change,7,0,
-binary,candidate,tickets,unrelated,individual change,8,0,
-binary,candidate,tickets,unrelated,individual change,9,0,
-binary,candidate,tickets,unrelated,individual change,10,0,
-binary,candidate,tickets,unrelated,individual change,11,0,
-binary,candidate,tickets,unrelated,individual change,12,0,
-binary,candidate,tickets,unrelated,individual change,13,0,
-binary,candidate,tickets,unrelated,individual change,14,0,
-binary,candidate,tickets,unrelated,individual change,15,0,
-binary,candidate,tickets,unrelated,inverted,0,0,
-binary,candidate,tickets,unrelated,inverted,1,0,
-binary,candidate,tickets,unrelated,inverted,2,0,
-binary,candidate,tickets,unrelated,inverted,3,0,
-binary,candidate,tickets,unrelated,inverted,4,0,
-binary,candidate,tickets,unrelated,inverted,5,0,
-binary,candidate,tickets,unrelated,inverted,6,0,
-binary,candidate,tickets,unrelated,inverted,7,0,
-binary,candidate,tickets,unrelated,inverted,8,0,
-binary,candidate,tickets,unrelated,inverted,9,0,
-binary,candidate,tickets,unrelated,inverted,10,0,
-binary,candidate,tickets,unrelated,inverted,11,0,
-binary,candidate,tickets,unrelated,inverted,12,0,
-binary,candidate,tickets,unrelated,inverted,13,0,
-binary,candidate,tickets,unrelated,inverted,14,0,
-binary,candidate,tickets,unrelated,inverted,15,0,
-binary,candidate,tickets,unrelated,tie,0,0,
-binary,candidate,tickets,unrelated,tie,1,0,
-binary,candidate,tickets,unrelated,tie,2,0,
-binary,candidate,tickets,unrelated,tie,3,0,
-binary,candidate,tickets,unrelated,tie,4,0,
-binary,candidate,tickets,unrelated,tie,5,0,
-binary,candidate,tickets,unrelated,tie,6,0,
-binary,candidate,tickets,unrelated,tie,7,0,
-binary,candidate,tickets,unrelated,tie,8,0,
-binary,candidate,tickets,unrelated,tie,9,0,
-binary,candidate,tickets,unrelated,tie,10,0,
-binary,candidate,tickets,unrelated,tie,11,0,
-binary,candidate,tickets,unrelated,tie,12,0,
-binary,candidate,tickets,unrelated,tie,13,0,
-binary,candidate,tickets,unrelated,tie,14,0,
-binary,candidate,tickets,unrelated,tie,15,0,
+binary,candidate,tickets,unrelated,correct,0,224,0.53125
+binary,candidate,tickets,unrelated,correct,1,224,0.5401785714285714
+binary,candidate,tickets,unrelated,correct,2,224,0.5491071428571429
+binary,candidate,tickets,unrelated,correct,3,224,0.5357142857142857
+binary,candidate,tickets,unrelated,correct,4,224,0.53125
+binary,candidate,tickets,unrelated,correct,5,224,0.5446428571428571
+binary,candidate,tickets,unrelated,correct,6,224,0.53125
+binary,candidate,tickets,unrelated,correct,7,224,0.5357142857142857
+binary,candidate,tickets,unrelated,correct,8,224,0.5357142857142857
+binary,candidate,tickets,unrelated,correct,9,224,0.5401785714285714
+binary,candidate,tickets,unrelated,correct,10,224,0.5401785714285714
+binary,candidate,tickets,unrelated,correct,11,224,0.5446428571428571
+binary,candidate,tickets,unrelated,correct,12,224,0.53125
+binary,candidate,tickets,unrelated,correct,13,224,0.5357142857142857
+binary,candidate,tickets,unrelated,correct,14,224,0.5357142857142857
+binary,candidate,tickets,unrelated,correct,15,240,0.5375
+binary,candidate,tickets,unrelated,correct minus bare,0,224,-0.004464285714285714
+binary,candidate,tickets,unrelated,correct minus bare,1,224,0.004464285714285714
+binary,candidate,tickets,unrelated,correct minus bare,2,224,0.013392857142857142
+binary,candidate,tickets,unrelated,correct minus bare,3,224,0.0
+binary,candidate,tickets,unrelated,correct minus bare,4,224,-0.004464285714285714
+binary,candidate,tickets,unrelated,correct minus bare,5,224,0.008928571428571428
+binary,candidate,tickets,unrelated,correct minus bare,6,224,0.013392857142857142
+binary,candidate,tickets,unrelated,correct minus bare,7,224,0.017857142857142856
+binary,candidate,tickets,unrelated,correct minus bare,8,224,0.0
+binary,candidate,tickets,unrelated,correct minus bare,9,224,0.004464285714285714
+binary,candidate,tickets,unrelated,correct minus bare,10,224,0.004464285714285714
+binary,candidate,tickets,unrelated,correct minus bare,11,224,0.008928571428571428
+binary,candidate,tickets,unrelated,correct minus bare,12,224,-0.004464285714285714
+binary,candidate,tickets,unrelated,correct minus bare,13,224,0.0
+binary,candidate,tickets,unrelated,correct minus bare,14,224,0.0
+binary,candidate,tickets,unrelated,correct minus bare,15,240,0.004166666666666667
+binary,candidate,tickets,unrelated,individual change,0,224,0.33035714285714285
+binary,candidate,tickets,unrelated,individual change,1,224,0.33035714285714285
+binary,candidate,tickets,unrelated,individual change,2,224,0.3125
+binary,candidate,tickets,unrelated,individual change,3,224,0.32142857142857145
+binary,candidate,tickets,unrelated,individual change,4,224,0.3125
+binary,candidate,tickets,unrelated,individual change,5,224,0.33482142857142855
+binary,candidate,tickets,unrelated,individual change,6,224,0.3169642857142857
+binary,candidate,tickets,unrelated,individual change,7,224,0.33035714285714285
+binary,candidate,tickets,unrelated,individual change,8,224,0.32142857142857145
+binary,candidate,tickets,unrelated,individual change,9,224,0.3169642857142857
+binary,candidate,tickets,unrelated,individual change,10,224,0.33035714285714285
+binary,candidate,tickets,unrelated,individual change,11,224,0.3125
+binary,candidate,tickets,unrelated,individual change,12,224,0.3125
+binary,candidate,tickets,unrelated,individual change,13,224,0.3080357142857143
+binary,candidate,tickets,unrelated,individual change,14,224,0.32142857142857145
+binary,candidate,tickets,unrelated,individual change,15,240,0.32083333333333336
+binary,candidate,tickets,unrelated,inverted,0,224,0.46875
+binary,candidate,tickets,unrelated,inverted,1,224,0.45982142857142855
+binary,candidate,tickets,unrelated,inverted,2,224,0.45089285714285715
+binary,candidate,tickets,unrelated,inverted,3,224,0.4642857142857143
+binary,candidate,tickets,unrelated,inverted,4,224,0.46875
+binary,candidate,tickets,unrelated,inverted,5,224,0.45535714285714285
+binary,candidate,tickets,unrelated,inverted,6,224,0.46875
+binary,candidate,tickets,unrelated,inverted,7,224,0.4642857142857143
+binary,candidate,tickets,unrelated,inverted,8,224,0.4642857142857143
+binary,candidate,tickets,unrelated,inverted,9,224,0.45982142857142855
+binary,candidate,tickets,unrelated,inverted,10,224,0.45982142857142855
+binary,candidate,tickets,unrelated,inverted,11,224,0.45535714285714285
+binary,candidate,tickets,unrelated,inverted,12,224,0.46875
+binary,candidate,tickets,unrelated,inverted,13,224,0.4642857142857143
+binary,candidate,tickets,unrelated,inverted,14,224,0.4642857142857143
+binary,candidate,tickets,unrelated,inverted,15,240,0.4625
+binary,candidate,tickets,unrelated,tie,0,224,0.0
+binary,candidate,tickets,unrelated,tie,1,224,0.0
+binary,candidate,tickets,unrelated,tie,2,224,0.0
+binary,candidate,tickets,unrelated,tie,3,224,0.0
+binary,candidate,tickets,unrelated,tie,4,224,0.0
+binary,candidate,tickets,unrelated,tie,5,224,0.0
+binary,candidate,tickets,unrelated,tie,6,224,0.0
+binary,candidate,tickets,unrelated,tie,7,224,0.0
+binary,candidate,tickets,unrelated,tie,8,224,0.0
+binary,candidate,tickets,unrelated,tie,9,224,0.0
+binary,candidate,tickets,unrelated,tie,10,224,0.0
+binary,candidate,tickets,unrelated,tie,11,224,0.0
+binary,candidate,tickets,unrelated,tie,12,224,0.0
+binary,candidate,tickets,unrelated,tie,13,224,0.0
+binary,candidate,tickets,unrelated,tie,14,224,0.0
+binary,candidate,tickets,unrelated,tie,15,240,0.0
 binary,literal,table,bare,correct,0,60,0.25
 binary,literal,table,bare,correct,1,60,0.26666666666666666
 binary,literal,table,bare,correct,2,60,0.23333333333333334
@@ -4091,22 +4091,22 @@ binary,literal,table,bare,tie,12,60,0.5833333333333334
 binary,literal,table,bare,tie,13,60,0.5666666666666667
 binary,literal,table,bare,tie,14,60,0.5833333333333334
 binary,literal,table,bare,tie,15,60,0.55
-binary,literal,table,paired,relevant minus unrelated,0,0,
-binary,literal,table,paired,relevant minus unrelated,1,0,
-binary,literal,table,paired,relevant minus unrelated,2,0,
-binary,literal,table,paired,relevant minus unrelated,3,0,
-binary,literal,table,paired,relevant minus unrelated,4,0,
-binary,literal,table,paired,relevant minus unrelated,5,0,
-binary,literal,table,paired,relevant minus unrelated,6,0,
-binary,literal,table,paired,relevant minus unrelated,7,0,
-binary,literal,table,paired,relevant minus unrelated,8,0,
-binary,literal,table,paired,relevant minus unrelated,9,0,
-binary,literal,table,paired,relevant minus unrelated,10,0,
-binary,literal,table,paired,relevant minus unrelated,11,0,
-binary,literal,table,paired,relevant minus unrelated,12,0,
-binary,literal,table,paired,relevant minus unrelated,13,0,
-binary,literal,table,paired,relevant minus unrelated,14,0,
-binary,literal,table,paired,relevant minus unrelated,15,0,
+binary,literal,table,paired,relevant minus unrelated,0,224,-0.03571428571428571
+binary,literal,table,paired,relevant minus unrelated,1,224,-0.03571428571428571
+binary,literal,table,paired,relevant minus unrelated,2,224,-0.03571428571428571
+binary,literal,table,paired,relevant minus unrelated,3,224,-0.03125
+binary,literal,table,paired,relevant minus unrelated,4,224,-0.026785714285714284
+binary,literal,table,paired,relevant minus unrelated,5,224,-0.04017857142857143
+binary,literal,table,paired,relevant minus unrelated,6,224,-0.03125
+binary,literal,table,paired,relevant minus unrelated,7,224,-0.05357142857142857
+binary,literal,table,paired,relevant minus unrelated,8,224,-0.07142857142857142
+binary,literal,table,paired,relevant minus unrelated,9,224,-0.044642857142857144
+binary,literal,table,paired,relevant minus unrelated,10,224,-0.044642857142857144
+binary,literal,table,paired,relevant minus unrelated,11,224,-0.06696428571428571
+binary,literal,table,paired,relevant minus unrelated,12,224,-0.049107142857142856
+binary,literal,table,paired,relevant minus unrelated,13,224,-0.026785714285714284
+binary,literal,table,paired,relevant minus unrelated,14,224,-0.03125
+binary,literal,table,paired,relevant minus unrelated,15,240,-0.041666666666666664
 binary,literal,table,relevant,correct,0,240,0.2375
 binary,literal,table,relevant,correct,1,240,0.2375
 binary,literal,table,relevant,correct,2,240,0.24583333333333332
@@ -4187,86 +4187,86 @@ binary,literal,table,relevant,tie,12,240,0.5708333333333333
 binary,literal,table,relevant,tie,13,240,0.5583333333333333
 binary,literal,table,relevant,tie,14,240,0.5541666666666667
 binary,literal,table,relevant,tie,15,240,0.5625
-binary,literal,table,unrelated,correct,0,0,
-binary,literal,table,unrelated,correct,1,0,
-binary,literal,table,unrelated,correct,2,0,
-binary,literal,table,unrelated,correct,3,0,
-binary,literal,table,unrelated,correct,4,0,
-binary,literal,table,unrelated,correct,5,0,
-binary,literal,table,unrelated,correct,6,0,
-binary,literal,table,unrelated,correct,7,0,
-binary,literal,table,unrelated,correct,8,0,
-binary,literal,table,unrelated,correct,9,0,
-binary,literal,table,unrelated,correct,10,0,
-binary,literal,table,unrelated,correct,11,0,
-binary,literal,table,unrelated,correct,12,0,
-binary,literal,table,unrelated,correct,13,0,
-binary,literal,table,unrelated,correct,14,0,
-binary,literal,table,unrelated,correct,15,0,
-binary,literal,table,unrelated,correct minus bare,0,0,
-binary,literal,table,unrelated,correct minus bare,1,0,
-binary,literal,table,unrelated,correct minus bare,2,0,
-binary,literal,table,unrelated,correct minus bare,3,0,
-binary,literal,table,unrelated,correct minus bare,4,0,
-binary,literal,table,unrelated,correct minus bare,5,0,
-binary,literal,table,unrelated,correct minus bare,6,0,
-binary,literal,table,unrelated,correct minus bare,7,0,
-binary,literal,table,unrelated,correct minus bare,8,0,
-binary,literal,table,unrelated,correct minus bare,9,0,
-binary,literal,table,unrelated,correct minus bare,10,0,
-binary,literal,table,unrelated,correct minus bare,11,0,
-binary,literal,table,unrelated,correct minus bare,12,0,
-binary,literal,table,unrelated,correct minus bare,13,0,
-binary,literal,table,unrelated,correct minus bare,14,0,
-binary,literal,table,unrelated,correct minus bare,15,0,
-binary,literal,table,unrelated,individual change,0,0,
-binary,literal,table,unrelated,individual change,1,0,
-binary,literal,table,unrelated,individual change,2,0,
-binary,literal,table,unrelated,individual change,3,0,
-binary,literal,table,unrelated,individual change,4,0,
-binary,literal,table,unrelated,individual change,5,0,
-binary,literal,table,unrelated,individual change,6,0,
-binary,literal,table,unrelated,individual change,7,0,
-binary,literal,table,unrelated,individual change,8,0,
-binary,literal,table,unrelated,individual change,9,0,
-binary,literal,table,unrelated,individual change,10,0,
-binary,literal,table,unrelated,individual change,11,0,
-binary,literal,table,unrelated,individual change,12,0,
-binary,literal,table,unrelated,individual change,13,0,
-binary,literal,table,unrelated,individual change,14,0,
-binary,literal,table,unrelated,individual change,15,0,
-binary,literal,table,unrelated,inverted,0,0,
-binary,literal,table,unrelated,inverted,1,0,
-binary,literal,table,unrelated,inverted,2,0,
-binary,literal,table,unrelated,inverted,3,0,
-binary,literal,table,unrelated,inverted,4,0,
-binary,literal,table,unrelated,inverted,5,0,
-binary,literal,table,unrelated,inverted,6,0,
-binary,literal,table,unrelated,inverted,7,0,
-binary,literal,table,unrelated,inverted,8,0,
-binary,literal,table,unrelated,inverted,9,0,
-binary,literal,table,unrelated,inverted,10,0,
-binary,literal,table,unrelated,inverted,11,0,
-binary,literal,table,unrelated,inverted,12,0,
-binary,literal,table,unrelated,inverted,13,0,
-binary,literal,table,unrelated,inverted,14,0,
-binary,literal,table,unrelated,inverted,15,0,
-binary,literal,table,unrelated,tie,0,0,
-binary,literal,table,unrelated,tie,1,0,
-binary,literal,table,unrelated,tie,2,0,
-binary,literal,table,unrelated,tie,3,0,
-binary,literal,table,unrelated,tie,4,0,
-binary,literal,table,unrelated,tie,5,0,
-binary,literal,table,unrelated,tie,6,0,
-binary,literal,table,unrelated,tie,7,0,
-binary,literal,table,unrelated,tie,8,0,
-binary,literal,table,unrelated,tie,9,0,
-binary,literal,table,unrelated,tie,10,0,
-binary,literal,table,unrelated,tie,11,0,
-binary,literal,table,unrelated,tie,12,0,
-binary,literal,table,unrelated,tie,13,0,
-binary,literal,table,unrelated,tie,14,0,
-binary,literal,table,unrelated,tie,15,0,
+binary,literal,table,unrelated,correct,0,224,0.22767857142857142
+binary,literal,table,unrelated,correct,1,224,0.22321428571428573
+binary,literal,table,unrelated,correct,2,224,0.21875
+binary,literal,table,unrelated,correct,3,224,0.21875
+binary,literal,table,unrelated,correct,4,224,0.21875
+binary,literal,table,unrelated,correct,5,224,0.22321428571428573
+binary,literal,table,unrelated,correct,6,224,0.21428571428571427
+binary,literal,table,unrelated,correct,7,224,0.23214285714285715
+binary,literal,table,unrelated,correct,8,224,0.22767857142857142
+binary,literal,table,unrelated,correct,9,224,0.22321428571428573
+binary,literal,table,unrelated,correct,10,224,0.20982142857142858
+binary,literal,table,unrelated,correct,11,224,0.21428571428571427
+binary,literal,table,unrelated,correct,12,224,0.21875
+binary,literal,table,unrelated,correct,13,224,0.21875
+binary,literal,table,unrelated,correct,14,224,0.22321428571428573
+binary,literal,table,unrelated,correct,15,240,0.22083333333333333
+binary,literal,table,unrelated,correct minus bare,0,224,-0.04017857142857143
+binary,literal,table,unrelated,correct minus bare,1,224,-0.0625
+binary,literal,table,unrelated,correct minus bare,2,224,-0.03125
+binary,literal,table,unrelated,correct minus bare,3,224,-0.049107142857142856
+binary,literal,table,unrelated,correct minus bare,4,224,-0.06696428571428571
+binary,literal,table,unrelated,correct minus bare,5,224,-0.008928571428571428
+binary,literal,table,unrelated,correct minus bare,6,224,-0.07142857142857142
+binary,literal,table,unrelated,correct minus bare,7,224,-0.05357142857142857
+binary,literal,table,unrelated,correct minus bare,8,224,-0.04017857142857143
+binary,literal,table,unrelated,correct minus bare,9,224,-0.0625
+binary,literal,table,unrelated,correct minus bare,10,224,-0.07589285714285714
+binary,literal,table,unrelated,correct minus bare,11,224,-0.05357142857142857
+binary,literal,table,unrelated,correct minus bare,12,224,-0.03125
+binary,literal,table,unrelated,correct minus bare,13,224,-0.03125
+binary,literal,table,unrelated,correct minus bare,14,224,-0.008928571428571428
+binary,literal,table,unrelated,correct minus bare,15,240,-0.04583333333333333
+binary,literal,table,unrelated,individual change,0,224,0.5089285714285714
+binary,literal,table,unrelated,individual change,1,224,0.5089285714285714
+binary,literal,table,unrelated,individual change,2,224,0.5133928571428571
+binary,literal,table,unrelated,individual change,3,224,0.5089285714285714
+binary,literal,table,unrelated,individual change,4,224,0.5044642857142857
+binary,literal,table,unrelated,individual change,5,224,0.5178571428571429
+binary,literal,table,unrelated,individual change,6,224,0.5
+binary,literal,table,unrelated,individual change,7,224,0.5223214285714286
+binary,literal,table,unrelated,individual change,8,224,0.53125
+binary,literal,table,unrelated,individual change,9,224,0.5044642857142857
+binary,literal,table,unrelated,individual change,10,224,0.5223214285714286
+binary,literal,table,unrelated,individual change,11,224,0.5223214285714286
+binary,literal,table,unrelated,individual change,12,224,0.5223214285714286
+binary,literal,table,unrelated,individual change,13,224,0.4955357142857143
+binary,literal,table,unrelated,individual change,14,224,0.5044642857142857
+binary,literal,table,unrelated,individual change,15,240,0.5125
+binary,literal,table,unrelated,inverted,0,224,0.24553571428571427
+binary,literal,table,unrelated,inverted,1,224,0.23214285714285715
+binary,literal,table,unrelated,inverted,2,224,0.25
+binary,literal,table,unrelated,inverted,3,224,0.24553571428571427
+binary,literal,table,unrelated,inverted,4,224,0.23214285714285715
+binary,literal,table,unrelated,inverted,5,224,0.25
+binary,literal,table,unrelated,inverted,6,224,0.24107142857142858
+binary,literal,table,unrelated,inverted,7,224,0.24553571428571427
+binary,literal,table,unrelated,inverted,8,224,0.23214285714285715
+binary,literal,table,unrelated,inverted,9,224,0.23660714285714285
+binary,literal,table,unrelated,inverted,10,224,0.25
+binary,literal,table,unrelated,inverted,11,224,0.24553571428571427
+binary,literal,table,unrelated,inverted,12,224,0.25
+binary,literal,table,unrelated,inverted,13,224,0.24107142857142858
+binary,literal,table,unrelated,inverted,14,224,0.22767857142857142
+binary,literal,table,unrelated,inverted,15,240,0.24166666666666667
+binary,literal,table,unrelated,tie,0,224,0.5267857142857143
+binary,literal,table,unrelated,tie,1,224,0.5446428571428571
+binary,literal,table,unrelated,tie,2,224,0.53125
+binary,literal,table,unrelated,tie,3,224,0.5357142857142857
+binary,literal,table,unrelated,tie,4,224,0.5491071428571429
+binary,literal,table,unrelated,tie,5,224,0.5267857142857143
+binary,literal,table,unrelated,tie,6,224,0.5446428571428571
+binary,literal,table,unrelated,tie,7,224,0.5223214285714286
+binary,literal,table,unrelated,tie,8,224,0.5401785714285714
+binary,literal,table,unrelated,tie,9,224,0.5401785714285714
+binary,literal,table,unrelated,tie,10,224,0.5401785714285714
+binary,literal,table,unrelated,tie,11,224,0.5401785714285714
+binary,literal,table,unrelated,tie,12,224,0.53125
+binary,literal,table,unrelated,tie,13,224,0.5401785714285714
+binary,literal,table,unrelated,tie,14,224,0.5491071428571429
+binary,literal,table,unrelated,tie,15,240,0.5375
 binary,literal,tickets,bare,correct,0,60,0.4
 binary,literal,tickets,bare,correct,1,60,0.38333333333333336
 binary,literal,tickets,bare,correct,2,60,0.38333333333333336
@@ -4315,22 +4315,22 @@ binary,literal,tickets,bare,tie,12,60,0.4666666666666667
 binary,literal,tickets,bare,tie,13,60,0.4666666666666667
 binary,literal,tickets,bare,tie,14,60,0.4666666666666667
 binary,literal,tickets,bare,tie,15,60,0.45
-binary,literal,tickets,paired,relevant minus unrelated,0,0,
-binary,literal,tickets,paired,relevant minus unrelated,1,0,
-binary,literal,tickets,paired,relevant minus unrelated,2,0,
-binary,literal,tickets,paired,relevant minus unrelated,3,0,
-binary,literal,tickets,paired,relevant minus unrelated,4,0,
-binary,literal,tickets,paired,relevant minus unrelated,5,0,
-binary,literal,tickets,paired,relevant minus unrelated,6,0,
-binary,literal,tickets,paired,relevant minus unrelated,7,0,
-binary,literal,tickets,paired,relevant minus unrelated,8,0,
-binary,literal,tickets,paired,relevant minus unrelated,9,0,
-binary,literal,tickets,paired,relevant minus unrelated,10,0,
-binary,literal,tickets,paired,relevant minus unrelated,11,0,
-binary,literal,tickets,paired,relevant minus unrelated,12,0,
-binary,literal,tickets,paired,relevant minus unrelated,13,0,
-binary,literal,tickets,paired,relevant minus unrelated,14,0,
-binary,literal,tickets,paired,relevant minus unrelated,15,0,
+binary,literal,tickets,paired,relevant minus unrelated,0,224,0.16517857142857142
+binary,literal,tickets,paired,relevant minus unrelated,1,224,0.17410714285714285
+binary,literal,tickets,paired,relevant minus unrelated,2,224,0.16964285714285715
+binary,literal,tickets,paired,relevant minus unrelated,3,224,0.15178571428571427
+binary,literal,tickets,paired,relevant minus unrelated,4,224,0.17857142857142858
+binary,literal,tickets,paired,relevant minus unrelated,5,224,0.16517857142857142
+binary,literal,tickets,paired,relevant minus unrelated,6,224,0.14732142857142858
+binary,literal,tickets,paired,relevant minus unrelated,7,224,0.16071428571428573
+binary,literal,tickets,paired,relevant minus unrelated,8,224,0.15625
+binary,literal,tickets,paired,relevant minus unrelated,9,224,0.16517857142857142
+binary,literal,tickets,paired,relevant minus unrelated,10,224,0.18303571428571427
+binary,literal,tickets,paired,relevant minus unrelated,11,224,0.17410714285714285
+binary,literal,tickets,paired,relevant minus unrelated,12,224,0.18303571428571427
+binary,literal,tickets,paired,relevant minus unrelated,13,224,0.16071428571428573
+binary,literal,tickets,paired,relevant minus unrelated,14,224,0.16517857142857142
+binary,literal,tickets,paired,relevant minus unrelated,15,240,0.16666666666666666
 binary,literal,tickets,relevant,correct,0,240,0.30833333333333335
 binary,literal,tickets,relevant,correct,1,240,0.30416666666666664
 binary,literal,tickets,relevant,correct,2,240,0.3125
@@ -4411,86 +4411,86 @@ binary,literal,tickets,relevant,tie,12,240,0.42083333333333334
 binary,literal,tickets,relevant,tie,13,240,0.425
 binary,literal,tickets,relevant,tie,14,240,0.43333333333333335
 binary,literal,tickets,relevant,tie,15,240,0.42083333333333334
-binary,literal,tickets,unrelated,correct,0,0,
-binary,literal,tickets,unrelated,correct,1,0,
-binary,literal,tickets,unrelated,correct,2,0,
-binary,literal,tickets,unrelated,correct,3,0,
-binary,literal,tickets,unrelated,correct,4,0,
-binary,literal,tickets,unrelated,correct,5,0,
-binary,literal,tickets,unrelated,correct,6,0,
-binary,literal,tickets,unrelated,correct,7,0,
-binary,literal,tickets,unrelated,correct,8,0,
-binary,literal,tickets,unrelated,correct,9,0,
-binary,literal,tickets,unrelated,correct,10,0,
-binary,literal,tickets,unrelated,correct,11,0,
-binary,literal,tickets,unrelated,correct,12,0,
-binary,literal,tickets,unrelated,correct,13,0,
-binary,literal,tickets,unrelated,correct,14,0,
-binary,literal,tickets,unrelated,correct,15,0,
-binary,literal,tickets,unrelated,correct minus bare,0,0,
-binary,literal,tickets,unrelated,correct minus bare,1,0,
-binary,literal,tickets,unrelated,correct minus bare,2,0,
-binary,literal,tickets,unrelated,correct minus bare,3,0,
-binary,literal,tickets,unrelated,correct minus bare,4,0,
-binary,literal,tickets,unrelated,correct minus bare,5,0,
-binary,literal,tickets,unrelated,correct minus bare,6,0,
-binary,literal,tickets,unrelated,correct minus bare,7,0,
-binary,literal,tickets,unrelated,correct minus bare,8,0,
-binary,literal,tickets,unrelated,correct minus bare,9,0,
-binary,literal,tickets,unrelated,correct minus bare,10,0,
-binary,literal,tickets,unrelated,correct minus bare,11,0,
-binary,literal,tickets,unrelated,correct minus bare,12,0,
-binary,literal,tickets,unrelated,correct minus bare,13,0,
-binary,literal,tickets,unrelated,correct minus bare,14,0,
-binary,literal,tickets,unrelated,correct minus bare,15,0,
-binary,literal,tickets,unrelated,individual change,0,0,
-binary,literal,tickets,unrelated,individual change,1,0,
-binary,literal,tickets,unrelated,individual change,2,0,
-binary,literal,tickets,unrelated,individual change,3,0,
-binary,literal,tickets,unrelated,individual change,4,0,
-binary,literal,tickets,unrelated,individual change,5,0,
-binary,literal,tickets,unrelated,individual change,6,0,
-binary,literal,tickets,unrelated,individual change,7,0,
-binary,literal,tickets,unrelated,individual change,8,0,
-binary,literal,tickets,unrelated,individual change,9,0,
-binary,literal,tickets,unrelated,individual change,10,0,
-binary,literal,tickets,unrelated,individual change,11,0,
-binary,literal,tickets,unrelated,individual change,12,0,
-binary,literal,tickets,unrelated,individual change,13,0,
-binary,literal,tickets,unrelated,individual change,14,0,
-binary,literal,tickets,unrelated,individual change,15,0,
-binary,literal,tickets,unrelated,inverted,0,0,
-binary,literal,tickets,unrelated,inverted,1,0,
-binary,literal,tickets,unrelated,inverted,2,0,
-binary,literal,tickets,unrelated,inverted,3,0,
-binary,literal,tickets,unrelated,inverted,4,0,
-binary,literal,tickets,unrelated,inverted,5,0,
-binary,literal,tickets,unrelated,inverted,6,0,
-binary,literal,tickets,unrelated,inverted,7,0,
-binary,literal,tickets,unrelated,inverted,8,0,
-binary,literal,tickets,unrelated,inverted,9,0,
-binary,literal,tickets,unrelated,inverted,10,0,
-binary,literal,tickets,unrelated,inverted,11,0,
-binary,literal,tickets,unrelated,inverted,12,0,
-binary,literal,tickets,unrelated,inverted,13,0,
-binary,literal,tickets,unrelated,inverted,14,0,
-binary,literal,tickets,unrelated,inverted,15,0,
-binary,literal,tickets,unrelated,tie,0,0,
-binary,literal,tickets,unrelated,tie,1,0,
-binary,literal,tickets,unrelated,tie,2,0,
-binary,literal,tickets,unrelated,tie,3,0,
-binary,literal,tickets,unrelated,tie,4,0,
-binary,literal,tickets,unrelated,tie,5,0,
-binary,literal,tickets,unrelated,tie,6,0,
-binary,literal,tickets,unrelated,tie,7,0,
-binary,literal,tickets,unrelated,tie,8,0,
-binary,literal,tickets,unrelated,tie,9,0,
-binary,literal,tickets,unrelated,tie,10,0,
-binary,literal,tickets,unrelated,tie,11,0,
-binary,literal,tickets,unrelated,tie,12,0,
-binary,literal,tickets,unrelated,tie,13,0,
-binary,literal,tickets,unrelated,tie,14,0,
-binary,literal,tickets,unrelated,tie,15,0,
+binary,literal,tickets,unrelated,correct,0,224,0.28125
+binary,literal,tickets,unrelated,correct,1,224,0.2767857142857143
+binary,literal,tickets,unrelated,correct,2,224,0.29017857142857145
+binary,literal,tickets,unrelated,correct,3,224,0.29017857142857145
+binary,literal,tickets,unrelated,correct,4,224,0.26339285714285715
+binary,literal,tickets,unrelated,correct,5,224,0.2857142857142857
+binary,literal,tickets,unrelated,correct,6,224,0.26785714285714285
+binary,literal,tickets,unrelated,correct,7,224,0.29017857142857145
+binary,literal,tickets,unrelated,correct,8,224,0.28125
+binary,literal,tickets,unrelated,correct,9,224,0.28125
+binary,literal,tickets,unrelated,correct,10,224,0.29017857142857145
+binary,literal,tickets,unrelated,correct,11,224,0.29017857142857145
+binary,literal,tickets,unrelated,correct,12,224,0.2857142857142857
+binary,literal,tickets,unrelated,correct,13,224,0.29017857142857145
+binary,literal,tickets,unrelated,correct,14,224,0.2857142857142857
+binary,literal,tickets,unrelated,correct,15,240,0.2833333333333333
+binary,literal,tickets,unrelated,correct minus bare,0,224,-0.11160714285714286
+binary,literal,tickets,unrelated,correct minus bare,1,224,-0.09821428571428571
+binary,literal,tickets,unrelated,correct minus bare,2,224,-0.08482142857142858
+binary,literal,tickets,unrelated,correct minus bare,3,224,-0.049107142857142856
+binary,literal,tickets,unrelated,correct minus bare,4,224,-0.09375
+binary,literal,tickets,unrelated,correct minus bare,5,224,-0.08928571428571429
+binary,literal,tickets,unrelated,correct minus bare,6,224,-0.10714285714285714
+binary,literal,tickets,unrelated,correct minus bare,7,224,-0.10267857142857142
+binary,literal,tickets,unrelated,correct minus bare,8,224,-0.09375
+binary,literal,tickets,unrelated,correct minus bare,9,224,-0.09375
+binary,literal,tickets,unrelated,correct minus bare,10,224,-0.08482142857142858
+binary,literal,tickets,unrelated,correct minus bare,11,224,-0.06696428571428571
+binary,literal,tickets,unrelated,correct minus bare,12,224,-0.05357142857142857
+binary,literal,tickets,unrelated,correct minus bare,13,224,-0.06696428571428571
+binary,literal,tickets,unrelated,correct minus bare,14,224,-0.05357142857142857
+binary,literal,tickets,unrelated,correct minus bare,15,240,-0.08333333333333333
+binary,literal,tickets,unrelated,individual change,0,224,0.45089285714285715
+binary,literal,tickets,unrelated,individual change,1,224,0.45089285714285715
+binary,literal,tickets,unrelated,individual change,2,224,0.4419642857142857
+binary,literal,tickets,unrelated,individual change,3,224,0.45535714285714285
+binary,literal,tickets,unrelated,individual change,4,224,0.4375
+binary,literal,tickets,unrelated,individual change,5,224,0.4375
+binary,literal,tickets,unrelated,individual change,6,224,0.45089285714285715
+binary,literal,tickets,unrelated,individual change,7,224,0.45089285714285715
+binary,literal,tickets,unrelated,individual change,8,224,0.4642857142857143
+binary,literal,tickets,unrelated,individual change,9,224,0.4419642857142857
+binary,literal,tickets,unrelated,individual change,10,224,0.4419642857142857
+binary,literal,tickets,unrelated,individual change,11,224,0.4375
+binary,literal,tickets,unrelated,individual change,12,224,0.4375
+binary,literal,tickets,unrelated,individual change,13,224,0.44642857142857145
+binary,literal,tickets,unrelated,individual change,14,224,0.4419642857142857
+binary,literal,tickets,unrelated,individual change,15,240,0.44583333333333336
+binary,literal,tickets,unrelated,inverted,0,224,0.26785714285714285
+binary,literal,tickets,unrelated,inverted,1,224,0.27232142857142855
+binary,literal,tickets,unrelated,inverted,2,224,0.25892857142857145
+binary,literal,tickets,unrelated,inverted,3,224,0.26339285714285715
+binary,literal,tickets,unrelated,inverted,4,224,0.28125
+binary,literal,tickets,unrelated,inverted,5,224,0.2767857142857143
+binary,literal,tickets,unrelated,inverted,6,224,0.27232142857142855
+binary,literal,tickets,unrelated,inverted,7,224,0.2767857142857143
+binary,literal,tickets,unrelated,inverted,8,224,0.27232142857142855
+binary,literal,tickets,unrelated,inverted,9,224,0.26785714285714285
+binary,literal,tickets,unrelated,inverted,10,224,0.26785714285714285
+binary,literal,tickets,unrelated,inverted,11,224,0.27232142857142855
+binary,literal,tickets,unrelated,inverted,12,224,0.2767857142857143
+binary,literal,tickets,unrelated,inverted,13,224,0.26339285714285715
+binary,literal,tickets,unrelated,inverted,14,224,0.27232142857142855
+binary,literal,tickets,unrelated,inverted,15,240,0.2708333333333333
+binary,literal,tickets,unrelated,tie,0,224,0.45089285714285715
+binary,literal,tickets,unrelated,tie,1,224,0.45089285714285715
+binary,literal,tickets,unrelated,tie,2,224,0.45089285714285715
+binary,literal,tickets,unrelated,tie,3,224,0.44642857142857145
+binary,literal,tickets,unrelated,tie,4,224,0.45535714285714285
+binary,literal,tickets,unrelated,tie,5,224,0.4375
+binary,literal,tickets,unrelated,tie,6,224,0.45982142857142855
+binary,literal,tickets,unrelated,tie,7,224,0.4330357142857143
+binary,literal,tickets,unrelated,tie,8,224,0.44642857142857145
+binary,literal,tickets,unrelated,tie,9,224,0.45089285714285715
+binary,literal,tickets,unrelated,tie,10,224,0.4419642857142857
+binary,literal,tickets,unrelated,tie,11,224,0.4375
+binary,literal,tickets,unrelated,tie,12,224,0.4375
+binary,literal,tickets,unrelated,tie,13,224,0.44642857142857145
+binary,literal,tickets,unrelated,tie,14,224,0.4419642857142857
+binary,literal,tickets,unrelated,tie,15,240,0.44583333333333336
 binary,relaxed,table,bare,correct,0,60,0.25
 binary,relaxed,table,bare,correct,1,60,0.26666666666666666
 binary,relaxed,table,bare,correct,2,60,0.23333333333333334
@@ -4539,22 +4539,22 @@ binary,relaxed,table,bare,tie,12,60,0.5833333333333334
 binary,relaxed,table,bare,tie,13,60,0.5666666666666667
 binary,relaxed,table,bare,tie,14,60,0.5833333333333334
 binary,relaxed,table,bare,tie,15,60,0.55
-binary,relaxed,table,paired,relevant minus unrelated,0,0,
-binary,relaxed,table,paired,relevant minus unrelated,1,0,
-binary,relaxed,table,paired,relevant minus unrelated,2,0,
-binary,relaxed,table,paired,relevant minus unrelated,3,0,
-binary,relaxed,table,paired,relevant minus unrelated,4,0,
-binary,relaxed,table,paired,relevant minus unrelated,5,0,
-binary,relaxed,table,paired,relevant minus unrelated,6,0,
-binary,relaxed,table,paired,relevant minus unrelated,7,0,
-binary,relaxed,table,paired,relevant minus unrelated,8,0,
-binary,relaxed,table,paired,relevant minus unrelated,9,0,
-binary,relaxed,table,paired,relevant minus unrelated,10,0,
-binary,relaxed,table,paired,relevant minus unrelated,11,0,
-binary,relaxed,table,paired,relevant minus unrelated,12,0,
-binary,relaxed,table,paired,relevant minus unrelated,13,0,
-binary,relaxed,table,paired,relevant minus unrelated,14,0,
-binary,relaxed,table,paired,relevant minus unrelated,15,0,
+binary,relaxed,table,paired,relevant minus unrelated,0,224,-0.03571428571428571
+binary,relaxed,table,paired,relevant minus unrelated,1,224,-0.03571428571428571
+binary,relaxed,table,paired,relevant minus unrelated,2,224,-0.03571428571428571
+binary,relaxed,table,paired,relevant minus unrelated,3,224,-0.03125
+binary,relaxed,table,paired,relevant minus unrelated,4,224,-0.026785714285714284
+binary,relaxed,table,paired,relevant minus unrelated,5,224,-0.04017857142857143
+binary,relaxed,table,paired,relevant minus unrelated,6,224,-0.03125
+binary,relaxed,table,paired,relevant minus unrelated,7,224,-0.05357142857142857
+binary,relaxed,table,paired,relevant minus unrelated,8,224,-0.07142857142857142
+binary,relaxed,table,paired,relevant minus unrelated,9,224,-0.044642857142857144
+binary,relaxed,table,paired,relevant minus unrelated,10,224,-0.044642857142857144
+binary,relaxed,table,paired,relevant minus unrelated,11,224,-0.06696428571428571
+binary,relaxed,table,paired,relevant minus unrelated,12,224,-0.049107142857142856
+binary,relaxed,table,paired,relevant minus unrelated,13,224,-0.026785714285714284
+binary,relaxed,table,paired,relevant minus unrelated,14,224,-0.03125
+binary,relaxed,table,paired,relevant minus unrelated,15,240,-0.041666666666666664
 binary,relaxed,table,relevant,correct,0,240,0.2375
 binary,relaxed,table,relevant,correct,1,240,0.2375
 binary,relaxed,table,relevant,correct,2,240,0.24583333333333332
@@ -4635,86 +4635,86 @@ binary,relaxed,table,relevant,tie,12,240,0.5708333333333333
 binary,relaxed,table,relevant,tie,13,240,0.5583333333333333
 binary,relaxed,table,relevant,tie,14,240,0.5541666666666667
 binary,relaxed,table,relevant,tie,15,240,0.5625
-binary,relaxed,table,unrelated,correct,0,0,
-binary,relaxed,table,unrelated,correct,1,0,
-binary,relaxed,table,unrelated,correct,2,0,
-binary,relaxed,table,unrelated,correct,3,0,
-binary,relaxed,table,unrelated,correct,4,0,
-binary,relaxed,table,unrelated,correct,5,0,
-binary,relaxed,table,unrelated,correct,6,0,
-binary,relaxed,table,unrelated,correct,7,0,
-binary,relaxed,table,unrelated,correct,8,0,
-binary,relaxed,table,unrelated,correct,9,0,
-binary,relaxed,table,unrelated,correct,10,0,
-binary,relaxed,table,unrelated,correct,11,0,
-binary,relaxed,table,unrelated,correct,12,0,
-binary,relaxed,table,unrelated,correct,13,0,
-binary,relaxed,table,unrelated,correct,14,0,
-binary,relaxed,table,unrelated,correct,15,0,
-binary,relaxed,table,unrelated,correct minus bare,0,0,
-binary,relaxed,table,unrelated,correct minus bare,1,0,
-binary,relaxed,table,unrelated,correct minus bare,2,0,
-binary,relaxed,table,unrelated,correct minus bare,3,0,
-binary,relaxed,table,unrelated,correct minus bare,4,0,
-binary,relaxed,table,unrelated,correct minus bare,5,0,
-binary,relaxed,table,unrelated,correct minus bare,6,0,
-binary,relaxed,table,unrelated,correct minus bare,7,0,
-binary,relaxed,table,unrelated,correct minus bare,8,0,
-binary,relaxed,table,unrelated,correct minus bare,9,0,
-binary,relaxed,table,unrelated,correct minus bare,10,0,
-binary,relaxed,table,unrelated,correct minus bare,11,0,
-binary,relaxed,table,unrelated,correct minus bare,12,0,
-binary,relaxed,table,unrelated,correct minus bare,13,0,
-binary,relaxed,table,unrelated,correct minus bare,14,0,
-binary,relaxed,table,unrelated,correct minus bare,15,0,
-binary,relaxed,table,unrelated,individual change,0,0,
-binary,relaxed,table,unrelated,individual change,1,0,
-binary,relaxed,table,unrelated,individual change,2,0,
-binary,relaxed,table,unrelated,individual change,3,0,
-binary,relaxed,table,unrelated,individual change,4,0,
-binary,relaxed,table,unrelated,individual change,5,0,
-binary,relaxed,table,unrelated,individual change,6,0,
-binary,relaxed,table,unrelated,individual change,7,0,
-binary,relaxed,table,unrelated,individual change,8,0,
-binary,relaxed,table,unrelated,individual change,9,0,
-binary,relaxed,table,unrelated,individual change,10,0,
-binary,relaxed,table,unrelated,individual change,11,0,
-binary,relaxed,table,unrelated,individual change,12,0,
-binary,relaxed,table,unrelated,individual change,13,0,
-binary,relaxed,table,unrelated,individual change,14,0,
-binary,relaxed,table,unrelated,individual change,15,0,
-binary,relaxed,table,unrelated,inverted,0,0,
-binary,relaxed,table,unrelated,inverted,1,0,
-binary,relaxed,table,unrelated,inverted,2,0,
-binary,relaxed,table,unrelated,inverted,3,0,
-binary,relaxed,table,unrelated,inverted,4,0,
-binary,relaxed,table,unrelated,inverted,5,0,
-binary,relaxed,table,unrelated,inverted,6,0,
-binary,relaxed,table,unrelated,inverted,7,0,
-binary,relaxed,table,unrelated,inverted,8,0,
-binary,relaxed,table,unrelated,inverted,9,0,
-binary,relaxed,table,unrelated,inverted,10,0,
-binary,relaxed,table,unrelated,inverted,11,0,
-binary,relaxed,table,unrelated,inverted,12,0,
-binary,relaxed,table,unrelated,inverted,13,0,
-binary,relaxed,table,unrelated,inverted,14,0,
-binary,relaxed,table,unrelated,inverted,15,0,
-binary,relaxed,table,unrelated,tie,0,0,
-binary,relaxed,table,unrelated,tie,1,0,
-binary,relaxed,table,unrelated,tie,2,0,
-binary,relaxed,table,unrelated,tie,3,0,
-binary,relaxed,table,unrelated,tie,4,0,
-binary,relaxed,table,unrelated,tie,5,0,
-binary,relaxed,table,unrelated,tie,6,0,
-binary,relaxed,table,unrelated,tie,7,0,
-binary,relaxed,table,unrelated,tie,8,0,
-binary,relaxed,table,unrelated,tie,9,0,
-binary,relaxed,table,unrelated,tie,10,0,
-binary,relaxed,table,unrelated,tie,11,0,
-binary,relaxed,table,unrelated,tie,12,0,
-binary,relaxed,table,unrelated,tie,13,0,
-binary,relaxed,table,unrelated,tie,14,0,
-binary,relaxed,table,unrelated,tie,15,0,
+binary,relaxed,table,unrelated,correct,0,224,0.22767857142857142
+binary,relaxed,table,unrelated,correct,1,224,0.22321428571428573
+binary,relaxed,table,unrelated,correct,2,224,0.21875
+binary,relaxed,table,unrelated,correct,3,224,0.21875
+binary,relaxed,table,unrelated,correct,4,224,0.21875
+binary,relaxed,table,unrelated,correct,5,224,0.22321428571428573
+binary,relaxed,table,unrelated,correct,6,224,0.21428571428571427
+binary,relaxed,table,unrelated,correct,7,224,0.23214285714285715
+binary,relaxed,table,unrelated,correct,8,224,0.22767857142857142
+binary,relaxed,table,unrelated,correct,9,224,0.22321428571428573
+binary,relaxed,table,unrelated,correct,10,224,0.20982142857142858
+binary,relaxed,table,unrelated,correct,11,224,0.21428571428571427
+binary,relaxed,table,unrelated,correct,12,224,0.21875
+binary,relaxed,table,unrelated,correct,13,224,0.21875
+binary,relaxed,table,unrelated,correct,14,224,0.22321428571428573
+binary,relaxed,table,unrelated,correct,15,240,0.22083333333333333
+binary,relaxed,table,unrelated,correct minus bare,0,224,-0.04017857142857143
+binary,relaxed,table,unrelated,correct minus bare,1,224,-0.0625
+binary,relaxed,table,unrelated,correct minus bare,2,224,-0.03125
+binary,relaxed,table,unrelated,correct minus bare,3,224,-0.049107142857142856
+binary,relaxed,table,unrelated,correct minus bare,4,224,-0.06696428571428571
+binary,relaxed,table,unrelated,correct minus bare,5,224,-0.008928571428571428
+binary,relaxed,table,unrelated,correct minus bare,6,224,-0.07142857142857142
+binary,relaxed,table,unrelated,correct minus bare,7,224,-0.05357142857142857
+binary,relaxed,table,unrelated,correct minus bare,8,224,-0.04017857142857143
+binary,relaxed,table,unrelated,correct minus bare,9,224,-0.0625
+binary,relaxed,table,unrelated,correct minus bare,10,224,-0.07589285714285714
+binary,relaxed,table,unrelated,correct minus bare,11,224,-0.05357142857142857
+binary,relaxed,table,unrelated,correct minus bare,12,224,-0.03125
+binary,relaxed,table,unrelated,correct minus bare,13,224,-0.03125
+binary,relaxed,table,unrelated,correct minus bare,14,224,-0.008928571428571428
+binary,relaxed,table,unrelated,correct minus bare,15,240,-0.04583333333333333
+binary,relaxed,table,unrelated,individual change,0,224,0.5089285714285714
+binary,relaxed,table,unrelated,individual change,1,224,0.5089285714285714
+binary,relaxed,table,unrelated,individual change,2,224,0.5133928571428571
+binary,relaxed,table,unrelated,individual change,3,224,0.5089285714285714
+binary,relaxed,table,unrelated,individual change,4,224,0.5044642857142857
+binary,relaxed,table,unrelated,individual change,5,224,0.5178571428571429
+binary,relaxed,table,unrelated,individual change,6,224,0.5
+binary,relaxed,table,unrelated,individual change,7,224,0.5223214285714286
+binary,relaxed,table,unrelated,individual change,8,224,0.53125
+binary,relaxed,table,unrelated,individual change,9,224,0.5044642857142857
+binary,relaxed,table,unrelated,individual change,10,224,0.5223214285714286
+binary,relaxed,table,unrelated,individual change,11,224,0.5223214285714286
+binary,relaxed,table,unrelated,individual change,12,224,0.5223214285714286
+binary,relaxed,table,unrelated,individual change,13,224,0.4955357142857143
+binary,relaxed,table,unrelated,individual change,14,224,0.5044642857142857
+binary,relaxed,table,unrelated,individual change,15,240,0.5125
+binary,relaxed,table,unrelated,inverted,0,224,0.24553571428571427
+binary,relaxed,table,unrelated,inverted,1,224,0.23214285714285715
+binary,relaxed,table,unrelated,inverted,2,224,0.25
+binary,relaxed,table,unrelated,inverted,3,224,0.24553571428571427
+binary,relaxed,table,unrelated,inverted,4,224,0.23214285714285715
+binary,relaxed,table,unrelated,inverted,5,224,0.25
+binary,relaxed,table,unrelated,inverted,6,224,0.24107142857142858
+binary,relaxed,table,unrelated,inverted,7,224,0.24553571428571427
+binary,relaxed,table,unrelated,inverted,8,224,0.23214285714285715
+binary,relaxed,table,unrelated,inverted,9,224,0.23660714285714285
+binary,relaxed,table,unrelated,inverted,10,224,0.25
+binary,relaxed,table,unrelated,inverted,11,224,0.24553571428571427
+binary,relaxed,table,unrelated,inverted,12,224,0.25
+binary,relaxed,table,unrelated,inverted,13,224,0.24107142857142858
+binary,relaxed,table,unrelated,inverted,14,224,0.22767857142857142
+binary,relaxed,table,unrelated,inverted,15,240,0.24166666666666667
+binary,relaxed,table,unrelated,tie,0,224,0.5267857142857143
+binary,relaxed,table,unrelated,tie,1,224,0.5446428571428571
+binary,relaxed,table,unrelated,tie,2,224,0.53125
+binary,relaxed,table,unrelated,tie,3,224,0.5357142857142857
+binary,relaxed,table,unrelated,tie,4,224,0.5491071428571429
+binary,relaxed,table,unrelated,tie,5,224,0.5267857142857143
+binary,relaxed,table,unrelated,tie,6,224,0.5446428571428571
+binary,relaxed,table,unrelated,tie,7,224,0.5223214285714286
+binary,relaxed,table,unrelated,tie,8,224,0.5401785714285714
+binary,relaxed,table,unrelated,tie,9,224,0.5401785714285714
+binary,relaxed,table,unrelated,tie,10,224,0.5401785714285714
+binary,relaxed,table,unrelated,tie,11,224,0.5401785714285714
+binary,relaxed,table,unrelated,tie,12,224,0.53125
+binary,relaxed,table,unrelated,tie,13,224,0.5401785714285714
+binary,relaxed,table,unrelated,tie,14,224,0.5491071428571429
+binary,relaxed,table,unrelated,tie,15,240,0.5375
 binary,relaxed,tickets,bare,correct,0,60,0.4
 binary,relaxed,tickets,bare,correct,1,60,0.38333333333333336
 binary,relaxed,tickets,bare,correct,2,60,0.38333333333333336
@@ -4763,22 +4763,22 @@ binary,relaxed,tickets,bare,tie,12,60,0.4666666666666667
 binary,relaxed,tickets,bare,tie,13,60,0.4666666666666667
 binary,relaxed,tickets,bare,tie,14,60,0.4666666666666667
 binary,relaxed,tickets,bare,tie,15,60,0.45
-binary,relaxed,tickets,paired,relevant minus unrelated,0,0,
-binary,relaxed,tickets,paired,relevant minus unrelated,1,0,
-binary,relaxed,tickets,paired,relevant minus unrelated,2,0,
-binary,relaxed,tickets,paired,relevant minus unrelated,3,0,
-binary,relaxed,tickets,paired,relevant minus unrelated,4,0,
-binary,relaxed,tickets,paired,relevant minus unrelated,5,0,
-binary,relaxed,tickets,paired,relevant minus unrelated,6,0,
-binary,relaxed,tickets,paired,relevant minus unrelated,7,0,
-binary,relaxed,tickets,paired,relevant minus unrelated,8,0,
-binary,relaxed,tickets,paired,relevant minus unrelated,9,0,
-binary,relaxed,tickets,paired,relevant minus unrelated,10,0,
-binary,relaxed,tickets,paired,relevant minus unrelated,11,0,
-binary,relaxed,tickets,paired,relevant minus unrelated,12,0,
-binary,relaxed,tickets,paired,relevant minus unrelated,13,0,
-binary,relaxed,tickets,paired,relevant minus unrelated,14,0,
-binary,relaxed,tickets,paired,relevant minus unrelated,15,0,
+binary,relaxed,tickets,paired,relevant minus unrelated,0,224,0.16517857142857142
+binary,relaxed,tickets,paired,relevant minus unrelated,1,224,0.17410714285714285
+binary,relaxed,tickets,paired,relevant minus unrelated,2,224,0.16964285714285715
+binary,relaxed,tickets,paired,relevant minus unrelated,3,224,0.15178571428571427
+binary,relaxed,tickets,paired,relevant minus unrelated,4,224,0.17857142857142858
+binary,relaxed,tickets,paired,relevant minus unrelated,5,224,0.16517857142857142
+binary,relaxed,tickets,paired,relevant minus unrelated,6,224,0.14732142857142858
+binary,relaxed,tickets,paired,relevant minus unrelated,7,224,0.16071428571428573
+binary,relaxed,tickets,paired,relevant minus unrelated,8,224,0.15625
+binary,relaxed,tickets,paired,relevant minus unrelated,9,224,0.16517857142857142
+binary,relaxed,tickets,paired,relevant minus unrelated,10,224,0.18303571428571427
+binary,relaxed,tickets,paired,relevant minus unrelated,11,224,0.17410714285714285
+binary,relaxed,tickets,paired,relevant minus unrelated,12,224,0.18303571428571427
+binary,relaxed,tickets,paired,relevant minus unrelated,13,224,0.16071428571428573
+binary,relaxed,tickets,paired,relevant minus unrelated,14,224,0.16517857142857142
+binary,relaxed,tickets,paired,relevant minus unrelated,15,240,0.16666666666666666
 binary,relaxed,tickets,relevant,correct,0,240,0.30833333333333335
 binary,relaxed,tickets,relevant,correct,1,240,0.30416666666666664
 binary,relaxed,tickets,relevant,correct,2,240,0.3125
@@ -4859,83 +4859,83 @@ binary,relaxed,tickets,relevant,tie,12,240,0.42083333333333334
 binary,relaxed,tickets,relevant,tie,13,240,0.425
 binary,relaxed,tickets,relevant,tie,14,240,0.43333333333333335
 binary,relaxed,tickets,relevant,tie,15,240,0.42083333333333334
-binary,relaxed,tickets,unrelated,correct,0,0,
-binary,relaxed,tickets,unrelated,correct,1,0,
-binary,relaxed,tickets,unrelated,correct,2,0,
-binary,relaxed,tickets,unrelated,correct,3,0,
-binary,relaxed,tickets,unrelated,correct,4,0,
-binary,relaxed,tickets,unrelated,correct,5,0,
-binary,relaxed,tickets,unrelated,correct,6,0,
-binary,relaxed,tickets,unrelated,correct,7,0,
-binary,relaxed,tickets,unrelated,correct,8,0,
-binary,relaxed,tickets,unrelated,correct,9,0,
-binary,relaxed,tickets,unrelated,correct,10,0,
-binary,relaxed,tickets,unrelated,correct,11,0,
-binary,relaxed,tickets,unrelated,correct,12,0,
-binary,relaxed,tickets,unrelated,correct,13,0,
-binary,relaxed,tickets,unrelated,correct,14,0,
-binary,relaxed,tickets,unrelated,correct,15,0,
-binary,relaxed,tickets,unrelated,correct minus bare,0,0,
-binary,relaxed,tickets,unrelated,correct minus bare,1,0,
-binary,relaxed,tickets,unrelated,correct minus bare,2,0,
-binary,relaxed,tickets,unrelated,correct minus bare,3,0,
-binary,relaxed,tickets,unrelated,correct minus bare,4,0,
-binary,relaxed,tickets,unrelated,correct minus bare,5,0,
-binary,relaxed,tickets,unrelated,correct minus bare,6,0,
-binary,relaxed,tickets,unrelated,correct minus bare,7,0,
-binary,relaxed,tickets,unrelated,correct minus bare,8,0,
-binary,relaxed,tickets,unrelated,correct minus bare,9,0,
-binary,relaxed,tickets,unrelated,correct minus bare,10,0,
-binary,relaxed,tickets,unrelated,correct minus bare,11,0,
-binary,relaxed,tickets,unrelated,correct minus bare,12,0,
-binary,relaxed,tickets,unrelated,correct minus bare,13,0,
-binary,relaxed,tickets,unrelated,correct minus bare,14,0,
-binary,relaxed,tickets,unrelated,correct minus bare,15,0,
-binary,relaxed,tickets,unrelated,individual change,0,0,
-binary,relaxed,tickets,unrelated,individual change,1,0,
-binary,relaxed,tickets,unrelated,individual change,2,0,
-binary,relaxed,tickets,unrelated,individual change,3,0,
-binary,relaxed,tickets,unrelated,individual change,4,0,
-binary,relaxed,tickets,unrelated,individual change,5,0,
-binary,relaxed,tickets,unrelated,individual change,6,0,
-binary,relaxed,tickets,unrelated,individual change,7,0,
-binary,relaxed,tickets,unrelated,individual change,8,0,
-binary,relaxed,tickets,unrelated,individual change,9,0,
-binary,relaxed,tickets,unrelated,individual change,10,0,
-binary,relaxed,tickets,unrelated,individual change,11,0,
-binary,relaxed,tickets,unrelated,individual change,12,0,
-binary,relaxed,tickets,unrelated,individual change,13,0,
-binary,relaxed,tickets,unrelated,individual change,14,0,
-binary,relaxed,tickets,unrelated,individual change,15,0,
-binary,relaxed,tickets,unrelated,inverted,0,0,
-binary,relaxed,tickets,unrelated,inverted,1,0,
-binary,relaxed,tickets,unrelated,inverted,2,0,
-binary,relaxed,tickets,unrelated,inverted,3,0,
-binary,relaxed,tickets,unrelated,inverted,4,0,
-binary,relaxed,tickets,unrelated,inverted,5,0,
-binary,relaxed,tickets,unrelated,inverted,6,0,
-binary,relaxed,tickets,unrelated,inverted,7,0,
-binary,relaxed,tickets,unrelated,inverted,8,0,
-binary,relaxed,tickets,unrelated,inverted,9,0,
-binary,relaxed,tickets,unrelated,inverted,10,0,
-binary,relaxed,tickets,unrelated,inverted,11,0,
-binary,relaxed,tickets,unrelated,inverted,12,0,
-binary,relaxed,tickets,unrelated,inverted,13,0,
-binary,relaxed,tickets,unrelated,inverted,14,0,
-binary,relaxed,tickets,unrelated,inverted,15,0,
-binary,relaxed,tickets,unrelated,tie,0,0,
-binary,relaxed,tickets,unrelated,tie,1,0,
-binary,relaxed,tickets,unrelated,tie,2,0,
-binary,relaxed,tickets,unrelated,tie,3,0,
-binary,relaxed,tickets,unrelated,tie,4,0,
-binary,relaxed,tickets,unrelated,tie,5,0,
-binary,relaxed,tickets,unrelated,tie,6,0,
-binary,relaxed,tickets,unrelated,tie,7,0,
-binary,relaxed,tickets,unrelated,tie,8,0,
-binary,relaxed,tickets,unrelated,tie,9,0,
-binary,relaxed,tickets,unrelated,tie,10,0,
-binary,relaxed,tickets,unrelated,tie,11,0,
-binary,relaxed,tickets,unrelated,tie,12,0,
-binary,relaxed,tickets,unrelated,tie,13,0,
-binary,relaxed,tickets,unrelated,tie,14,0,
-binary,relaxed,tickets,unrelated,tie,15,0,
+binary,relaxed,tickets,unrelated,correct,0,224,0.28125
+binary,relaxed,tickets,unrelated,correct,1,224,0.2767857142857143
+binary,relaxed,tickets,unrelated,correct,2,224,0.29017857142857145
+binary,relaxed,tickets,unrelated,correct,3,224,0.29017857142857145
+binary,relaxed,tickets,unrelated,correct,4,224,0.26339285714285715
+binary,relaxed,tickets,unrelated,correct,5,224,0.2857142857142857
+binary,relaxed,tickets,unrelated,correct,6,224,0.26785714285714285
+binary,relaxed,tickets,unrelated,correct,7,224,0.29017857142857145
+binary,relaxed,tickets,unrelated,correct,8,224,0.28125
+binary,relaxed,tickets,unrelated,correct,9,224,0.28125
+binary,relaxed,tickets,unrelated,correct,10,224,0.29017857142857145
+binary,relaxed,tickets,unrelated,correct,11,224,0.29017857142857145
+binary,relaxed,tickets,unrelated,correct,12,224,0.2857142857142857
+binary,relaxed,tickets,unrelated,correct,13,224,0.29017857142857145
+binary,relaxed,tickets,unrelated,correct,14,224,0.2857142857142857
+binary,relaxed,tickets,unrelated,correct,15,240,0.2833333333333333
+binary,relaxed,tickets,unrelated,correct minus bare,0,224,-0.11160714285714286
+binary,relaxed,tickets,unrelated,correct minus bare,1,224,-0.09821428571428571
+binary,relaxed,tickets,unrelated,correct minus bare,2,224,-0.08482142857142858
+binary,relaxed,tickets,unrelated,correct minus bare,3,224,-0.049107142857142856
+binary,relaxed,tickets,unrelated,correct minus bare,4,224,-0.09375
+binary,relaxed,tickets,unrelated,correct minus bare,5,224,-0.08928571428571429
+binary,relaxed,tickets,unrelated,correct minus bare,6,224,-0.10714285714285714
+binary,relaxed,tickets,unrelated,correct minus bare,7,224,-0.10267857142857142
+binary,relaxed,tickets,unrelated,correct minus bare,8,224,-0.09375
+binary,relaxed,tickets,unrelated,correct minus bare,9,224,-0.09375
+binary,relaxed,tickets,unrelated,correct minus bare,10,224,-0.08482142857142858
+binary,relaxed,tickets,unrelated,correct minus bare,11,224,-0.06696428571428571
+binary,relaxed,tickets,unrelated,correct minus bare,12,224,-0.05357142857142857
+binary,relaxed,tickets,unrelated,correct minus bare,13,224,-0.06696428571428571
+binary,relaxed,tickets,unrelated,correct minus bare,14,224,-0.05357142857142857
+binary,relaxed,tickets,unrelated,correct minus bare,15,240,-0.08333333333333333
+binary,relaxed,tickets,unrelated,individual change,0,224,0.45089285714285715
+binary,relaxed,tickets,unrelated,individual change,1,224,0.45089285714285715
+binary,relaxed,tickets,unrelated,individual change,2,224,0.4419642857142857
+binary,relaxed,tickets,unrelated,individual change,3,224,0.45535714285714285
+binary,relaxed,tickets,unrelated,individual change,4,224,0.4375
+binary,relaxed,tickets,unrelated,individual change,5,224,0.4375
+binary,relaxed,tickets,unrelated,individual change,6,224,0.45089285714285715
+binary,relaxed,tickets,unrelated,individual change,7,224,0.45089285714285715
+binary,relaxed,tickets,unrelated,individual change,8,224,0.4642857142857143
+binary,relaxed,tickets,unrelated,individual change,9,224,0.4419642857142857
+binary,relaxed,tickets,unrelated,individual change,10,224,0.4419642857142857
+binary,relaxed,tickets,unrelated,individual change,11,224,0.4375
+binary,relaxed,tickets,unrelated,individual change,12,224,0.4375
+binary,relaxed,tickets,unrelated,individual change,13,224,0.44642857142857145
+binary,relaxed,tickets,unrelated,individual change,14,224,0.4419642857142857
+binary,relaxed,tickets,unrelated,individual change,15,240,0.44583333333333336
+binary,relaxed,tickets,unrelated,inverted,0,224,0.26785714285714285
+binary,relaxed,tickets,unrelated,inverted,1,224,0.27232142857142855
+binary,relaxed,tickets,unrelated,inverted,2,224,0.25892857142857145
+binary,relaxed,tickets,unrelated,inverted,3,224,0.26339285714285715
+binary,relaxed,tickets,unrelated,inverted,4,224,0.28125
+binary,relaxed,tickets,unrelated,inverted,5,224,0.2767857142857143
+binary,relaxed,tickets,unrelated,inverted,6,224,0.27232142857142855
+binary,relaxed,tickets,unrelated,inverted,7,224,0.2767857142857143
+binary,relaxed,tickets,unrelated,inverted,8,224,0.27232142857142855
+binary,relaxed,tickets,unrelated,inverted,9,224,0.26785714285714285
+binary,relaxed,tickets,unrelated,inverted,10,224,0.26785714285714285
+binary,relaxed,tickets,unrelated,inverted,11,224,0.27232142857142855
+binary,relaxed,tickets,unrelated,inverted,12,224,0.2767857142857143
+binary,relaxed,tickets,unrelated,inverted,13,224,0.26339285714285715
+binary,relaxed,tickets,unrelated,inverted,14,224,0.27232142857142855
+binary,relaxed,tickets,unrelated,inverted,15,240,0.2708333333333333
+binary,relaxed,tickets,unrelated,tie,0,224,0.45089285714285715
+binary,relaxed,tickets,unrelated,tie,1,224,0.45089285714285715
+binary,relaxed,tickets,unrelated,tie,2,224,0.45089285714285715
+binary,relaxed,tickets,unrelated,tie,3,224,0.44642857142857145
+binary,relaxed,tickets,unrelated,tie,4,224,0.45535714285714285
+binary,relaxed,tickets,unrelated,tie,5,224,0.4375
+binary,relaxed,tickets,unrelated,tie,6,224,0.45982142857142855
+binary,relaxed,tickets,unrelated,tie,7,224,0.4330357142857143
+binary,relaxed,tickets,unrelated,tie,8,224,0.44642857142857145
+binary,relaxed,tickets,unrelated,tie,9,224,0.45089285714285715
+binary,relaxed,tickets,unrelated,tie,10,224,0.4419642857142857
+binary,relaxed,tickets,unrelated,tie,11,224,0.4375
+binary,relaxed,tickets,unrelated,tie,12,224,0.4375
+binary,relaxed,tickets,unrelated,tie,13,224,0.44642857142857145
+binary,relaxed,tickets,unrelated,tie,14,224,0.4419642857142857
+binary,relaxed,tickets,unrelated,tie,15,240,0.44583333333333336

@@ -10,5 +10,7 @@ DeepSeek short,tickets,completed,malformed,1
 DeepSeek short,tickets,truncated,truncated,6
 relevant,table,completed,literal,640
 relevant,tickets,completed,literal,640
-unrelated,table,unsent,unsent,512
-unrelated,tickets,unsent,unsent,512
+unrelated,table,completed,literal,483
+unrelated,table,unsent,unsent,29
+unrelated,tickets,completed,literal,481
+unrelated,tickets,unsent,unsent,31
