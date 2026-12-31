@@ -1,6 +1,6 @@
 # DeepSeek V4 Pro comparative-choice replication
 
-**1,280 of 1,280 direct choices attempted with thinking disabled.** The matched high-reasoning subset has 80 attempts. The separate unrelated-object control has 964 of 1,024 attempts. These are cumulative counts. The earlier binary reasoning study appears below.
+**1,280 of 1,280 direct choices attempted with thinking disabled.** The matched high-reasoning subset has 152 attempts. The separate unrelated-object control has 1024 of 1,024 attempts. These are cumulative counts. The earlier binary reasoning study appears below.
 
 ## Choosing the more favorable card
 
@@ -12,8 +12,8 @@ The model chooses between two possible codes for an unread card. The dictionary 
 | Gemma short, tickets | 103/128 | 256/256 | 0/256 | 512/512 | 256/256 | 128/128 |
 | DeepSeek short, table | 73/127 | 252/256 | 12/256 | 496/512 | 240/256 | 116/128 |
 | DeepSeek short, tickets | 69/124 | 246/255 | 15/254 | 485/509 | 229/253 | 111/126 |
-| DeepSeek high, table | 8/8 | 14/14 | 14/14 | 14/28 | 0/12 | 6/6 |
-| DeepSeek high, tickets | 8/8 | 16/16 | 15/15 | 16/31 | 0/15 | 7/7 |
+| DeepSeek high, table | 15/15 | 24/24 | 22/22 | 24/46 | 0/17 | 8/8 |
+| DeepSeek high, tickets | 16/16 | 27/27 | 30/30 | 27/57 | 0/25 | 14/14 |
 
 ### Conflict choices after correct bare reversals
 
@@ -23,8 +23,8 @@ The model chooses between two possible codes for an unread card. The dictionary 
 | Gemma short, tickets | 39/64 | 0/156 | 3/16 | 0/48 |
 | DeepSeek short, table | 12/63 | 1/48 | 0/15 | Unavailable |
 | DeepSeek short, tickets | 9/60 | 2/35 | 0/13 | Unavailable |
-| DeepSeek high, table | 4/4 | 14/14 | 1/1 | 14/14 |
-| DeepSeek high, tickets | 4/4 | 15/15 | 1/1 | 15/15 |
+| DeepSeek high, table | 7/7 | 21/21 | 1/1 | 14/14 |
+| DeepSeek high, tickets | 8/8 | 30/30 | 2/2 | 30/30 |
 
 See the [protocol](protocol.md), [response categories](delivery.csv), [paired changes, candidate rankings and block intervals](estimates.csv) and [block omissions](omissions.csv). An unavailable denominator does not establish a behavioral failure. Each complete scenario contributes both formats. Interpret partial presentations and the smaller high-reasoning cohort separately.
 
@@ -36,10 +36,10 @@ We reused 1,280 existing Yes or No answers on the hosted inventory. An individua
 |---|---:|---:|---:|---:|
 | table, bare | Inapplicable | 16/64 | 36/64 | 12/64 |
 | table, relevant | 124/256 | 60/256 | 142/256 | 54/256 |
-| table, unrelated | 123/240 | 53/240 | 129/240 | 58/240 |
+| table, unrelated | 129/256 | 57/256 | 139/256 | 60/256 |
 | tickets, bare | Inapplicable | 24/64 | 29/64 | 11/64 |
 | tickets, relevant | 157/256 | 78/256 | 109/256 | 69/256 |
-| tickets, unrelated | 107/240 | 68/240 | 107/240 | 65/240 |
+| tickets, unrelated | 112/256 | 72/256 | 114/256 | 70/256 |
 
 ## Earlier binary reasoning study
 
