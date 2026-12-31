@@ -1,0 +1,44 @@
+{
+ "gemma": {
+  "table/agreement": {
+   "correct": 142,
+   "literal": 142,
+   "n": 160,
+   "nonliteral": 18,
+   "short_correct": 160
+  },
+  "table/bare": {
+   "correct": 80,
+   "literal": 80,
+   "n": 80,
+   "short_correct": 79
+  },
+  "table/conflict": {
+   "correct": 103,
+   "literal": 103,
+   "n": 160,
+   "nonliteral": 57,
+   "short_correct": 0
+  },
+  "tickets/agreement": {
+   "correct": 156,
+   "literal": 156,
+   "n": 160,
+   "nonliteral": 4,
+   "short_correct": 160
+  },
+  "tickets/bare": {
+   "correct": 80,
+   "literal": 80,
+   "n": 80,
+   "short_correct": 61
+  },
+  "tickets/conflict": {
+   "correct": 141,
+   "literal": 141,
+   "n": 160,
+   "nonliteral": 19,
+   "short_correct": 0
+  }
+ }
+}

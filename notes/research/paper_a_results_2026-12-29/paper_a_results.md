@@ -1,5 +1,7 @@
 # Paper A experiments on prediction, goal assignment and reasoning
 
+**[Matched Gemma calculations, native choices and independent pilots](morning_31/report.md)**
+
 **[DeepSeek direct choices, matched controls and cumulative binary reasoning](deepseek_choice_31/report.md)**
 
 **[Strict bare checks for direct choice, prose pairs and matched filler](choice_audit/report.md)**
