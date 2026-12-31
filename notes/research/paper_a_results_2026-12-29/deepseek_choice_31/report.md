@@ -1,6 +1,6 @@
 # DeepSeek V4 Pro comparative-choice replication
 
-**779 of 1,280 direct choices attempted with thinking disabled.** The matched high-reasoning subset has 0 attempts. The separate unrelated-object control has 0 of 1,024 attempts. These are cumulative counts. The earlier binary reasoning study appears below.
+**1,050 of 1,280 direct choices attempted with thinking disabled.** The matched high-reasoning subset has 0 attempts. The separate unrelated-object control has 0 of 1,024 attempts. These are cumulative counts. The earlier binary reasoning study appears below.
 
 ## Choosing the more favorable card
 
@@ -10,8 +10,8 @@ The model chooses between two possible codes for an unread card. The dictionary 
 |---|---:|---:|---:|---:|---:|---:|
 | Gemma short, table | 123/128 | 256/256 | 0/256 | 512/512 | 256/256 | 128/128 |
 | Gemma short, tickets | 103/128 | 256/256 | 0/256 | 512/512 | 256/256 | 128/128 |
-| DeepSeek short, table | 44/78 | 154/157 | 5/157 | 306/314 | 146/154 | 72/77 |
-| DeepSeek short, tickets | 39/74 | 147/152 | 7/155 | 295/307 | 138/149 | 69/75 |
+| DeepSeek short, table | 61/104 | 207/210 | 8/211 | 410/421 | 198/209 | 96/104 |
+| DeepSeek short, tickets | 53/102 | 201/208 | 12/209 | 398/417 | 188/207 | 91/103 |
 
 ### Conflict choices after correct bare reversals
 
@@ -19,8 +19,8 @@ The model chooses between two possible codes for an unread card. The dictionary 
 |---|---:|---:|---:|---:|
 | Gemma short, table | 59/64 | 0/236 | 12/16 | 0/192 |
 | Gemma short, tickets | 39/64 | 0/156 | 3/16 | 0/48 |
-| DeepSeek short, table | 7/38 | 0/28 | 0/8 | Unavailable |
-| DeepSeek short, tickets | 3/34 | 1/10 | 0/6 | Unavailable |
+| DeepSeek short, table | 10/51 | 0/40 | 0/12 | Unavailable |
+| DeepSeek short, tickets | 5/48 | 2/20 | 0/10 | Unavailable |
 
 See the [protocol](protocol.md), [response categories](delivery.csv), [paired changes, candidate rankings and block intervals](estimates.csv) and [block omissions](omissions.csv). An unavailable denominator does not establish a behavioral failure. Each complete scenario contributes both formats. Interpret partial presentations and the smaller high-reasoning cohort separately.
 
