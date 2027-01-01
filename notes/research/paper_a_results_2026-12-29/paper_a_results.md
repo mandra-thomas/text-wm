@@ -1,5 +1,7 @@
 # Paper A experiments on prediction, goal assignment and reasoning
 
+**[Verify all-eight bare competence, direction changes and matched definition controls](strict_01/report.md)**
+
 **[Verify nonmonotonic forecast rankings and freeze the direct-choice comparison](strength_01/report.md)**
 
 **[Report evidence strength, verb overlap, locked boxes and two Qwen answer pilots](ice_01/report.md)**
