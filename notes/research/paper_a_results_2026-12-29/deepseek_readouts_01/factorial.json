@@ -5480,11 +5480,11 @@
       "aligned/explore/state": {
        "ci95": [
         -1.0,
-        0.0
+        -0.16666666666666666
        ],
-       "mean": -0.7142857142857143,
-       "n": 7,
-       "negative": 6,
+       "mean": -0.75,
+       "n": 8,
+       "negative": 7,
        "positive": 1,
        "ties": 0,
        "total": 32
@@ -5947,8 +5947,8 @@
       "forward_n": 5,
       "forward_ties": 4,
       "missing": 27,
-      "reverse": 6,
-      "reverse_n": 7,
+      "reverse": 7,
+      "reverse_n": 8,
       "reverse_ties": 0,
       "total": 32
      },
@@ -15992,11 +15992,11 @@
       "aligned/explore/state": {
        "ci95": [
         -1.0,
-        0.0
+        -0.16666666666666666
        ],
-       "mean": -0.7142857142857143,
-       "n": 7,
-       "negative": 6,
+       "mean": -0.75,
+       "n": 8,
+       "negative": 7,
        "positive": 1,
        "ties": 0,
        "total": 32
@@ -16477,8 +16477,8 @@
       "forward_n": 7,
       "forward_ties": 5,
       "missing": 25,
-      "reverse": 6,
-      "reverse_n": 7,
+      "reverse": 7,
+      "reverse_n": 8,
       "reverse_ties": 0,
       "total": 32
      },
@@ -26952,12 +26952,12 @@
       },
       "aligned/explore/state": {
        "ci95": [
-        -0.596031484375,
-        0.1717659875
+        -0.65038255,
+        0.08381712544642841
        ],
-       "mean": -0.21616421428571428,
-       "n": 7,
-       "negative": 4,
+       "mean": -0.293868,
+       "n": 8,
+       "negative": 5,
        "positive": 3,
        "ties": 0,
        "total": 32
@@ -27438,8 +27438,8 @@
       "forward_n": 7,
       "forward_ties": 0,
       "missing": 25,
-      "reverse": 4,
-      "reverse_n": 7,
+      "reverse": 5,
+      "reverse_n": 8,
       "reverse_ties": 0,
       "total": 32
      },
@@ -37913,12 +37913,12 @@
       },
       "aligned/explore/state": {
        "ci95": [
-        -0.59603111621875,
-        0.17176612687499992
+        -0.6503821823642858,
+        0.08381729604196404
        ],
-       "mean": -0.21616398714285717,
-       "n": 7,
-       "negative": 4,
+       "mean": -0.29386777375000006,
+       "n": 8,
+       "negative": 5,
        "positive": 3,
        "ties": 0,
        "total": 32
@@ -38399,8 +38399,8 @@
       "forward_n": 7,
       "forward_ties": 0,
       "missing": 25,
-      "reverse": 4,
-      "reverse_n": 7,
+      "reverse": 5,
+      "reverse_n": 8,
       "reverse_ties": 0,
       "total": 32
      },
