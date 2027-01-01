@@ -1,5 +1,7 @@
 # Paper A experiments on prediction, goal assignment and reasoning
 
+**[DeepSeek lexical transfer and visible reasoning](deepseek_lexical_01/report.md)**
+
 **[Native ALFWorld selection evidence, paired forecasts and search decisions](native_selection_01/report.md)**
 
 **[Directional evidence tracking and stricter bare-choice checks](direction_01/report.md)**

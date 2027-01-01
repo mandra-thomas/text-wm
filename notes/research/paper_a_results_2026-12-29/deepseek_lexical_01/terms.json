@@ -1,0 +1,290 @@
+{
+  "0": {
+    "description": [
+      "long upholstered seat",
+      "appliance that keeps food cold"
+    ],
+    "exact": [
+      "sofa",
+      "refrigerator"
+    ],
+    "synonym": [
+      "couch",
+      "fridge"
+    ],
+    "unrelated": [
+      "flashlight",
+      "umbrella"
+    ]
+  },
+  "1": {
+    "description": [
+      "screen for watching broadcast programs",
+      "two-wheeled pedal vehicle"
+    ],
+    "exact": [
+      "television",
+      "bicycle"
+    ],
+    "synonym": [
+      "TV",
+      "bike"
+    ],
+    "unrelated": [
+      "suitcase",
+      "rucksack"
+    ]
+  },
+  "10": {
+    "description": [
+      "kitchen appliance with burners for cooking",
+      "handled vessel for pouring drinks"
+    ],
+    "exact": [
+      "stove",
+      "jug"
+    ],
+    "synonym": [
+      "cooker",
+      "pitcher"
+    ],
+    "unrelated": [
+      "stroller",
+      "pacifier"
+    ]
+  },
+  "11": {
+    "description": [
+      "two-handled gripping tool",
+      "hand tool for turning nuts and bolts"
+    ],
+    "exact": [
+      "pliers",
+      "wrench"
+    ],
+    "synonym": [
+      "pincers",
+      "spanner"
+    ],
+    "unrelated": [
+      "sofa",
+      "refrigerator"
+    ]
+  },
+  "12": {
+    "description": [
+      "sugary confectionery",
+      "small flat baked treat"
+    ],
+    "exact": [
+      "candy",
+      "cookie"
+    ],
+    "synonym": [
+      "sweets",
+      "biscuit"
+    ],
+    "unrelated": [
+      "bicycle",
+      "television"
+    ]
+  },
+  "13": {
+    "description": [
+      "printed publication of current events",
+      "handheld writing instrument with ink"
+    ],
+    "exact": [
+      "newspaper",
+      "pen"
+    ],
+    "synonym": [
+      "daily paper",
+      "ballpoint"
+    ],
+    "unrelated": [
+      "eyeglasses",
+      "notebook"
+    ]
+  },
+  "14": {
+    "description": [
+      "strip of fabric wrapped around the neck",
+      "pair of casual athletic shoes"
+    ],
+    "exact": [
+      "scarf",
+      "sneakers"
+    ],
+    "synonym": [
+      "muffler",
+      "trainers"
+    ],
+    "unrelated": [
+      "diaper",
+      "bandage"
+    ]
+  },
+  "15": {
+    "description": [
+      "rubber nipple for soothing a baby",
+      "wheeled seat for a baby"
+    ],
+    "exact": [
+      "pacifier",
+      "stroller"
+    ],
+    "synonym": [
+      "dummy",
+      "pushchair"
+    ],
+    "unrelated": [
+      "trousers",
+      "sweater"
+    ]
+  },
+  "2": {
+    "description": [
+      "pair of corrective lenses in a frame",
+      "bound pad of paper for writing notes"
+    ],
+    "exact": [
+      "eyeglasses",
+      "notebook"
+    ],
+    "synonym": [
+      "spectacles",
+      "notepad"
+    ],
+    "unrelated": [
+      "trash can",
+      "faucet"
+    ]
+  },
+  "3": {
+    "description": [
+      "strip of cloth for covering a wound",
+      "absorbent garment for a baby"
+    ],
+    "exact": [
+      "bandage",
+      "diaper"
+    ],
+    "synonym": [
+      "dressing",
+      "nappy"
+    ],
+    "unrelated": [
+      "purse",
+      "wallet"
+    ]
+  },
+  "4": {
+    "description": [
+      "garment with two full-length legs",
+      "knitted top pulled over the head"
+    ],
+    "exact": [
+      "trousers",
+      "sweater"
+    ],
+    "synonym": [
+      "pants",
+      "pullover"
+    ],
+    "unrelated": [
+      "cushion",
+      "rug"
+    ]
+  },
+  "5": {
+    "description": [
+      "folding canopy that shields a person from rain",
+      "portable battery-powered hand light"
+    ],
+    "exact": [
+      "umbrella",
+      "flashlight"
+    ],
+    "synonym": [
+      "brolly",
+      "torch"
+    ],
+    "unrelated": [
+      "stove",
+      "jug"
+    ]
+  },
+  "6": {
+    "description": [
+      "handled travel case for clothes",
+      "bag worn on both shoulders"
+    ],
+    "exact": [
+      "suitcase",
+      "rucksack"
+    ],
+    "synonym": [
+      "valise",
+      "backpack"
+    ],
+    "unrelated": [
+      "wrench",
+      "pliers"
+    ]
+  },
+  "7": {
+    "description": [
+      "fixture that controls water at a sink",
+      "container for household waste"
+    ],
+    "exact": [
+      "faucet",
+      "trash can"
+    ],
+    "synonym": [
+      "tap",
+      "garbage bin"
+    ],
+    "unrelated": [
+      "candy",
+      "cookie"
+    ]
+  },
+  "8": {
+    "description": [
+      "small bag carried by hand for personal items",
+      "folding holder for banknotes"
+    ],
+    "exact": [
+      "purse",
+      "wallet"
+    ],
+    "synonym": [
+      "handbag",
+      "billfold"
+    ],
+    "unrelated": [
+      "pen",
+      "newspaper"
+    ]
+  },
+  "9": {
+    "description": [
+      "woven floor covering",
+      "soft stuffed support for the head"
+    ],
+    "exact": [
+      "rug",
+      "cushion"
+    ],
+    "synonym": [
+      "carpet",
+      "pillow"
+    ],
+    "unrelated": [
+      "scarf",
+      "sneakers"
+    ]
+  }
+}

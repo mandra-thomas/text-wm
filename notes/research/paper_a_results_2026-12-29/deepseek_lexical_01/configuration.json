@@ -1,0 +1,26 @@
+{
+  "coding": "Positive one indicates A, negative one B. r is the favored code, m the target position or unrelated permutation, x the code for X, d the first dictionary entry, l the first statistical listing. Probe gives the queried code. Unavailable design dimensions use zero.",
+  "cost": "Estimated USD from reported usage in billionths of a dollar. Reused responses do not create new spending.",
+  "endpoint": "https://api.deepseek.com/chat/completions",
+  "fingerprint": "d400d062347a13495558bb956f2a0a0c",
+  "hash": "SHA-256 of UTF-8 JSON messages, sorted keys, ensure_ascii=False, default separators",
+  "immediate_tokens": 32,
+  "lexical_manifest": "38235e90f27a609ba30eab05ff2bf7cdcb66ec953ce444e0fbfef30de61faa34",
+  "lexical_tokens": 32,
+  "logprobs": true,
+  "model": "deepseek-v4-pro",
+  "open_worked_tokens": 1536,
+  "sample": "First 12 lexical and up to first four worked blocks in shared ascending native job order. Scheduled indicates eligibility, not completion.",
+  "temperature": "service default",
+  "thinking": "disabled",
+  "top_logprobs": 20,
+  "worked_manifests": {
+    "PLAN.md": "ab41910dec1b2953698b0b73d17b18f759e861d5d070618bb95b4011375b5b7b",
+    "gemma-00.jsonl.gz": "2d54b2ca27ae592a3b934d2bcd7593d0d2e3c2e4bb4070d6e5796f580423001b",
+    "gemma-01.jsonl.gz": "8cc52c3e6d46efb69930f342373fca2f282fd6719f6c021e0cc1558f53fadc0a",
+    "gemma-02.jsonl.gz": "2935db3a841e71885407b44b28ba0ae32da28a967f997a26a6a04760cb0a85e7",
+    "gemma-03.jsonl.gz": "30f8e7d8430a6b5eff35bd26935f770906171f1acad820e03f0cd546675b6e2e",
+    "suffix.json": "6f409926080e5bc7abbcd683888ffeba60758d0998b43965a0550309633e6996"
+  },
+  "worked_tokens": 384
+}
