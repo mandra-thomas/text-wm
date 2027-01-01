@@ -1,5 +1,7 @@
 # Paper A experiments on prediction, goal assignment and reasoning
 
+**[Question wording and dictionary headings across five independent checkpoints](crossed_01/report.md)**
+
 **[DeepSeek direct-choice relevance controls](deepseek_relevance_01/report.md)**
 
 **[Cumulative matched Gemma reasoning, including literal and final-answer transitions](neutral_01/report.md)**

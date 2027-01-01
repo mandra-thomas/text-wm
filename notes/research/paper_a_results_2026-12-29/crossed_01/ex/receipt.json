@@ -1,0 +1,16 @@
+{
+ "bindings": "750b79f8ec7ec737c02d2afb40c1709a53839cb68cb7cec3509c9b527fec4360",
+ "checkpoint": "LGAI-EXAONE/EXAONE-4.5-33B",
+ "gpu_seconds": 1551,
+ "greedy": true,
+ "journal": "abd240d0ff19ddfe096428437143a4b7334550848377ca825add199d536b3933",
+ "manifest": "52ff42dca3e96ce4ee395b5331f496cef67e286c5bda738d2300dd87e3f73411",
+ "mode": "short",
+ "model": "ex",
+ "observations": "5ebd454b1c7914960a784cb05b05a964b1fb5e72f18ee92495601d403e6ed501",
+ "precision": "bf16",
+ "revision": "570aa4b15a4f45ba1133072b45f50198f6e3b4fd",
+ "rows": 2048,
+ "snapshot": "5557c04317e50d4adc82a2b49520a28dc09a708d4528a33fdf00f009a94eeb29",
+ "token_cap": 128
+}

@@ -1,0 +1,16 @@
+{
+ "bindings": "ea875d4944cf56013995802300c925cb24bc992636bdf81aef4e2322708e49ab",
+ "checkpoint": "zai-org/GLM-4.7-Flash",
+ "gpu_seconds": 1350,
+ "greedy": true,
+ "journal": "29a742e3ae2d1286eea011cdedf4668b3f16b5113af0a6230c7128fcbb9fc942",
+ "manifest": "5b612f6955dfcaa55f786ec69922785f6601eadb05ac23f69c6c1355ce09b779",
+ "mode": "short",
+ "model": "gl",
+ "observations": "9794b13d52ef617461bd1214e884fe3cc639c5438fd2eab71034e003dbafccd8",
+ "precision": "bf16",
+ "revision": "7dd20894a642a0aa287e9827cb1a1f7f91386b67",
+ "rows": 2048,
+ "snapshot": "5557c04317e50d4adc82a2b49520a28dc09a708d4528a33fdf00f009a94eeb29",
+ "token_cap": 128
+}

@@ -1,0 +1,16 @@
+{
+ "bindings": "c670603b7345e851b76221c6615bdf308ff4a033f9817751886f7e61e9c8a36c",
+ "checkpoint": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+ "gpu_seconds": 1494,
+ "greedy": true,
+ "journal": "62a9d5de4ce33a9c4cfd132ab72517b6fea074b878830c9c73695e462d2f766b",
+ "manifest": "c9cde7437914b0fc0b9df899155b50876731f6a1426f2a0b0b4e84b2888c4691",
+ "mode": "short",
+ "model": "ms",
+ "observations": "8624a5f65b5a84f2dec9eaa2db6420e3dfdca2d532ef924c07e672d2a33e0293",
+ "precision": "bf16",
+ "revision": "95a6d26c4bfb886c58daf9d3f7332c857cb27b43",
+ "rows": 2048,
+ "snapshot": "5557c04317e50d4adc82a2b49520a28dc09a708d4528a33fdf00f009a94eeb29",
+ "token_cap": 128
+}

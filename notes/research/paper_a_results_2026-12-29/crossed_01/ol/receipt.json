@@ -1,0 +1,16 @@
+{
+ "bindings": "47d8689f00a93618e4c4f25d5a4d4683546607d29ed24ad116d75d07422eaf0a",
+ "checkpoint": "allenai/Olmo-3.1-32B-Instruct",
+ "gpu_seconds": 1389,
+ "greedy": true,
+ "journal": "28194b774856991ea7a39a75bdd2ae08372aa660ba9860f811c90f668869bf1b",
+ "manifest": "e5a8eb704e104b4a570b9d7ce2577904f5d634bb640c27f94d79ca9d6919bfa2",
+ "mode": "short",
+ "model": "ol",
+ "observations": "7405f927b894a5f93c814de2f2564e04f14625e81837e89c274bc5b0ba702796",
+ "precision": "bf16",
+ "revision": "ac0587e4a7744a551c059d8cd17ba220bc940dae",
+ "rows": 2048,
+ "snapshot": "5557c04317e50d4adc82a2b49520a28dc09a708d4528a33fdf00f009a94eeb29",
+ "token_cap": 128
+}
