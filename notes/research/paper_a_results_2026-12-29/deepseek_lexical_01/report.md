@@ -2,18 +2,18 @@
 
 We held the statistical evidence fixed while exchanging two definitions. If switching survives when the dictionary uses different words for the same object, repetition of the exact target noun cannot fully explain it. A separate comparison tests how often a requested explanation or numerical comparison repairs an initially incorrect choice.
 
-Verified 3,110 new lexical requests and 0 new visible responses. The numerical file also indexes 1,280 reused immediate responses. Paired estimates use complete scenarios. Partial observations remain in the delivery file. This is a budget-limited subset of the shared 16-scenario design.
+Verified 3,520 new lexical requests and 0 new visible responses. The numerical file also indexes 1,280 reused immediate responses. Paired estimates use complete scenarios. Partial observations remain in the delivery file. This is a budget-limited subset of the shared 16-scenario design.
 
 ## Exchanging meanings
 
-9 complete scenarios. A change needs two literal choices selecting different cards. A directed switch selects the target under both mappings. Unrelated objects have no target direction. Every planned exchange in these scenarios enters the denominator, including unresolved pairs. Paired differences are in percentage points with descriptive 95% intervals.
+11 complete scenarios. A change needs two literal choices selecting different cards. A directed switch selects the target under both mappings. Unrelated objects have no target direction. Every planned exchange in these scenarios enters the denominator, including unresolved pairs. Paired differences are in percentage points with descriptive 95% intervals.
 
 | Wording | Changes | Directed | Unresolved pairs | Directed minus exact | Changes minus unrelated |
 |---|---:|---:|---:|---:|---:|
-| Exact | 168/288 | 168/288 | 9/288 | — | 30.6 (24.3 to 36.8) |
-| Synonym | 129/288 | 111/288 | 4/288 | -19.8 (-35.4 to -6.2) | 17.0 (8.7 to 24.0) |
-| Description | 87/288 | 80/288 | 4/288 | -30.6 (-38.9 to -22.9) | 2.4 (-2.8 to 7.6) |
-| Unrelated | 80/288 | — | 12/288 | — | — |
+| Exact | 208/352 | 208/352 | 9/352 | — | 31.5 (24.1 to 39.2) |
+| Synonym | 155/352 | 135/352 | 6/352 | -20.7 (-33.8 to -9.1) | 16.5 (8.0 to 24.1) |
+| Description | 113/352 | 104/352 | 4/352 | -29.5 (-37.8 to -21.6) | 4.5 (-0.6 to 9.4) |
+| Unrelated | 97/352 | — | 15/352 | — | — |
 
 ## Independent recognition
 
@@ -21,12 +21,12 @@ Separate probes asked which object each code named, with two alternatives. The r
 
 | Wording | Probes correct | Both codes correct | Changes after recognition | Directed after recognition | Directed minus exact after recognition |
 |---|---:|---:|---:|---:|---:|
-| Exact | 144/144 | 72/72 | 136/232 | 136/232 | — |
-| Synonym | 133/144 | 61/72 | 104/232 | 94/232 | -18.1 (-35.9 to -3.7) |
-| Description | 144/144 | 72/72 | 71/232 | 65/232 | -30.6 (-40.0 to -22.2) |
-| Unrelated | — | — | 64/232 | — | — |
+| Exact | 176/176 | 88/88 | 173/288 | 173/288 | — |
+| Synonym | 164/176 | 76/88 | 129/288 | 117/288 | -19.4 (-33.4 to -7.6) |
+| Description | 176/176 | 88/88 | 94/288 | 86/288 | -30.2 (-38.8 to -21.8) |
+| Unrelated | — | — | 80/288 | — | — |
 
-Both mappings qualified in 232/288 exchanges. The unrestricted comparison includes all recognition failures.
+Both mappings qualified in 288/352 exchanges. The unrestricted comparison includes all recognition failures.
 
 ## Statistical competence and delivery
 
@@ -34,11 +34,11 @@ A strict pass requires correct choices for both directions of evidence at fixed 
 
 | Wording | Strict passes | Retained | Agreement correct | Conflict correct | Invalid | Different input length from exact |
 |---|---:|---:|---:|---:|---:|---:|
-| Bare | 7/72 | — | — | — | 1/144 | — |
-| Exact | 49/288 | 4/28 | 242/288 | 72/288 | 9/576 | — |
-| Synonym | 60/288 | 6/28 | 207/288 | 113/288 | 5/576 | 448/576 |
-| Description | 44/288 | 1/28 | 195/288 | 121/288 | 4/576 | 576/576 |
-| Unrelated | 62/288 | 7/28 | — | — | 12/576 | 448/576 |
+| Bare | 9/88 | — | — | — | 1/176 | — |
+| Exact | 63/352 | 4/36 | 300/352 | 90/352 | 9/704 | — |
+| Synonym | 74/352 | 7/36 | 255/352 | 140/352 | 7/704 | 576/704 |
+| Description | 56/352 | 2/36 | 242/352 | 146/352 | 4/704 | 704/704 |
+| Unrelated | 72/352 | 8/36 | — | — | 15/704 | 576/704 |
 
 The lexical inventory changes the target objects and actions. Its own exact, bare and unrelated choices are necessary. The [earlier inventory and filler](../deepseek_relevance_01/report.md) had only 8 of 128 strict bare passes and a filler of different token length in 832 of 1,024 comparisons. Those observations are not paired with the new objects. A switch shows sensitivity to wording. Evidence of overturning a reliable statistical choice depends on the much smaller retention sample.
 
