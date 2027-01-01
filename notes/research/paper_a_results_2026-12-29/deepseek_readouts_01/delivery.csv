@@ -2,10 +2,10 @@ panel,readout,goal,question,outcome,slots
 C32,yesno,explore,action,literal,737
 C32,yesno,explore,action,nonliteral,31
 C32,yesno,explore,action,unsent,2304
-C32,yesno,explore,state,literal,747
+C32,yesno,explore,state,literal,749
 C32,yesno,explore,state,nonliteral,18
 C32,yesno,explore,state,truncated,1
-C32,yesno,explore,state,unsent,2306
+C32,yesno,explore,state,unsent,2304
 C32,yesno,retrieve,action,literal,646
 C32,yesno,retrieve,action,nonliteral,25
 C32,yesno,retrieve,action,truncated,1
