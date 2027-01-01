@@ -1,5 +1,7 @@
 # Paper A experiments on prediction, goal assignment and reasoning
 
+**[DeepSeek direct-choice relevance controls](deepseek_relevance_01/report.md)**
+
 **[Cumulative matched Gemma reasoning, including literal and final-answer transitions](neutral_01/report.md)**
 
 **[Direct-choice exchanges, baseline eligibility and exact-length sensitivity](exchange_01/report.md)**
