@@ -1,5 +1,7 @@
 # Paper A experiments on prediction, goal assignment and reasoning
 
+**[Completed Gemma choices at fixed-denominator evidence strengths](strength_choices_01/report.md)**
+
 **[Verify all-eight bare competence, direction changes and matched definition controls](strict_01/report.md)**
 
 **[Verify nonmonotonic forecast rankings and freeze the direct-choice comparison](strength_01/report.md)**
