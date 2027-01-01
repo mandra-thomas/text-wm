@@ -34,6 +34,13 @@ def sources():
         t=dd[j if p=='q1u' else j.rsplit('/',1)[0]]
         rows.append(dict(t,f=t['form'],p=p,perm=int(t['m']==-1),y=t['x']*v['answer'] if v['answer'] else None))
     yield 'DeepSeek-V4-Pro','original','immediate',rows
+    high=[]
+    for v in obs('deepseek_choice_31'):
+        if not v['panel'].startswith('H'):continue
+        t=dd[v['id']]
+        high.append(dict(t,f=t['form'],p='q0h0' if t['m'] else 'q0b',y=t['x']*v['answer'] if v['answer'] else None))
+    assert len(high)==480
+    yield 'DeepSeek-V4-Pro','original_six','native_literal',high
     old=load('complete_choice_31/choice/gemma.json.gz')
     letters={v['id']:v['letter'] for v in csv.DictReader((root/'complete_choice_31/choice/final_letters.csv').open())}
     neutral=obs('overnight_01/native-00')
@@ -53,7 +60,6 @@ def pct(z):
 def metrics(tags,records):
     res=dict(**tags,blocks=len(records))
     if not records:return res
-    c=sum((Counter(v) for v in records),Counter())
     for key in records[0]:res[key]=sum(v[key] for v in records)
     if not res['mapped_pairs']:return res
     w=np.random.default_rng(291529).multinomial(len(records),[1/len(records)]*len(records),10000)/len(records)
@@ -72,7 +78,27 @@ def metrics(tags,records):
     for k,v in stats.items():
         lo,hi=pct(w@v)
         out['intervals'].append(dict(**tags,estimand=k,blocks=len(v),mean=v.mean(),low=lo,high=hi,minimum=v.min(),maximum=v.max()))
+    if not res['unrelated_n']:
+        for k in [k for k in res if k.startswith('unrelated_') or k.startswith('filler_')]:res[k]=None
     return res
+
+def probe_links(model,rows):
+    probes={(r['h'],r['d'],r['m'],r['x'],r['z']):r for r in rows if r['p'] in ('c10','c11')}
+    if not probes:return
+    assert len(probes)==256
+    links=defaultdict(list)
+    for v in rows:
+        if v['p'] not in ['q1h1','q2h1','q4h1'] or v['f']!='table':continue
+        matching=[probes[v['h'],v['d'],v['m'],x,z] for x,z in itertools.product(signs,repeat=2)]
+        for r in matching:
+            assert bool(r['ok'])==(r['y']==r['z']*r['m'])
+        links[v['p'],v['h'],v['d'],v['m']].append((v,all(r['ok'] for r in matching)))
+    for (p,h,d,m),vv in sorted(links.items()):
+        assert len(vv)==8
+        out['interpretation'].append(dict(model=model,question=p[:2],house=h,order=d,mapping=m,
+            code_probes_pass=int(vv[0][1]),conflict_n=4,
+            conflict_correct=sum(v['r']!=v['m'] and v['y']==v['r'] for v,_ in vv),
+            agreement_correct=sum(v['r']==v['m'] and v['y']==v['r'] for v,_ in vv)))
 
 def panel(model,sample,mode,rows):
     base=dict(model=model,sample=sample,mode=mode)
@@ -93,7 +119,7 @@ def panel(model,sample,mode,rows):
             q='q'+str(qi);bank={}
             for heading,code in [('pickup','0'),('neutral','1')]:
                 p=q+'h'+code;u=q+'u';f=q+'f'
-                have=p in ps;match=code==q[1] and u in ps and qi<2
+                have=p in ps;match=code==('0' if q=='q0' else '1') and u in ps
                 meta=dict(**base,format=form,question=q,heading=heading)
                 out['coverage'].append(dict(**meta,bare=int(q+'b' in ps),relevant=int(have),unrelated=int(match),filler=int(match and f in ps)))
                 if q+'b' not in ps:continue
@@ -149,7 +175,9 @@ def panel(model,sample,mode,rows):
 
 def main():
     out.clear()
-    for group in sources():panel(*group)
+    for group in sources():
+        panel(*group)
+        if group[0] in ['gemma','qwen'] and group[1:3]==('original','immediate'):probe_links(group[0],group[3])
     for k,rows in out.items():
         with (here/(k+'.csv')).open('w') as f:
             w=csv.DictWriter(f,list(dict.fromkeys(x for v in rows for x in v)),lineterminator='\n')
