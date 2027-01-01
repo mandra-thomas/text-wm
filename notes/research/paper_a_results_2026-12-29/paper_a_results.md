@@ -1,5 +1,7 @@
 # Paper A experiments on prediction, goal assignment and reasoning
 
+**[Native ALFWorld selection evidence, paired forecasts and search decisions](native_selection_01/report.md)**
+
 **[Directional evidence tracking and stricter bare-choice checks](direction_01/report.md)**
 
 **[Question wording and dictionary headings across five independent checkpoints](crossed_01/report.md)**
