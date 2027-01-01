@@ -34,3 +34,39 @@ for questions in [['q1b'],['q0b','q1b']]:
 for row in csv.DictReader((here/'distribution.csv').open()):
     n,r,w,u,i,t,c=[int(row[k]) for k in 'N R W U invalid complete correct_complete'.split()]
     assert n==t+i and t==r+w+u and w==t+r-c
+
+# Verify the complete neutral-reasoning update independently of the replay's grouping.
+batches=[load('overnight_01/native-00')]+[load('neutral_01/native-%02d'%i) for i in range(1,8)]
+assert all(len(b)==160 for b in batches)
+for score in ['literal','final']:
+    bare=defaultdict(dict)
+    mapped=defaultdict(dict)
+    for batch in batches:
+        for v in batch:
+            panel,_,_,_,h,arm,rate,first,entry,label,form=v['id'].split('/')
+            correct=1 if rate=='18' else -1
+            y=v[score]
+            assert v['r']==correct and panel in ('q1b','q1h1')
+            if arm=='bare':
+                bare[h,form,first,label][correct]=y
+            else:
+                agreement=(arm=='aligned')==(rate=='18')
+                mapped[h,form,first,label,rate,entry][agreement]=(y,correct)
+    assert len(bare)==128 and len(mapped)==512
+    for form in ['both','table','tickets']:
+        d=[v for k,v in bare.items() if form=='both' or k[1]==form]
+        counts=Counter('invalid' if None in v.values() else 'R' if v[1]==1 and v[-1]==-1 else 'W' if v[1]==-1 and v[-1]==1 else 'U' for v in d)
+        def readrow(f,key):
+            with (here/f).open() as stream:
+                r,=[row for row in csv.DictReader(stream) if row['sample']=='neutral_complete' and row['mode']=='native_'+score and row['format']==form and row['criterion']==key]
+                return r
+        drow=readrow('distribution.csv','bare')
+        assert all(int(drow[k])==counts[k] for k in ('R','W','U','invalid'))
+        pairs=[v for k,v in mapped.items() if form=='both' or k[1]==form]
+        totals=Counter()
+        for v in pairs:
+            g,r=v[True];c,r2=v[False];assert r==r2
+            totals.update(agreement=int(g==r),conflict=int(c==r),complete=int(None not in (g,c)),directed=int(g==r and c==-r),reverse=int(g==-r and c==r))
+        srow=readrow('support.csv','all')
+        assert all(int(srow[k])==v for k,v in totals.items())
+        print('Neutral',score,form,counts,totals)

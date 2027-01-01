@@ -175,10 +175,10 @@ def run():
                 y=t['x'] if letters[v['id']]=='X' else -t['x']
             data.append(dict(t,y=y,p='q0h0' if t['m'] else 'q0b',f=t['form']))
         panel('gemma','original','native_'+scoring,data)
-        panel('gemma','neutral_interim','native_'+scoring,[dict(v,y=v[scoring]) for v in partial])
+        panel('gemma','neutral_complete','native_'+scoring,[dict(v,y=v[scoring]) for v in partial])
     write('pairs.csv',pairs);write('distribution.csv',dist);write('support.csv',support);write('fixed.csv',fixed)
     write('estimates.csv',rates);write('omissions.csv',omit)
     (here/'inputs.json').write_text(json.dumps(sources,indent=2,sort_keys=True)+'\n')
     print(len(pairs),'reversal pairs',len(support),'sensitivity rows')
-NATIVE_BATCHES=4
+NATIVE_BATCHES=8
 if __name__=='__main__':run()
