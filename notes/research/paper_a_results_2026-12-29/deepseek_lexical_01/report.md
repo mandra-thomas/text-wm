@@ -2,7 +2,7 @@
 
 We held the statistical evidence fixed while exchanging two definitions. If switching survives when the dictionary uses different words for the same object, repetition of the exact target noun cannot fully explain it. A separate comparison tests how often a requested explanation or numerical comparison repairs an initially incorrect choice.
 
-Verified 3,840 new lexical requests and 308 new visible responses. The numerical file also indexes 1,280 reused immediate responses. Paired estimates use complete scenarios. Partial observations remain in the delivery file. This is a budget-limited subset of the shared 16-scenario design.
+Verified 3,840 new lexical requests and 320 new visible responses. The numerical file also indexes 1,280 reused immediate responses. Paired estimates use complete scenarios. Partial observations remain in the delivery file. This is a budget-limited subset of the shared 16-scenario design.
 
 ## Exchanging meanings
 
@@ -46,21 +46,21 @@ There is no whole target noun in the alternative definitions. Partial word overl
 
 ## Visible work and recovery
 
-1 complete scenarios using the original explicit question and neutral dictionary heading. The immediate condition is reused. Thinking was disabled for all three. The two new conditions share a final-line instruction and may use up to 384 generated tokens instead of 32 for the immediate response. The open model allowed 1,536. Effects can reflect the response format or budget as well as the requested work.
+2 complete scenarios using the original explicit question and neutral dictionary heading. The immediate condition is reused. Thinking was disabled for all three. The two new conditions share a final-line instruction and may use up to 384 generated tokens instead of 32 for the immediate response. The open model allowed 1,536. Effects can reflect the response format or budget as well as the requested work.
 
 | Condition | Conflict correct | Agreement correct | Bare strict | Directed | Errors recovered in conflict | Initially correct lost in conflict |
 |---|---:|---:|---:|---:|---:|---:|
-| Immediate | 9/32 | 27/32 | 0/8 | 19/32 | — | — |
-| One sentence | 19/32 | 24/32 | 2/8 | 6/32 | 15/23 | 5/9 |
-| Calculation | 1/32 | 4/32 | 0/8 | 0/32 | 0/23 | 8/9 |
+| Immediate | 15/64 | 55/64 | 1/16 | 39/64 | — | — |
+| One sentence | 36/64 | 50/64 | 9/16 | 16/64 | 28/47 | 7/15 |
+| Calculation | 2/64 | 8/64 | 0/16 | 0/64 | 1/47 | 14/15 |
 
-Calculation minus justification in conflict was -56.2 (interval unavailable) percentage points. Recovery includes only initially valid errors. Loss includes an incorrect or unresolved response following a correct one. All transitions and the literal-only sensitivity are separate in the estimates.
+Calculation minus justification in conflict was -53.1 (-56.2 to -50.0) percentage points. Recovery includes only initially valid errors. Loss includes an incorrect or unresolved response following a correct one. All transitions and the literal-only sensitivity are separate in the estimates.
 
 | Condition | Raw letters | Trimmed letters | Marker | With prefix | Recoverable | Truncated | Median output tokens | Median seconds | Estimated USD |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Immediate | 80/80 | 80/80 | 0/80 | 0/80 | 80/80 | 0/80 | 1.0 | 1.69 | 0.01259 |
-| Justify | 0/80 | 0/80 | 62/80 | 62/80 | 62/80 | 10/80 | 215.5 | 4.24 | 0.04273 |
-| Calculate | 0/80 | 0/80 | 10/80 | 10/80 | 10/80 | 67/80 | 384.0 | 5.73 | 0.06402 |
+| Immediate | 158/160 | 158/160 | 0/160 | 0/160 | 158/160 | 2/160 | 1.0 | 1.75 | 0.02538 |
+| Justify | 0/160 | 0/160 | 132/160 | 132/160 | 132/160 | 17/160 | 194.5 | 4.14 | 0.08069 |
+| Calculate | 0/160 | 0/160 | 16/160 | 16/160 | 16/160 | 136/160 | 384.0 | 5.56 | 0.12803 |
 The [earlier high-reasoning comparison](../deepseek_readouts_01/report.md) used the original question and pickup heading. It cannot identify recovery under neutral wording. No minimum number of reasoning tokens can be inferred.
 
 ## Reproduction
