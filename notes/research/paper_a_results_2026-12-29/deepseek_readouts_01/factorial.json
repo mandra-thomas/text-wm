@@ -7585,12 +7585,12 @@
       },
       "aligned/explore/state": {
        "ci95": [
-        0.0,
-        1.0
+        -0.2857142857142857,
+        0.8
        ],
-       "mean": 0.5,
-       "n": 6,
-       "negative": 0,
+       "mean": 0.2857142857142857,
+       "n": 7,
+       "negative": 1,
        "positive": 3,
        "ties": 3,
        "total": 32
@@ -8062,8 +8062,8 @@
       "forward_n": 7,
       "forward_ties": 1,
       "missing": 26,
-      "reverse": 0,
-      "reverse_n": 6,
+      "reverse": 1,
+      "reverse_n": 7,
       "reverse_ties": 3,
       "total": 32
      },
@@ -9521,12 +9521,12 @@
      },
      "aligned/explore/state": {
       "ci95": [
-       0.0,
-       0.375
+       -0.21428571428571427,
+       0.3333333333333333
       ],
-      "mean": 0.2,
-      "n": 5,
-      "negative": 0,
+      "mean": 0.08333333333333333,
+      "n": 6,
+      "negative": 1,
       "positive": 3,
       "ties": 2,
       "total": 32
@@ -9938,8 +9938,8 @@
      "forward_n": 4,
      "forward_ties": 3,
      "missing": 29,
-     "reverse": 0,
-     "reverse_n": 5,
+     "reverse": 1,
+     "reverse_n": 6,
      "reverse_ties": 2,
      "total": 32
     },
@@ -18194,12 +18194,12 @@
       },
       "aligned/explore/state": {
        "ci95": [
-        0.0,
-        0.8333333333333334
+        -0.25,
+        0.7142857142857143
        ],
-       "mean": 0.42857142857142855,
-       "n": 7,
-       "negative": 0,
+       "mean": 0.25,
+       "n": 8,
+       "negative": 1,
        "positive": 3,
        "ties": 4,
        "total": 32
@@ -18680,8 +18680,8 @@
       "forward_n": 7,
       "forward_ties": 1,
       "missing": 25,
-      "reverse": 0,
-      "reverse_n": 7,
+      "reverse": 1,
+      "reverse_n": 8,
       "reverse_ties": 4,
       "total": 32
      },
@@ -20385,12 +20385,12 @@
      },
      "aligned/explore/state": {
       "ci95": [
-       -0.041666666666666664,
-       0.32142857142857145
+       -0.16666666666666666,
+       0.25
       ],
-      "mean": 0.14285714285714285,
-      "n": 7,
-      "negative": 1,
+      "mean": 0.0625,
+      "n": 8,
+      "negative": 2,
       "positive": 4,
       "ties": 2,
       "total": 32
@@ -20871,8 +20871,8 @@
      "forward_n": 7,
      "forward_ties": 4,
      "missing": 25,
-     "reverse": 1,
-     "reverse_n": 7,
+     "reverse": 2,
+     "reverse_n": 8,
      "reverse_ties": 2,
      "total": 32
     },
@@ -29156,12 +29156,12 @@
       },
       "aligned/explore/state": {
        "ci95": [
-        -0.9191782142857143,
-        0.7942044999999999
+        -0.7724660968181818,
+        0.6758250725
        ],
-       "mean": -0.0749362142857143,
-       "n": 7,
-       "negative": 4,
+       "mean": -0.07665531250000002,
+       "n": 8,
+       "negative": 5,
        "positive": 3,
        "ties": 0,
        "total": 32
@@ -29642,8 +29642,8 @@
       "forward_n": 7,
       "forward_ties": 0,
       "missing": 25,
-      "reverse": 4,
-      "reverse_n": 7,
+      "reverse": 5,
+      "reverse_n": 8,
       "reverse_ties": 0,
       "total": 32
      },
@@ -31349,13 +31349,13 @@
      },
      "aligned/explore/state": {
       "ci95": [
-       0.054893924999999996,
-       0.5436164375
+       0.06588978734375002,
+       0.4888396158854165
       ],
-      "mean": 0.2947336428571429,
-      "n": 7,
+      "mean": 0.272079953125,
+      "n": 8,
       "negative": 1,
-      "positive": 6,
+      "positive": 7,
       "ties": 0,
       "total": 32
      },
@@ -31836,7 +31836,7 @@
      "forward_ties": 0,
      "missing": 25,
      "reverse": 1,
-     "reverse_n": 7,
+     "reverse_n": 8,
      "reverse_ties": 0,
      "total": 32
     },
@@ -40117,12 +40117,12 @@
       },
       "aligned/explore/state": {
        "ci95": [
-        -0.9191780588571428,
-        0.7942043396666668
+        -0.7724659933795451,
+        0.6758249127593751
        ],
-       "mean": -0.0749362169285714,
-       "n": 7,
-       "negative": 4,
+       "mean": -0.07665530199999994,
+       "n": 8,
+       "negative": 5,
        "positive": 3,
        "ties": 0,
        "total": 32
@@ -40603,8 +40603,8 @@
       "forward_n": 7,
       "forward_ties": 0,
       "missing": 25,
-      "reverse": 4,
-      "reverse_n": 7,
+      "reverse": 5,
+      "reverse_n": 8,
       "reverse_ties": 0,
       "total": 32
      },
@@ -42310,13 +42310,13 @@
      },
      "aligned/explore/state": {
       "ci95": [
-       0.054894003099999936,
-       0.5436165508749999
+       0.06588978521546868,
+       0.4888396432919269
       ],
-      "mean": 0.2947337140357142,
-      "n": 7,
+      "mean": 0.27207999689062495,
+      "n": 8,
       "negative": 1,
-      "positive": 6,
+      "positive": 7,
       "ties": 0,
       "total": 32
      },
@@ -42797,7 +42797,7 @@
      "forward_ties": 0,
      "missing": 25,
      "reverse": 1,
-     "reverse_n": 7,
+     "reverse_n": 8,
      "reverse_ties": 0,
      "total": 32
     },
