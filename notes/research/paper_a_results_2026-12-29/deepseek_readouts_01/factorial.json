@@ -4114,13 +4114,13 @@
      "directional": {
       "aligned/explore/action": {
        "ci95": [
-        -0.6666666666666666,
-        0.3333333333333333
+        -0.5,
+        0.375
        ],
-       "mean": -0.1,
-       "n": 5,
+       "mean": 0.0,
+       "n": 6,
        "negative": 1,
-       "positive": 1,
+       "positive": 2,
        "ties": 3,
        "total": 32
       },
@@ -4225,11 +4225,14 @@
        "total": 32
       },
       "mapping/explore/action": {
-       "ci95": null,
-       "mean": -0.3333333333333333,
-       "n": 3,
+       "ci95": [
+        -0.5,
+        0.25
+       ],
+       "mean": -0.1875,
+       "n": 4,
        "negative": 2,
-       "positive": 0,
+       "positive": 1,
        "ties": 1,
        "total": 32
       },
@@ -4287,13 +4290,13 @@
       "swapped/explore/action": {
        "ci95": [
         0.0,
-        0.75
+        0.625
        ],
-       "mean": 0.3,
-       "n": 5,
+       "mean": 0.25,
+       "n": 6,
        "negative": 0,
        "positive": 2,
-       "ties": 3,
+       "ties": 4,
        "total": 32
       },
       "swapped/explore/state": {
@@ -4334,12 +4337,12 @@
       "aligned/explore/action": {
        "ci95": [
         0.0,
-        0.5
+        0.6666666666666666
        ],
-       "mean": 0.16666666666666666,
-       "n": 6,
+       "mean": 0.2857142857142857,
+       "n": 7,
        "negative": 0,
-       "positive": 1,
+       "positive": 2,
        "ties": 5,
        "total": 32
       },
@@ -4446,12 +4449,12 @@
       "mapping/explore/action": {
        "ci95": [
         0.0,
-        0.3333333333333333
+        0.875
        ],
-       "mean": 0.1,
-       "n": 5,
+       "mean": 0.3333333333333333,
+       "n": 6,
        "negative": 0,
-       "positive": 1,
+       "positive": 2,
        "ties": 4,
        "total": 32
       },
@@ -4511,12 +4514,12 @@
       },
       "swapped/explore/action": {
        "ci95": [
-        0.0,
+        -1.0,
         0.0
        ],
-       "mean": 0.0,
-       "n": 6,
-       "negative": 0,
+       "mean": -0.2857142857142857,
+       "n": 7,
+       "negative": 1,
        "positive": 0,
        "ties": 6,
        "total": 32
@@ -4562,12 +4565,12 @@
       "aligned/explore/action": {
        "ci95": [
         0.0,
-        0.0
+        0.5
        ],
-       "mean": 0.0,
-       "n": 5,
+       "mean": 0.16666666666666666,
+       "n": 6,
        "negative": 0,
-       "positive": 0,
+       "positive": 1,
        "ties": 5,
        "total": 32
       },
@@ -4671,12 +4674,12 @@
       "mapping/explore/action": {
        "ci95": [
         0.0,
-        0.0
+        0.6666666666666666
        ],
-       "mean": 0.0,
-       "n": 4,
+       "mean": 0.2,
+       "n": 5,
        "negative": 0,
-       "positive": 0,
+       "positive": 1,
        "ties": 4,
        "total": 32
       },
@@ -4730,12 +4733,12 @@
       },
       "swapped/explore/action": {
        "ci95": [
-        -0.6666666666666666,
+        -0.75,
         0.0
        ],
-       "mean": -0.2,
-       "n": 5,
-       "negative": 1,
+       "mean": -0.3333333333333333,
+       "n": 6,
+       "negative": 2,
        "positive": 0,
        "ties": 4,
        "total": 32
@@ -4781,12 +4784,12 @@
       "aligned/explore/action": {
        "ci95": [
         0.0,
-        0.75
+        0.6666666666666666
        ],
-       "mean": 0.3,
-       "n": 5,
+       "mean": 0.3333333333333333,
+       "n": 6,
        "negative": 0,
-       "positive": 2,
+       "positive": 3,
        "ties": 3,
        "total": 32
       },
@@ -4891,11 +4894,14 @@
        "total": 32
       },
       "mapping/explore/action": {
-       "ci95": null,
-       "mean": 0.3333333333333333,
-       "n": 3,
+       "ci95": [
+        0.0,
+        1.25
+       ],
+       "mean": 0.5625,
+       "n": 4,
        "negative": 0,
-       "positive": 2,
+       "positive": 3,
        "ties": 1,
        "total": 32
       },
@@ -4952,12 +4958,12 @@
       },
       "swapped/explore/action": {
        "ci95": [
-        -0.75,
+        -1.3,
         0.0
        ],
-       "mean": -0.3,
-       "n": 5,
-       "negative": 2,
+       "mean": -0.5833333333333334,
+       "n": 6,
+       "negative": 3,
        "positive": 0,
        "ties": 3,
        "total": 32
@@ -4999,13 +5005,13 @@
      "midpoint_minus_random": {
       "aligned/explore/action": {
        "ci95": [
-        -0.5,
-        1.0
+        -0.2857142857142857,
+        0.75
        ],
-       "mean": 0.125,
-       "n": 4,
+       "mean": 0.2,
+       "n": 5,
        "negative": 1,
-       "positive": 1,
+       "positive": 2,
        "ties": 2,
        "total": 32
       },
@@ -5107,11 +5113,14 @@
        "total": 32
       },
       "mapping/explore/action": {
-       "ci95": null,
-       "mean": 0.3333333333333333,
-       "n": 3,
+       "ci95": [
+        0.0,
+        0.75
+       ],
+       "mean": 0.4375,
+       "n": 4,
        "negative": 0,
-       "positive": 2,
+       "positive": 3,
        "ties": 1,
        "total": 32
       },
@@ -5162,12 +5171,12 @@
       },
       "swapped/explore/action": {
        "ci95": [
-        -1.2,
+        -1.125,
         0.0
        ],
-       "mean": -0.5,
-       "n": 5,
-       "negative": 2,
+       "mean": -0.5833333333333334,
+       "n": 6,
+       "negative": 3,
        "positive": 0,
        "ties": 3,
        "total": 32
@@ -5210,13 +5219,13 @@
       "aligned/explore/action": {
        "ci95": [
         0.0,
-        0.75
+        0.6666666666666666
        ],
-       "mean": 0.3333333333333333,
-       "n": 6,
+       "mean": 0.2857142857142857,
+       "n": 7,
        "negative": 0,
        "positive": 2,
-       "ties": 4,
+       "ties": 5,
        "total": 32
       },
       "aligned/explore/state": {
@@ -5325,12 +5334,12 @@
       "mapping/explore/action": {
        "ci95": [
         0.0,
-        0.0
+        0.25
        ],
-       "mean": 0.0,
-       "n": 5,
+       "mean": 0.08333333333333333,
+       "n": 6,
        "negative": 0,
-       "positive": 0,
+       "positive": 1,
        "ties": 5,
        "total": 32
       },
@@ -5396,12 +5405,12 @@
       },
       "swapped/explore/action": {
        "ci95": [
-        0.0,
-        0.6666666666666666
+        -0.5,
+        0.5
        ],
-       "mean": 0.2,
-       "n": 5,
-       "negative": 0,
+       "mean": 0.0,
+       "n": 6,
+       "negative": 1,
        "positive": 1,
        "ties": 4,
        "total": 32
@@ -5680,14 +5689,14 @@
      "reverse_minus_random": {
       "aligned/explore/action": {
        "ci95": [
-        -1.0,
-        1.2
+        -0.75,
+        1.0
        ],
        "mean": 0.0,
-       "n": 5,
+       "n": 6,
        "negative": 2,
        "positive": 1,
-       "ties": 2,
+       "ties": 3,
        "total": 32
       },
       "aligned/explore/state": {
@@ -5792,13 +5801,13 @@
       },
       "mapping/explore/action": {
        "ci95": [
-        0.0,
+        0.25,
         1.0
        ],
-       "mean": 0.625,
-       "n": 4,
+       "mean": 0.6,
+       "n": 5,
        "negative": 0,
-       "positive": 3,
+       "positive": 4,
        "ties": 1,
        "total": 32
       },
@@ -5858,12 +5867,12 @@
       },
       "swapped/explore/action": {
        "ci95": [
-        -2.0,
+        -1.6666666666666667,
         0.0
        ],
-       "mean": -0.8,
-       "n": 5,
-       "negative": 2,
+       "mean": -0.8333333333333334,
+       "n": 6,
+       "negative": 3,
        "positive": 0,
        "ties": 3,
        "total": 32
@@ -5909,11 +5918,11 @@
     "ranking": {
      "aligned/explore/action": {
       "both": 0,
-      "both_n": 5,
-      "forward": 1,
-      "forward_n": 6,
+      "both_n": 6,
+      "forward": 2,
+      "forward_n": 7,
       "forward_ties": 5,
-      "missing": 27,
+      "missing": 26,
       "reverse": 0,
       "reverse_n": 7,
       "reverse_ties": 6,
@@ -5957,11 +5966,11 @@
      },
      "swapped/explore/action": {
       "both": 0,
-      "both_n": 5,
+      "both_n": 6,
       "forward": 0,
-      "forward_n": 6,
+      "forward_n": 7,
       "forward_ties": 6,
-      "missing": 27,
+      "missing": 26,
       "reverse": 4,
       "reverse_n": 7,
       "reverse_ties": 3,
@@ -14488,13 +14497,13 @@
      "directional": {
       "aligned/explore/action": {
        "ci95": [
-        -0.5,
-        0.3
+        -0.4,
+        0.3333333333333333
        ],
-       "mean": -0.07142857142857142,
-       "n": 7,
+       "mean": 0.0,
+       "n": 8,
        "negative": 2,
-       "positive": 2,
+       "positive": 3,
        "ties": 3,
        "total": 32
       },
@@ -14606,13 +14615,13 @@
       },
       "mapping/explore/action": {
        "ci95": [
-        -0.375,
-        0.03571428571428571
+        -0.3333333333333333,
+        0.08333333333333333
        ],
-       "mean": -0.17857142857142858,
-       "n": 7,
+       "mean": -0.125,
+       "n": 8,
        "negative": 4,
-       "positive": 1,
+       "positive": 2,
        "ties": 2,
        "total": 32
       },
@@ -14679,13 +14688,13 @@
       "swapped/explore/action": {
        "ci95": [
         0.0,
-        0.6
+        0.5
        ],
-       "mean": 0.2857142857142857,
-       "n": 7,
+       "mean": 0.25,
+       "n": 8,
        "negative": 0,
        "positive": 3,
-       "ties": 4,
+       "ties": 5,
        "total": 32
       },
       "swapped/explore/state": {
@@ -14729,12 +14738,12 @@
       "aligned/explore/action": {
        "ci95": [
         0.0,
-        0.6666666666666666
+        0.75
        ],
-       "mean": 0.2857142857142857,
-       "n": 7,
+       "mean": 0.375,
+       "n": 8,
        "negative": 0,
-       "positive": 2,
+       "positive": 3,
        "ties": 5,
        "total": 32
       },
@@ -14847,12 +14856,12 @@
       "mapping/explore/action": {
        "ci95": [
         0.0,
-        0.3333333333333333
+        0.7142857142857143
        ],
-       "mean": 0.14285714285714285,
-       "n": 7,
+       "mean": 0.3125,
+       "n": 8,
        "negative": 0,
-       "positive": 2,
+       "positive": 3,
        "ties": 5,
        "total": 32
       },
@@ -14918,12 +14927,12 @@
       },
       "swapped/explore/action": {
        "ci95": [
-        0.0,
+        -0.8,
         0.0
        ],
-       "mean": 0.0,
-       "n": 7,
-       "negative": 0,
+       "mean": -0.25,
+       "n": 8,
+       "negative": 1,
        "positive": 0,
        "ties": 7,
        "total": 32
@@ -14968,13 +14977,13 @@
      "forward_minus_random": {
       "aligned/explore/action": {
        "ci95": [
-        -0.5,
-        0.0
+        -0.375,
+        0.375
        ],
-       "mean": -0.14285714285714285,
-       "n": 7,
+       "mean": 0.0,
+       "n": 8,
        "negative": 1,
-       "positive": 0,
+       "positive": 1,
        "ties": 6,
        "total": 32
       },
@@ -15086,13 +15095,13 @@
       },
       "mapping/explore/action": {
        "ci95": [
-        -0.21428571428571427,
-        0.2017857142857143
+        -0.16666666666666666,
+        0.4375
        ],
-       "mean": 0.0,
-       "n": 7,
+       "mean": 0.125,
+       "n": 8,
        "negative": 1,
-       "positive": 1,
+       "positive": 2,
        "ties": 5,
        "total": 32
       },
@@ -15158,12 +15167,12 @@
       },
       "swapped/explore/action": {
        "ci95": [
-        -0.5,
+        -0.6,
         0.0
        ],
-       "mean": -0.14285714285714285,
-       "n": 7,
-       "negative": 1,
+       "mean": -0.25,
+       "n": 8,
+       "negative": 2,
        "positive": 0,
        "ties": 6,
        "total": 32
@@ -15208,13 +15217,13 @@
      "midpoint": {
       "aligned/explore/action": {
        "ci95": [
-        0.1,
-        0.6428571428571429
+        0.14285714285714285,
+        0.625
        ],
-       "mean": 0.35714285714285715,
-       "n": 7,
+       "mean": 0.375,
+       "n": 8,
        "negative": 0,
-       "positive": 4,
+       "positive": 5,
        "ties": 3,
        "total": 32
       },
@@ -15326,13 +15335,13 @@
       },
       "mapping/explore/action": {
        "ci95": [
-        0.17857142857142858,
-        0.45
+        0.21875,
+        0.7142857142857143
        ],
-       "mean": 0.32142857142857145,
-       "n": 7,
+       "mean": 0.4375,
+       "n": 8,
        "negative": 0,
-       "positive": 6,
+       "positive": 7,
        "ties": 1,
        "total": 32
       },
@@ -15398,12 +15407,12 @@
       },
       "swapped/explore/action": {
        "ci95": [
-        -0.6,
-        0.0
+        -1.0,
+        -0.08333333333333333
        ],
-       "mean": -0.2857142857142857,
-       "n": 7,
-       "negative": 3,
+       "mean": -0.5,
+       "n": 8,
+       "negative": 4,
        "positive": 0,
        "ties": 4,
        "total": 32
@@ -15448,13 +15457,13 @@
      "midpoint_minus_random": {
       "aligned/explore/action": {
        "ci95": [
-        -0.5564236111111112,
-        0.42857142857142855
+        -0.44472222222222213,
+        0.4375
        ],
-       "mean": -0.07142857142857142,
-       "n": 7,
+       "mean": 0.0,
+       "n": 8,
        "negative": 3,
-       "positive": 2,
+       "positive": 3,
        "ties": 2,
        "total": 32
       },
@@ -15566,13 +15575,13 @@
       },
       "mapping/explore/action": {
        "ci95": [
-        -0.08333333333333333,
-        0.42857142857142855
+        0.0,
+        0.5
        ],
-       "mean": 0.17857142857142858,
-       "n": 7,
+       "mean": 0.25,
+       "n": 8,
        "negative": 2,
-       "positive": 4,
+       "positive": 5,
        "ties": 1,
        "total": 32
       },
@@ -15638,12 +15647,12 @@
       },
       "swapped/explore/action": {
        "ci95": [
-        -0.9166666666666666,
-        0.0
+        -0.9285714285714286,
+        -0.1
        ],
-       "mean": -0.42857142857142855,
-       "n": 7,
-       "negative": 3,
+       "mean": -0.5,
+       "n": 8,
+       "negative": 4,
        "positive": 0,
        "ties": 4,
        "total": 32
@@ -15689,13 +15698,13 @@
       "aligned/explore/action": {
        "ci95": [
         0.0,
-        0.8333333333333334
+        0.75
        ],
-       "mean": 0.42857142857142855,
-       "n": 7,
+       "mean": 0.375,
+       "n": 8,
        "negative": 0,
        "positive": 3,
-       "ties": 4,
+       "ties": 5,
        "total": 32
       },
       "aligned/explore/state": {
@@ -15807,12 +15816,12 @@
       "mapping/explore/action": {
        "ci95": [
         0.0,
-        0.3333333333333333
+        0.375
        ],
-       "mean": 0.14285714285714285,
-       "n": 7,
+       "mean": 0.1875,
+       "n": 8,
        "negative": 0,
-       "positive": 2,
+       "positive": 3,
        "ties": 5,
        "total": 32
       },
@@ -15878,12 +15887,12 @@
       },
       "swapped/explore/action": {
        "ci95": [
-        0.0,
-        0.5
+        -0.375,
+        0.3642045454545372
        ],
-       "mean": 0.14285714285714285,
-       "n": 7,
-       "negative": 0,
+       "mean": 0.0,
+       "n": 8,
+       "negative": 1,
        "positive": 1,
        "ties": 6,
        "total": 32
@@ -16168,14 +16177,14 @@
      "reverse_minus_random": {
       "aligned/explore/action": {
        "ci95": [
-        -0.8,
-        0.8888888888888888
+        -0.6666666666666666,
+        0.8
        ],
        "mean": 0.0,
-       "n": 7,
+       "n": 8,
        "negative": 3,
        "positive": 2,
-       "ties": 2,
+       "ties": 3,
        "total": 32
       },
       "aligned/explore/state": {
@@ -16286,13 +16295,13 @@
       },
       "mapping/explore/action": {
        "ci95": [
-        -0.07142857142857142,
-        0.75
+        0.0,
+        0.7222222222222222
        ],
-       "mean": 0.35714285714285715,
-       "n": 7,
+       "mean": 0.375,
+       "n": 8,
        "negative": 1,
-       "positive": 4,
+       "positive": 5,
        "ties": 2,
        "total": 32
       },
@@ -16358,12 +16367,12 @@
       },
       "swapped/explore/action": {
        "ci95": [
-        -1.5,
-        0.0
+        -1.4,
+        -0.16666666666666666
        ],
-       "mean": -0.7142857142857143,
-       "n": 7,
-       "negative": 3,
+       "mean": -0.75,
+       "n": 8,
+       "negative": 4,
        "positive": 0,
        "ties": 4,
        "total": 32
@@ -16409,11 +16418,11 @@
     "ranking": {
      "aligned/explore/action": {
       "both": 0,
-      "both_n": 7,
-      "forward": 2,
-      "forward_n": 7,
+      "both_n": 8,
+      "forward": 3,
+      "forward_n": 8,
       "forward_ties": 5,
-      "missing": 25,
+      "missing": 24,
       "reverse": 0,
       "reverse_n": 8,
       "reverse_ties": 6,
@@ -16457,11 +16466,11 @@
      },
      "swapped/explore/action": {
       "both": 0,
-      "both_n": 7,
+      "both_n": 8,
       "forward": 0,
-      "forward_n": 7,
+      "forward_n": 8,
       "forward_ties": 7,
-      "missing": 25,
+      "missing": 24,
       "reverse": 4,
       "reverse_n": 8,
       "reverse_ties": 4,
@@ -25449,13 +25458,13 @@
      "directional": {
       "aligned/explore/action": {
        "ci95": [
-        -0.18665115000000004,
-        0.38018437499999996
+        -0.13048774999999999,
+        0.35821024472222196
        ],
-       "mean": 0.12226114285714285,
-       "n": 7,
+       "mean": 0.13695246875,
+       "n": 8,
        "negative": 2,
-       "positive": 5,
+       "positive": 6,
        "ties": 0,
        "total": 32
       },
@@ -25567,12 +25576,12 @@
       },
       "mapping/explore/action": {
        "ci95": [
-        -0.259004175,
-        0.2671890416666667
+        -0.2447001107638889,
+        0.21605480922619047
        ],
-       "mean": -0.008976482142857132,
-       "n": 7,
-       "negative": 4,
+       "mean": -0.029185437500000005,
+       "n": 8,
+       "negative": 5,
        "positive": 3,
        "ties": 0,
        "total": 32
@@ -25639,13 +25648,13 @@
       },
       "swapped/explore/action": {
        "ci95": [
-        -0.25205761718749997,
-        0.45114636875
+        -0.16019956041666666,
+        0.4772697895833331
        ],
-       "mean": 0.14021410714285715,
-       "n": 7,
+       "mean": 0.19532334375000004,
+       "n": 8,
        "negative": 2,
-       "positive": 5,
+       "positive": 6,
        "ties": 0,
        "total": 32
       },
@@ -25689,13 +25698,13 @@
      "forward": {
       "aligned/explore/action": {
        "ci95": [
-        0.18860263281249998,
-        1.2535688999999999
+        0.22928189999999998,
+        1.1659723003787879
        ],
-       "mean": 0.6991346428571428,
-       "n": 7,
+       "mean": 0.668914375,
+       "n": 8,
        "negative": 1,
-       "positive": 6,
+       "positive": 7,
        "ties": 0,
        "total": 32
       },
@@ -25807,13 +25816,13 @@
       },
       "mapping/explore/action": {
        "ci95": [
-        0.6287233000000001,
-        1.1933336749999999
+        0.6617291084821428,
+        1.1693954906249995
        ],
-       "mean": 0.8519545714285713,
-       "n": 7,
+       "mean": 0.877971125,
+       "n": 8,
        "negative": 0,
-       "positive": 7,
+       "positive": 8,
        "ties": 0,
        "total": 32
       },
@@ -25879,12 +25888,12 @@
       },
       "swapped/explore/action": {
        "ci95": [
-        -1.4027536250000001,
-        -0.6261855812499999
+        -1.4630489114285714,
+        -0.7173118125000003
        ],
-       "mean": -1.0047745000000001,
-       "n": 7,
-       "negative": 7,
+       "mean": -1.087027875,
+       "n": 8,
+       "negative": 8,
        "positive": 0,
        "ties": 0,
        "total": 32
@@ -25929,13 +25938,13 @@
      "forward_minus_random": {
       "aligned/explore/action": {
        "ci95": [
-        -0.484699,
-        1.152572125
+        -0.30296735857142854,
+        1.1083155432539682
        ],
-       "mean": 0.35564928571428567,
-       "n": 7,
+       "mean": 0.41272912500000003,
+       "n": 8,
        "negative": 3,
-       "positive": 4,
+       "positive": 5,
        "ties": 0,
        "total": 32
       },
@@ -26047,13 +26056,13 @@
       },
       "mapping/explore/action": {
        "ci95": [
-        -0.1044242439236111,
-        0.8117411250000001
+        -0.0030654999999999988,
+        0.8131673288352271
        ],
-       "mean": 0.35843224999999995,
-       "n": 7,
+       "mean": 0.4158779375,
+       "n": 8,
        "negative": 3,
-       "positive": 4,
+       "positive": 5,
        "ties": 0,
        "total": 32
       },
@@ -26119,12 +26128,12 @@
       },
       "swapped/explore/action": {
        "ci95": [
-        -0.6873748000000001,
-        -0.02655425
+        -0.7129086666666667,
+        -0.1081240697916667
        ],
-       "mean": -0.3612152142857143,
-       "n": 7,
-       "negative": 5,
+       "mean": -0.41902675,
+       "n": 8,
+       "negative": 6,
        "positive": 2,
        "ties": 0,
        "total": 32
@@ -26169,13 +26178,13 @@
      "midpoint": {
       "aligned/explore/action": {
        "ci95": [
-        0.24970490498737374,
-        0.9900063749999999
+        0.24277738124999998,
+        0.9090797048295451
        ],
-       "mean": 0.5768734999999998,
-       "n": 7,
+       "mean": 0.53196190625,
+       "n": 8,
        "negative": 0,
-       "positive": 7,
+       "positive": 8,
        "ties": 0,
        "total": 32
       },
@@ -26287,13 +26296,13 @@
       },
       "mapping/explore/action": {
        "ci95": [
-        0.6221175750000001,
-        1.0803597338541666
+        0.6804568499107143,
+        1.1106910535714287
        ],
-       "mean": 0.8609310535714286,
-       "n": 7,
+       "mean": 0.9071565625,
+       "n": 8,
        "negative": 0,
-       "positive": 7,
+       "positive": 8,
        "ties": 0,
        "total": 32
       },
@@ -26359,12 +26368,12 @@
       },
       "swapped/explore/action": {
        "ci95": [
-        -1.5908781354166666,
-        -0.7292804392361111
+        -1.7487110160714285,
+        -0.8395325791666668
        ],
-       "mean": -1.144988607142857,
-       "n": 7,
-       "negative": 7,
+       "mean": -1.2823512187500001,
+       "n": 8,
+       "negative": 8,
        "positive": 0,
        "ties": 0,
        "total": 32
@@ -26409,13 +26418,13 @@
      "midpoint_minus_random": {
       "aligned/explore/action": {
        "ci95": [
-        -0.5003244583333334,
-        0.94956545625
+        -0.3697970845238095,
+        0.88463855
        ],
-       "mean": 0.2333881428571429,
-       "n": 7,
+       "mean": 0.27577665625000003,
+       "n": 8,
        "negative": 3,
-       "positive": 4,
+       "positive": 5,
        "ties": 0,
        "total": 32
       },
@@ -26527,13 +26536,13 @@
       },
       "mapping/explore/action": {
        "ci95": [
-        0.01662064453124998,
-        0.68651625
+        0.09817627578125,
+        0.7524136875
        ],
-       "mean": 0.36740873214285713,
-       "n": 7,
+       "mean": 0.44506337500000004,
+       "n": 8,
        "negative": 1,
-       "positive": 6,
+       "positive": 7,
        "ties": 0,
        "total": 32
       },
@@ -26599,12 +26608,12 @@
       },
       "swapped/explore/action": {
        "ci95": [
-        -0.7356280833333334,
-        -0.26352045
+        -0.9277455625000001,
+        -0.32998315625000024
        ],
-       "mean": -0.5014293214285714,
-       "n": 7,
-       "negative": 7,
+       "mean": -0.6143500937499999,
+       "n": 8,
+       "negative": 8,
        "positive": 0,
        "ties": 0,
        "total": 32
@@ -26649,12 +26658,12 @@
      "random": {
       "aligned/explore/action": {
        "ci95": [
-        -0.19432300000000002,
-        0.8606027749999999
+        -0.22596584880952383,
+        0.7478933428571424
        ],
-       "mean": 0.3434853571428572,
-       "n": 7,
-       "negative": 2,
+       "mean": 0.25618525000000003,
+       "n": 8,
+       "negative": 3,
        "positive": 5,
        "ties": 0,
        "total": 32
@@ -26767,13 +26776,13 @@
       },
       "mapping/explore/action": {
        "ci95": [
-        0.04666856250000001,
-        0.893725765625
+        0.07438488829365081,
+        0.8216670416666668
        ],
-       "mean": 0.49352232142857144,
-       "n": 7,
+       "mean": 0.46209318750000006,
+       "n": 8,
        "negative": 1,
-       "positive": 6,
+       "positive": 7,
        "ties": 0,
        "total": 32
       },
@@ -26839,12 +26848,12 @@
       },
       "swapped/explore/action": {
        "ci95": [
-        -1.0064042,
-        -0.22874737500000003
+        -0.9805109174603174,
+        -0.2998599408730166
        ],
-       "mean": -0.6435592857142857,
-       "n": 7,
-       "negative": 6,
+       "mean": -0.668001125,
+       "n": 8,
+       "negative": 7,
        "positive": 1,
        "ties": 0,
        "total": 32
@@ -27129,13 +27138,13 @@
      "reverse_minus_random": {
       "aligned/explore/action": {
        "ci95": [
-        -0.6833071145833333,
-        0.7914329982142857
+        -0.5277163571428571,
+        0.7265701443749994
        ],
-       "mean": 0.111127,
-       "n": 7,
+       "mean": 0.13882418750000003,
+       "n": 8,
        "negative": 2,
-       "positive": 5,
+       "positive": 6,
        "ties": 0,
        "total": 32
       },
@@ -27247,13 +27256,13 @@
       },
       "mapping/explore/action": {
        "ci95": [
-        -0.02414338385416665,
-        0.7535654324776786
+        0.07669330071428573,
+        0.8399790112499995
        ],
-       "mean": 0.3763852142857143,
-       "n": 7,
+       "mean": 0.47424881249999995,
+       "n": 8,
        "negative": 2,
-       "positive": 5,
+       "positive": 6,
        "ties": 0,
        "total": 32
       },
@@ -27319,12 +27328,12 @@
       },
       "swapped/explore/action": {
        "ci95": [
-        -1.055901375,
-        -0.0873292142857143
+        -1.3207021583333334,
+        -0.23376749999999993
        ],
-       "mean": -0.6416434285714285,
-       "n": 7,
-       "negative": 6,
+       "mean": -0.8096734375,
+       "n": 8,
+       "negative": 7,
        "positive": 1,
        "ties": 0,
        "total": 32
@@ -27369,12 +27378,12 @@
     },
     "ranking": {
      "aligned/explore/action": {
-      "both": 1,
-      "both_n": 7,
-      "forward": 6,
-      "forward_n": 7,
+      "both": 2,
+      "both_n": 8,
+      "forward": 7,
+      "forward_n": 8,
       "forward_ties": 0,
-      "missing": 25,
+      "missing": 24,
       "reverse": 2,
       "reverse_n": 8,
       "reverse_ties": 0,
@@ -27418,11 +27427,11 @@
      },
      "swapped/explore/action": {
       "both": 0,
-      "both_n": 7,
+      "both_n": 8,
       "forward": 0,
-      "forward_n": 7,
+      "forward_n": 8,
       "forward_ties": 0,
-      "missing": 25,
+      "missing": 24,
       "reverse": 7,
       "reverse_n": 8,
       "reverse_ties": 0,
@@ -36410,13 +36419,13 @@
      "directional": {
       "aligned/explore/action": {
        "ci95": [
-        -0.18665121559999978,
-        0.38018435237499987
+        -0.13048777967857134,
+        0.3582104108511108
        ],
-       "mean": 0.12226118903571428,
-       "n": 7,
+       "mean": 0.13695253259375006,
+       "n": 8,
        "negative": 2,
-       "positive": 5,
+       "positive": 6,
        "ties": 0,
        "total": 32
       },
@@ -36528,12 +36537,12 @@
       },
       "mapping/explore/action": {
        "ci95": [
-        -0.2590043326,
-        0.26718898488020826
+        -0.2447001453326388,
+        0.216054854115625
        ],
-       "mean": -0.008976512457142868,
-       "n": 7,
-       "negative": 4,
+       "mean": -0.02918545624375,
+       "n": 8,
+       "negative": 5,
        "positive": 3,
        "ties": 0,
        "total": 32
@@ -36600,13 +36609,13 @@
       },
       "swapped/explore/action": {
        "ci95": [
-        -0.2520573727695312,
-        0.4511463751251562
+        -0.1601993499958333,
+        0.477269883239583
        ],
-       "mean": 0.14021421395000006,
-       "n": 7,
+       "mean": 0.19532344508125005,
+       "n": 8,
        "negative": 2,
-       "positive": 5,
+       "positive": 6,
        "ties": 0,
        "total": 32
       },
@@ -36650,13 +36659,13 @@
      "forward": {
       "aligned/explore/action": {
        "ci95": [
-        0.18860257669531294,
-        1.2535692356000003
+        0.22928175990000016,
+        1.165972581793182
        ],
-       "mean": 0.699134688857143,
-       "n": 7,
+       "mean": 0.6689144452500002,
+       "n": 8,
        "negative": 1,
-       "positive": 6,
+       "positive": 7,
        "ties": 0,
        "total": 32
       },
@@ -36768,13 +36777,13 @@
       },
       "mapping/explore/action": {
        "ci95": [
-        0.6287232916000003,
-        1.193333687141667
+        0.6617290524558037,
+        1.1693954189749998
        ],
-       "mean": 0.8519545559642859,
-       "n": 7,
+       "mean": 0.8779711427187501,
+       "n": 8,
        "negative": 0,
-       "positive": 7,
+       "positive": 8,
        "ties": 0,
        "total": 32
       },
@@ -36840,12 +36849,12 @@
       },
       "swapped/explore/action": {
        "ci95": [
-        -1.402753119921875,
-        -0.6261855120729167
+        -1.4630487599521431,
+        -0.71731186315625
        ],
-       "mean": -1.0047744230714286,
-       "n": 7,
-       "negative": 7,
+       "mean": -1.0870278401875,
+       "n": 8,
+       "negative": 8,
        "positive": 0,
        "ties": 0,
        "total": 32
@@ -36890,13 +36899,13 @@
      "forward_minus_random": {
       "aligned/explore/action": {
        "ci95": [
-        -0.48469923949999966,
-        1.15257237525
+        -0.30296740986499954,
+        1.108316027929762
        ],
-       "mean": 0.355649507714286,
-       "n": 7,
+       "mean": 0.41272937437500035,
+       "n": 8,
        "negative": 3,
-       "positive": 4,
+       "positive": 5,
        "ties": 0,
        "total": 32
       },
@@ -37008,13 +37017,13 @@
       },
       "mapping/explore/action": {
        "ci95": [
-        -0.10442430034244764,
-        0.8117412943750002
+        -0.0030655594374997264,
+        0.8131675761299716
        ],
-       "mean": 0.3584323000000002,
-       "n": 7,
+       "mean": 0.4158780162187502,
+       "n": 8,
        "negative": 3,
-       "positive": 4,
+       "positive": 5,
        "ties": 0,
        "total": 32
       },
@@ -37080,12 +37089,12 @@
       },
       "swapped/explore/action": {
        "ci95": [
-        -0.6873748917999999,
-        -0.026554182625000075
+        -0.7129084450000001,
+        -0.10812396479791672
        ],
-       "mean": -0.36121509228571436,
-       "n": 7,
-       "negative": 5,
+       "mean": -0.41902665806249995,
+       "n": 8,
+       "negative": 6,
        "positive": 2,
        "ties": 0,
        "total": 32
@@ -37130,13 +37139,13 @@
      "midpoint": {
       "aligned/explore/action": {
        "ci95": [
-        0.24970473262594722,
-        0.9900065913125
+        0.24277728184687491,
+        0.9090799344434656
        ],
-       "mean": 0.5768734998214288,
-       "n": 7,
+       "mean": 0.5319619126562501,
+       "n": 8,
        "negative": 0,
-       "positive": 7,
+       "positive": 8,
        "ties": 0,
        "total": 32
       },
@@ -37248,13 +37257,13 @@
       },
       "mapping/explore/action": {
        "ci95": [
-        0.6221175361300002,
-        1.080359777845625
+        0.6804568867572143,
+        1.110691109392857
        ],
-       "mean": 0.8609310684214285,
-       "n": 7,
+       "mean": 0.9071565989625001,
+       "n": 8,
        "negative": 0,
-       "positive": 7,
+       "positive": 8,
        "ties": 0,
        "total": 32
       },
@@ -37320,12 +37329,12 @@
       },
       "swapped/explore/action": {
        "ci95": [
-        -1.5908781507750003,
-        -0.7292806483920139
+        -1.748711183612262,
+        -0.8395326604341667
        ],
-       "mean": -1.1449886370214288,
-       "n": 7,
-       "negative": 7,
+       "mean": -1.28235128526875,
+       "n": 8,
+       "negative": 8,
        "positive": 0,
        "ties": 0,
        "total": 32
@@ -37370,13 +37379,13 @@
      "midpoint_minus_random": {
       "aligned/explore/action": {
        "ci95": [
-        -0.5003244087499995,
-        0.9495655406749998
+        -0.3697968787217255,
+        0.8846386946999999
        ],
-       "mean": 0.23338831867857168,
-       "n": 7,
+       "mean": 0.2757768417812502,
+       "n": 8,
        "negative": 3,
-       "positive": 4,
+       "positive": 5,
        "ties": 0,
        "total": 32
       },
@@ -37488,13 +37497,13 @@
       },
       "mapping/explore/action": {
        "ci95": [
-        0.016620624141640963,
-        0.6865165046875
+        0.098176152326094,
+        0.7524137513437499
        ],
-       "mean": 0.367408812457143,
-       "n": 7,
+       "mean": 0.4450634724625001,
+       "n": 8,
        "negative": 1,
-       "positive": 6,
+       "positive": 7,
        "ties": 0,
        "total": 32
       },
@@ -37560,12 +37569,12 @@
       },
       "swapped/explore/action": {
        "ci95": [
-        -0.7356282936,
-        -0.26352020084999994
+        -0.9277457601004869,
+        -0.32998299392750025
        ],
-       "mean": -0.5014293062357144,
-       "n": 7,
-       "negative": 7,
+       "mean": -0.6143501031437499,
+       "n": 8,
+       "negative": 8,
        "positive": 0,
        "ties": 0,
        "total": 32
@@ -37610,12 +37619,12 @@
      "random": {
       "aligned/explore/action": {
        "ci95": [
-        -0.19432321916666653,
-        0.8606028682999999
+        -0.22596612134702385,
+        0.7478930877285708
        ],
-       "mean": 0.3434851811428571,
-       "n": 7,
-       "negative": 2,
+       "mean": 0.25618507087499987,
+       "n": 8,
+       "negative": 3,
        "positive": 5,
        "ties": 0,
        "total": 32
@@ -37728,13 +37737,13 @@
       },
       "mapping/explore/action": {
        "ci95": [
-        0.046668541312500075,
-        0.8937256696218747
+        0.07438475072539678,
+        0.8216670422916664
        ],
-       "mean": 0.49352225596428567,
-       "n": 7,
+       "mean": 0.4620931264999999,
+       "n": 8,
        "negative": 1,
-       "positive": 6,
+       "positive": 7,
        "ties": 0,
        "total": 32
       },
@@ -37800,12 +37809,12 @@
       },
       "swapped/explore/action": {
        "ci95": [
-        -1.0064041521,
-        -0.22874737306250006
+        -0.9805110577801587,
+        -0.2998598371928579
        ],
-       "mean": -0.6435593307857143,
-       "n": 7,
-       "negative": 6,
+       "mean": -0.668001182125,
+       "n": 8,
+       "negative": 7,
        "positive": 1,
        "ties": 0,
        "total": 32
@@ -38090,13 +38099,13 @@
      "reverse_minus_random": {
       "aligned/explore/action": {
        "ci95": [
-        -0.683307144322916,
-        0.7914331593642857
+        -0.5277163291428569,
+        0.7265702280112494
        ],
-       "mean": 0.11112712964285738,
-       "n": 7,
+       "mean": 0.13882430918750016,
+       "n": 8,
        "negative": 2,
-       "positive": 5,
+       "positive": 6,
        "ties": 0,
        "total": 32
       },
@@ -38208,13 +38217,13 @@
       },
       "mapping/explore/action": {
        "ci95": [
-        -0.02414345313072865,
-        0.7535655621919642
+        0.07669331053396466,
+        0.8399792309399997
        ],
-       "mean": 0.37638532491428595,
-       "n": 7,
+       "mean": 0.47424892870625013,
+       "n": 8,
        "negative": 2,
-       "positive": 5,
+       "positive": 6,
        "ties": 0,
        "total": 32
       },
@@ -38280,12 +38289,12 @@
       },
       "swapped/explore/action": {
        "ci95": [
-        -1.0559013617,
-        -0.08732951871428576
+        -1.3207020842308332,
+        -0.2337678259125
        ],
-       "mean": -0.6416435201857142,
-       "n": 7,
-       "negative": 6,
+       "mean": -0.809673548225,
+       "n": 8,
+       "negative": 7,
        "positive": 1,
        "ties": 0,
        "total": 32
@@ -38330,12 +38339,12 @@
     },
     "ranking": {
      "aligned/explore/action": {
-      "both": 1,
-      "both_n": 7,
-      "forward": 6,
-      "forward_n": 7,
+      "both": 2,
+      "both_n": 8,
+      "forward": 7,
+      "forward_n": 8,
       "forward_ties": 0,
-      "missing": 25,
+      "missing": 24,
       "reverse": 2,
       "reverse_n": 8,
       "reverse_ties": 0,
@@ -38379,11 +38388,11 @@
      },
      "swapped/explore/action": {
       "both": 0,
-      "both_n": 7,
+      "both_n": 8,
       "forward": 0,
-      "forward_n": 7,
+      "forward_n": 8,
       "forward_ties": 0,
-      "missing": 25,
+      "missing": 24,
       "reverse": 7,
       "reverse_n": 8,
       "reverse_ties": 0,
