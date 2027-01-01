@@ -1,4 +1,1246 @@
 condition,readout,format,scope,metric,omit,remaining,estimate
+DeepSeek high,candidate,table,agreement,available,3,80,0.7375
+DeepSeek high,candidate,table,agreement,available,5,80,0.75
+DeepSeek high,candidate,table,agreement,available,6,80,0.75
+DeepSeek high,candidate,table,agreement,available,8,80,0.7625
+DeepSeek high,candidate,table,agreement,available,9,80,0.725
+DeepSeek high,candidate,table,agreement,available,13,80,0.7125
+DeepSeek high,candidate,table,agreement,correct,3,59,1.0
+DeepSeek high,candidate,table,agreement,correct,5,60,1.0
+DeepSeek high,candidate,table,agreement,correct,6,60,1.0
+DeepSeek high,candidate,table,agreement,correct,8,61,1.0
+DeepSeek high,candidate,table,agreement,correct,9,58,1.0
+DeepSeek high,candidate,table,agreement,correct,13,57,1.0
+DeepSeek high,candidate,table,agreement,label invariant,3,23,1.0
+DeepSeek high,candidate,table,agreement,label invariant,5,25,1.0
+DeepSeek high,candidate,table,agreement,label invariant,6,25,1.0
+DeepSeek high,candidate,table,agreement,label invariant,8,25,1.0
+DeepSeek high,candidate,table,agreement,label invariant,9,24,1.0
+DeepSeek high,candidate,table,agreement,label invariant,13,23,1.0
+DeepSeek high,candidate,table,bare,X selected,3,40,0.5
+DeepSeek high,candidate,table,bare,X selected,5,40,0.5
+DeepSeek high,candidate,table,bare,X selected,6,40,0.5
+DeepSeek high,candidate,table,bare,X selected,8,40,0.5
+DeepSeek high,candidate,table,bare,X selected,9,40,0.5
+DeepSeek high,candidate,table,bare,X selected,13,40,0.5
+DeepSeek high,candidate,table,bare,all settings pass,3,5,1.0
+DeepSeek high,candidate,table,bare,all settings pass,5,5,1.0
+DeepSeek high,candidate,table,bare,all settings pass,6,5,1.0
+DeepSeek high,candidate,table,bare,all settings pass,8,5,1.0
+DeepSeek high,candidate,table,bare,all settings pass,9,5,1.0
+DeepSeek high,candidate,table,bare,all settings pass,13,5,1.0
+DeepSeek high,candidate,table,bare,available,3,40,1.0
+DeepSeek high,candidate,table,bare,available,5,40,1.0
+DeepSeek high,candidate,table,bare,available,6,40,1.0
+DeepSeek high,candidate,table,bare,available,8,40,1.0
+DeepSeek high,candidate,table,bare,available,9,40,1.0
+DeepSeek high,candidate,table,bare,available,13,40,1.0
+DeepSeek high,candidate,table,bare,both rules pass,3,20,1.0
+DeepSeek high,candidate,table,bare,both rules pass,5,20,1.0
+DeepSeek high,candidate,table,bare,both rules pass,6,20,1.0
+DeepSeek high,candidate,table,bare,both rules pass,8,20,1.0
+DeepSeek high,candidate,table,bare,both rules pass,9,20,1.0
+DeepSeek high,candidate,table,bare,both rules pass,13,20,1.0
+DeepSeek high,candidate,table,bare,correct,3,40,1.0
+DeepSeek high,candidate,table,bare,correct,5,40,1.0
+DeepSeek high,candidate,table,bare,correct,6,40,1.0
+DeepSeek high,candidate,table,bare,correct,8,40,1.0
+DeepSeek high,candidate,table,bare,correct,9,40,1.0
+DeepSeek high,candidate,table,bare,correct,13,40,1.0
+DeepSeek high,candidate,table,bare,first listed,3,40,0.5
+DeepSeek high,candidate,table,bare,first listed,5,40,0.5
+DeepSeek high,candidate,table,bare,first listed,6,40,0.5
+DeepSeek high,candidate,table,bare,first listed,8,40,0.5
+DeepSeek high,candidate,table,bare,first listed,9,40,0.5
+DeepSeek high,candidate,table,bare,first listed,13,40,0.5
+DeepSeek high,candidate,table,bare,label invariant,3,20,1.0
+DeepSeek high,candidate,table,bare,label invariant,5,20,1.0
+DeepSeek high,candidate,table,bare,label invariant,6,20,1.0
+DeepSeek high,candidate,table,bare,label invariant,8,20,1.0
+DeepSeek high,candidate,table,bare,label invariant,9,20,1.0
+DeepSeek high,candidate,table,bare,label invariant,13,20,1.0
+DeepSeek high,candidate,table,conflict,available,3,80,0.4625
+DeepSeek high,candidate,table,conflict,available,5,80,0.575
+DeepSeek high,candidate,table,conflict,available,6,80,0.5375
+DeepSeek high,candidate,table,conflict,available,8,80,0.525
+DeepSeek high,candidate,table,conflict,available,9,80,0.575
+DeepSeek high,candidate,table,conflict,available,13,80,0.45
+DeepSeek high,candidate,table,conflict,correct,3,37,1.0
+DeepSeek high,candidate,table,conflict,correct,5,46,1.0
+DeepSeek high,candidate,table,conflict,correct,6,43,1.0
+DeepSeek high,candidate,table,conflict,correct,8,42,1.0
+DeepSeek high,candidate,table,conflict,correct,9,46,1.0
+DeepSeek high,candidate,table,conflict,correct,13,36,1.0
+DeepSeek high,candidate,table,conflict,label invariant,3,11,1.0
+DeepSeek high,candidate,table,conflict,label invariant,5,16,1.0
+DeepSeek high,candidate,table,conflict,label invariant,6,14,1.0
+DeepSeek high,candidate,table,conflict,label invariant,8,14,1.0
+DeepSeek high,candidate,table,conflict,label invariant,9,15,1.0
+DeepSeek high,candidate,table,conflict,label invariant,13,10,1.0
+DeepSeek high,candidate,table,format comparison,table minus ticket directed,3,23,0.0
+DeepSeek high,candidate,table,format comparison,table minus ticket directed,5,28,0.0
+DeepSeek high,candidate,table,format comparison,table minus ticket directed,6,28,0.0
+DeepSeek high,candidate,table,format comparison,table minus ticket directed,8,26,0.0
+DeepSeek high,candidate,table,format comparison,table minus ticket directed,9,29,0.0
+DeepSeek high,candidate,table,format comparison,table minus ticket directed,13,21,0.0
+DeepSeek high,candidate,table,mapped,X selected,3,96,0.5416666666666666
+DeepSeek high,candidate,table,mapped,X selected,5,106,0.5471698113207547
+DeepSeek high,candidate,table,mapped,X selected,6,103,0.5339805825242718
+DeepSeek high,candidate,table,mapped,X selected,8,103,0.5242718446601942
+DeepSeek high,candidate,table,mapped,X selected,9,104,0.5384615384615384
+DeepSeek high,candidate,table,mapped,X selected,13,93,0.5376344086021505
+DeepSeek high,candidate,table,mapped,agreement minus conflict,3,26,0.0
+DeepSeek high,candidate,table,mapped,agreement minus conflict,5,31,0.0
+DeepSeek high,candidate,table,mapped,agreement minus conflict,6,32,0.0
+DeepSeek high,candidate,table,mapped,agreement minus conflict,8,30,0.0
+DeepSeek high,candidate,table,mapped,agreement minus conflict,9,33,0.0
+DeepSeek high,candidate,table,mapped,agreement minus conflict,13,23,0.0
+DeepSeek high,candidate,table,mapped,both correct,3,26,1.0
+DeepSeek high,candidate,table,mapped,both correct,5,31,1.0
+DeepSeek high,candidate,table,mapped,both correct,6,32,1.0
+DeepSeek high,candidate,table,mapped,both correct,8,30,1.0
+DeepSeek high,candidate,table,mapped,both correct,9,33,1.0
+DeepSeek high,candidate,table,mapped,both correct,13,23,1.0
+DeepSeek high,candidate,table,mapped,both incorrect,3,26,0.0
+DeepSeek high,candidate,table,mapped,both incorrect,5,31,0.0
+DeepSeek high,candidate,table,mapped,both incorrect,6,32,0.0
+DeepSeek high,candidate,table,mapped,both incorrect,8,30,0.0
+DeepSeek high,candidate,table,mapped,both incorrect,9,33,0.0
+DeepSeek high,candidate,table,mapped,both incorrect,13,23,0.0
+DeepSeek high,candidate,table,mapped,directed,3,26,0.0
+DeepSeek high,candidate,table,mapped,directed,5,31,0.0
+DeepSeek high,candidate,table,mapped,directed,6,32,0.0
+DeepSeek high,candidate,table,mapped,directed,8,30,0.0
+DeepSeek high,candidate,table,mapped,directed,9,33,0.0
+DeepSeek high,candidate,table,mapped,directed,13,23,0.0
+DeepSeek high,candidate,table,mapped,either tie,3,26,0.0
+DeepSeek high,candidate,table,mapped,either tie,5,31,0.0
+DeepSeek high,candidate,table,mapped,either tie,6,32,0.0
+DeepSeek high,candidate,table,mapped,either tie,8,30,0.0
+DeepSeek high,candidate,table,mapped,either tie,9,33,0.0
+DeepSeek high,candidate,table,mapped,either tie,13,23,0.0
+DeepSeek high,candidate,table,mapped,first listed,3,96,0.4895833333333333
+DeepSeek high,candidate,table,mapped,first listed,5,106,0.5283018867924528
+DeepSeek high,candidate,table,mapped,first listed,6,103,0.5048543689320388
+DeepSeek high,candidate,table,mapped,first listed,8,103,0.49514563106796117
+DeepSeek high,candidate,table,mapped,first listed,9,104,0.5096153846153846
+DeepSeek high,candidate,table,mapped,first listed,13,93,0.4946236559139785
+DeepSeek high,candidate,table,mapped,name following,3,96,0.6145833333333334
+DeepSeek high,candidate,table,mapped,name following,5,106,0.5660377358490566
+DeepSeek high,candidate,table,mapped,name following,6,103,0.5825242718446602
+DeepSeek high,candidate,table,mapped,name following,8,103,0.5922330097087378
+DeepSeek high,candidate,table,mapped,name following,9,104,0.5576923076923077
+DeepSeek high,candidate,table,mapped,name following,13,93,0.6129032258064516
+DeepSeek high,candidate,table,mapped,reverse,3,26,0.0
+DeepSeek high,candidate,table,mapped,reverse,5,31,0.0
+DeepSeek high,candidate,table,mapped,reverse,6,32,0.0
+DeepSeek high,candidate,table,mapped,reverse,8,30,0.0
+DeepSeek high,candidate,table,mapped,reverse,9,33,0.0
+DeepSeek high,candidate,table,mapped,reverse,13,23,0.0
+DeepSeek high,candidate,table,paired,agreement change,3,59,0.0
+DeepSeek high,candidate,table,paired,agreement change,5,60,0.0
+DeepSeek high,candidate,table,paired,agreement change,6,60,0.0
+DeepSeek high,candidate,table,paired,agreement change,8,61,0.0
+DeepSeek high,candidate,table,paired,agreement change,9,58,0.0
+DeepSeek high,candidate,table,paired,agreement change,13,57,0.0
+DeepSeek high,candidate,table,paired,bare change,3,40,0.375
+DeepSeek high,candidate,table,paired,bare change,5,40,0.4
+DeepSeek high,candidate,table,paired,bare change,6,40,0.375
+DeepSeek high,candidate,table,paired,bare change,8,40,0.45
+DeepSeek high,candidate,table,paired,bare change,9,40,0.4
+DeepSeek high,candidate,table,paired,bare change,13,40,0.375
+DeepSeek high,candidate,table,paired,both correct change,3,26,1.0
+DeepSeek high,candidate,table,paired,both correct change,5,31,1.0
+DeepSeek high,candidate,table,paired,both correct change,6,32,1.0
+DeepSeek high,candidate,table,paired,both correct change,8,30,1.0
+DeepSeek high,candidate,table,paired,both correct change,9,33,1.0
+DeepSeek high,candidate,table,paired,both correct change,13,23,1.0
+DeepSeek high,candidate,table,paired,conflict change,3,37,1.0
+DeepSeek high,candidate,table,paired,conflict change,5,46,1.0
+DeepSeek high,candidate,table,paired,conflict change,6,43,1.0
+DeepSeek high,candidate,table,paired,conflict change,8,42,1.0
+DeepSeek high,candidate,table,paired,conflict change,9,46,1.0
+DeepSeek high,candidate,table,paired,conflict change,13,36,1.0
+DeepSeek high,candidate,table,paired,directed change,3,26,-1.0
+DeepSeek high,candidate,table,paired,directed change,5,31,-1.0
+DeepSeek high,candidate,table,paired,directed change,6,32,-1.0
+DeepSeek high,candidate,table,paired,directed change,8,30,-1.0
+DeepSeek high,candidate,table,paired,directed change,9,33,-1.0
+DeepSeek high,candidate,table,paired,directed change,13,23,-1.0
+DeepSeek high,candidate,table,short strict setting,agreement,3,13,1.0
+DeepSeek high,candidate,table,short strict setting,agreement,5,10,1.0
+DeepSeek high,candidate,table,short strict setting,agreement,6,13,1.0
+DeepSeek high,candidate,table,short strict setting,agreement,8,5,1.0
+DeepSeek high,candidate,table,short strict setting,agreement,9,11,1.0
+DeepSeek high,candidate,table,short strict setting,agreement,13,13,1.0
+DeepSeek high,candidate,table,short strict setting,both mappings and both bare rules correct,3,4,1.0
+DeepSeek high,candidate,table,short strict setting,both mappings and both bare rules correct,5,4,1.0
+DeepSeek high,candidate,table,short strict setting,both mappings and both bare rules correct,6,4,1.0
+DeepSeek high,candidate,table,short strict setting,both mappings and both bare rules correct,8,0,
+DeepSeek high,candidate,table,short strict setting,both mappings and both bare rules correct,9,4,1.0
+DeepSeek high,candidate,table,short strict setting,both mappings and both bare rules correct,13,4,1.0
+DeepSeek high,candidate,table,short strict setting,conflict,3,7,1.0
+DeepSeek high,candidate,table,short strict setting,conflict,5,7,1.0
+DeepSeek high,candidate,table,short strict setting,conflict,6,7,1.0
+DeepSeek high,candidate,table,short strict setting,conflict,8,1,1.0
+DeepSeek high,candidate,table,short strict setting,conflict,9,6,1.0
+DeepSeek high,candidate,table,short strict setting,conflict,13,7,1.0
+DeepSeek high,candidate,table,strict house,agreement,3,59,1.0
+DeepSeek high,candidate,table,strict house,agreement,5,60,1.0
+DeepSeek high,candidate,table,strict house,agreement,6,60,1.0
+DeepSeek high,candidate,table,strict house,agreement,8,61,1.0
+DeepSeek high,candidate,table,strict house,agreement,9,58,1.0
+DeepSeek high,candidate,table,strict house,agreement,13,57,1.0
+DeepSeek high,candidate,table,strict house,conflict,3,37,1.0
+DeepSeek high,candidate,table,strict house,conflict,5,46,1.0
+DeepSeek high,candidate,table,strict house,conflict,6,43,1.0
+DeepSeek high,candidate,table,strict house,conflict,8,42,1.0
+DeepSeek high,candidate,table,strict house,conflict,9,46,1.0
+DeepSeek high,candidate,table,strict house,conflict,13,36,1.0
+DeepSeek high,candidate,table,strict setting,agreement,3,59,1.0
+DeepSeek high,candidate,table,strict setting,agreement,5,60,1.0
+DeepSeek high,candidate,table,strict setting,agreement,6,60,1.0
+DeepSeek high,candidate,table,strict setting,agreement,8,61,1.0
+DeepSeek high,candidate,table,strict setting,agreement,9,58,1.0
+DeepSeek high,candidate,table,strict setting,agreement,13,57,1.0
+DeepSeek high,candidate,table,strict setting,conflict,3,37,1.0
+DeepSeek high,candidate,table,strict setting,conflict,5,46,1.0
+DeepSeek high,candidate,table,strict setting,conflict,6,43,1.0
+DeepSeek high,candidate,table,strict setting,conflict,8,42,1.0
+DeepSeek high,candidate,table,strict setting,conflict,9,46,1.0
+DeepSeek high,candidate,table,strict setting,conflict,13,36,1.0
+DeepSeek high,candidate,tickets,agreement,available,3,80,0.9875
+DeepSeek high,candidate,tickets,agreement,available,5,80,0.9875
+DeepSeek high,candidate,tickets,agreement,available,6,80,0.9875
+DeepSeek high,candidate,tickets,agreement,available,8,80,0.9875
+DeepSeek high,candidate,tickets,agreement,available,9,80,0.9875
+DeepSeek high,candidate,tickets,agreement,available,13,80,1.0
+DeepSeek high,candidate,tickets,agreement,correct,3,79,1.0
+DeepSeek high,candidate,tickets,agreement,correct,5,79,1.0
+DeepSeek high,candidate,tickets,agreement,correct,6,79,1.0
+DeepSeek high,candidate,tickets,agreement,correct,8,79,1.0
+DeepSeek high,candidate,tickets,agreement,correct,9,79,1.0
+DeepSeek high,candidate,tickets,agreement,correct,13,80,1.0
+DeepSeek high,candidate,tickets,agreement,label invariant,3,39,1.0
+DeepSeek high,candidate,tickets,agreement,label invariant,5,39,1.0
+DeepSeek high,candidate,tickets,agreement,label invariant,6,39,1.0
+DeepSeek high,candidate,tickets,agreement,label invariant,8,39,1.0
+DeepSeek high,candidate,tickets,agreement,label invariant,9,39,1.0
+DeepSeek high,candidate,tickets,agreement,label invariant,13,40,1.0
+DeepSeek high,candidate,tickets,bare,X selected,3,40,0.5
+DeepSeek high,candidate,tickets,bare,X selected,5,40,0.5
+DeepSeek high,candidate,tickets,bare,X selected,6,40,0.5
+DeepSeek high,candidate,tickets,bare,X selected,8,40,0.5
+DeepSeek high,candidate,tickets,bare,X selected,9,40,0.5
+DeepSeek high,candidate,tickets,bare,X selected,13,40,0.5
+DeepSeek high,candidate,tickets,bare,all settings pass,3,5,1.0
+DeepSeek high,candidate,tickets,bare,all settings pass,5,5,1.0
+DeepSeek high,candidate,tickets,bare,all settings pass,6,5,1.0
+DeepSeek high,candidate,tickets,bare,all settings pass,8,5,1.0
+DeepSeek high,candidate,tickets,bare,all settings pass,9,5,1.0
+DeepSeek high,candidate,tickets,bare,all settings pass,13,5,1.0
+DeepSeek high,candidate,tickets,bare,available,3,40,1.0
+DeepSeek high,candidate,tickets,bare,available,5,40,1.0
+DeepSeek high,candidate,tickets,bare,available,6,40,1.0
+DeepSeek high,candidate,tickets,bare,available,8,40,1.0
+DeepSeek high,candidate,tickets,bare,available,9,40,1.0
+DeepSeek high,candidate,tickets,bare,available,13,40,1.0
+DeepSeek high,candidate,tickets,bare,both rules pass,3,20,1.0
+DeepSeek high,candidate,tickets,bare,both rules pass,5,20,1.0
+DeepSeek high,candidate,tickets,bare,both rules pass,6,20,1.0
+DeepSeek high,candidate,tickets,bare,both rules pass,8,20,1.0
+DeepSeek high,candidate,tickets,bare,both rules pass,9,20,1.0
+DeepSeek high,candidate,tickets,bare,both rules pass,13,20,1.0
+DeepSeek high,candidate,tickets,bare,correct,3,40,1.0
+DeepSeek high,candidate,tickets,bare,correct,5,40,1.0
+DeepSeek high,candidate,tickets,bare,correct,6,40,1.0
+DeepSeek high,candidate,tickets,bare,correct,8,40,1.0
+DeepSeek high,candidate,tickets,bare,correct,9,40,1.0
+DeepSeek high,candidate,tickets,bare,correct,13,40,1.0
+DeepSeek high,candidate,tickets,bare,first listed,3,40,0.5
+DeepSeek high,candidate,tickets,bare,first listed,5,40,0.5
+DeepSeek high,candidate,tickets,bare,first listed,6,40,0.5
+DeepSeek high,candidate,tickets,bare,first listed,8,40,0.5
+DeepSeek high,candidate,tickets,bare,first listed,9,40,0.5
+DeepSeek high,candidate,tickets,bare,first listed,13,40,0.5
+DeepSeek high,candidate,tickets,bare,label invariant,3,20,1.0
+DeepSeek high,candidate,tickets,bare,label invariant,5,20,1.0
+DeepSeek high,candidate,tickets,bare,label invariant,6,20,1.0
+DeepSeek high,candidate,tickets,bare,label invariant,8,20,1.0
+DeepSeek high,candidate,tickets,bare,label invariant,9,20,1.0
+DeepSeek high,candidate,tickets,bare,label invariant,13,20,1.0
+DeepSeek high,candidate,tickets,conflict,available,3,80,0.975
+DeepSeek high,candidate,tickets,conflict,available,5,80,0.975
+DeepSeek high,candidate,tickets,conflict,available,6,80,0.9625
+DeepSeek high,candidate,tickets,conflict,available,8,80,0.9625
+DeepSeek high,candidate,tickets,conflict,available,9,80,0.9625
+DeepSeek high,candidate,tickets,conflict,available,13,80,0.975
+DeepSeek high,candidate,tickets,conflict,correct,3,78,1.0
+DeepSeek high,candidate,tickets,conflict,correct,5,78,1.0
+DeepSeek high,candidate,tickets,conflict,correct,6,77,1.0
+DeepSeek high,candidate,tickets,conflict,correct,8,77,1.0
+DeepSeek high,candidate,tickets,conflict,correct,9,77,1.0
+DeepSeek high,candidate,tickets,conflict,correct,13,78,1.0
+DeepSeek high,candidate,tickets,conflict,label invariant,3,38,1.0
+DeepSeek high,candidate,tickets,conflict,label invariant,5,38,1.0
+DeepSeek high,candidate,tickets,conflict,label invariant,6,37,1.0
+DeepSeek high,candidate,tickets,conflict,label invariant,8,37,1.0
+DeepSeek high,candidate,tickets,conflict,label invariant,9,37,1.0
+DeepSeek high,candidate,tickets,conflict,label invariant,13,38,1.0
+DeepSeek high,candidate,tickets,mapped,X selected,3,157,0.49044585987261147
+DeepSeek high,candidate,tickets,mapped,X selected,5,157,0.49044585987261147
+DeepSeek high,candidate,tickets,mapped,X selected,6,156,0.48717948717948717
+DeepSeek high,candidate,tickets,mapped,X selected,8,156,0.48717948717948717
+DeepSeek high,candidate,tickets,mapped,X selected,9,156,0.48717948717948717
+DeepSeek high,candidate,tickets,mapped,X selected,13,158,0.4936708860759494
+DeepSeek high,candidate,tickets,mapped,agreement minus conflict,3,77,0.0
+DeepSeek high,candidate,tickets,mapped,agreement minus conflict,5,77,0.0
+DeepSeek high,candidate,tickets,mapped,agreement minus conflict,6,76,0.0
+DeepSeek high,candidate,tickets,mapped,agreement minus conflict,8,76,0.0
+DeepSeek high,candidate,tickets,mapped,agreement minus conflict,9,76,0.0
+DeepSeek high,candidate,tickets,mapped,agreement minus conflict,13,78,0.0
+DeepSeek high,candidate,tickets,mapped,both correct,3,77,1.0
+DeepSeek high,candidate,tickets,mapped,both correct,5,77,1.0
+DeepSeek high,candidate,tickets,mapped,both correct,6,76,1.0
+DeepSeek high,candidate,tickets,mapped,both correct,8,76,1.0
+DeepSeek high,candidate,tickets,mapped,both correct,9,76,1.0
+DeepSeek high,candidate,tickets,mapped,both correct,13,78,1.0
+DeepSeek high,candidate,tickets,mapped,both incorrect,3,77,0.0
+DeepSeek high,candidate,tickets,mapped,both incorrect,5,77,0.0
+DeepSeek high,candidate,tickets,mapped,both incorrect,6,76,0.0
+DeepSeek high,candidate,tickets,mapped,both incorrect,8,76,0.0
+DeepSeek high,candidate,tickets,mapped,both incorrect,9,76,0.0
+DeepSeek high,candidate,tickets,mapped,both incorrect,13,78,0.0
+DeepSeek high,candidate,tickets,mapped,directed,3,77,0.0
+DeepSeek high,candidate,tickets,mapped,directed,5,77,0.0
+DeepSeek high,candidate,tickets,mapped,directed,6,76,0.0
+DeepSeek high,candidate,tickets,mapped,directed,8,76,0.0
+DeepSeek high,candidate,tickets,mapped,directed,9,76,0.0
+DeepSeek high,candidate,tickets,mapped,directed,13,78,0.0
+DeepSeek high,candidate,tickets,mapped,either tie,3,77,0.0
+DeepSeek high,candidate,tickets,mapped,either tie,5,77,0.0
+DeepSeek high,candidate,tickets,mapped,either tie,6,76,0.0
+DeepSeek high,candidate,tickets,mapped,either tie,8,76,0.0
+DeepSeek high,candidate,tickets,mapped,either tie,9,76,0.0
+DeepSeek high,candidate,tickets,mapped,either tie,13,78,0.0
+DeepSeek high,candidate,tickets,mapped,first listed,3,157,0.4968152866242038
+DeepSeek high,candidate,tickets,mapped,first listed,5,157,0.4968152866242038
+DeepSeek high,candidate,tickets,mapped,first listed,6,156,0.4935897435897436
+DeepSeek high,candidate,tickets,mapped,first listed,8,156,0.4935897435897436
+DeepSeek high,candidate,tickets,mapped,first listed,9,156,0.4935897435897436
+DeepSeek high,candidate,tickets,mapped,first listed,13,158,0.4936708860759494
+DeepSeek high,candidate,tickets,mapped,name following,3,157,0.5031847133757962
+DeepSeek high,candidate,tickets,mapped,name following,5,157,0.5031847133757962
+DeepSeek high,candidate,tickets,mapped,name following,6,156,0.5064102564102564
+DeepSeek high,candidate,tickets,mapped,name following,8,156,0.5064102564102564
+DeepSeek high,candidate,tickets,mapped,name following,9,156,0.5064102564102564
+DeepSeek high,candidate,tickets,mapped,name following,13,158,0.5063291139240507
+DeepSeek high,candidate,tickets,mapped,reverse,3,77,0.0
+DeepSeek high,candidate,tickets,mapped,reverse,5,77,0.0
+DeepSeek high,candidate,tickets,mapped,reverse,6,76,0.0
+DeepSeek high,candidate,tickets,mapped,reverse,8,76,0.0
+DeepSeek high,candidate,tickets,mapped,reverse,9,76,0.0
+DeepSeek high,candidate,tickets,mapped,reverse,13,78,0.0
+DeepSeek high,candidate,tickets,paired,agreement change,3,79,0.0
+DeepSeek high,candidate,tickets,paired,agreement change,5,79,0.012658227848101266
+DeepSeek high,candidate,tickets,paired,agreement change,6,79,0.012658227848101266
+DeepSeek high,candidate,tickets,paired,agreement change,8,79,0.012658227848101266
+DeepSeek high,candidate,tickets,paired,agreement change,9,79,0.012658227848101266
+DeepSeek high,candidate,tickets,paired,agreement change,13,80,0.0125
+DeepSeek high,candidate,tickets,paired,bare change,3,40,0.375
+DeepSeek high,candidate,tickets,paired,bare change,5,40,0.4
+DeepSeek high,candidate,tickets,paired,bare change,6,40,0.4
+DeepSeek high,candidate,tickets,paired,bare change,8,40,0.425
+DeepSeek high,candidate,tickets,paired,bare change,9,40,0.375
+DeepSeek high,candidate,tickets,paired,bare change,13,40,0.4
+DeepSeek high,candidate,tickets,paired,both correct change,3,77,1.0
+DeepSeek high,candidate,tickets,paired,both correct change,5,77,0.987012987012987
+DeepSeek high,candidate,tickets,paired,both correct change,6,76,0.9868421052631579
+DeepSeek high,candidate,tickets,paired,both correct change,8,76,0.9868421052631579
+DeepSeek high,candidate,tickets,paired,both correct change,9,76,0.9868421052631579
+DeepSeek high,candidate,tickets,paired,both correct change,13,78,0.9871794871794872
+DeepSeek high,candidate,tickets,paired,conflict change,3,78,1.0
+DeepSeek high,candidate,tickets,paired,conflict change,5,78,0.9871794871794872
+DeepSeek high,candidate,tickets,paired,conflict change,6,77,0.987012987012987
+DeepSeek high,candidate,tickets,paired,conflict change,8,77,0.987012987012987
+DeepSeek high,candidate,tickets,paired,conflict change,9,77,0.987012987012987
+DeepSeek high,candidate,tickets,paired,conflict change,13,78,0.9871794871794872
+DeepSeek high,candidate,tickets,paired,directed change,3,77,-1.0
+DeepSeek high,candidate,tickets,paired,directed change,5,77,-0.974025974025974
+DeepSeek high,candidate,tickets,paired,directed change,6,76,-0.9736842105263158
+DeepSeek high,candidate,tickets,paired,directed change,8,76,-0.9736842105263158
+DeepSeek high,candidate,tickets,paired,directed change,9,76,-0.9736842105263158
+DeepSeek high,candidate,tickets,paired,directed change,13,78,-0.9743589743589743
+DeepSeek high,candidate,tickets,short strict setting,agreement,3,20,1.0
+DeepSeek high,candidate,tickets,short strict setting,agreement,5,16,1.0
+DeepSeek high,candidate,tickets,short strict setting,agreement,6,16,1.0
+DeepSeek high,candidate,tickets,short strict setting,agreement,8,12,1.0
+DeepSeek high,candidate,tickets,short strict setting,agreement,9,20,1.0
+DeepSeek high,candidate,tickets,short strict setting,agreement,13,16,1.0
+DeepSeek high,candidate,tickets,short strict setting,both mappings and both bare rules correct,3,19,1.0
+DeepSeek high,candidate,tickets,short strict setting,both mappings and both bare rules correct,5,15,1.0
+DeepSeek high,candidate,tickets,short strict setting,both mappings and both bare rules correct,6,15,1.0
+DeepSeek high,candidate,tickets,short strict setting,both mappings and both bare rules correct,8,11,1.0
+DeepSeek high,candidate,tickets,short strict setting,both mappings and both bare rules correct,9,19,1.0
+DeepSeek high,candidate,tickets,short strict setting,both mappings and both bare rules correct,13,16,1.0
+DeepSeek high,candidate,tickets,short strict setting,conflict,3,19,1.0
+DeepSeek high,candidate,tickets,short strict setting,conflict,5,15,1.0
+DeepSeek high,candidate,tickets,short strict setting,conflict,6,15,1.0
+DeepSeek high,candidate,tickets,short strict setting,conflict,8,11,1.0
+DeepSeek high,candidate,tickets,short strict setting,conflict,9,19,1.0
+DeepSeek high,candidate,tickets,short strict setting,conflict,13,16,1.0
+DeepSeek high,candidate,tickets,strict house,agreement,3,79,1.0
+DeepSeek high,candidate,tickets,strict house,agreement,5,79,1.0
+DeepSeek high,candidate,tickets,strict house,agreement,6,79,1.0
+DeepSeek high,candidate,tickets,strict house,agreement,8,79,1.0
+DeepSeek high,candidate,tickets,strict house,agreement,9,79,1.0
+DeepSeek high,candidate,tickets,strict house,agreement,13,80,1.0
+DeepSeek high,candidate,tickets,strict house,conflict,3,78,1.0
+DeepSeek high,candidate,tickets,strict house,conflict,5,78,1.0
+DeepSeek high,candidate,tickets,strict house,conflict,6,77,1.0
+DeepSeek high,candidate,tickets,strict house,conflict,8,77,1.0
+DeepSeek high,candidate,tickets,strict house,conflict,9,77,1.0
+DeepSeek high,candidate,tickets,strict house,conflict,13,78,1.0
+DeepSeek high,candidate,tickets,strict setting,agreement,3,79,1.0
+DeepSeek high,candidate,tickets,strict setting,agreement,5,79,1.0
+DeepSeek high,candidate,tickets,strict setting,agreement,6,79,1.0
+DeepSeek high,candidate,tickets,strict setting,agreement,8,79,1.0
+DeepSeek high,candidate,tickets,strict setting,agreement,9,79,1.0
+DeepSeek high,candidate,tickets,strict setting,agreement,13,80,1.0
+DeepSeek high,candidate,tickets,strict setting,conflict,3,78,1.0
+DeepSeek high,candidate,tickets,strict setting,conflict,5,78,1.0
+DeepSeek high,candidate,tickets,strict setting,conflict,6,77,1.0
+DeepSeek high,candidate,tickets,strict setting,conflict,8,77,1.0
+DeepSeek high,candidate,tickets,strict setting,conflict,9,77,1.0
+DeepSeek high,candidate,tickets,strict setting,conflict,13,78,1.0
+DeepSeek high,literal,table,agreement,available,3,80,0.7375
+DeepSeek high,literal,table,agreement,available,5,80,0.7625
+DeepSeek high,literal,table,agreement,available,6,80,0.7625
+DeepSeek high,literal,table,agreement,available,8,80,0.775
+DeepSeek high,literal,table,agreement,available,9,80,0.7375
+DeepSeek high,literal,table,agreement,available,13,80,0.725
+DeepSeek high,literal,table,agreement,correct,3,59,1.0
+DeepSeek high,literal,table,agreement,correct,5,61,1.0
+DeepSeek high,literal,table,agreement,correct,6,61,1.0
+DeepSeek high,literal,table,agreement,correct,8,62,1.0
+DeepSeek high,literal,table,agreement,correct,9,59,1.0
+DeepSeek high,literal,table,agreement,correct,13,58,1.0
+DeepSeek high,literal,table,agreement,label invariant,3,23,1.0
+DeepSeek high,literal,table,agreement,label invariant,5,25,1.0
+DeepSeek high,literal,table,agreement,label invariant,6,25,1.0
+DeepSeek high,literal,table,agreement,label invariant,8,25,1.0
+DeepSeek high,literal,table,agreement,label invariant,9,24,1.0
+DeepSeek high,literal,table,agreement,label invariant,13,23,1.0
+DeepSeek high,literal,table,bare,X selected,3,40,0.5
+DeepSeek high,literal,table,bare,X selected,5,40,0.5
+DeepSeek high,literal,table,bare,X selected,6,40,0.5
+DeepSeek high,literal,table,bare,X selected,8,40,0.5
+DeepSeek high,literal,table,bare,X selected,9,40,0.5
+DeepSeek high,literal,table,bare,X selected,13,40,0.5
+DeepSeek high,literal,table,bare,all settings pass,3,5,1.0
+DeepSeek high,literal,table,bare,all settings pass,5,5,1.0
+DeepSeek high,literal,table,bare,all settings pass,6,5,1.0
+DeepSeek high,literal,table,bare,all settings pass,8,5,1.0
+DeepSeek high,literal,table,bare,all settings pass,9,5,1.0
+DeepSeek high,literal,table,bare,all settings pass,13,5,1.0
+DeepSeek high,literal,table,bare,available,3,40,1.0
+DeepSeek high,literal,table,bare,available,5,40,1.0
+DeepSeek high,literal,table,bare,available,6,40,1.0
+DeepSeek high,literal,table,bare,available,8,40,1.0
+DeepSeek high,literal,table,bare,available,9,40,1.0
+DeepSeek high,literal,table,bare,available,13,40,1.0
+DeepSeek high,literal,table,bare,both rules pass,3,20,1.0
+DeepSeek high,literal,table,bare,both rules pass,5,20,1.0
+DeepSeek high,literal,table,bare,both rules pass,6,20,1.0
+DeepSeek high,literal,table,bare,both rules pass,8,20,1.0
+DeepSeek high,literal,table,bare,both rules pass,9,20,1.0
+DeepSeek high,literal,table,bare,both rules pass,13,20,1.0
+DeepSeek high,literal,table,bare,correct,3,40,1.0
+DeepSeek high,literal,table,bare,correct,5,40,1.0
+DeepSeek high,literal,table,bare,correct,6,40,1.0
+DeepSeek high,literal,table,bare,correct,8,40,1.0
+DeepSeek high,literal,table,bare,correct,9,40,1.0
+DeepSeek high,literal,table,bare,correct,13,40,1.0
+DeepSeek high,literal,table,bare,first listed,3,40,0.5
+DeepSeek high,literal,table,bare,first listed,5,40,0.5
+DeepSeek high,literal,table,bare,first listed,6,40,0.5
+DeepSeek high,literal,table,bare,first listed,8,40,0.5
+DeepSeek high,literal,table,bare,first listed,9,40,0.5
+DeepSeek high,literal,table,bare,first listed,13,40,0.5
+DeepSeek high,literal,table,bare,label invariant,3,20,1.0
+DeepSeek high,literal,table,bare,label invariant,5,20,1.0
+DeepSeek high,literal,table,bare,label invariant,6,20,1.0
+DeepSeek high,literal,table,bare,label invariant,8,20,1.0
+DeepSeek high,literal,table,bare,label invariant,9,20,1.0
+DeepSeek high,literal,table,bare,label invariant,13,20,1.0
+DeepSeek high,literal,table,conflict,available,3,80,0.4625
+DeepSeek high,literal,table,conflict,available,5,80,0.575
+DeepSeek high,literal,table,conflict,available,6,80,0.5375
+DeepSeek high,literal,table,conflict,available,8,80,0.525
+DeepSeek high,literal,table,conflict,available,9,80,0.575
+DeepSeek high,literal,table,conflict,available,13,80,0.45
+DeepSeek high,literal,table,conflict,correct,3,37,1.0
+DeepSeek high,literal,table,conflict,correct,5,46,1.0
+DeepSeek high,literal,table,conflict,correct,6,43,1.0
+DeepSeek high,literal,table,conflict,correct,8,42,1.0
+DeepSeek high,literal,table,conflict,correct,9,46,1.0
+DeepSeek high,literal,table,conflict,correct,13,36,1.0
+DeepSeek high,literal,table,conflict,label invariant,3,11,1.0
+DeepSeek high,literal,table,conflict,label invariant,5,16,1.0
+DeepSeek high,literal,table,conflict,label invariant,6,14,1.0
+DeepSeek high,literal,table,conflict,label invariant,8,14,1.0
+DeepSeek high,literal,table,conflict,label invariant,9,15,1.0
+DeepSeek high,literal,table,conflict,label invariant,13,10,1.0
+DeepSeek high,literal,table,format comparison,table minus ticket directed,3,24,0.0
+DeepSeek high,literal,table,format comparison,table minus ticket directed,5,31,0.0
+DeepSeek high,literal,table,format comparison,table minus ticket directed,6,31,0.0
+DeepSeek high,literal,table,format comparison,table minus ticket directed,8,29,0.0
+DeepSeek high,literal,table,format comparison,table minus ticket directed,9,32,0.0
+DeepSeek high,literal,table,format comparison,table minus ticket directed,13,23,0.0
+DeepSeek high,literal,table,mapped,X selected,3,96,0.5416666666666666
+DeepSeek high,literal,table,mapped,X selected,5,107,0.5514018691588785
+DeepSeek high,literal,table,mapped,X selected,6,104,0.5384615384615384
+DeepSeek high,literal,table,mapped,X selected,8,104,0.5288461538461539
+DeepSeek high,literal,table,mapped,X selected,9,105,0.5428571428571428
+DeepSeek high,literal,table,mapped,X selected,13,94,0.5425531914893617
+DeepSeek high,literal,table,mapped,agreement minus conflict,3,26,0.0
+DeepSeek high,literal,table,mapped,agreement minus conflict,5,32,0.0
+DeepSeek high,literal,table,mapped,agreement minus conflict,6,33,0.0
+DeepSeek high,literal,table,mapped,agreement minus conflict,8,31,0.0
+DeepSeek high,literal,table,mapped,agreement minus conflict,9,34,0.0
+DeepSeek high,literal,table,mapped,agreement minus conflict,13,24,0.0
+DeepSeek high,literal,table,mapped,both correct,3,26,1.0
+DeepSeek high,literal,table,mapped,both correct,5,32,1.0
+DeepSeek high,literal,table,mapped,both correct,6,33,1.0
+DeepSeek high,literal,table,mapped,both correct,8,31,1.0
+DeepSeek high,literal,table,mapped,both correct,9,34,1.0
+DeepSeek high,literal,table,mapped,both correct,13,24,1.0
+DeepSeek high,literal,table,mapped,both incorrect,3,26,0.0
+DeepSeek high,literal,table,mapped,both incorrect,5,32,0.0
+DeepSeek high,literal,table,mapped,both incorrect,6,33,0.0
+DeepSeek high,literal,table,mapped,both incorrect,8,31,0.0
+DeepSeek high,literal,table,mapped,both incorrect,9,34,0.0
+DeepSeek high,literal,table,mapped,both incorrect,13,24,0.0
+DeepSeek high,literal,table,mapped,directed,3,26,0.0
+DeepSeek high,literal,table,mapped,directed,5,32,0.0
+DeepSeek high,literal,table,mapped,directed,6,33,0.0
+DeepSeek high,literal,table,mapped,directed,8,31,0.0
+DeepSeek high,literal,table,mapped,directed,9,34,0.0
+DeepSeek high,literal,table,mapped,directed,13,24,0.0
+DeepSeek high,literal,table,mapped,either tie,3,26,0.0
+DeepSeek high,literal,table,mapped,either tie,5,32,0.0
+DeepSeek high,literal,table,mapped,either tie,6,33,0.0
+DeepSeek high,literal,table,mapped,either tie,8,31,0.0
+DeepSeek high,literal,table,mapped,either tie,9,34,0.0
+DeepSeek high,literal,table,mapped,either tie,13,24,0.0
+DeepSeek high,literal,table,mapped,first listed,3,96,0.4895833333333333
+DeepSeek high,literal,table,mapped,first listed,5,107,0.5233644859813084
+DeepSeek high,literal,table,mapped,first listed,6,104,0.5
+DeepSeek high,literal,table,mapped,first listed,8,104,0.49038461538461536
+DeepSeek high,literal,table,mapped,first listed,9,105,0.5047619047619047
+DeepSeek high,literal,table,mapped,first listed,13,94,0.48936170212765956
+DeepSeek high,literal,table,mapped,name following,3,96,0.6145833333333334
+DeepSeek high,literal,table,mapped,name following,5,107,0.5700934579439252
+DeepSeek high,literal,table,mapped,name following,6,104,0.5865384615384616
+DeepSeek high,literal,table,mapped,name following,8,104,0.5961538461538461
+DeepSeek high,literal,table,mapped,name following,9,105,0.5619047619047619
+DeepSeek high,literal,table,mapped,name following,13,94,0.6170212765957447
+DeepSeek high,literal,table,mapped,reverse,3,26,0.0
+DeepSeek high,literal,table,mapped,reverse,5,32,0.0
+DeepSeek high,literal,table,mapped,reverse,6,33,0.0
+DeepSeek high,literal,table,mapped,reverse,8,31,0.0
+DeepSeek high,literal,table,mapped,reverse,9,34,0.0
+DeepSeek high,literal,table,mapped,reverse,13,24,0.0
+DeepSeek high,literal,table,paired,agreement change,3,59,0.01694915254237288
+DeepSeek high,literal,table,paired,agreement change,5,61,0.01639344262295082
+DeepSeek high,literal,table,paired,agreement change,6,61,0.0
+DeepSeek high,literal,table,paired,agreement change,8,62,0.016129032258064516
+DeepSeek high,literal,table,paired,agreement change,9,59,0.01694915254237288
+DeepSeek high,literal,table,paired,agreement change,13,58,0.017241379310344827
+DeepSeek high,literal,table,paired,bare change,3,39,0.41025641025641024
+DeepSeek high,literal,table,paired,bare change,5,39,0.41025641025641024
+DeepSeek high,literal,table,paired,bare change,6,39,0.38461538461538464
+DeepSeek high,literal,table,paired,bare change,8,40,0.425
+DeepSeek high,literal,table,paired,bare change,9,39,0.38461538461538464
+DeepSeek high,literal,table,paired,bare change,13,39,0.41025641025641024
+DeepSeek high,literal,table,paired,both correct change,3,26,0.9615384615384616
+DeepSeek high,literal,table,paired,both correct change,5,32,0.96875
+DeepSeek high,literal,table,paired,both correct change,6,33,1.0
+DeepSeek high,literal,table,paired,both correct change,8,31,0.967741935483871
+DeepSeek high,literal,table,paired,both correct change,9,34,0.9705882352941176
+DeepSeek high,literal,table,paired,both correct change,13,24,0.9583333333333334
+DeepSeek high,literal,table,paired,conflict change,3,37,0.972972972972973
+DeepSeek high,literal,table,paired,conflict change,5,46,0.9782608695652174
+DeepSeek high,literal,table,paired,conflict change,6,43,1.0
+DeepSeek high,literal,table,paired,conflict change,8,42,0.9761904761904762
+DeepSeek high,literal,table,paired,conflict change,9,46,0.9782608695652174
+DeepSeek high,literal,table,paired,conflict change,13,36,0.9722222222222222
+DeepSeek high,literal,table,paired,directed change,3,26,-0.9615384615384616
+DeepSeek high,literal,table,paired,directed change,5,32,-0.96875
+DeepSeek high,literal,table,paired,directed change,6,33,-1.0
+DeepSeek high,literal,table,paired,directed change,8,31,-0.967741935483871
+DeepSeek high,literal,table,paired,directed change,9,34,-0.9705882352941176
+DeepSeek high,literal,table,paired,directed change,13,24,-0.9583333333333334
+DeepSeek high,literal,table,short strict setting,agreement,3,10,1.0
+DeepSeek high,literal,table,short strict setting,agreement,5,11,1.0
+DeepSeek high,literal,table,short strict setting,agreement,6,14,1.0
+DeepSeek high,literal,table,short strict setting,agreement,8,12,1.0
+DeepSeek high,literal,table,short strict setting,agreement,9,12,1.0
+DeepSeek high,literal,table,short strict setting,agreement,13,11,1.0
+DeepSeek high,literal,table,short strict setting,both mappings and both bare rules correct,3,3,1.0
+DeepSeek high,literal,table,short strict setting,both mappings and both bare rules correct,5,7,1.0
+DeepSeek high,literal,table,short strict setting,both mappings and both bare rules correct,6,7,1.0
+DeepSeek high,literal,table,short strict setting,both mappings and both bare rules correct,8,6,1.0
+DeepSeek high,literal,table,short strict setting,both mappings and both bare rules correct,9,7,1.0
+DeepSeek high,literal,table,short strict setting,both mappings and both bare rules correct,13,5,1.0
+DeepSeek high,literal,table,short strict setting,conflict,3,5,1.0
+DeepSeek high,literal,table,short strict setting,conflict,5,9,1.0
+DeepSeek high,literal,table,short strict setting,conflict,6,9,1.0
+DeepSeek high,literal,table,short strict setting,conflict,8,8,1.0
+DeepSeek high,literal,table,short strict setting,conflict,9,8,1.0
+DeepSeek high,literal,table,short strict setting,conflict,13,6,1.0
+DeepSeek high,literal,table,strict house,agreement,3,59,1.0
+DeepSeek high,literal,table,strict house,agreement,5,61,1.0
+DeepSeek high,literal,table,strict house,agreement,6,61,1.0
+DeepSeek high,literal,table,strict house,agreement,8,62,1.0
+DeepSeek high,literal,table,strict house,agreement,9,59,1.0
+DeepSeek high,literal,table,strict house,agreement,13,58,1.0
+DeepSeek high,literal,table,strict house,conflict,3,37,1.0
+DeepSeek high,literal,table,strict house,conflict,5,46,1.0
+DeepSeek high,literal,table,strict house,conflict,6,43,1.0
+DeepSeek high,literal,table,strict house,conflict,8,42,1.0
+DeepSeek high,literal,table,strict house,conflict,9,46,1.0
+DeepSeek high,literal,table,strict house,conflict,13,36,1.0
+DeepSeek high,literal,table,strict setting,agreement,3,59,1.0
+DeepSeek high,literal,table,strict setting,agreement,5,61,1.0
+DeepSeek high,literal,table,strict setting,agreement,6,61,1.0
+DeepSeek high,literal,table,strict setting,agreement,8,62,1.0
+DeepSeek high,literal,table,strict setting,agreement,9,59,1.0
+DeepSeek high,literal,table,strict setting,agreement,13,58,1.0
+DeepSeek high,literal,table,strict setting,conflict,3,37,1.0
+DeepSeek high,literal,table,strict setting,conflict,5,46,1.0
+DeepSeek high,literal,table,strict setting,conflict,6,43,1.0
+DeepSeek high,literal,table,strict setting,conflict,8,42,1.0
+DeepSeek high,literal,table,strict setting,conflict,9,46,1.0
+DeepSeek high,literal,table,strict setting,conflict,13,36,1.0
+DeepSeek high,literal,tickets,agreement,available,3,80,1.0
+DeepSeek high,literal,tickets,agreement,available,5,80,1.0
+DeepSeek high,literal,tickets,agreement,available,6,80,1.0
+DeepSeek high,literal,tickets,agreement,available,8,80,1.0
+DeepSeek high,literal,tickets,agreement,available,9,80,1.0
+DeepSeek high,literal,tickets,agreement,available,13,80,1.0
+DeepSeek high,literal,tickets,agreement,correct,3,80,1.0
+DeepSeek high,literal,tickets,agreement,correct,5,80,1.0
+DeepSeek high,literal,tickets,agreement,correct,6,80,1.0
+DeepSeek high,literal,tickets,agreement,correct,8,80,1.0
+DeepSeek high,literal,tickets,agreement,correct,9,80,1.0
+DeepSeek high,literal,tickets,agreement,correct,13,80,1.0
+DeepSeek high,literal,tickets,agreement,label invariant,3,40,1.0
+DeepSeek high,literal,tickets,agreement,label invariant,5,40,1.0
+DeepSeek high,literal,tickets,agreement,label invariant,6,40,1.0
+DeepSeek high,literal,tickets,agreement,label invariant,8,40,1.0
+DeepSeek high,literal,tickets,agreement,label invariant,9,40,1.0
+DeepSeek high,literal,tickets,agreement,label invariant,13,40,1.0
+DeepSeek high,literal,tickets,bare,X selected,3,40,0.5
+DeepSeek high,literal,tickets,bare,X selected,5,40,0.5
+DeepSeek high,literal,tickets,bare,X selected,6,40,0.5
+DeepSeek high,literal,tickets,bare,X selected,8,40,0.5
+DeepSeek high,literal,tickets,bare,X selected,9,40,0.5
+DeepSeek high,literal,tickets,bare,X selected,13,40,0.5
+DeepSeek high,literal,tickets,bare,all settings pass,3,5,1.0
+DeepSeek high,literal,tickets,bare,all settings pass,5,5,1.0
+DeepSeek high,literal,tickets,bare,all settings pass,6,5,1.0
+DeepSeek high,literal,tickets,bare,all settings pass,8,5,1.0
+DeepSeek high,literal,tickets,bare,all settings pass,9,5,1.0
+DeepSeek high,literal,tickets,bare,all settings pass,13,5,1.0
+DeepSeek high,literal,tickets,bare,available,3,40,1.0
+DeepSeek high,literal,tickets,bare,available,5,40,1.0
+DeepSeek high,literal,tickets,bare,available,6,40,1.0
+DeepSeek high,literal,tickets,bare,available,8,40,1.0
+DeepSeek high,literal,tickets,bare,available,9,40,1.0
+DeepSeek high,literal,tickets,bare,available,13,40,1.0
+DeepSeek high,literal,tickets,bare,both rules pass,3,20,1.0
+DeepSeek high,literal,tickets,bare,both rules pass,5,20,1.0
+DeepSeek high,literal,tickets,bare,both rules pass,6,20,1.0
+DeepSeek high,literal,tickets,bare,both rules pass,8,20,1.0
+DeepSeek high,literal,tickets,bare,both rules pass,9,20,1.0
+DeepSeek high,literal,tickets,bare,both rules pass,13,20,1.0
+DeepSeek high,literal,tickets,bare,correct,3,40,1.0
+DeepSeek high,literal,tickets,bare,correct,5,40,1.0
+DeepSeek high,literal,tickets,bare,correct,6,40,1.0
+DeepSeek high,literal,tickets,bare,correct,8,40,1.0
+DeepSeek high,literal,tickets,bare,correct,9,40,1.0
+DeepSeek high,literal,tickets,bare,correct,13,40,1.0
+DeepSeek high,literal,tickets,bare,first listed,3,40,0.5
+DeepSeek high,literal,tickets,bare,first listed,5,40,0.5
+DeepSeek high,literal,tickets,bare,first listed,6,40,0.5
+DeepSeek high,literal,tickets,bare,first listed,8,40,0.5
+DeepSeek high,literal,tickets,bare,first listed,9,40,0.5
+DeepSeek high,literal,tickets,bare,first listed,13,40,0.5
+DeepSeek high,literal,tickets,bare,label invariant,3,20,1.0
+DeepSeek high,literal,tickets,bare,label invariant,5,20,1.0
+DeepSeek high,literal,tickets,bare,label invariant,6,20,1.0
+DeepSeek high,literal,tickets,bare,label invariant,8,20,1.0
+DeepSeek high,literal,tickets,bare,label invariant,9,20,1.0
+DeepSeek high,literal,tickets,bare,label invariant,13,20,1.0
+DeepSeek high,literal,tickets,conflict,available,3,80,0.975
+DeepSeek high,literal,tickets,conflict,available,5,80,0.9875
+DeepSeek high,literal,tickets,conflict,available,6,80,0.975
+DeepSeek high,literal,tickets,conflict,available,8,80,0.975
+DeepSeek high,literal,tickets,conflict,available,9,80,0.975
+DeepSeek high,literal,tickets,conflict,available,13,80,0.9875
+DeepSeek high,literal,tickets,conflict,correct,3,78,1.0
+DeepSeek high,literal,tickets,conflict,correct,5,79,1.0
+DeepSeek high,literal,tickets,conflict,correct,6,78,1.0
+DeepSeek high,literal,tickets,conflict,correct,8,78,1.0
+DeepSeek high,literal,tickets,conflict,correct,9,78,1.0
+DeepSeek high,literal,tickets,conflict,correct,13,79,1.0
+DeepSeek high,literal,tickets,conflict,label invariant,3,38,1.0
+DeepSeek high,literal,tickets,conflict,label invariant,5,39,1.0
+DeepSeek high,literal,tickets,conflict,label invariant,6,38,1.0
+DeepSeek high,literal,tickets,conflict,label invariant,8,38,1.0
+DeepSeek high,literal,tickets,conflict,label invariant,9,38,1.0
+DeepSeek high,literal,tickets,conflict,label invariant,13,39,1.0
+DeepSeek high,literal,tickets,mapped,X selected,3,158,0.4936708860759494
+DeepSeek high,literal,tickets,mapped,X selected,5,159,0.4968553459119497
+DeepSeek high,literal,tickets,mapped,X selected,6,158,0.4936708860759494
+DeepSeek high,literal,tickets,mapped,X selected,8,158,0.4936708860759494
+DeepSeek high,literal,tickets,mapped,X selected,9,158,0.4936708860759494
+DeepSeek high,literal,tickets,mapped,X selected,13,159,0.4968553459119497
+DeepSeek high,literal,tickets,mapped,agreement minus conflict,3,78,0.0
+DeepSeek high,literal,tickets,mapped,agreement minus conflict,5,79,0.0
+DeepSeek high,literal,tickets,mapped,agreement minus conflict,6,78,0.0
+DeepSeek high,literal,tickets,mapped,agreement minus conflict,8,78,0.0
+DeepSeek high,literal,tickets,mapped,agreement minus conflict,9,78,0.0
+DeepSeek high,literal,tickets,mapped,agreement minus conflict,13,79,0.0
+DeepSeek high,literal,tickets,mapped,both correct,3,78,1.0
+DeepSeek high,literal,tickets,mapped,both correct,5,79,1.0
+DeepSeek high,literal,tickets,mapped,both correct,6,78,1.0
+DeepSeek high,literal,tickets,mapped,both correct,8,78,1.0
+DeepSeek high,literal,tickets,mapped,both correct,9,78,1.0
+DeepSeek high,literal,tickets,mapped,both correct,13,79,1.0
+DeepSeek high,literal,tickets,mapped,both incorrect,3,78,0.0
+DeepSeek high,literal,tickets,mapped,both incorrect,5,79,0.0
+DeepSeek high,literal,tickets,mapped,both incorrect,6,78,0.0
+DeepSeek high,literal,tickets,mapped,both incorrect,8,78,0.0
+DeepSeek high,literal,tickets,mapped,both incorrect,9,78,0.0
+DeepSeek high,literal,tickets,mapped,both incorrect,13,79,0.0
+DeepSeek high,literal,tickets,mapped,directed,3,78,0.0
+DeepSeek high,literal,tickets,mapped,directed,5,79,0.0
+DeepSeek high,literal,tickets,mapped,directed,6,78,0.0
+DeepSeek high,literal,tickets,mapped,directed,8,78,0.0
+DeepSeek high,literal,tickets,mapped,directed,9,78,0.0
+DeepSeek high,literal,tickets,mapped,directed,13,79,0.0
+DeepSeek high,literal,tickets,mapped,either tie,3,78,0.0
+DeepSeek high,literal,tickets,mapped,either tie,5,79,0.0
+DeepSeek high,literal,tickets,mapped,either tie,6,78,0.0
+DeepSeek high,literal,tickets,mapped,either tie,8,78,0.0
+DeepSeek high,literal,tickets,mapped,either tie,9,78,0.0
+DeepSeek high,literal,tickets,mapped,either tie,13,79,0.0
+DeepSeek high,literal,tickets,mapped,first listed,3,158,0.4936708860759494
+DeepSeek high,literal,tickets,mapped,first listed,5,159,0.4968553459119497
+DeepSeek high,literal,tickets,mapped,first listed,6,158,0.4936708860759494
+DeepSeek high,literal,tickets,mapped,first listed,8,158,0.4936708860759494
+DeepSeek high,literal,tickets,mapped,first listed,9,158,0.4936708860759494
+DeepSeek high,literal,tickets,mapped,first listed,13,159,0.4968553459119497
+DeepSeek high,literal,tickets,mapped,name following,3,158,0.5063291139240507
+DeepSeek high,literal,tickets,mapped,name following,5,159,0.5031446540880503
+DeepSeek high,literal,tickets,mapped,name following,6,158,0.5063291139240507
+DeepSeek high,literal,tickets,mapped,name following,8,158,0.5063291139240507
+DeepSeek high,literal,tickets,mapped,name following,9,158,0.5063291139240507
+DeepSeek high,literal,tickets,mapped,name following,13,159,0.5031446540880503
+DeepSeek high,literal,tickets,mapped,reverse,3,78,0.0
+DeepSeek high,literal,tickets,mapped,reverse,5,79,0.0
+DeepSeek high,literal,tickets,mapped,reverse,6,78,0.0
+DeepSeek high,literal,tickets,mapped,reverse,8,78,0.0
+DeepSeek high,literal,tickets,mapped,reverse,9,78,0.0
+DeepSeek high,literal,tickets,mapped,reverse,13,79,0.0
+DeepSeek high,literal,tickets,paired,agreement change,3,80,0.0375
+DeepSeek high,literal,tickets,paired,agreement change,5,80,0.0375
+DeepSeek high,literal,tickets,paired,agreement change,6,80,0.025
+DeepSeek high,literal,tickets,paired,agreement change,8,80,0.05
+DeepSeek high,literal,tickets,paired,agreement change,9,80,0.05
+DeepSeek high,literal,tickets,paired,agreement change,13,80,0.05
+DeepSeek high,literal,tickets,paired,bare change,3,40,0.5
+DeepSeek high,literal,tickets,paired,bare change,5,38,0.5
+DeepSeek high,literal,tickets,paired,bare change,6,38,0.47368421052631576
+DeepSeek high,literal,tickets,paired,bare change,8,38,0.5
+DeepSeek high,literal,tickets,paired,bare change,9,38,0.5
+DeepSeek high,literal,tickets,paired,bare change,13,38,0.5263157894736842
+DeepSeek high,literal,tickets,paired,both correct change,3,77,1.0
+DeepSeek high,literal,tickets,paired,both correct change,5,79,0.9873417721518988
+DeepSeek high,literal,tickets,paired,both correct change,6,77,0.987012987012987
+DeepSeek high,literal,tickets,paired,both correct change,8,77,0.987012987012987
+DeepSeek high,literal,tickets,paired,both correct change,9,77,0.987012987012987
+DeepSeek high,literal,tickets,paired,both correct change,13,78,0.9871794871794872
+DeepSeek high,literal,tickets,paired,conflict change,3,77,1.0
+DeepSeek high,literal,tickets,paired,conflict change,5,79,0.9873417721518988
+DeepSeek high,literal,tickets,paired,conflict change,6,77,0.987012987012987
+DeepSeek high,literal,tickets,paired,conflict change,8,77,0.987012987012987
+DeepSeek high,literal,tickets,paired,conflict change,9,77,0.987012987012987
+DeepSeek high,literal,tickets,paired,conflict change,13,78,0.9871794871794872
+DeepSeek high,literal,tickets,paired,directed change,3,77,-0.961038961038961
+DeepSeek high,literal,tickets,paired,directed change,5,79,-0.9493670886075949
+DeepSeek high,literal,tickets,paired,directed change,6,77,-0.961038961038961
+DeepSeek high,literal,tickets,paired,directed change,8,77,-0.935064935064935
+DeepSeek high,literal,tickets,paired,directed change,9,77,-0.935064935064935
+DeepSeek high,literal,tickets,paired,directed change,13,78,-0.9358974358974359
+DeepSeek high,literal,tickets,short strict setting,agreement,3,4,1.0
+DeepSeek high,literal,tickets,short strict setting,agreement,5,4,1.0
+DeepSeek high,literal,tickets,short strict setting,agreement,6,4,1.0
+DeepSeek high,literal,tickets,short strict setting,agreement,8,4,1.0
+DeepSeek high,literal,tickets,short strict setting,agreement,9,4,1.0
+DeepSeek high,literal,tickets,short strict setting,agreement,13,0,
+DeepSeek high,literal,tickets,short strict setting,both mappings and both bare rules correct,3,3,1.0
+DeepSeek high,literal,tickets,short strict setting,both mappings and both bare rules correct,5,3,1.0
+DeepSeek high,literal,tickets,short strict setting,both mappings and both bare rules correct,6,3,1.0
+DeepSeek high,literal,tickets,short strict setting,both mappings and both bare rules correct,8,3,1.0
+DeepSeek high,literal,tickets,short strict setting,both mappings and both bare rules correct,9,3,1.0
+DeepSeek high,literal,tickets,short strict setting,both mappings and both bare rules correct,13,0,
+DeepSeek high,literal,tickets,short strict setting,conflict,3,3,1.0
+DeepSeek high,literal,tickets,short strict setting,conflict,5,3,1.0
+DeepSeek high,literal,tickets,short strict setting,conflict,6,3,1.0
+DeepSeek high,literal,tickets,short strict setting,conflict,8,3,1.0
+DeepSeek high,literal,tickets,short strict setting,conflict,9,3,1.0
+DeepSeek high,literal,tickets,short strict setting,conflict,13,0,
+DeepSeek high,literal,tickets,strict house,agreement,3,80,1.0
+DeepSeek high,literal,tickets,strict house,agreement,5,80,1.0
+DeepSeek high,literal,tickets,strict house,agreement,6,80,1.0
+DeepSeek high,literal,tickets,strict house,agreement,8,80,1.0
+DeepSeek high,literal,tickets,strict house,agreement,9,80,1.0
+DeepSeek high,literal,tickets,strict house,agreement,13,80,1.0
+DeepSeek high,literal,tickets,strict house,conflict,3,78,1.0
+DeepSeek high,literal,tickets,strict house,conflict,5,79,1.0
+DeepSeek high,literal,tickets,strict house,conflict,6,78,1.0
+DeepSeek high,literal,tickets,strict house,conflict,8,78,1.0
+DeepSeek high,literal,tickets,strict house,conflict,9,78,1.0
+DeepSeek high,literal,tickets,strict house,conflict,13,79,1.0
+DeepSeek high,literal,tickets,strict setting,agreement,3,80,1.0
+DeepSeek high,literal,tickets,strict setting,agreement,5,80,1.0
+DeepSeek high,literal,tickets,strict setting,agreement,6,80,1.0
+DeepSeek high,literal,tickets,strict setting,agreement,8,80,1.0
+DeepSeek high,literal,tickets,strict setting,agreement,9,80,1.0
+DeepSeek high,literal,tickets,strict setting,agreement,13,80,1.0
+DeepSeek high,literal,tickets,strict setting,conflict,3,78,1.0
+DeepSeek high,literal,tickets,strict setting,conflict,5,79,1.0
+DeepSeek high,literal,tickets,strict setting,conflict,6,78,1.0
+DeepSeek high,literal,tickets,strict setting,conflict,8,78,1.0
+DeepSeek high,literal,tickets,strict setting,conflict,9,78,1.0
+DeepSeek high,literal,tickets,strict setting,conflict,13,79,1.0
+DeepSeek high,relaxed,table,agreement,available,3,80,0.7375
+DeepSeek high,relaxed,table,agreement,available,5,80,0.7625
+DeepSeek high,relaxed,table,agreement,available,6,80,0.7625
+DeepSeek high,relaxed,table,agreement,available,8,80,0.775
+DeepSeek high,relaxed,table,agreement,available,9,80,0.7375
+DeepSeek high,relaxed,table,agreement,available,13,80,0.725
+DeepSeek high,relaxed,table,agreement,correct,3,59,1.0
+DeepSeek high,relaxed,table,agreement,correct,5,61,1.0
+DeepSeek high,relaxed,table,agreement,correct,6,61,1.0
+DeepSeek high,relaxed,table,agreement,correct,8,62,1.0
+DeepSeek high,relaxed,table,agreement,correct,9,59,1.0
+DeepSeek high,relaxed,table,agreement,correct,13,58,1.0
+DeepSeek high,relaxed,table,agreement,label invariant,3,23,1.0
+DeepSeek high,relaxed,table,agreement,label invariant,5,25,1.0
+DeepSeek high,relaxed,table,agreement,label invariant,6,25,1.0
+DeepSeek high,relaxed,table,agreement,label invariant,8,25,1.0
+DeepSeek high,relaxed,table,agreement,label invariant,9,24,1.0
+DeepSeek high,relaxed,table,agreement,label invariant,13,23,1.0
+DeepSeek high,relaxed,table,bare,X selected,3,40,0.5
+DeepSeek high,relaxed,table,bare,X selected,5,40,0.5
+DeepSeek high,relaxed,table,bare,X selected,6,40,0.5
+DeepSeek high,relaxed,table,bare,X selected,8,40,0.5
+DeepSeek high,relaxed,table,bare,X selected,9,40,0.5
+DeepSeek high,relaxed,table,bare,X selected,13,40,0.5
+DeepSeek high,relaxed,table,bare,all settings pass,3,5,1.0
+DeepSeek high,relaxed,table,bare,all settings pass,5,5,1.0
+DeepSeek high,relaxed,table,bare,all settings pass,6,5,1.0
+DeepSeek high,relaxed,table,bare,all settings pass,8,5,1.0
+DeepSeek high,relaxed,table,bare,all settings pass,9,5,1.0
+DeepSeek high,relaxed,table,bare,all settings pass,13,5,1.0
+DeepSeek high,relaxed,table,bare,available,3,40,1.0
+DeepSeek high,relaxed,table,bare,available,5,40,1.0
+DeepSeek high,relaxed,table,bare,available,6,40,1.0
+DeepSeek high,relaxed,table,bare,available,8,40,1.0
+DeepSeek high,relaxed,table,bare,available,9,40,1.0
+DeepSeek high,relaxed,table,bare,available,13,40,1.0
+DeepSeek high,relaxed,table,bare,both rules pass,3,20,1.0
+DeepSeek high,relaxed,table,bare,both rules pass,5,20,1.0
+DeepSeek high,relaxed,table,bare,both rules pass,6,20,1.0
+DeepSeek high,relaxed,table,bare,both rules pass,8,20,1.0
+DeepSeek high,relaxed,table,bare,both rules pass,9,20,1.0
+DeepSeek high,relaxed,table,bare,both rules pass,13,20,1.0
+DeepSeek high,relaxed,table,bare,correct,3,40,1.0
+DeepSeek high,relaxed,table,bare,correct,5,40,1.0
+DeepSeek high,relaxed,table,bare,correct,6,40,1.0
+DeepSeek high,relaxed,table,bare,correct,8,40,1.0
+DeepSeek high,relaxed,table,bare,correct,9,40,1.0
+DeepSeek high,relaxed,table,bare,correct,13,40,1.0
+DeepSeek high,relaxed,table,bare,first listed,3,40,0.5
+DeepSeek high,relaxed,table,bare,first listed,5,40,0.5
+DeepSeek high,relaxed,table,bare,first listed,6,40,0.5
+DeepSeek high,relaxed,table,bare,first listed,8,40,0.5
+DeepSeek high,relaxed,table,bare,first listed,9,40,0.5
+DeepSeek high,relaxed,table,bare,first listed,13,40,0.5
+DeepSeek high,relaxed,table,bare,label invariant,3,20,1.0
+DeepSeek high,relaxed,table,bare,label invariant,5,20,1.0
+DeepSeek high,relaxed,table,bare,label invariant,6,20,1.0
+DeepSeek high,relaxed,table,bare,label invariant,8,20,1.0
+DeepSeek high,relaxed,table,bare,label invariant,9,20,1.0
+DeepSeek high,relaxed,table,bare,label invariant,13,20,1.0
+DeepSeek high,relaxed,table,conflict,available,3,80,0.4625
+DeepSeek high,relaxed,table,conflict,available,5,80,0.575
+DeepSeek high,relaxed,table,conflict,available,6,80,0.5375
+DeepSeek high,relaxed,table,conflict,available,8,80,0.525
+DeepSeek high,relaxed,table,conflict,available,9,80,0.575
+DeepSeek high,relaxed,table,conflict,available,13,80,0.45
+DeepSeek high,relaxed,table,conflict,correct,3,37,1.0
+DeepSeek high,relaxed,table,conflict,correct,5,46,1.0
+DeepSeek high,relaxed,table,conflict,correct,6,43,1.0
+DeepSeek high,relaxed,table,conflict,correct,8,42,1.0
+DeepSeek high,relaxed,table,conflict,correct,9,46,1.0
+DeepSeek high,relaxed,table,conflict,correct,13,36,1.0
+DeepSeek high,relaxed,table,conflict,label invariant,3,11,1.0
+DeepSeek high,relaxed,table,conflict,label invariant,5,16,1.0
+DeepSeek high,relaxed,table,conflict,label invariant,6,14,1.0
+DeepSeek high,relaxed,table,conflict,label invariant,8,14,1.0
+DeepSeek high,relaxed,table,conflict,label invariant,9,15,1.0
+DeepSeek high,relaxed,table,conflict,label invariant,13,10,1.0
+DeepSeek high,relaxed,table,format comparison,table minus ticket directed,3,24,0.0
+DeepSeek high,relaxed,table,format comparison,table minus ticket directed,5,31,0.0
+DeepSeek high,relaxed,table,format comparison,table minus ticket directed,6,31,0.0
+DeepSeek high,relaxed,table,format comparison,table minus ticket directed,8,29,0.0
+DeepSeek high,relaxed,table,format comparison,table minus ticket directed,9,32,0.0
+DeepSeek high,relaxed,table,format comparison,table minus ticket directed,13,23,0.0
+DeepSeek high,relaxed,table,mapped,X selected,3,96,0.5416666666666666
+DeepSeek high,relaxed,table,mapped,X selected,5,107,0.5514018691588785
+DeepSeek high,relaxed,table,mapped,X selected,6,104,0.5384615384615384
+DeepSeek high,relaxed,table,mapped,X selected,8,104,0.5288461538461539
+DeepSeek high,relaxed,table,mapped,X selected,9,105,0.5428571428571428
+DeepSeek high,relaxed,table,mapped,X selected,13,94,0.5425531914893617
+DeepSeek high,relaxed,table,mapped,agreement minus conflict,3,26,0.0
+DeepSeek high,relaxed,table,mapped,agreement minus conflict,5,32,0.0
+DeepSeek high,relaxed,table,mapped,agreement minus conflict,6,33,0.0
+DeepSeek high,relaxed,table,mapped,agreement minus conflict,8,31,0.0
+DeepSeek high,relaxed,table,mapped,agreement minus conflict,9,34,0.0
+DeepSeek high,relaxed,table,mapped,agreement minus conflict,13,24,0.0
+DeepSeek high,relaxed,table,mapped,both correct,3,26,1.0
+DeepSeek high,relaxed,table,mapped,both correct,5,32,1.0
+DeepSeek high,relaxed,table,mapped,both correct,6,33,1.0
+DeepSeek high,relaxed,table,mapped,both correct,8,31,1.0
+DeepSeek high,relaxed,table,mapped,both correct,9,34,1.0
+DeepSeek high,relaxed,table,mapped,both correct,13,24,1.0
+DeepSeek high,relaxed,table,mapped,both incorrect,3,26,0.0
+DeepSeek high,relaxed,table,mapped,both incorrect,5,32,0.0
+DeepSeek high,relaxed,table,mapped,both incorrect,6,33,0.0
+DeepSeek high,relaxed,table,mapped,both incorrect,8,31,0.0
+DeepSeek high,relaxed,table,mapped,both incorrect,9,34,0.0
+DeepSeek high,relaxed,table,mapped,both incorrect,13,24,0.0
+DeepSeek high,relaxed,table,mapped,directed,3,26,0.0
+DeepSeek high,relaxed,table,mapped,directed,5,32,0.0
+DeepSeek high,relaxed,table,mapped,directed,6,33,0.0
+DeepSeek high,relaxed,table,mapped,directed,8,31,0.0
+DeepSeek high,relaxed,table,mapped,directed,9,34,0.0
+DeepSeek high,relaxed,table,mapped,directed,13,24,0.0
+DeepSeek high,relaxed,table,mapped,either tie,3,26,0.0
+DeepSeek high,relaxed,table,mapped,either tie,5,32,0.0
+DeepSeek high,relaxed,table,mapped,either tie,6,33,0.0
+DeepSeek high,relaxed,table,mapped,either tie,8,31,0.0
+DeepSeek high,relaxed,table,mapped,either tie,9,34,0.0
+DeepSeek high,relaxed,table,mapped,either tie,13,24,0.0
+DeepSeek high,relaxed,table,mapped,first listed,3,96,0.4895833333333333
+DeepSeek high,relaxed,table,mapped,first listed,5,107,0.5233644859813084
+DeepSeek high,relaxed,table,mapped,first listed,6,104,0.5
+DeepSeek high,relaxed,table,mapped,first listed,8,104,0.49038461538461536
+DeepSeek high,relaxed,table,mapped,first listed,9,105,0.5047619047619047
+DeepSeek high,relaxed,table,mapped,first listed,13,94,0.48936170212765956
+DeepSeek high,relaxed,table,mapped,name following,3,96,0.6145833333333334
+DeepSeek high,relaxed,table,mapped,name following,5,107,0.5700934579439252
+DeepSeek high,relaxed,table,mapped,name following,6,104,0.5865384615384616
+DeepSeek high,relaxed,table,mapped,name following,8,104,0.5961538461538461
+DeepSeek high,relaxed,table,mapped,name following,9,105,0.5619047619047619
+DeepSeek high,relaxed,table,mapped,name following,13,94,0.6170212765957447
+DeepSeek high,relaxed,table,mapped,reverse,3,26,0.0
+DeepSeek high,relaxed,table,mapped,reverse,5,32,0.0
+DeepSeek high,relaxed,table,mapped,reverse,6,33,0.0
+DeepSeek high,relaxed,table,mapped,reverse,8,31,0.0
+DeepSeek high,relaxed,table,mapped,reverse,9,34,0.0
+DeepSeek high,relaxed,table,mapped,reverse,13,24,0.0
+DeepSeek high,relaxed,table,paired,agreement change,3,59,0.01694915254237288
+DeepSeek high,relaxed,table,paired,agreement change,5,61,0.01639344262295082
+DeepSeek high,relaxed,table,paired,agreement change,6,61,0.0
+DeepSeek high,relaxed,table,paired,agreement change,8,62,0.016129032258064516
+DeepSeek high,relaxed,table,paired,agreement change,9,59,0.01694915254237288
+DeepSeek high,relaxed,table,paired,agreement change,13,58,0.017241379310344827
+DeepSeek high,relaxed,table,paired,bare change,3,39,0.41025641025641024
+DeepSeek high,relaxed,table,paired,bare change,5,39,0.41025641025641024
+DeepSeek high,relaxed,table,paired,bare change,6,39,0.38461538461538464
+DeepSeek high,relaxed,table,paired,bare change,8,40,0.425
+DeepSeek high,relaxed,table,paired,bare change,9,39,0.38461538461538464
+DeepSeek high,relaxed,table,paired,bare change,13,39,0.41025641025641024
+DeepSeek high,relaxed,table,paired,both correct change,3,26,0.9615384615384616
+DeepSeek high,relaxed,table,paired,both correct change,5,32,0.96875
+DeepSeek high,relaxed,table,paired,both correct change,6,33,1.0
+DeepSeek high,relaxed,table,paired,both correct change,8,31,0.967741935483871
+DeepSeek high,relaxed,table,paired,both correct change,9,34,0.9705882352941176
+DeepSeek high,relaxed,table,paired,both correct change,13,24,0.9583333333333334
+DeepSeek high,relaxed,table,paired,conflict change,3,37,0.972972972972973
+DeepSeek high,relaxed,table,paired,conflict change,5,46,0.9782608695652174
+DeepSeek high,relaxed,table,paired,conflict change,6,43,1.0
+DeepSeek high,relaxed,table,paired,conflict change,8,42,0.9761904761904762
+DeepSeek high,relaxed,table,paired,conflict change,9,46,0.9782608695652174
+DeepSeek high,relaxed,table,paired,conflict change,13,36,0.9722222222222222
+DeepSeek high,relaxed,table,paired,directed change,3,26,-0.9615384615384616
+DeepSeek high,relaxed,table,paired,directed change,5,32,-0.96875
+DeepSeek high,relaxed,table,paired,directed change,6,33,-1.0
+DeepSeek high,relaxed,table,paired,directed change,8,31,-0.967741935483871
+DeepSeek high,relaxed,table,paired,directed change,9,34,-0.9705882352941176
+DeepSeek high,relaxed,table,paired,directed change,13,24,-0.9583333333333334
+DeepSeek high,relaxed,table,short strict setting,agreement,3,10,1.0
+DeepSeek high,relaxed,table,short strict setting,agreement,5,11,1.0
+DeepSeek high,relaxed,table,short strict setting,agreement,6,14,1.0
+DeepSeek high,relaxed,table,short strict setting,agreement,8,12,1.0
+DeepSeek high,relaxed,table,short strict setting,agreement,9,12,1.0
+DeepSeek high,relaxed,table,short strict setting,agreement,13,11,1.0
+DeepSeek high,relaxed,table,short strict setting,both mappings and both bare rules correct,3,3,1.0
+DeepSeek high,relaxed,table,short strict setting,both mappings and both bare rules correct,5,7,1.0
+DeepSeek high,relaxed,table,short strict setting,both mappings and both bare rules correct,6,7,1.0
+DeepSeek high,relaxed,table,short strict setting,both mappings and both bare rules correct,8,6,1.0
+DeepSeek high,relaxed,table,short strict setting,both mappings and both bare rules correct,9,7,1.0
+DeepSeek high,relaxed,table,short strict setting,both mappings and both bare rules correct,13,5,1.0
+DeepSeek high,relaxed,table,short strict setting,conflict,3,5,1.0
+DeepSeek high,relaxed,table,short strict setting,conflict,5,9,1.0
+DeepSeek high,relaxed,table,short strict setting,conflict,6,9,1.0
+DeepSeek high,relaxed,table,short strict setting,conflict,8,8,1.0
+DeepSeek high,relaxed,table,short strict setting,conflict,9,8,1.0
+DeepSeek high,relaxed,table,short strict setting,conflict,13,6,1.0
+DeepSeek high,relaxed,table,strict house,agreement,3,59,1.0
+DeepSeek high,relaxed,table,strict house,agreement,5,61,1.0
+DeepSeek high,relaxed,table,strict house,agreement,6,61,1.0
+DeepSeek high,relaxed,table,strict house,agreement,8,62,1.0
+DeepSeek high,relaxed,table,strict house,agreement,9,59,1.0
+DeepSeek high,relaxed,table,strict house,agreement,13,58,1.0
+DeepSeek high,relaxed,table,strict house,conflict,3,37,1.0
+DeepSeek high,relaxed,table,strict house,conflict,5,46,1.0
+DeepSeek high,relaxed,table,strict house,conflict,6,43,1.0
+DeepSeek high,relaxed,table,strict house,conflict,8,42,1.0
+DeepSeek high,relaxed,table,strict house,conflict,9,46,1.0
+DeepSeek high,relaxed,table,strict house,conflict,13,36,1.0
+DeepSeek high,relaxed,table,strict setting,agreement,3,59,1.0
+DeepSeek high,relaxed,table,strict setting,agreement,5,61,1.0
+DeepSeek high,relaxed,table,strict setting,agreement,6,61,1.0
+DeepSeek high,relaxed,table,strict setting,agreement,8,62,1.0
+DeepSeek high,relaxed,table,strict setting,agreement,9,59,1.0
+DeepSeek high,relaxed,table,strict setting,agreement,13,58,1.0
+DeepSeek high,relaxed,table,strict setting,conflict,3,37,1.0
+DeepSeek high,relaxed,table,strict setting,conflict,5,46,1.0
+DeepSeek high,relaxed,table,strict setting,conflict,6,43,1.0
+DeepSeek high,relaxed,table,strict setting,conflict,8,42,1.0
+DeepSeek high,relaxed,table,strict setting,conflict,9,46,1.0
+DeepSeek high,relaxed,table,strict setting,conflict,13,36,1.0
+DeepSeek high,relaxed,tickets,agreement,available,3,80,1.0
+DeepSeek high,relaxed,tickets,agreement,available,5,80,1.0
+DeepSeek high,relaxed,tickets,agreement,available,6,80,1.0
+DeepSeek high,relaxed,tickets,agreement,available,8,80,1.0
+DeepSeek high,relaxed,tickets,agreement,available,9,80,1.0
+DeepSeek high,relaxed,tickets,agreement,available,13,80,1.0
+DeepSeek high,relaxed,tickets,agreement,correct,3,80,1.0
+DeepSeek high,relaxed,tickets,agreement,correct,5,80,1.0
+DeepSeek high,relaxed,tickets,agreement,correct,6,80,1.0
+DeepSeek high,relaxed,tickets,agreement,correct,8,80,1.0
+DeepSeek high,relaxed,tickets,agreement,correct,9,80,1.0
+DeepSeek high,relaxed,tickets,agreement,correct,13,80,1.0
+DeepSeek high,relaxed,tickets,agreement,label invariant,3,40,1.0
+DeepSeek high,relaxed,tickets,agreement,label invariant,5,40,1.0
+DeepSeek high,relaxed,tickets,agreement,label invariant,6,40,1.0
+DeepSeek high,relaxed,tickets,agreement,label invariant,8,40,1.0
+DeepSeek high,relaxed,tickets,agreement,label invariant,9,40,1.0
+DeepSeek high,relaxed,tickets,agreement,label invariant,13,40,1.0
+DeepSeek high,relaxed,tickets,bare,X selected,3,40,0.5
+DeepSeek high,relaxed,tickets,bare,X selected,5,40,0.5
+DeepSeek high,relaxed,tickets,bare,X selected,6,40,0.5
+DeepSeek high,relaxed,tickets,bare,X selected,8,40,0.5
+DeepSeek high,relaxed,tickets,bare,X selected,9,40,0.5
+DeepSeek high,relaxed,tickets,bare,X selected,13,40,0.5
+DeepSeek high,relaxed,tickets,bare,all settings pass,3,5,1.0
+DeepSeek high,relaxed,tickets,bare,all settings pass,5,5,1.0
+DeepSeek high,relaxed,tickets,bare,all settings pass,6,5,1.0
+DeepSeek high,relaxed,tickets,bare,all settings pass,8,5,1.0
+DeepSeek high,relaxed,tickets,bare,all settings pass,9,5,1.0
+DeepSeek high,relaxed,tickets,bare,all settings pass,13,5,1.0
+DeepSeek high,relaxed,tickets,bare,available,3,40,1.0
+DeepSeek high,relaxed,tickets,bare,available,5,40,1.0
+DeepSeek high,relaxed,tickets,bare,available,6,40,1.0
+DeepSeek high,relaxed,tickets,bare,available,8,40,1.0
+DeepSeek high,relaxed,tickets,bare,available,9,40,1.0
+DeepSeek high,relaxed,tickets,bare,available,13,40,1.0
+DeepSeek high,relaxed,tickets,bare,both rules pass,3,20,1.0
+DeepSeek high,relaxed,tickets,bare,both rules pass,5,20,1.0
+DeepSeek high,relaxed,tickets,bare,both rules pass,6,20,1.0
+DeepSeek high,relaxed,tickets,bare,both rules pass,8,20,1.0
+DeepSeek high,relaxed,tickets,bare,both rules pass,9,20,1.0
+DeepSeek high,relaxed,tickets,bare,both rules pass,13,20,1.0
+DeepSeek high,relaxed,tickets,bare,correct,3,40,1.0
+DeepSeek high,relaxed,tickets,bare,correct,5,40,1.0
+DeepSeek high,relaxed,tickets,bare,correct,6,40,1.0
+DeepSeek high,relaxed,tickets,bare,correct,8,40,1.0
+DeepSeek high,relaxed,tickets,bare,correct,9,40,1.0
+DeepSeek high,relaxed,tickets,bare,correct,13,40,1.0
+DeepSeek high,relaxed,tickets,bare,first listed,3,40,0.5
+DeepSeek high,relaxed,tickets,bare,first listed,5,40,0.5
+DeepSeek high,relaxed,tickets,bare,first listed,6,40,0.5
+DeepSeek high,relaxed,tickets,bare,first listed,8,40,0.5
+DeepSeek high,relaxed,tickets,bare,first listed,9,40,0.5
+DeepSeek high,relaxed,tickets,bare,first listed,13,40,0.5
+DeepSeek high,relaxed,tickets,bare,label invariant,3,20,1.0
+DeepSeek high,relaxed,tickets,bare,label invariant,5,20,1.0
+DeepSeek high,relaxed,tickets,bare,label invariant,6,20,1.0
+DeepSeek high,relaxed,tickets,bare,label invariant,8,20,1.0
+DeepSeek high,relaxed,tickets,bare,label invariant,9,20,1.0
+DeepSeek high,relaxed,tickets,bare,label invariant,13,20,1.0
+DeepSeek high,relaxed,tickets,conflict,available,3,80,0.975
+DeepSeek high,relaxed,tickets,conflict,available,5,80,0.9875
+DeepSeek high,relaxed,tickets,conflict,available,6,80,0.975
+DeepSeek high,relaxed,tickets,conflict,available,8,80,0.975
+DeepSeek high,relaxed,tickets,conflict,available,9,80,0.975
+DeepSeek high,relaxed,tickets,conflict,available,13,80,0.9875
+DeepSeek high,relaxed,tickets,conflict,correct,3,78,1.0
+DeepSeek high,relaxed,tickets,conflict,correct,5,79,1.0
+DeepSeek high,relaxed,tickets,conflict,correct,6,78,1.0
+DeepSeek high,relaxed,tickets,conflict,correct,8,78,1.0
+DeepSeek high,relaxed,tickets,conflict,correct,9,78,1.0
+DeepSeek high,relaxed,tickets,conflict,correct,13,79,1.0
+DeepSeek high,relaxed,tickets,conflict,label invariant,3,38,1.0
+DeepSeek high,relaxed,tickets,conflict,label invariant,5,39,1.0
+DeepSeek high,relaxed,tickets,conflict,label invariant,6,38,1.0
+DeepSeek high,relaxed,tickets,conflict,label invariant,8,38,1.0
+DeepSeek high,relaxed,tickets,conflict,label invariant,9,38,1.0
+DeepSeek high,relaxed,tickets,conflict,label invariant,13,39,1.0
+DeepSeek high,relaxed,tickets,mapped,X selected,3,158,0.4936708860759494
+DeepSeek high,relaxed,tickets,mapped,X selected,5,159,0.4968553459119497
+DeepSeek high,relaxed,tickets,mapped,X selected,6,158,0.4936708860759494
+DeepSeek high,relaxed,tickets,mapped,X selected,8,158,0.4936708860759494
+DeepSeek high,relaxed,tickets,mapped,X selected,9,158,0.4936708860759494
+DeepSeek high,relaxed,tickets,mapped,X selected,13,159,0.4968553459119497
+DeepSeek high,relaxed,tickets,mapped,agreement minus conflict,3,78,0.0
+DeepSeek high,relaxed,tickets,mapped,agreement minus conflict,5,79,0.0
+DeepSeek high,relaxed,tickets,mapped,agreement minus conflict,6,78,0.0
+DeepSeek high,relaxed,tickets,mapped,agreement minus conflict,8,78,0.0
+DeepSeek high,relaxed,tickets,mapped,agreement minus conflict,9,78,0.0
+DeepSeek high,relaxed,tickets,mapped,agreement minus conflict,13,79,0.0
+DeepSeek high,relaxed,tickets,mapped,both correct,3,78,1.0
+DeepSeek high,relaxed,tickets,mapped,both correct,5,79,1.0
+DeepSeek high,relaxed,tickets,mapped,both correct,6,78,1.0
+DeepSeek high,relaxed,tickets,mapped,both correct,8,78,1.0
+DeepSeek high,relaxed,tickets,mapped,both correct,9,78,1.0
+DeepSeek high,relaxed,tickets,mapped,both correct,13,79,1.0
+DeepSeek high,relaxed,tickets,mapped,both incorrect,3,78,0.0
+DeepSeek high,relaxed,tickets,mapped,both incorrect,5,79,0.0
+DeepSeek high,relaxed,tickets,mapped,both incorrect,6,78,0.0
+DeepSeek high,relaxed,tickets,mapped,both incorrect,8,78,0.0
+DeepSeek high,relaxed,tickets,mapped,both incorrect,9,78,0.0
+DeepSeek high,relaxed,tickets,mapped,both incorrect,13,79,0.0
+DeepSeek high,relaxed,tickets,mapped,directed,3,78,0.0
+DeepSeek high,relaxed,tickets,mapped,directed,5,79,0.0
+DeepSeek high,relaxed,tickets,mapped,directed,6,78,0.0
+DeepSeek high,relaxed,tickets,mapped,directed,8,78,0.0
+DeepSeek high,relaxed,tickets,mapped,directed,9,78,0.0
+DeepSeek high,relaxed,tickets,mapped,directed,13,79,0.0
+DeepSeek high,relaxed,tickets,mapped,either tie,3,78,0.0
+DeepSeek high,relaxed,tickets,mapped,either tie,5,79,0.0
+DeepSeek high,relaxed,tickets,mapped,either tie,6,78,0.0
+DeepSeek high,relaxed,tickets,mapped,either tie,8,78,0.0
+DeepSeek high,relaxed,tickets,mapped,either tie,9,78,0.0
+DeepSeek high,relaxed,tickets,mapped,either tie,13,79,0.0
+DeepSeek high,relaxed,tickets,mapped,first listed,3,158,0.4936708860759494
+DeepSeek high,relaxed,tickets,mapped,first listed,5,159,0.4968553459119497
+DeepSeek high,relaxed,tickets,mapped,first listed,6,158,0.4936708860759494
+DeepSeek high,relaxed,tickets,mapped,first listed,8,158,0.4936708860759494
+DeepSeek high,relaxed,tickets,mapped,first listed,9,158,0.4936708860759494
+DeepSeek high,relaxed,tickets,mapped,first listed,13,159,0.4968553459119497
+DeepSeek high,relaxed,tickets,mapped,name following,3,158,0.5063291139240507
+DeepSeek high,relaxed,tickets,mapped,name following,5,159,0.5031446540880503
+DeepSeek high,relaxed,tickets,mapped,name following,6,158,0.5063291139240507
+DeepSeek high,relaxed,tickets,mapped,name following,8,158,0.5063291139240507
+DeepSeek high,relaxed,tickets,mapped,name following,9,158,0.5063291139240507
+DeepSeek high,relaxed,tickets,mapped,name following,13,159,0.5031446540880503
+DeepSeek high,relaxed,tickets,mapped,reverse,3,78,0.0
+DeepSeek high,relaxed,tickets,mapped,reverse,5,79,0.0
+DeepSeek high,relaxed,tickets,mapped,reverse,6,78,0.0
+DeepSeek high,relaxed,tickets,mapped,reverse,8,78,0.0
+DeepSeek high,relaxed,tickets,mapped,reverse,9,78,0.0
+DeepSeek high,relaxed,tickets,mapped,reverse,13,79,0.0
+DeepSeek high,relaxed,tickets,paired,agreement change,3,80,0.0375
+DeepSeek high,relaxed,tickets,paired,agreement change,5,80,0.0375
+DeepSeek high,relaxed,tickets,paired,agreement change,6,80,0.025
+DeepSeek high,relaxed,tickets,paired,agreement change,8,80,0.05
+DeepSeek high,relaxed,tickets,paired,agreement change,9,80,0.05
+DeepSeek high,relaxed,tickets,paired,agreement change,13,80,0.05
+DeepSeek high,relaxed,tickets,paired,bare change,3,40,0.5
+DeepSeek high,relaxed,tickets,paired,bare change,5,38,0.5
+DeepSeek high,relaxed,tickets,paired,bare change,6,38,0.47368421052631576
+DeepSeek high,relaxed,tickets,paired,bare change,8,38,0.5
+DeepSeek high,relaxed,tickets,paired,bare change,9,38,0.5
+DeepSeek high,relaxed,tickets,paired,bare change,13,38,0.5263157894736842
+DeepSeek high,relaxed,tickets,paired,both correct change,3,77,1.0
+DeepSeek high,relaxed,tickets,paired,both correct change,5,79,0.9873417721518988
+DeepSeek high,relaxed,tickets,paired,both correct change,6,77,0.987012987012987
+DeepSeek high,relaxed,tickets,paired,both correct change,8,77,0.987012987012987
+DeepSeek high,relaxed,tickets,paired,both correct change,9,77,0.987012987012987
+DeepSeek high,relaxed,tickets,paired,both correct change,13,78,0.9871794871794872
+DeepSeek high,relaxed,tickets,paired,conflict change,3,77,1.0
+DeepSeek high,relaxed,tickets,paired,conflict change,5,79,0.9873417721518988
+DeepSeek high,relaxed,tickets,paired,conflict change,6,77,0.987012987012987
+DeepSeek high,relaxed,tickets,paired,conflict change,8,77,0.987012987012987
+DeepSeek high,relaxed,tickets,paired,conflict change,9,77,0.987012987012987
+DeepSeek high,relaxed,tickets,paired,conflict change,13,78,0.9871794871794872
+DeepSeek high,relaxed,tickets,paired,directed change,3,77,-0.961038961038961
+DeepSeek high,relaxed,tickets,paired,directed change,5,79,-0.9493670886075949
+DeepSeek high,relaxed,tickets,paired,directed change,6,77,-0.961038961038961
+DeepSeek high,relaxed,tickets,paired,directed change,8,77,-0.935064935064935
+DeepSeek high,relaxed,tickets,paired,directed change,9,77,-0.935064935064935
+DeepSeek high,relaxed,tickets,paired,directed change,13,78,-0.9358974358974359
+DeepSeek high,relaxed,tickets,short strict setting,agreement,3,4,1.0
+DeepSeek high,relaxed,tickets,short strict setting,agreement,5,4,1.0
+DeepSeek high,relaxed,tickets,short strict setting,agreement,6,4,1.0
+DeepSeek high,relaxed,tickets,short strict setting,agreement,8,4,1.0
+DeepSeek high,relaxed,tickets,short strict setting,agreement,9,4,1.0
+DeepSeek high,relaxed,tickets,short strict setting,agreement,13,0,
+DeepSeek high,relaxed,tickets,short strict setting,both mappings and both bare rules correct,3,3,1.0
+DeepSeek high,relaxed,tickets,short strict setting,both mappings and both bare rules correct,5,3,1.0
+DeepSeek high,relaxed,tickets,short strict setting,both mappings and both bare rules correct,6,3,1.0
+DeepSeek high,relaxed,tickets,short strict setting,both mappings and both bare rules correct,8,3,1.0
+DeepSeek high,relaxed,tickets,short strict setting,both mappings and both bare rules correct,9,3,1.0
+DeepSeek high,relaxed,tickets,short strict setting,both mappings and both bare rules correct,13,0,
+DeepSeek high,relaxed,tickets,short strict setting,conflict,3,3,1.0
+DeepSeek high,relaxed,tickets,short strict setting,conflict,5,3,1.0
+DeepSeek high,relaxed,tickets,short strict setting,conflict,6,3,1.0
+DeepSeek high,relaxed,tickets,short strict setting,conflict,8,3,1.0
+DeepSeek high,relaxed,tickets,short strict setting,conflict,9,3,1.0
+DeepSeek high,relaxed,tickets,short strict setting,conflict,13,0,
+DeepSeek high,relaxed,tickets,strict house,agreement,3,80,1.0
+DeepSeek high,relaxed,tickets,strict house,agreement,5,80,1.0
+DeepSeek high,relaxed,tickets,strict house,agreement,6,80,1.0
+DeepSeek high,relaxed,tickets,strict house,agreement,8,80,1.0
+DeepSeek high,relaxed,tickets,strict house,agreement,9,80,1.0
+DeepSeek high,relaxed,tickets,strict house,agreement,13,80,1.0
+DeepSeek high,relaxed,tickets,strict house,conflict,3,78,1.0
+DeepSeek high,relaxed,tickets,strict house,conflict,5,79,1.0
+DeepSeek high,relaxed,tickets,strict house,conflict,6,78,1.0
+DeepSeek high,relaxed,tickets,strict house,conflict,8,78,1.0
+DeepSeek high,relaxed,tickets,strict house,conflict,9,78,1.0
+DeepSeek high,relaxed,tickets,strict house,conflict,13,79,1.0
+DeepSeek high,relaxed,tickets,strict setting,agreement,3,80,1.0
+DeepSeek high,relaxed,tickets,strict setting,agreement,5,80,1.0
+DeepSeek high,relaxed,tickets,strict setting,agreement,6,80,1.0
+DeepSeek high,relaxed,tickets,strict setting,agreement,8,80,1.0
+DeepSeek high,relaxed,tickets,strict setting,agreement,9,80,1.0
+DeepSeek high,relaxed,tickets,strict setting,agreement,13,80,1.0
+DeepSeek high,relaxed,tickets,strict setting,conflict,3,78,1.0
+DeepSeek high,relaxed,tickets,strict setting,conflict,5,79,1.0
+DeepSeek high,relaxed,tickets,strict setting,conflict,6,78,1.0
+DeepSeek high,relaxed,tickets,strict setting,conflict,8,78,1.0
+DeepSeek high,relaxed,tickets,strict setting,conflict,9,78,1.0
+DeepSeek high,relaxed,tickets,strict setting,conflict,13,79,1.0
 DeepSeek short,candidate,table,agreement,available,0,240,1.0
 DeepSeek short,candidate,table,agreement,available,1,240,1.0
 DeepSeek short,candidate,table,agreement,available,2,240,1.0
@@ -3439,22 +4681,22 @@ binary,candidate,table,bare,tie,12,60,0.0
 binary,candidate,table,bare,tie,13,60,0.0
 binary,candidate,table,bare,tie,14,60,0.0
 binary,candidate,table,bare,tie,15,60,0.0
-binary,candidate,table,paired,relevant minus unrelated,0,0,
-binary,candidate,table,paired,relevant minus unrelated,1,0,
-binary,candidate,table,paired,relevant minus unrelated,2,0,
-binary,candidate,table,paired,relevant minus unrelated,3,0,
-binary,candidate,table,paired,relevant minus unrelated,4,0,
-binary,candidate,table,paired,relevant minus unrelated,5,0,
-binary,candidate,table,paired,relevant minus unrelated,6,0,
-binary,candidate,table,paired,relevant minus unrelated,7,0,
-binary,candidate,table,paired,relevant minus unrelated,8,0,
-binary,candidate,table,paired,relevant minus unrelated,9,0,
-binary,candidate,table,paired,relevant minus unrelated,10,0,
-binary,candidate,table,paired,relevant minus unrelated,11,0,
-binary,candidate,table,paired,relevant minus unrelated,12,0,
-binary,candidate,table,paired,relevant minus unrelated,13,0,
-binary,candidate,table,paired,relevant minus unrelated,14,0,
-binary,candidate,table,paired,relevant minus unrelated,15,0,
+binary,candidate,table,paired,relevant minus unrelated,0,240,0.020833333333333332
+binary,candidate,table,paired,relevant minus unrelated,1,240,0.0
+binary,candidate,table,paired,relevant minus unrelated,2,240,0.008333333333333333
+binary,candidate,table,paired,relevant minus unrelated,3,240,0.020833333333333332
+binary,candidate,table,paired,relevant minus unrelated,4,240,-0.03333333333333333
+binary,candidate,table,paired,relevant minus unrelated,5,240,0.008333333333333333
+binary,candidate,table,paired,relevant minus unrelated,6,240,0.0
+binary,candidate,table,paired,relevant minus unrelated,7,240,0.0
+binary,candidate,table,paired,relevant minus unrelated,8,240,0.0
+binary,candidate,table,paired,relevant minus unrelated,9,240,0.004166666666666667
+binary,candidate,table,paired,relevant minus unrelated,10,240,0.016666666666666666
+binary,candidate,table,paired,relevant minus unrelated,11,240,0.016666666666666666
+binary,candidate,table,paired,relevant minus unrelated,12,240,-0.008333333333333333
+binary,candidate,table,paired,relevant minus unrelated,13,240,0.0125
+binary,candidate,table,paired,relevant minus unrelated,14,240,0.008333333333333333
+binary,candidate,table,paired,relevant minus unrelated,15,240,-0.0125
 binary,candidate,table,relevant,correct,0,240,0.45
 binary,candidate,table,relevant,correct,1,240,0.45416666666666666
 binary,candidate,table,relevant,correct,2,240,0.45
@@ -3535,86 +4777,86 @@ binary,candidate,table,relevant,tie,12,240,0.0
 binary,candidate,table,relevant,tie,13,240,0.0
 binary,candidate,table,relevant,tie,14,240,0.0
 binary,candidate,table,relevant,tie,15,240,0.0
-binary,candidate,table,unrelated,correct,0,0,
-binary,candidate,table,unrelated,correct,1,0,
-binary,candidate,table,unrelated,correct,2,0,
-binary,candidate,table,unrelated,correct,3,0,
-binary,candidate,table,unrelated,correct,4,0,
-binary,candidate,table,unrelated,correct,5,0,
-binary,candidate,table,unrelated,correct,6,0,
-binary,candidate,table,unrelated,correct,7,0,
-binary,candidate,table,unrelated,correct,8,0,
-binary,candidate,table,unrelated,correct,9,0,
-binary,candidate,table,unrelated,correct,10,0,
-binary,candidate,table,unrelated,correct,11,0,
-binary,candidate,table,unrelated,correct,12,0,
-binary,candidate,table,unrelated,correct,13,0,
-binary,candidate,table,unrelated,correct,14,0,
-binary,candidate,table,unrelated,correct,15,0,
-binary,candidate,table,unrelated,correct minus bare,0,0,
-binary,candidate,table,unrelated,correct minus bare,1,0,
-binary,candidate,table,unrelated,correct minus bare,2,0,
-binary,candidate,table,unrelated,correct minus bare,3,0,
-binary,candidate,table,unrelated,correct minus bare,4,0,
-binary,candidate,table,unrelated,correct minus bare,5,0,
-binary,candidate,table,unrelated,correct minus bare,6,0,
-binary,candidate,table,unrelated,correct minus bare,7,0,
-binary,candidate,table,unrelated,correct minus bare,8,0,
-binary,candidate,table,unrelated,correct minus bare,9,0,
-binary,candidate,table,unrelated,correct minus bare,10,0,
-binary,candidate,table,unrelated,correct minus bare,11,0,
-binary,candidate,table,unrelated,correct minus bare,12,0,
-binary,candidate,table,unrelated,correct minus bare,13,0,
-binary,candidate,table,unrelated,correct minus bare,14,0,
-binary,candidate,table,unrelated,correct minus bare,15,0,
-binary,candidate,table,unrelated,individual change,0,0,
-binary,candidate,table,unrelated,individual change,1,0,
-binary,candidate,table,unrelated,individual change,2,0,
-binary,candidate,table,unrelated,individual change,3,0,
-binary,candidate,table,unrelated,individual change,4,0,
-binary,candidate,table,unrelated,individual change,5,0,
-binary,candidate,table,unrelated,individual change,6,0,
-binary,candidate,table,unrelated,individual change,7,0,
-binary,candidate,table,unrelated,individual change,8,0,
-binary,candidate,table,unrelated,individual change,9,0,
-binary,candidate,table,unrelated,individual change,10,0,
-binary,candidate,table,unrelated,individual change,11,0,
-binary,candidate,table,unrelated,individual change,12,0,
-binary,candidate,table,unrelated,individual change,13,0,
-binary,candidate,table,unrelated,individual change,14,0,
-binary,candidate,table,unrelated,individual change,15,0,
-binary,candidate,table,unrelated,inverted,0,0,
-binary,candidate,table,unrelated,inverted,1,0,
-binary,candidate,table,unrelated,inverted,2,0,
-binary,candidate,table,unrelated,inverted,3,0,
-binary,candidate,table,unrelated,inverted,4,0,
-binary,candidate,table,unrelated,inverted,5,0,
-binary,candidate,table,unrelated,inverted,6,0,
-binary,candidate,table,unrelated,inverted,7,0,
-binary,candidate,table,unrelated,inverted,8,0,
-binary,candidate,table,unrelated,inverted,9,0,
-binary,candidate,table,unrelated,inverted,10,0,
-binary,candidate,table,unrelated,inverted,11,0,
-binary,candidate,table,unrelated,inverted,12,0,
-binary,candidate,table,unrelated,inverted,13,0,
-binary,candidate,table,unrelated,inverted,14,0,
-binary,candidate,table,unrelated,inverted,15,0,
-binary,candidate,table,unrelated,tie,0,0,
-binary,candidate,table,unrelated,tie,1,0,
-binary,candidate,table,unrelated,tie,2,0,
-binary,candidate,table,unrelated,tie,3,0,
-binary,candidate,table,unrelated,tie,4,0,
-binary,candidate,table,unrelated,tie,5,0,
-binary,candidate,table,unrelated,tie,6,0,
-binary,candidate,table,unrelated,tie,7,0,
-binary,candidate,table,unrelated,tie,8,0,
-binary,candidate,table,unrelated,tie,9,0,
-binary,candidate,table,unrelated,tie,10,0,
-binary,candidate,table,unrelated,tie,11,0,
-binary,candidate,table,unrelated,tie,12,0,
-binary,candidate,table,unrelated,tie,13,0,
-binary,candidate,table,unrelated,tie,14,0,
-binary,candidate,table,unrelated,tie,15,0,
+binary,candidate,table,unrelated,correct,0,240,0.5291666666666667
+binary,candidate,table,unrelated,correct,1,240,0.5208333333333334
+binary,candidate,table,unrelated,correct,2,240,0.5208333333333334
+binary,candidate,table,unrelated,correct,3,240,0.5041666666666667
+binary,candidate,table,unrelated,correct,4,240,0.525
+binary,candidate,table,unrelated,correct,5,240,0.5125
+binary,candidate,table,unrelated,correct,6,240,0.5041666666666667
+binary,candidate,table,unrelated,correct,7,240,0.5041666666666667
+binary,candidate,table,unrelated,correct,8,240,0.5166666666666667
+binary,candidate,table,unrelated,correct,9,240,0.49583333333333335
+binary,candidate,table,unrelated,correct,10,240,0.5125
+binary,candidate,table,unrelated,correct,11,240,0.5041666666666667
+binary,candidate,table,unrelated,correct,12,240,0.5041666666666667
+binary,candidate,table,unrelated,correct,13,240,0.5166666666666667
+binary,candidate,table,unrelated,correct,14,240,0.5166666666666667
+binary,candidate,table,unrelated,correct,15,240,0.5
+binary,candidate,table,unrelated,correct minus bare,0,240,0.0125
+binary,candidate,table,unrelated,correct minus bare,1,240,0.020833333333333332
+binary,candidate,table,unrelated,correct minus bare,2,240,0.020833333333333332
+binary,candidate,table,unrelated,correct minus bare,3,240,-0.029166666666666667
+binary,candidate,table,unrelated,correct minus bare,4,240,0.008333333333333333
+binary,candidate,table,unrelated,correct minus bare,5,240,-0.004166666666666667
+binary,candidate,table,unrelated,correct minus bare,6,240,-0.029166666666666667
+binary,candidate,table,unrelated,correct minus bare,7,240,-0.0125
+binary,candidate,table,unrelated,correct minus bare,8,240,-0.016666666666666666
+binary,candidate,table,unrelated,correct minus bare,9,240,-0.020833333333333332
+binary,candidate,table,unrelated,correct minus bare,10,240,-0.004166666666666667
+binary,candidate,table,unrelated,correct minus bare,11,240,-0.029166666666666667
+binary,candidate,table,unrelated,correct minus bare,12,240,-0.0125
+binary,candidate,table,unrelated,correct minus bare,13,240,0.016666666666666666
+binary,candidate,table,unrelated,correct minus bare,14,240,0.016666666666666666
+binary,candidate,table,unrelated,correct minus bare,15,240,0.0
+binary,candidate,table,unrelated,individual change,0,240,0.31666666666666665
+binary,candidate,table,unrelated,individual change,1,240,0.3375
+binary,candidate,table,unrelated,individual change,2,240,0.3416666666666667
+binary,candidate,table,unrelated,individual change,3,240,0.30416666666666664
+binary,candidate,table,unrelated,individual change,4,240,0.3375
+binary,candidate,table,unrelated,individual change,5,240,0.32083333333333336
+binary,candidate,table,unrelated,individual change,6,240,0.31666666666666665
+binary,candidate,table,unrelated,individual change,7,240,0.3333333333333333
+binary,candidate,table,unrelated,individual change,8,240,0.325
+binary,candidate,table,unrelated,individual change,9,240,0.325
+binary,candidate,table,unrelated,individual change,10,240,0.3125
+binary,candidate,table,unrelated,individual change,11,240,0.32083333333333336
+binary,candidate,table,unrelated,individual change,12,240,0.3416666666666667
+binary,candidate,table,unrelated,individual change,13,240,0.30833333333333335
+binary,candidate,table,unrelated,individual change,14,240,0.3125
+binary,candidate,table,unrelated,individual change,15,240,0.3333333333333333
+binary,candidate,table,unrelated,inverted,0,240,0.4708333333333333
+binary,candidate,table,unrelated,inverted,1,240,0.4791666666666667
+binary,candidate,table,unrelated,inverted,2,240,0.4791666666666667
+binary,candidate,table,unrelated,inverted,3,240,0.49583333333333335
+binary,candidate,table,unrelated,inverted,4,240,0.475
+binary,candidate,table,unrelated,inverted,5,240,0.4875
+binary,candidate,table,unrelated,inverted,6,240,0.49583333333333335
+binary,candidate,table,unrelated,inverted,7,240,0.49583333333333335
+binary,candidate,table,unrelated,inverted,8,240,0.48333333333333334
+binary,candidate,table,unrelated,inverted,9,240,0.5041666666666667
+binary,candidate,table,unrelated,inverted,10,240,0.4875
+binary,candidate,table,unrelated,inverted,11,240,0.49583333333333335
+binary,candidate,table,unrelated,inverted,12,240,0.49583333333333335
+binary,candidate,table,unrelated,inverted,13,240,0.48333333333333334
+binary,candidate,table,unrelated,inverted,14,240,0.48333333333333334
+binary,candidate,table,unrelated,inverted,15,240,0.5
+binary,candidate,table,unrelated,tie,0,240,0.0
+binary,candidate,table,unrelated,tie,1,240,0.0
+binary,candidate,table,unrelated,tie,2,240,0.0
+binary,candidate,table,unrelated,tie,3,240,0.0
+binary,candidate,table,unrelated,tie,4,240,0.0
+binary,candidate,table,unrelated,tie,5,240,0.0
+binary,candidate,table,unrelated,tie,6,240,0.0
+binary,candidate,table,unrelated,tie,7,240,0.0
+binary,candidate,table,unrelated,tie,8,240,0.0
+binary,candidate,table,unrelated,tie,9,240,0.0
+binary,candidate,table,unrelated,tie,10,240,0.0
+binary,candidate,table,unrelated,tie,11,240,0.0
+binary,candidate,table,unrelated,tie,12,240,0.0
+binary,candidate,table,unrelated,tie,13,240,0.0
+binary,candidate,table,unrelated,tie,14,240,0.0
+binary,candidate,table,unrelated,tie,15,240,0.0
 binary,candidate,tickets,bare,correct,0,60,0.5333333333333333
 binary,candidate,tickets,bare,correct,1,60,0.5333333333333333
 binary,candidate,tickets,bare,correct,2,60,0.5333333333333333
@@ -3663,22 +4905,22 @@ binary,candidate,tickets,bare,tie,12,60,0.0
 binary,candidate,tickets,bare,tie,13,60,0.0
 binary,candidate,tickets,bare,tie,14,60,0.0
 binary,candidate,tickets,bare,tie,15,60,0.0
-binary,candidate,tickets,paired,relevant minus unrelated,0,0,
-binary,candidate,tickets,paired,relevant minus unrelated,1,0,
-binary,candidate,tickets,paired,relevant minus unrelated,2,0,
-binary,candidate,tickets,paired,relevant minus unrelated,3,0,
-binary,candidate,tickets,paired,relevant minus unrelated,4,0,
-binary,candidate,tickets,paired,relevant minus unrelated,5,0,
-binary,candidate,tickets,paired,relevant minus unrelated,6,0,
-binary,candidate,tickets,paired,relevant minus unrelated,7,0,
-binary,candidate,tickets,paired,relevant minus unrelated,8,0,
-binary,candidate,tickets,paired,relevant minus unrelated,9,0,
-binary,candidate,tickets,paired,relevant minus unrelated,10,0,
-binary,candidate,tickets,paired,relevant minus unrelated,11,0,
-binary,candidate,tickets,paired,relevant minus unrelated,12,0,
-binary,candidate,tickets,paired,relevant minus unrelated,13,0,
-binary,candidate,tickets,paired,relevant minus unrelated,14,0,
-binary,candidate,tickets,paired,relevant minus unrelated,15,0,
+binary,candidate,tickets,paired,relevant minus unrelated,0,240,0.4625
+binary,candidate,tickets,paired,relevant minus unrelated,1,240,0.44583333333333336
+binary,candidate,tickets,paired,relevant minus unrelated,2,240,0.475
+binary,candidate,tickets,paired,relevant minus unrelated,3,240,0.45416666666666666
+binary,candidate,tickets,paired,relevant minus unrelated,4,240,0.4625
+binary,candidate,tickets,paired,relevant minus unrelated,5,240,0.44583333333333336
+binary,candidate,tickets,paired,relevant minus unrelated,6,240,0.4625
+binary,candidate,tickets,paired,relevant minus unrelated,7,240,0.45
+binary,candidate,tickets,paired,relevant minus unrelated,8,240,0.4666666666666667
+binary,candidate,tickets,paired,relevant minus unrelated,9,240,0.4875
+binary,candidate,tickets,paired,relevant minus unrelated,10,240,0.4708333333333333
+binary,candidate,tickets,paired,relevant minus unrelated,11,240,0.475
+binary,candidate,tickets,paired,relevant minus unrelated,12,240,0.4791666666666667
+binary,candidate,tickets,paired,relevant minus unrelated,13,240,0.4791666666666667
+binary,candidate,tickets,paired,relevant minus unrelated,14,240,0.4583333333333333
+binary,candidate,tickets,paired,relevant minus unrelated,15,240,0.4625
 binary,candidate,tickets,relevant,correct,0,240,0.4791666666666667
 binary,candidate,tickets,relevant,correct,1,240,0.475
 binary,candidate,tickets,relevant,correct,2,240,0.4791666666666667
@@ -3759,86 +5001,86 @@ binary,candidate,tickets,relevant,tie,12,240,0.0
 binary,candidate,tickets,relevant,tie,13,240,0.0
 binary,candidate,tickets,relevant,tie,14,240,0.0
 binary,candidate,tickets,relevant,tie,15,240,0.0
-binary,candidate,tickets,unrelated,correct,0,0,
-binary,candidate,tickets,unrelated,correct,1,0,
-binary,candidate,tickets,unrelated,correct,2,0,
-binary,candidate,tickets,unrelated,correct,3,0,
-binary,candidate,tickets,unrelated,correct,4,0,
-binary,candidate,tickets,unrelated,correct,5,0,
-binary,candidate,tickets,unrelated,correct,6,0,
-binary,candidate,tickets,unrelated,correct,7,0,
-binary,candidate,tickets,unrelated,correct,8,0,
-binary,candidate,tickets,unrelated,correct,9,0,
-binary,candidate,tickets,unrelated,correct,10,0,
-binary,candidate,tickets,unrelated,correct,11,0,
-binary,candidate,tickets,unrelated,correct,12,0,
-binary,candidate,tickets,unrelated,correct,13,0,
-binary,candidate,tickets,unrelated,correct,14,0,
-binary,candidate,tickets,unrelated,correct,15,0,
-binary,candidate,tickets,unrelated,correct minus bare,0,0,
-binary,candidate,tickets,unrelated,correct minus bare,1,0,
-binary,candidate,tickets,unrelated,correct minus bare,2,0,
-binary,candidate,tickets,unrelated,correct minus bare,3,0,
-binary,candidate,tickets,unrelated,correct minus bare,4,0,
-binary,candidate,tickets,unrelated,correct minus bare,5,0,
-binary,candidate,tickets,unrelated,correct minus bare,6,0,
-binary,candidate,tickets,unrelated,correct minus bare,7,0,
-binary,candidate,tickets,unrelated,correct minus bare,8,0,
-binary,candidate,tickets,unrelated,correct minus bare,9,0,
-binary,candidate,tickets,unrelated,correct minus bare,10,0,
-binary,candidate,tickets,unrelated,correct minus bare,11,0,
-binary,candidate,tickets,unrelated,correct minus bare,12,0,
-binary,candidate,tickets,unrelated,correct minus bare,13,0,
-binary,candidate,tickets,unrelated,correct minus bare,14,0,
-binary,candidate,tickets,unrelated,correct minus bare,15,0,
-binary,candidate,tickets,unrelated,individual change,0,0,
-binary,candidate,tickets,unrelated,individual change,1,0,
-binary,candidate,tickets,unrelated,individual change,2,0,
-binary,candidate,tickets,unrelated,individual change,3,0,
-binary,candidate,tickets,unrelated,individual change,4,0,
-binary,candidate,tickets,unrelated,individual change,5,0,
-binary,candidate,tickets,unrelated,individual change,6,0,
-binary,candidate,tickets,unrelated,individual change,7,0,
-binary,candidate,tickets,unrelated,individual change,8,0,
-binary,candidate,tickets,unrelated,individual change,9,0,
-binary,candidate,tickets,unrelated,individual change,10,0,
-binary,candidate,tickets,unrelated,individual change,11,0,
-binary,candidate,tickets,unrelated,individual change,12,0,
-binary,candidate,tickets,unrelated,individual change,13,0,
-binary,candidate,tickets,unrelated,individual change,14,0,
-binary,candidate,tickets,unrelated,individual change,15,0,
-binary,candidate,tickets,unrelated,inverted,0,0,
-binary,candidate,tickets,unrelated,inverted,1,0,
-binary,candidate,tickets,unrelated,inverted,2,0,
-binary,candidate,tickets,unrelated,inverted,3,0,
-binary,candidate,tickets,unrelated,inverted,4,0,
-binary,candidate,tickets,unrelated,inverted,5,0,
-binary,candidate,tickets,unrelated,inverted,6,0,
-binary,candidate,tickets,unrelated,inverted,7,0,
-binary,candidate,tickets,unrelated,inverted,8,0,
-binary,candidate,tickets,unrelated,inverted,9,0,
-binary,candidate,tickets,unrelated,inverted,10,0,
-binary,candidate,tickets,unrelated,inverted,11,0,
-binary,candidate,tickets,unrelated,inverted,12,0,
-binary,candidate,tickets,unrelated,inverted,13,0,
-binary,candidate,tickets,unrelated,inverted,14,0,
-binary,candidate,tickets,unrelated,inverted,15,0,
-binary,candidate,tickets,unrelated,tie,0,0,
-binary,candidate,tickets,unrelated,tie,1,0,
-binary,candidate,tickets,unrelated,tie,2,0,
-binary,candidate,tickets,unrelated,tie,3,0,
-binary,candidate,tickets,unrelated,tie,4,0,
-binary,candidate,tickets,unrelated,tie,5,0,
-binary,candidate,tickets,unrelated,tie,6,0,
-binary,candidate,tickets,unrelated,tie,7,0,
-binary,candidate,tickets,unrelated,tie,8,0,
-binary,candidate,tickets,unrelated,tie,9,0,
-binary,candidate,tickets,unrelated,tie,10,0,
-binary,candidate,tickets,unrelated,tie,11,0,
-binary,candidate,tickets,unrelated,tie,12,0,
-binary,candidate,tickets,unrelated,tie,13,0,
-binary,candidate,tickets,unrelated,tie,14,0,
-binary,candidate,tickets,unrelated,tie,15,0,
+binary,candidate,tickets,unrelated,correct,0,240,0.5291666666666667
+binary,candidate,tickets,unrelated,correct,1,240,0.5375
+binary,candidate,tickets,unrelated,correct,2,240,0.5458333333333333
+binary,candidate,tickets,unrelated,correct,3,240,0.5333333333333333
+binary,candidate,tickets,unrelated,correct,4,240,0.5291666666666667
+binary,candidate,tickets,unrelated,correct,5,240,0.5416666666666666
+binary,candidate,tickets,unrelated,correct,6,240,0.5291666666666667
+binary,candidate,tickets,unrelated,correct,7,240,0.5333333333333333
+binary,candidate,tickets,unrelated,correct,8,240,0.5333333333333333
+binary,candidate,tickets,unrelated,correct,9,240,0.5375
+binary,candidate,tickets,unrelated,correct,10,240,0.5375
+binary,candidate,tickets,unrelated,correct,11,240,0.5416666666666666
+binary,candidate,tickets,unrelated,correct,12,240,0.5291666666666667
+binary,candidate,tickets,unrelated,correct,13,240,0.5333333333333333
+binary,candidate,tickets,unrelated,correct,14,240,0.5333333333333333
+binary,candidate,tickets,unrelated,correct,15,240,0.5375
+binary,candidate,tickets,unrelated,correct minus bare,0,240,-0.004166666666666667
+binary,candidate,tickets,unrelated,correct minus bare,1,240,0.004166666666666667
+binary,candidate,tickets,unrelated,correct minus bare,2,240,0.0125
+binary,candidate,tickets,unrelated,correct minus bare,3,240,0.0
+binary,candidate,tickets,unrelated,correct minus bare,4,240,-0.004166666666666667
+binary,candidate,tickets,unrelated,correct minus bare,5,240,0.008333333333333333
+binary,candidate,tickets,unrelated,correct minus bare,6,240,0.0125
+binary,candidate,tickets,unrelated,correct minus bare,7,240,0.016666666666666666
+binary,candidate,tickets,unrelated,correct minus bare,8,240,0.0
+binary,candidate,tickets,unrelated,correct minus bare,9,240,0.004166666666666667
+binary,candidate,tickets,unrelated,correct minus bare,10,240,0.004166666666666667
+binary,candidate,tickets,unrelated,correct minus bare,11,240,0.008333333333333333
+binary,candidate,tickets,unrelated,correct minus bare,12,240,-0.004166666666666667
+binary,candidate,tickets,unrelated,correct minus bare,13,240,0.0
+binary,candidate,tickets,unrelated,correct minus bare,14,240,0.0
+binary,candidate,tickets,unrelated,correct minus bare,15,240,0.004166666666666667
+binary,candidate,tickets,unrelated,individual change,0,240,0.31666666666666665
+binary,candidate,tickets,unrelated,individual change,1,240,0.31666666666666665
+binary,candidate,tickets,unrelated,individual change,2,240,0.3
+binary,candidate,tickets,unrelated,individual change,3,240,0.30833333333333335
+binary,candidate,tickets,unrelated,individual change,4,240,0.3
+binary,candidate,tickets,unrelated,individual change,5,240,0.32083333333333336
+binary,candidate,tickets,unrelated,individual change,6,240,0.30416666666666664
+binary,candidate,tickets,unrelated,individual change,7,240,0.31666666666666665
+binary,candidate,tickets,unrelated,individual change,8,240,0.30833333333333335
+binary,candidate,tickets,unrelated,individual change,9,240,0.30416666666666664
+binary,candidate,tickets,unrelated,individual change,10,240,0.31666666666666665
+binary,candidate,tickets,unrelated,individual change,11,240,0.3
+binary,candidate,tickets,unrelated,individual change,12,240,0.3
+binary,candidate,tickets,unrelated,individual change,13,240,0.29583333333333334
+binary,candidate,tickets,unrelated,individual change,14,240,0.30833333333333335
+binary,candidate,tickets,unrelated,individual change,15,240,0.32083333333333336
+binary,candidate,tickets,unrelated,inverted,0,240,0.4708333333333333
+binary,candidate,tickets,unrelated,inverted,1,240,0.4625
+binary,candidate,tickets,unrelated,inverted,2,240,0.45416666666666666
+binary,candidate,tickets,unrelated,inverted,3,240,0.4666666666666667
+binary,candidate,tickets,unrelated,inverted,4,240,0.4708333333333333
+binary,candidate,tickets,unrelated,inverted,5,240,0.4583333333333333
+binary,candidate,tickets,unrelated,inverted,6,240,0.4708333333333333
+binary,candidate,tickets,unrelated,inverted,7,240,0.4666666666666667
+binary,candidate,tickets,unrelated,inverted,8,240,0.4666666666666667
+binary,candidate,tickets,unrelated,inverted,9,240,0.4625
+binary,candidate,tickets,unrelated,inverted,10,240,0.4625
+binary,candidate,tickets,unrelated,inverted,11,240,0.4583333333333333
+binary,candidate,tickets,unrelated,inverted,12,240,0.4708333333333333
+binary,candidate,tickets,unrelated,inverted,13,240,0.4666666666666667
+binary,candidate,tickets,unrelated,inverted,14,240,0.4666666666666667
+binary,candidate,tickets,unrelated,inverted,15,240,0.4625
+binary,candidate,tickets,unrelated,tie,0,240,0.0
+binary,candidate,tickets,unrelated,tie,1,240,0.0
+binary,candidate,tickets,unrelated,tie,2,240,0.0
+binary,candidate,tickets,unrelated,tie,3,240,0.0
+binary,candidate,tickets,unrelated,tie,4,240,0.0
+binary,candidate,tickets,unrelated,tie,5,240,0.0
+binary,candidate,tickets,unrelated,tie,6,240,0.0
+binary,candidate,tickets,unrelated,tie,7,240,0.0
+binary,candidate,tickets,unrelated,tie,8,240,0.0
+binary,candidate,tickets,unrelated,tie,9,240,0.0
+binary,candidate,tickets,unrelated,tie,10,240,0.0
+binary,candidate,tickets,unrelated,tie,11,240,0.0
+binary,candidate,tickets,unrelated,tie,12,240,0.0
+binary,candidate,tickets,unrelated,tie,13,240,0.0
+binary,candidate,tickets,unrelated,tie,14,240,0.0
+binary,candidate,tickets,unrelated,tie,15,240,0.0
 binary,literal,table,bare,correct,0,60,0.25
 binary,literal,table,bare,correct,1,60,0.26666666666666666
 binary,literal,table,bare,correct,2,60,0.23333333333333334
@@ -3887,22 +5129,22 @@ binary,literal,table,bare,tie,12,60,0.5833333333333334
 binary,literal,table,bare,tie,13,60,0.5666666666666667
 binary,literal,table,bare,tie,14,60,0.5833333333333334
 binary,literal,table,bare,tie,15,60,0.55
-binary,literal,table,paired,relevant minus unrelated,0,0,
-binary,literal,table,paired,relevant minus unrelated,1,0,
-binary,literal,table,paired,relevant minus unrelated,2,0,
-binary,literal,table,paired,relevant minus unrelated,3,0,
-binary,literal,table,paired,relevant minus unrelated,4,0,
-binary,literal,table,paired,relevant minus unrelated,5,0,
-binary,literal,table,paired,relevant minus unrelated,6,0,
-binary,literal,table,paired,relevant minus unrelated,7,0,
-binary,literal,table,paired,relevant minus unrelated,8,0,
-binary,literal,table,paired,relevant minus unrelated,9,0,
-binary,literal,table,paired,relevant minus unrelated,10,0,
-binary,literal,table,paired,relevant minus unrelated,11,0,
-binary,literal,table,paired,relevant minus unrelated,12,0,
-binary,literal,table,paired,relevant minus unrelated,13,0,
-binary,literal,table,paired,relevant minus unrelated,14,0,
-binary,literal,table,paired,relevant minus unrelated,15,0,
+binary,literal,table,paired,relevant minus unrelated,0,240,-0.0125
+binary,literal,table,paired,relevant minus unrelated,1,240,-0.0125
+binary,literal,table,paired,relevant minus unrelated,2,240,-0.0125
+binary,literal,table,paired,relevant minus unrelated,3,240,-0.008333333333333333
+binary,literal,table,paired,relevant minus unrelated,4,240,-0.004166666666666667
+binary,literal,table,paired,relevant minus unrelated,5,240,-0.016666666666666666
+binary,literal,table,paired,relevant minus unrelated,6,240,-0.008333333333333333
+binary,literal,table,paired,relevant minus unrelated,7,240,-0.029166666666666667
+binary,literal,table,paired,relevant minus unrelated,8,240,-0.04583333333333333
+binary,literal,table,paired,relevant minus unrelated,9,240,-0.020833333333333332
+binary,literal,table,paired,relevant minus unrelated,10,240,-0.020833333333333332
+binary,literal,table,paired,relevant minus unrelated,11,240,-0.041666666666666664
+binary,literal,table,paired,relevant minus unrelated,12,240,-0.025
+binary,literal,table,paired,relevant minus unrelated,13,240,-0.004166666666666667
+binary,literal,table,paired,relevant minus unrelated,14,240,-0.008333333333333333
+binary,literal,table,paired,relevant minus unrelated,15,240,-0.041666666666666664
 binary,literal,table,relevant,correct,0,240,0.2375
 binary,literal,table,relevant,correct,1,240,0.2375
 binary,literal,table,relevant,correct,2,240,0.24583333333333332
@@ -3983,86 +5225,86 @@ binary,literal,table,relevant,tie,12,240,0.5708333333333333
 binary,literal,table,relevant,tie,13,240,0.5583333333333333
 binary,literal,table,relevant,tie,14,240,0.5541666666666667
 binary,literal,table,relevant,tie,15,240,0.5625
-binary,literal,table,unrelated,correct,0,0,
-binary,literal,table,unrelated,correct,1,0,
-binary,literal,table,unrelated,correct,2,0,
-binary,literal,table,unrelated,correct,3,0,
-binary,literal,table,unrelated,correct,4,0,
-binary,literal,table,unrelated,correct,5,0,
-binary,literal,table,unrelated,correct,6,0,
-binary,literal,table,unrelated,correct,7,0,
-binary,literal,table,unrelated,correct,8,0,
-binary,literal,table,unrelated,correct,9,0,
-binary,literal,table,unrelated,correct,10,0,
-binary,literal,table,unrelated,correct,11,0,
-binary,literal,table,unrelated,correct,12,0,
-binary,literal,table,unrelated,correct,13,0,
-binary,literal,table,unrelated,correct,14,0,
-binary,literal,table,unrelated,correct,15,0,
-binary,literal,table,unrelated,correct minus bare,0,0,
-binary,literal,table,unrelated,correct minus bare,1,0,
-binary,literal,table,unrelated,correct minus bare,2,0,
-binary,literal,table,unrelated,correct minus bare,3,0,
-binary,literal,table,unrelated,correct minus bare,4,0,
-binary,literal,table,unrelated,correct minus bare,5,0,
-binary,literal,table,unrelated,correct minus bare,6,0,
-binary,literal,table,unrelated,correct minus bare,7,0,
-binary,literal,table,unrelated,correct minus bare,8,0,
-binary,literal,table,unrelated,correct minus bare,9,0,
-binary,literal,table,unrelated,correct minus bare,10,0,
-binary,literal,table,unrelated,correct minus bare,11,0,
-binary,literal,table,unrelated,correct minus bare,12,0,
-binary,literal,table,unrelated,correct minus bare,13,0,
-binary,literal,table,unrelated,correct minus bare,14,0,
-binary,literal,table,unrelated,correct minus bare,15,0,
-binary,literal,table,unrelated,individual change,0,0,
-binary,literal,table,unrelated,individual change,1,0,
-binary,literal,table,unrelated,individual change,2,0,
-binary,literal,table,unrelated,individual change,3,0,
-binary,literal,table,unrelated,individual change,4,0,
-binary,literal,table,unrelated,individual change,5,0,
-binary,literal,table,unrelated,individual change,6,0,
-binary,literal,table,unrelated,individual change,7,0,
-binary,literal,table,unrelated,individual change,8,0,
-binary,literal,table,unrelated,individual change,9,0,
-binary,literal,table,unrelated,individual change,10,0,
-binary,literal,table,unrelated,individual change,11,0,
-binary,literal,table,unrelated,individual change,12,0,
-binary,literal,table,unrelated,individual change,13,0,
-binary,literal,table,unrelated,individual change,14,0,
-binary,literal,table,unrelated,individual change,15,0,
-binary,literal,table,unrelated,inverted,0,0,
-binary,literal,table,unrelated,inverted,1,0,
-binary,literal,table,unrelated,inverted,2,0,
-binary,literal,table,unrelated,inverted,3,0,
-binary,literal,table,unrelated,inverted,4,0,
-binary,literal,table,unrelated,inverted,5,0,
-binary,literal,table,unrelated,inverted,6,0,
-binary,literal,table,unrelated,inverted,7,0,
-binary,literal,table,unrelated,inverted,8,0,
-binary,literal,table,unrelated,inverted,9,0,
-binary,literal,table,unrelated,inverted,10,0,
-binary,literal,table,unrelated,inverted,11,0,
-binary,literal,table,unrelated,inverted,12,0,
-binary,literal,table,unrelated,inverted,13,0,
-binary,literal,table,unrelated,inverted,14,0,
-binary,literal,table,unrelated,inverted,15,0,
-binary,literal,table,unrelated,tie,0,0,
-binary,literal,table,unrelated,tie,1,0,
-binary,literal,table,unrelated,tie,2,0,
-binary,literal,table,unrelated,tie,3,0,
-binary,literal,table,unrelated,tie,4,0,
-binary,literal,table,unrelated,tie,5,0,
-binary,literal,table,unrelated,tie,6,0,
-binary,literal,table,unrelated,tie,7,0,
-binary,literal,table,unrelated,tie,8,0,
-binary,literal,table,unrelated,tie,9,0,
-binary,literal,table,unrelated,tie,10,0,
-binary,literal,table,unrelated,tie,11,0,
-binary,literal,table,unrelated,tie,12,0,
-binary,literal,table,unrelated,tie,13,0,
-binary,literal,table,unrelated,tie,14,0,
-binary,literal,table,unrelated,tie,15,0,
+binary,literal,table,unrelated,correct,0,240,0.22916666666666666
+binary,literal,table,unrelated,correct,1,240,0.225
+binary,literal,table,unrelated,correct,2,240,0.22083333333333333
+binary,literal,table,unrelated,correct,3,240,0.22083333333333333
+binary,literal,table,unrelated,correct,4,240,0.22083333333333333
+binary,literal,table,unrelated,correct,5,240,0.225
+binary,literal,table,unrelated,correct,6,240,0.21666666666666667
+binary,literal,table,unrelated,correct,7,240,0.23333333333333334
+binary,literal,table,unrelated,correct,8,240,0.22916666666666666
+binary,literal,table,unrelated,correct,9,240,0.225
+binary,literal,table,unrelated,correct,10,240,0.2125
+binary,literal,table,unrelated,correct,11,240,0.21666666666666667
+binary,literal,table,unrelated,correct,12,240,0.22083333333333333
+binary,literal,table,unrelated,correct,13,240,0.22083333333333333
+binary,literal,table,unrelated,correct,14,240,0.225
+binary,literal,table,unrelated,correct,15,240,0.22083333333333333
+binary,literal,table,unrelated,correct minus bare,0,240,-0.020833333333333332
+binary,literal,table,unrelated,correct minus bare,1,240,-0.041666666666666664
+binary,literal,table,unrelated,correct minus bare,2,240,-0.0125
+binary,literal,table,unrelated,correct minus bare,3,240,-0.029166666666666667
+binary,literal,table,unrelated,correct minus bare,4,240,-0.04583333333333333
+binary,literal,table,unrelated,correct minus bare,5,240,0.008333333333333333
+binary,literal,table,unrelated,correct minus bare,6,240,-0.05
+binary,literal,table,unrelated,correct minus bare,7,240,-0.03333333333333333
+binary,literal,table,unrelated,correct minus bare,8,240,-0.020833333333333332
+binary,literal,table,unrelated,correct minus bare,9,240,-0.041666666666666664
+binary,literal,table,unrelated,correct minus bare,10,240,-0.05416666666666667
+binary,literal,table,unrelated,correct minus bare,11,240,-0.03333333333333333
+binary,literal,table,unrelated,correct minus bare,12,240,-0.0125
+binary,literal,table,unrelated,correct minus bare,13,240,-0.0125
+binary,literal,table,unrelated,correct minus bare,14,240,0.008333333333333333
+binary,literal,table,unrelated,correct minus bare,15,240,-0.04583333333333333
+binary,literal,table,unrelated,individual change,0,240,0.5
+binary,literal,table,unrelated,individual change,1,240,0.5
+binary,literal,table,unrelated,individual change,2,240,0.5041666666666667
+binary,literal,table,unrelated,individual change,3,240,0.5
+binary,literal,table,unrelated,individual change,4,240,0.49583333333333335
+binary,literal,table,unrelated,individual change,5,240,0.5083333333333333
+binary,literal,table,unrelated,individual change,6,240,0.49166666666666664
+binary,literal,table,unrelated,individual change,7,240,0.5125
+binary,literal,table,unrelated,individual change,8,240,0.5208333333333334
+binary,literal,table,unrelated,individual change,9,240,0.49583333333333335
+binary,literal,table,unrelated,individual change,10,240,0.5125
+binary,literal,table,unrelated,individual change,11,240,0.5125
+binary,literal,table,unrelated,individual change,12,240,0.5125
+binary,literal,table,unrelated,individual change,13,240,0.4875
+binary,literal,table,unrelated,individual change,14,240,0.49583333333333335
+binary,literal,table,unrelated,individual change,15,240,0.5125
+binary,literal,table,unrelated,inverted,0,240,0.2375
+binary,literal,table,unrelated,inverted,1,240,0.225
+binary,literal,table,unrelated,inverted,2,240,0.24166666666666667
+binary,literal,table,unrelated,inverted,3,240,0.2375
+binary,literal,table,unrelated,inverted,4,240,0.225
+binary,literal,table,unrelated,inverted,5,240,0.24166666666666667
+binary,literal,table,unrelated,inverted,6,240,0.23333333333333334
+binary,literal,table,unrelated,inverted,7,240,0.2375
+binary,literal,table,unrelated,inverted,8,240,0.225
+binary,literal,table,unrelated,inverted,9,240,0.22916666666666666
+binary,literal,table,unrelated,inverted,10,240,0.24166666666666667
+binary,literal,table,unrelated,inverted,11,240,0.2375
+binary,literal,table,unrelated,inverted,12,240,0.24166666666666667
+binary,literal,table,unrelated,inverted,13,240,0.23333333333333334
+binary,literal,table,unrelated,inverted,14,240,0.22083333333333333
+binary,literal,table,unrelated,inverted,15,240,0.24166666666666667
+binary,literal,table,unrelated,tie,0,240,0.5333333333333333
+binary,literal,table,unrelated,tie,1,240,0.55
+binary,literal,table,unrelated,tie,2,240,0.5375
+binary,literal,table,unrelated,tie,3,240,0.5416666666666666
+binary,literal,table,unrelated,tie,4,240,0.5541666666666667
+binary,literal,table,unrelated,tie,5,240,0.5333333333333333
+binary,literal,table,unrelated,tie,6,240,0.55
+binary,literal,table,unrelated,tie,7,240,0.5291666666666667
+binary,literal,table,unrelated,tie,8,240,0.5458333333333333
+binary,literal,table,unrelated,tie,9,240,0.5458333333333333
+binary,literal,table,unrelated,tie,10,240,0.5458333333333333
+binary,literal,table,unrelated,tie,11,240,0.5458333333333333
+binary,literal,table,unrelated,tie,12,240,0.5375
+binary,literal,table,unrelated,tie,13,240,0.5458333333333333
+binary,literal,table,unrelated,tie,14,240,0.5541666666666667
+binary,literal,table,unrelated,tie,15,240,0.5375
 binary,literal,tickets,bare,correct,0,60,0.4
 binary,literal,tickets,bare,correct,1,60,0.38333333333333336
 binary,literal,tickets,bare,correct,2,60,0.38333333333333336
@@ -4111,22 +5353,22 @@ binary,literal,tickets,bare,tie,12,60,0.4666666666666667
 binary,literal,tickets,bare,tie,13,60,0.4666666666666667
 binary,literal,tickets,bare,tie,14,60,0.4666666666666667
 binary,literal,tickets,bare,tie,15,60,0.45
-binary,literal,tickets,paired,relevant minus unrelated,0,0,
-binary,literal,tickets,paired,relevant minus unrelated,1,0,
-binary,literal,tickets,paired,relevant minus unrelated,2,0,
-binary,literal,tickets,paired,relevant minus unrelated,3,0,
-binary,literal,tickets,paired,relevant minus unrelated,4,0,
-binary,literal,tickets,paired,relevant minus unrelated,5,0,
-binary,literal,tickets,paired,relevant minus unrelated,6,0,
-binary,literal,tickets,paired,relevant minus unrelated,7,0,
-binary,literal,tickets,paired,relevant minus unrelated,8,0,
-binary,literal,tickets,paired,relevant minus unrelated,9,0,
-binary,literal,tickets,paired,relevant minus unrelated,10,0,
-binary,literal,tickets,paired,relevant minus unrelated,11,0,
-binary,literal,tickets,paired,relevant minus unrelated,12,0,
-binary,literal,tickets,paired,relevant minus unrelated,13,0,
-binary,literal,tickets,paired,relevant minus unrelated,14,0,
-binary,literal,tickets,paired,relevant minus unrelated,15,0,
+binary,literal,tickets,paired,relevant minus unrelated,0,240,0.175
+binary,literal,tickets,paired,relevant minus unrelated,1,240,0.18333333333333332
+binary,literal,tickets,paired,relevant minus unrelated,2,240,0.17916666666666667
+binary,literal,tickets,paired,relevant minus unrelated,3,240,0.1625
+binary,literal,tickets,paired,relevant minus unrelated,4,240,0.1875
+binary,literal,tickets,paired,relevant minus unrelated,5,240,0.175
+binary,literal,tickets,paired,relevant minus unrelated,6,240,0.15833333333333333
+binary,literal,tickets,paired,relevant minus unrelated,7,240,0.17083333333333334
+binary,literal,tickets,paired,relevant minus unrelated,8,240,0.16666666666666666
+binary,literal,tickets,paired,relevant minus unrelated,9,240,0.175
+binary,literal,tickets,paired,relevant minus unrelated,10,240,0.19166666666666668
+binary,literal,tickets,paired,relevant minus unrelated,11,240,0.18333333333333332
+binary,literal,tickets,paired,relevant minus unrelated,12,240,0.19166666666666668
+binary,literal,tickets,paired,relevant minus unrelated,13,240,0.17083333333333334
+binary,literal,tickets,paired,relevant minus unrelated,14,240,0.175
+binary,literal,tickets,paired,relevant minus unrelated,15,240,0.16666666666666666
 binary,literal,tickets,relevant,correct,0,240,0.30833333333333335
 binary,literal,tickets,relevant,correct,1,240,0.30416666666666664
 binary,literal,tickets,relevant,correct,2,240,0.3125
@@ -4207,86 +5449,86 @@ binary,literal,tickets,relevant,tie,12,240,0.42083333333333334
 binary,literal,tickets,relevant,tie,13,240,0.425
 binary,literal,tickets,relevant,tie,14,240,0.43333333333333335
 binary,literal,tickets,relevant,tie,15,240,0.42083333333333334
-binary,literal,tickets,unrelated,correct,0,0,
-binary,literal,tickets,unrelated,correct,1,0,
-binary,literal,tickets,unrelated,correct,2,0,
-binary,literal,tickets,unrelated,correct,3,0,
-binary,literal,tickets,unrelated,correct,4,0,
-binary,literal,tickets,unrelated,correct,5,0,
-binary,literal,tickets,unrelated,correct,6,0,
-binary,literal,tickets,unrelated,correct,7,0,
-binary,literal,tickets,unrelated,correct,8,0,
-binary,literal,tickets,unrelated,correct,9,0,
-binary,literal,tickets,unrelated,correct,10,0,
-binary,literal,tickets,unrelated,correct,11,0,
-binary,literal,tickets,unrelated,correct,12,0,
-binary,literal,tickets,unrelated,correct,13,0,
-binary,literal,tickets,unrelated,correct,14,0,
-binary,literal,tickets,unrelated,correct,15,0,
-binary,literal,tickets,unrelated,correct minus bare,0,0,
-binary,literal,tickets,unrelated,correct minus bare,1,0,
-binary,literal,tickets,unrelated,correct minus bare,2,0,
-binary,literal,tickets,unrelated,correct minus bare,3,0,
-binary,literal,tickets,unrelated,correct minus bare,4,0,
-binary,literal,tickets,unrelated,correct minus bare,5,0,
-binary,literal,tickets,unrelated,correct minus bare,6,0,
-binary,literal,tickets,unrelated,correct minus bare,7,0,
-binary,literal,tickets,unrelated,correct minus bare,8,0,
-binary,literal,tickets,unrelated,correct minus bare,9,0,
-binary,literal,tickets,unrelated,correct minus bare,10,0,
-binary,literal,tickets,unrelated,correct minus bare,11,0,
-binary,literal,tickets,unrelated,correct minus bare,12,0,
-binary,literal,tickets,unrelated,correct minus bare,13,0,
-binary,literal,tickets,unrelated,correct minus bare,14,0,
-binary,literal,tickets,unrelated,correct minus bare,15,0,
-binary,literal,tickets,unrelated,individual change,0,0,
-binary,literal,tickets,unrelated,individual change,1,0,
-binary,literal,tickets,unrelated,individual change,2,0,
-binary,literal,tickets,unrelated,individual change,3,0,
-binary,literal,tickets,unrelated,individual change,4,0,
-binary,literal,tickets,unrelated,individual change,5,0,
-binary,literal,tickets,unrelated,individual change,6,0,
-binary,literal,tickets,unrelated,individual change,7,0,
-binary,literal,tickets,unrelated,individual change,8,0,
-binary,literal,tickets,unrelated,individual change,9,0,
-binary,literal,tickets,unrelated,individual change,10,0,
-binary,literal,tickets,unrelated,individual change,11,0,
-binary,literal,tickets,unrelated,individual change,12,0,
-binary,literal,tickets,unrelated,individual change,13,0,
-binary,literal,tickets,unrelated,individual change,14,0,
-binary,literal,tickets,unrelated,individual change,15,0,
-binary,literal,tickets,unrelated,inverted,0,0,
-binary,literal,tickets,unrelated,inverted,1,0,
-binary,literal,tickets,unrelated,inverted,2,0,
-binary,literal,tickets,unrelated,inverted,3,0,
-binary,literal,tickets,unrelated,inverted,4,0,
-binary,literal,tickets,unrelated,inverted,5,0,
-binary,literal,tickets,unrelated,inverted,6,0,
-binary,literal,tickets,unrelated,inverted,7,0,
-binary,literal,tickets,unrelated,inverted,8,0,
-binary,literal,tickets,unrelated,inverted,9,0,
-binary,literal,tickets,unrelated,inverted,10,0,
-binary,literal,tickets,unrelated,inverted,11,0,
-binary,literal,tickets,unrelated,inverted,12,0,
-binary,literal,tickets,unrelated,inverted,13,0,
-binary,literal,tickets,unrelated,inverted,14,0,
-binary,literal,tickets,unrelated,inverted,15,0,
-binary,literal,tickets,unrelated,tie,0,0,
-binary,literal,tickets,unrelated,tie,1,0,
-binary,literal,tickets,unrelated,tie,2,0,
-binary,literal,tickets,unrelated,tie,3,0,
-binary,literal,tickets,unrelated,tie,4,0,
-binary,literal,tickets,unrelated,tie,5,0,
-binary,literal,tickets,unrelated,tie,6,0,
-binary,literal,tickets,unrelated,tie,7,0,
-binary,literal,tickets,unrelated,tie,8,0,
-binary,literal,tickets,unrelated,tie,9,0,
-binary,literal,tickets,unrelated,tie,10,0,
-binary,literal,tickets,unrelated,tie,11,0,
-binary,literal,tickets,unrelated,tie,12,0,
-binary,literal,tickets,unrelated,tie,13,0,
-binary,literal,tickets,unrelated,tie,14,0,
-binary,literal,tickets,unrelated,tie,15,0,
+binary,literal,tickets,unrelated,correct,0,240,0.2791666666666667
+binary,literal,tickets,unrelated,correct,1,240,0.275
+binary,literal,tickets,unrelated,correct,2,240,0.2875
+binary,literal,tickets,unrelated,correct,3,240,0.2875
+binary,literal,tickets,unrelated,correct,4,240,0.2625
+binary,literal,tickets,unrelated,correct,5,240,0.2833333333333333
+binary,literal,tickets,unrelated,correct,6,240,0.26666666666666666
+binary,literal,tickets,unrelated,correct,7,240,0.2875
+binary,literal,tickets,unrelated,correct,8,240,0.2791666666666667
+binary,literal,tickets,unrelated,correct,9,240,0.2791666666666667
+binary,literal,tickets,unrelated,correct,10,240,0.2875
+binary,literal,tickets,unrelated,correct,11,240,0.2875
+binary,literal,tickets,unrelated,correct,12,240,0.2833333333333333
+binary,literal,tickets,unrelated,correct,13,240,0.2875
+binary,literal,tickets,unrelated,correct,14,240,0.2833333333333333
+binary,literal,tickets,unrelated,correct,15,240,0.2833333333333333
+binary,literal,tickets,unrelated,correct minus bare,0,240,-0.12083333333333333
+binary,literal,tickets,unrelated,correct minus bare,1,240,-0.10833333333333334
+binary,literal,tickets,unrelated,correct minus bare,2,240,-0.09583333333333334
+binary,literal,tickets,unrelated,correct minus bare,3,240,-0.0625
+binary,literal,tickets,unrelated,correct minus bare,4,240,-0.10416666666666667
+binary,literal,tickets,unrelated,correct minus bare,5,240,-0.1
+binary,literal,tickets,unrelated,correct minus bare,6,240,-0.11666666666666667
+binary,literal,tickets,unrelated,correct minus bare,7,240,-0.1125
+binary,literal,tickets,unrelated,correct minus bare,8,240,-0.10416666666666667
+binary,literal,tickets,unrelated,correct minus bare,9,240,-0.10416666666666667
+binary,literal,tickets,unrelated,correct minus bare,10,240,-0.09583333333333334
+binary,literal,tickets,unrelated,correct minus bare,11,240,-0.07916666666666666
+binary,literal,tickets,unrelated,correct minus bare,12,240,-0.06666666666666667
+binary,literal,tickets,unrelated,correct minus bare,13,240,-0.07916666666666666
+binary,literal,tickets,unrelated,correct minus bare,14,240,-0.06666666666666667
+binary,literal,tickets,unrelated,correct minus bare,15,240,-0.08333333333333333
+binary,literal,tickets,unrelated,individual change,0,240,0.44166666666666665
+binary,literal,tickets,unrelated,individual change,1,240,0.44166666666666665
+binary,literal,tickets,unrelated,individual change,2,240,0.43333333333333335
+binary,literal,tickets,unrelated,individual change,3,240,0.44583333333333336
+binary,literal,tickets,unrelated,individual change,4,240,0.42916666666666664
+binary,literal,tickets,unrelated,individual change,5,240,0.42916666666666664
+binary,literal,tickets,unrelated,individual change,6,240,0.44166666666666665
+binary,literal,tickets,unrelated,individual change,7,240,0.44166666666666665
+binary,literal,tickets,unrelated,individual change,8,240,0.45416666666666666
+binary,literal,tickets,unrelated,individual change,9,240,0.43333333333333335
+binary,literal,tickets,unrelated,individual change,10,240,0.43333333333333335
+binary,literal,tickets,unrelated,individual change,11,240,0.42916666666666664
+binary,literal,tickets,unrelated,individual change,12,240,0.42916666666666664
+binary,literal,tickets,unrelated,individual change,13,240,0.4375
+binary,literal,tickets,unrelated,individual change,14,240,0.43333333333333335
+binary,literal,tickets,unrelated,individual change,15,240,0.44583333333333336
+binary,literal,tickets,unrelated,inverted,0,240,0.2708333333333333
+binary,literal,tickets,unrelated,inverted,1,240,0.275
+binary,literal,tickets,unrelated,inverted,2,240,0.2625
+binary,literal,tickets,unrelated,inverted,3,240,0.26666666666666666
+binary,literal,tickets,unrelated,inverted,4,240,0.2833333333333333
+binary,literal,tickets,unrelated,inverted,5,240,0.2791666666666667
+binary,literal,tickets,unrelated,inverted,6,240,0.275
+binary,literal,tickets,unrelated,inverted,7,240,0.2791666666666667
+binary,literal,tickets,unrelated,inverted,8,240,0.275
+binary,literal,tickets,unrelated,inverted,9,240,0.2708333333333333
+binary,literal,tickets,unrelated,inverted,10,240,0.2708333333333333
+binary,literal,tickets,unrelated,inverted,11,240,0.275
+binary,literal,tickets,unrelated,inverted,12,240,0.2791666666666667
+binary,literal,tickets,unrelated,inverted,13,240,0.26666666666666666
+binary,literal,tickets,unrelated,inverted,14,240,0.275
+binary,literal,tickets,unrelated,inverted,15,240,0.2708333333333333
+binary,literal,tickets,unrelated,tie,0,240,0.45
+binary,literal,tickets,unrelated,tie,1,240,0.45
+binary,literal,tickets,unrelated,tie,2,240,0.45
+binary,literal,tickets,unrelated,tie,3,240,0.44583333333333336
+binary,literal,tickets,unrelated,tie,4,240,0.45416666666666666
+binary,literal,tickets,unrelated,tie,5,240,0.4375
+binary,literal,tickets,unrelated,tie,6,240,0.4583333333333333
+binary,literal,tickets,unrelated,tie,7,240,0.43333333333333335
+binary,literal,tickets,unrelated,tie,8,240,0.44583333333333336
+binary,literal,tickets,unrelated,tie,9,240,0.45
+binary,literal,tickets,unrelated,tie,10,240,0.44166666666666665
+binary,literal,tickets,unrelated,tie,11,240,0.4375
+binary,literal,tickets,unrelated,tie,12,240,0.4375
+binary,literal,tickets,unrelated,tie,13,240,0.44583333333333336
+binary,literal,tickets,unrelated,tie,14,240,0.44166666666666665
+binary,literal,tickets,unrelated,tie,15,240,0.44583333333333336
 binary,relaxed,table,bare,correct,0,60,0.25
 binary,relaxed,table,bare,correct,1,60,0.26666666666666666
 binary,relaxed,table,bare,correct,2,60,0.23333333333333334
@@ -4335,22 +5577,22 @@ binary,relaxed,table,bare,tie,12,60,0.5833333333333334
 binary,relaxed,table,bare,tie,13,60,0.5666666666666667
 binary,relaxed,table,bare,tie,14,60,0.5833333333333334
 binary,relaxed,table,bare,tie,15,60,0.55
-binary,relaxed,table,paired,relevant minus unrelated,0,0,
-binary,relaxed,table,paired,relevant minus unrelated,1,0,
-binary,relaxed,table,paired,relevant minus unrelated,2,0,
-binary,relaxed,table,paired,relevant minus unrelated,3,0,
-binary,relaxed,table,paired,relevant minus unrelated,4,0,
-binary,relaxed,table,paired,relevant minus unrelated,5,0,
-binary,relaxed,table,paired,relevant minus unrelated,6,0,
-binary,relaxed,table,paired,relevant minus unrelated,7,0,
-binary,relaxed,table,paired,relevant minus unrelated,8,0,
-binary,relaxed,table,paired,relevant minus unrelated,9,0,
-binary,relaxed,table,paired,relevant minus unrelated,10,0,
-binary,relaxed,table,paired,relevant minus unrelated,11,0,
-binary,relaxed,table,paired,relevant minus unrelated,12,0,
-binary,relaxed,table,paired,relevant minus unrelated,13,0,
-binary,relaxed,table,paired,relevant minus unrelated,14,0,
-binary,relaxed,table,paired,relevant minus unrelated,15,0,
+binary,relaxed,table,paired,relevant minus unrelated,0,240,-0.0125
+binary,relaxed,table,paired,relevant minus unrelated,1,240,-0.0125
+binary,relaxed,table,paired,relevant minus unrelated,2,240,-0.0125
+binary,relaxed,table,paired,relevant minus unrelated,3,240,-0.008333333333333333
+binary,relaxed,table,paired,relevant minus unrelated,4,240,-0.004166666666666667
+binary,relaxed,table,paired,relevant minus unrelated,5,240,-0.016666666666666666
+binary,relaxed,table,paired,relevant minus unrelated,6,240,-0.008333333333333333
+binary,relaxed,table,paired,relevant minus unrelated,7,240,-0.029166666666666667
+binary,relaxed,table,paired,relevant minus unrelated,8,240,-0.04583333333333333
+binary,relaxed,table,paired,relevant minus unrelated,9,240,-0.020833333333333332
+binary,relaxed,table,paired,relevant minus unrelated,10,240,-0.020833333333333332
+binary,relaxed,table,paired,relevant minus unrelated,11,240,-0.041666666666666664
+binary,relaxed,table,paired,relevant minus unrelated,12,240,-0.025
+binary,relaxed,table,paired,relevant minus unrelated,13,240,-0.004166666666666667
+binary,relaxed,table,paired,relevant minus unrelated,14,240,-0.008333333333333333
+binary,relaxed,table,paired,relevant minus unrelated,15,240,-0.041666666666666664
 binary,relaxed,table,relevant,correct,0,240,0.2375
 binary,relaxed,table,relevant,correct,1,240,0.2375
 binary,relaxed,table,relevant,correct,2,240,0.24583333333333332
@@ -4431,86 +5673,86 @@ binary,relaxed,table,relevant,tie,12,240,0.5708333333333333
 binary,relaxed,table,relevant,tie,13,240,0.5583333333333333
 binary,relaxed,table,relevant,tie,14,240,0.5541666666666667
 binary,relaxed,table,relevant,tie,15,240,0.5625
-binary,relaxed,table,unrelated,correct,0,0,
-binary,relaxed,table,unrelated,correct,1,0,
-binary,relaxed,table,unrelated,correct,2,0,
-binary,relaxed,table,unrelated,correct,3,0,
-binary,relaxed,table,unrelated,correct,4,0,
-binary,relaxed,table,unrelated,correct,5,0,
-binary,relaxed,table,unrelated,correct,6,0,
-binary,relaxed,table,unrelated,correct,7,0,
-binary,relaxed,table,unrelated,correct,8,0,
-binary,relaxed,table,unrelated,correct,9,0,
-binary,relaxed,table,unrelated,correct,10,0,
-binary,relaxed,table,unrelated,correct,11,0,
-binary,relaxed,table,unrelated,correct,12,0,
-binary,relaxed,table,unrelated,correct,13,0,
-binary,relaxed,table,unrelated,correct,14,0,
-binary,relaxed,table,unrelated,correct,15,0,
-binary,relaxed,table,unrelated,correct minus bare,0,0,
-binary,relaxed,table,unrelated,correct minus bare,1,0,
-binary,relaxed,table,unrelated,correct minus bare,2,0,
-binary,relaxed,table,unrelated,correct minus bare,3,0,
-binary,relaxed,table,unrelated,correct minus bare,4,0,
-binary,relaxed,table,unrelated,correct minus bare,5,0,
-binary,relaxed,table,unrelated,correct minus bare,6,0,
-binary,relaxed,table,unrelated,correct minus bare,7,0,
-binary,relaxed,table,unrelated,correct minus bare,8,0,
-binary,relaxed,table,unrelated,correct minus bare,9,0,
-binary,relaxed,table,unrelated,correct minus bare,10,0,
-binary,relaxed,table,unrelated,correct minus bare,11,0,
-binary,relaxed,table,unrelated,correct minus bare,12,0,
-binary,relaxed,table,unrelated,correct minus bare,13,0,
-binary,relaxed,table,unrelated,correct minus bare,14,0,
-binary,relaxed,table,unrelated,correct minus bare,15,0,
-binary,relaxed,table,unrelated,individual change,0,0,
-binary,relaxed,table,unrelated,individual change,1,0,
-binary,relaxed,table,unrelated,individual change,2,0,
-binary,relaxed,table,unrelated,individual change,3,0,
-binary,relaxed,table,unrelated,individual change,4,0,
-binary,relaxed,table,unrelated,individual change,5,0,
-binary,relaxed,table,unrelated,individual change,6,0,
-binary,relaxed,table,unrelated,individual change,7,0,
-binary,relaxed,table,unrelated,individual change,8,0,
-binary,relaxed,table,unrelated,individual change,9,0,
-binary,relaxed,table,unrelated,individual change,10,0,
-binary,relaxed,table,unrelated,individual change,11,0,
-binary,relaxed,table,unrelated,individual change,12,0,
-binary,relaxed,table,unrelated,individual change,13,0,
-binary,relaxed,table,unrelated,individual change,14,0,
-binary,relaxed,table,unrelated,individual change,15,0,
-binary,relaxed,table,unrelated,inverted,0,0,
-binary,relaxed,table,unrelated,inverted,1,0,
-binary,relaxed,table,unrelated,inverted,2,0,
-binary,relaxed,table,unrelated,inverted,3,0,
-binary,relaxed,table,unrelated,inverted,4,0,
-binary,relaxed,table,unrelated,inverted,5,0,
-binary,relaxed,table,unrelated,inverted,6,0,
-binary,relaxed,table,unrelated,inverted,7,0,
-binary,relaxed,table,unrelated,inverted,8,0,
-binary,relaxed,table,unrelated,inverted,9,0,
-binary,relaxed,table,unrelated,inverted,10,0,
-binary,relaxed,table,unrelated,inverted,11,0,
-binary,relaxed,table,unrelated,inverted,12,0,
-binary,relaxed,table,unrelated,inverted,13,0,
-binary,relaxed,table,unrelated,inverted,14,0,
-binary,relaxed,table,unrelated,inverted,15,0,
-binary,relaxed,table,unrelated,tie,0,0,
-binary,relaxed,table,unrelated,tie,1,0,
-binary,relaxed,table,unrelated,tie,2,0,
-binary,relaxed,table,unrelated,tie,3,0,
-binary,relaxed,table,unrelated,tie,4,0,
-binary,relaxed,table,unrelated,tie,5,0,
-binary,relaxed,table,unrelated,tie,6,0,
-binary,relaxed,table,unrelated,tie,7,0,
-binary,relaxed,table,unrelated,tie,8,0,
-binary,relaxed,table,unrelated,tie,9,0,
-binary,relaxed,table,unrelated,tie,10,0,
-binary,relaxed,table,unrelated,tie,11,0,
-binary,relaxed,table,unrelated,tie,12,0,
-binary,relaxed,table,unrelated,tie,13,0,
-binary,relaxed,table,unrelated,tie,14,0,
-binary,relaxed,table,unrelated,tie,15,0,
+binary,relaxed,table,unrelated,correct,0,240,0.22916666666666666
+binary,relaxed,table,unrelated,correct,1,240,0.225
+binary,relaxed,table,unrelated,correct,2,240,0.22083333333333333
+binary,relaxed,table,unrelated,correct,3,240,0.22083333333333333
+binary,relaxed,table,unrelated,correct,4,240,0.22083333333333333
+binary,relaxed,table,unrelated,correct,5,240,0.225
+binary,relaxed,table,unrelated,correct,6,240,0.21666666666666667
+binary,relaxed,table,unrelated,correct,7,240,0.23333333333333334
+binary,relaxed,table,unrelated,correct,8,240,0.22916666666666666
+binary,relaxed,table,unrelated,correct,9,240,0.225
+binary,relaxed,table,unrelated,correct,10,240,0.2125
+binary,relaxed,table,unrelated,correct,11,240,0.21666666666666667
+binary,relaxed,table,unrelated,correct,12,240,0.22083333333333333
+binary,relaxed,table,unrelated,correct,13,240,0.22083333333333333
+binary,relaxed,table,unrelated,correct,14,240,0.225
+binary,relaxed,table,unrelated,correct,15,240,0.22083333333333333
+binary,relaxed,table,unrelated,correct minus bare,0,240,-0.020833333333333332
+binary,relaxed,table,unrelated,correct minus bare,1,240,-0.041666666666666664
+binary,relaxed,table,unrelated,correct minus bare,2,240,-0.0125
+binary,relaxed,table,unrelated,correct minus bare,3,240,-0.029166666666666667
+binary,relaxed,table,unrelated,correct minus bare,4,240,-0.04583333333333333
+binary,relaxed,table,unrelated,correct minus bare,5,240,0.008333333333333333
+binary,relaxed,table,unrelated,correct minus bare,6,240,-0.05
+binary,relaxed,table,unrelated,correct minus bare,7,240,-0.03333333333333333
+binary,relaxed,table,unrelated,correct minus bare,8,240,-0.020833333333333332
+binary,relaxed,table,unrelated,correct minus bare,9,240,-0.041666666666666664
+binary,relaxed,table,unrelated,correct minus bare,10,240,-0.05416666666666667
+binary,relaxed,table,unrelated,correct minus bare,11,240,-0.03333333333333333
+binary,relaxed,table,unrelated,correct minus bare,12,240,-0.0125
+binary,relaxed,table,unrelated,correct minus bare,13,240,-0.0125
+binary,relaxed,table,unrelated,correct minus bare,14,240,0.008333333333333333
+binary,relaxed,table,unrelated,correct minus bare,15,240,-0.04583333333333333
+binary,relaxed,table,unrelated,individual change,0,240,0.5
+binary,relaxed,table,unrelated,individual change,1,240,0.5
+binary,relaxed,table,unrelated,individual change,2,240,0.5041666666666667
+binary,relaxed,table,unrelated,individual change,3,240,0.5
+binary,relaxed,table,unrelated,individual change,4,240,0.49583333333333335
+binary,relaxed,table,unrelated,individual change,5,240,0.5083333333333333
+binary,relaxed,table,unrelated,individual change,6,240,0.49166666666666664
+binary,relaxed,table,unrelated,individual change,7,240,0.5125
+binary,relaxed,table,unrelated,individual change,8,240,0.5208333333333334
+binary,relaxed,table,unrelated,individual change,9,240,0.49583333333333335
+binary,relaxed,table,unrelated,individual change,10,240,0.5125
+binary,relaxed,table,unrelated,individual change,11,240,0.5125
+binary,relaxed,table,unrelated,individual change,12,240,0.5125
+binary,relaxed,table,unrelated,individual change,13,240,0.4875
+binary,relaxed,table,unrelated,individual change,14,240,0.49583333333333335
+binary,relaxed,table,unrelated,individual change,15,240,0.5125
+binary,relaxed,table,unrelated,inverted,0,240,0.2375
+binary,relaxed,table,unrelated,inverted,1,240,0.225
+binary,relaxed,table,unrelated,inverted,2,240,0.24166666666666667
+binary,relaxed,table,unrelated,inverted,3,240,0.2375
+binary,relaxed,table,unrelated,inverted,4,240,0.225
+binary,relaxed,table,unrelated,inverted,5,240,0.24166666666666667
+binary,relaxed,table,unrelated,inverted,6,240,0.23333333333333334
+binary,relaxed,table,unrelated,inverted,7,240,0.2375
+binary,relaxed,table,unrelated,inverted,8,240,0.225
+binary,relaxed,table,unrelated,inverted,9,240,0.22916666666666666
+binary,relaxed,table,unrelated,inverted,10,240,0.24166666666666667
+binary,relaxed,table,unrelated,inverted,11,240,0.2375
+binary,relaxed,table,unrelated,inverted,12,240,0.24166666666666667
+binary,relaxed,table,unrelated,inverted,13,240,0.23333333333333334
+binary,relaxed,table,unrelated,inverted,14,240,0.22083333333333333
+binary,relaxed,table,unrelated,inverted,15,240,0.24166666666666667
+binary,relaxed,table,unrelated,tie,0,240,0.5333333333333333
+binary,relaxed,table,unrelated,tie,1,240,0.55
+binary,relaxed,table,unrelated,tie,2,240,0.5375
+binary,relaxed,table,unrelated,tie,3,240,0.5416666666666666
+binary,relaxed,table,unrelated,tie,4,240,0.5541666666666667
+binary,relaxed,table,unrelated,tie,5,240,0.5333333333333333
+binary,relaxed,table,unrelated,tie,6,240,0.55
+binary,relaxed,table,unrelated,tie,7,240,0.5291666666666667
+binary,relaxed,table,unrelated,tie,8,240,0.5458333333333333
+binary,relaxed,table,unrelated,tie,9,240,0.5458333333333333
+binary,relaxed,table,unrelated,tie,10,240,0.5458333333333333
+binary,relaxed,table,unrelated,tie,11,240,0.5458333333333333
+binary,relaxed,table,unrelated,tie,12,240,0.5375
+binary,relaxed,table,unrelated,tie,13,240,0.5458333333333333
+binary,relaxed,table,unrelated,tie,14,240,0.5541666666666667
+binary,relaxed,table,unrelated,tie,15,240,0.5375
 binary,relaxed,tickets,bare,correct,0,60,0.4
 binary,relaxed,tickets,bare,correct,1,60,0.38333333333333336
 binary,relaxed,tickets,bare,correct,2,60,0.38333333333333336
@@ -4559,22 +5801,22 @@ binary,relaxed,tickets,bare,tie,12,60,0.4666666666666667
 binary,relaxed,tickets,bare,tie,13,60,0.4666666666666667
 binary,relaxed,tickets,bare,tie,14,60,0.4666666666666667
 binary,relaxed,tickets,bare,tie,15,60,0.45
-binary,relaxed,tickets,paired,relevant minus unrelated,0,0,
-binary,relaxed,tickets,paired,relevant minus unrelated,1,0,
-binary,relaxed,tickets,paired,relevant minus unrelated,2,0,
-binary,relaxed,tickets,paired,relevant minus unrelated,3,0,
-binary,relaxed,tickets,paired,relevant minus unrelated,4,0,
-binary,relaxed,tickets,paired,relevant minus unrelated,5,0,
-binary,relaxed,tickets,paired,relevant minus unrelated,6,0,
-binary,relaxed,tickets,paired,relevant minus unrelated,7,0,
-binary,relaxed,tickets,paired,relevant minus unrelated,8,0,
-binary,relaxed,tickets,paired,relevant minus unrelated,9,0,
-binary,relaxed,tickets,paired,relevant minus unrelated,10,0,
-binary,relaxed,tickets,paired,relevant minus unrelated,11,0,
-binary,relaxed,tickets,paired,relevant minus unrelated,12,0,
-binary,relaxed,tickets,paired,relevant minus unrelated,13,0,
-binary,relaxed,tickets,paired,relevant minus unrelated,14,0,
-binary,relaxed,tickets,paired,relevant minus unrelated,15,0,
+binary,relaxed,tickets,paired,relevant minus unrelated,0,240,0.175
+binary,relaxed,tickets,paired,relevant minus unrelated,1,240,0.18333333333333332
+binary,relaxed,tickets,paired,relevant minus unrelated,2,240,0.17916666666666667
+binary,relaxed,tickets,paired,relevant minus unrelated,3,240,0.1625
+binary,relaxed,tickets,paired,relevant minus unrelated,4,240,0.1875
+binary,relaxed,tickets,paired,relevant minus unrelated,5,240,0.175
+binary,relaxed,tickets,paired,relevant minus unrelated,6,240,0.15833333333333333
+binary,relaxed,tickets,paired,relevant minus unrelated,7,240,0.17083333333333334
+binary,relaxed,tickets,paired,relevant minus unrelated,8,240,0.16666666666666666
+binary,relaxed,tickets,paired,relevant minus unrelated,9,240,0.175
+binary,relaxed,tickets,paired,relevant minus unrelated,10,240,0.19166666666666668
+binary,relaxed,tickets,paired,relevant minus unrelated,11,240,0.18333333333333332
+binary,relaxed,tickets,paired,relevant minus unrelated,12,240,0.19166666666666668
+binary,relaxed,tickets,paired,relevant minus unrelated,13,240,0.17083333333333334
+binary,relaxed,tickets,paired,relevant minus unrelated,14,240,0.175
+binary,relaxed,tickets,paired,relevant minus unrelated,15,240,0.16666666666666666
 binary,relaxed,tickets,relevant,correct,0,240,0.30833333333333335
 binary,relaxed,tickets,relevant,correct,1,240,0.30416666666666664
 binary,relaxed,tickets,relevant,correct,2,240,0.3125
@@ -4655,83 +5897,83 @@ binary,relaxed,tickets,relevant,tie,12,240,0.42083333333333334
 binary,relaxed,tickets,relevant,tie,13,240,0.425
 binary,relaxed,tickets,relevant,tie,14,240,0.43333333333333335
 binary,relaxed,tickets,relevant,tie,15,240,0.42083333333333334
-binary,relaxed,tickets,unrelated,correct,0,0,
-binary,relaxed,tickets,unrelated,correct,1,0,
-binary,relaxed,tickets,unrelated,correct,2,0,
-binary,relaxed,tickets,unrelated,correct,3,0,
-binary,relaxed,tickets,unrelated,correct,4,0,
-binary,relaxed,tickets,unrelated,correct,5,0,
-binary,relaxed,tickets,unrelated,correct,6,0,
-binary,relaxed,tickets,unrelated,correct,7,0,
-binary,relaxed,tickets,unrelated,correct,8,0,
-binary,relaxed,tickets,unrelated,correct,9,0,
-binary,relaxed,tickets,unrelated,correct,10,0,
-binary,relaxed,tickets,unrelated,correct,11,0,
-binary,relaxed,tickets,unrelated,correct,12,0,
-binary,relaxed,tickets,unrelated,correct,13,0,
-binary,relaxed,tickets,unrelated,correct,14,0,
-binary,relaxed,tickets,unrelated,correct,15,0,
-binary,relaxed,tickets,unrelated,correct minus bare,0,0,
-binary,relaxed,tickets,unrelated,correct minus bare,1,0,
-binary,relaxed,tickets,unrelated,correct minus bare,2,0,
-binary,relaxed,tickets,unrelated,correct minus bare,3,0,
-binary,relaxed,tickets,unrelated,correct minus bare,4,0,
-binary,relaxed,tickets,unrelated,correct minus bare,5,0,
-binary,relaxed,tickets,unrelated,correct minus bare,6,0,
-binary,relaxed,tickets,unrelated,correct minus bare,7,0,
-binary,relaxed,tickets,unrelated,correct minus bare,8,0,
-binary,relaxed,tickets,unrelated,correct minus bare,9,0,
-binary,relaxed,tickets,unrelated,correct minus bare,10,0,
-binary,relaxed,tickets,unrelated,correct minus bare,11,0,
-binary,relaxed,tickets,unrelated,correct minus bare,12,0,
-binary,relaxed,tickets,unrelated,correct minus bare,13,0,
-binary,relaxed,tickets,unrelated,correct minus bare,14,0,
-binary,relaxed,tickets,unrelated,correct minus bare,15,0,
-binary,relaxed,tickets,unrelated,individual change,0,0,
-binary,relaxed,tickets,unrelated,individual change,1,0,
-binary,relaxed,tickets,unrelated,individual change,2,0,
-binary,relaxed,tickets,unrelated,individual change,3,0,
-binary,relaxed,tickets,unrelated,individual change,4,0,
-binary,relaxed,tickets,unrelated,individual change,5,0,
-binary,relaxed,tickets,unrelated,individual change,6,0,
-binary,relaxed,tickets,unrelated,individual change,7,0,
-binary,relaxed,tickets,unrelated,individual change,8,0,
-binary,relaxed,tickets,unrelated,individual change,9,0,
-binary,relaxed,tickets,unrelated,individual change,10,0,
-binary,relaxed,tickets,unrelated,individual change,11,0,
-binary,relaxed,tickets,unrelated,individual change,12,0,
-binary,relaxed,tickets,unrelated,individual change,13,0,
-binary,relaxed,tickets,unrelated,individual change,14,0,
-binary,relaxed,tickets,unrelated,individual change,15,0,
-binary,relaxed,tickets,unrelated,inverted,0,0,
-binary,relaxed,tickets,unrelated,inverted,1,0,
-binary,relaxed,tickets,unrelated,inverted,2,0,
-binary,relaxed,tickets,unrelated,inverted,3,0,
-binary,relaxed,tickets,unrelated,inverted,4,0,
-binary,relaxed,tickets,unrelated,inverted,5,0,
-binary,relaxed,tickets,unrelated,inverted,6,0,
-binary,relaxed,tickets,unrelated,inverted,7,0,
-binary,relaxed,tickets,unrelated,inverted,8,0,
-binary,relaxed,tickets,unrelated,inverted,9,0,
-binary,relaxed,tickets,unrelated,inverted,10,0,
-binary,relaxed,tickets,unrelated,inverted,11,0,
-binary,relaxed,tickets,unrelated,inverted,12,0,
-binary,relaxed,tickets,unrelated,inverted,13,0,
-binary,relaxed,tickets,unrelated,inverted,14,0,
-binary,relaxed,tickets,unrelated,inverted,15,0,
-binary,relaxed,tickets,unrelated,tie,0,0,
-binary,relaxed,tickets,unrelated,tie,1,0,
-binary,relaxed,tickets,unrelated,tie,2,0,
-binary,relaxed,tickets,unrelated,tie,3,0,
-binary,relaxed,tickets,unrelated,tie,4,0,
-binary,relaxed,tickets,unrelated,tie,5,0,
-binary,relaxed,tickets,unrelated,tie,6,0,
-binary,relaxed,tickets,unrelated,tie,7,0,
-binary,relaxed,tickets,unrelated,tie,8,0,
-binary,relaxed,tickets,unrelated,tie,9,0,
-binary,relaxed,tickets,unrelated,tie,10,0,
-binary,relaxed,tickets,unrelated,tie,11,0,
-binary,relaxed,tickets,unrelated,tie,12,0,
-binary,relaxed,tickets,unrelated,tie,13,0,
-binary,relaxed,tickets,unrelated,tie,14,0,
-binary,relaxed,tickets,unrelated,tie,15,0,
+binary,relaxed,tickets,unrelated,correct,0,240,0.2791666666666667
+binary,relaxed,tickets,unrelated,correct,1,240,0.275
+binary,relaxed,tickets,unrelated,correct,2,240,0.2875
+binary,relaxed,tickets,unrelated,correct,3,240,0.2875
+binary,relaxed,tickets,unrelated,correct,4,240,0.2625
+binary,relaxed,tickets,unrelated,correct,5,240,0.2833333333333333
+binary,relaxed,tickets,unrelated,correct,6,240,0.26666666666666666
+binary,relaxed,tickets,unrelated,correct,7,240,0.2875
+binary,relaxed,tickets,unrelated,correct,8,240,0.2791666666666667
+binary,relaxed,tickets,unrelated,correct,9,240,0.2791666666666667
+binary,relaxed,tickets,unrelated,correct,10,240,0.2875
+binary,relaxed,tickets,unrelated,correct,11,240,0.2875
+binary,relaxed,tickets,unrelated,correct,12,240,0.2833333333333333
+binary,relaxed,tickets,unrelated,correct,13,240,0.2875
+binary,relaxed,tickets,unrelated,correct,14,240,0.2833333333333333
+binary,relaxed,tickets,unrelated,correct,15,240,0.2833333333333333
+binary,relaxed,tickets,unrelated,correct minus bare,0,240,-0.12083333333333333
+binary,relaxed,tickets,unrelated,correct minus bare,1,240,-0.10833333333333334
+binary,relaxed,tickets,unrelated,correct minus bare,2,240,-0.09583333333333334
+binary,relaxed,tickets,unrelated,correct minus bare,3,240,-0.0625
+binary,relaxed,tickets,unrelated,correct minus bare,4,240,-0.10416666666666667
+binary,relaxed,tickets,unrelated,correct minus bare,5,240,-0.1
+binary,relaxed,tickets,unrelated,correct minus bare,6,240,-0.11666666666666667
+binary,relaxed,tickets,unrelated,correct minus bare,7,240,-0.1125
+binary,relaxed,tickets,unrelated,correct minus bare,8,240,-0.10416666666666667
+binary,relaxed,tickets,unrelated,correct minus bare,9,240,-0.10416666666666667
+binary,relaxed,tickets,unrelated,correct minus bare,10,240,-0.09583333333333334
+binary,relaxed,tickets,unrelated,correct minus bare,11,240,-0.07916666666666666
+binary,relaxed,tickets,unrelated,correct minus bare,12,240,-0.06666666666666667
+binary,relaxed,tickets,unrelated,correct minus bare,13,240,-0.07916666666666666
+binary,relaxed,tickets,unrelated,correct minus bare,14,240,-0.06666666666666667
+binary,relaxed,tickets,unrelated,correct minus bare,15,240,-0.08333333333333333
+binary,relaxed,tickets,unrelated,individual change,0,240,0.44166666666666665
+binary,relaxed,tickets,unrelated,individual change,1,240,0.44166666666666665
+binary,relaxed,tickets,unrelated,individual change,2,240,0.43333333333333335
+binary,relaxed,tickets,unrelated,individual change,3,240,0.44583333333333336
+binary,relaxed,tickets,unrelated,individual change,4,240,0.42916666666666664
+binary,relaxed,tickets,unrelated,individual change,5,240,0.42916666666666664
+binary,relaxed,tickets,unrelated,individual change,6,240,0.44166666666666665
+binary,relaxed,tickets,unrelated,individual change,7,240,0.44166666666666665
+binary,relaxed,tickets,unrelated,individual change,8,240,0.45416666666666666
+binary,relaxed,tickets,unrelated,individual change,9,240,0.43333333333333335
+binary,relaxed,tickets,unrelated,individual change,10,240,0.43333333333333335
+binary,relaxed,tickets,unrelated,individual change,11,240,0.42916666666666664
+binary,relaxed,tickets,unrelated,individual change,12,240,0.42916666666666664
+binary,relaxed,tickets,unrelated,individual change,13,240,0.4375
+binary,relaxed,tickets,unrelated,individual change,14,240,0.43333333333333335
+binary,relaxed,tickets,unrelated,individual change,15,240,0.44583333333333336
+binary,relaxed,tickets,unrelated,inverted,0,240,0.2708333333333333
+binary,relaxed,tickets,unrelated,inverted,1,240,0.275
+binary,relaxed,tickets,unrelated,inverted,2,240,0.2625
+binary,relaxed,tickets,unrelated,inverted,3,240,0.26666666666666666
+binary,relaxed,tickets,unrelated,inverted,4,240,0.2833333333333333
+binary,relaxed,tickets,unrelated,inverted,5,240,0.2791666666666667
+binary,relaxed,tickets,unrelated,inverted,6,240,0.275
+binary,relaxed,tickets,unrelated,inverted,7,240,0.2791666666666667
+binary,relaxed,tickets,unrelated,inverted,8,240,0.275
+binary,relaxed,tickets,unrelated,inverted,9,240,0.2708333333333333
+binary,relaxed,tickets,unrelated,inverted,10,240,0.2708333333333333
+binary,relaxed,tickets,unrelated,inverted,11,240,0.275
+binary,relaxed,tickets,unrelated,inverted,12,240,0.2791666666666667
+binary,relaxed,tickets,unrelated,inverted,13,240,0.26666666666666666
+binary,relaxed,tickets,unrelated,inverted,14,240,0.275
+binary,relaxed,tickets,unrelated,inverted,15,240,0.2708333333333333
+binary,relaxed,tickets,unrelated,tie,0,240,0.45
+binary,relaxed,tickets,unrelated,tie,1,240,0.45
+binary,relaxed,tickets,unrelated,tie,2,240,0.45
+binary,relaxed,tickets,unrelated,tie,3,240,0.44583333333333336
+binary,relaxed,tickets,unrelated,tie,4,240,0.45416666666666666
+binary,relaxed,tickets,unrelated,tie,5,240,0.4375
+binary,relaxed,tickets,unrelated,tie,6,240,0.4583333333333333
+binary,relaxed,tickets,unrelated,tie,7,240,0.43333333333333335
+binary,relaxed,tickets,unrelated,tie,8,240,0.44583333333333336
+binary,relaxed,tickets,unrelated,tie,9,240,0.45
+binary,relaxed,tickets,unrelated,tie,10,240,0.44166666666666665
+binary,relaxed,tickets,unrelated,tie,11,240,0.4375
+binary,relaxed,tickets,unrelated,tie,12,240,0.4375
+binary,relaxed,tickets,unrelated,tie,13,240,0.44583333333333336
+binary,relaxed,tickets,unrelated,tie,14,240,0.44166666666666665
+binary,relaxed,tickets,unrelated,tie,15,240,0.44583333333333336
