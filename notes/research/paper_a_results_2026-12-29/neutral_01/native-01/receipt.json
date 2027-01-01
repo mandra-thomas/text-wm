@@ -1,0 +1,16 @@
+{
+ "bindings": "3aa8946fea0f48aa98a42ec6e674f79b07c444e1ab6cc97fa3b02174f9c4b690",
+ "checkpoint": "google/gemma-4-31B-it",
+ "gpu_seconds": 7504,
+ "greedy": true,
+ "journal": "67cea6e536939850b526c6cf6ebd811ad65846360dfafa894395d23d2cecd61c",
+ "manifest": "5c49a40652b0fe9801323f59c6a43b2d56a1806fb7456ce2cea1860f96d4c023",
+ "mode": "native",
+ "model": "gemma",
+ "observations": "00e661ce89e07aa8b32929b466220690e17563253b9472989897bd2be42cd961",
+ "precision": "fp32",
+ "revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+ "rows": 160,
+ "snapshot": "56593bbab2d7e80210043236f2ec2b7e893644d089f79700cf3ea6097caf3d80",
+ "token_cap": 16384
+}

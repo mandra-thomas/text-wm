@@ -1,2 +1,3 @@
 batch,first_block,last_block,choices,generated_tokens,generation_seconds,allocated_gpu_seconds,journal_sha256
 0,1,2,160,150184,7274.4091759212315,7383,3e2698a34ccff2e9852b676451dffc4c0a93ca8b4ca6bc7fa08891380a458855
+1,3,4,160,152216,7392.086986734299,7504,67cea6e536939850b526c6cf6ebd811ad65846360dfafa894395d23d2cecd61c

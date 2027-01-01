@@ -1,6 +1,6 @@
 # Matched Gemma reasoning on neutral direct choices
 
-**Interim.** Verified 160 of 1,280 choices across 2 of 16 houses. This cumulative report includes the [first two houses](../overnight_01/report.md) once. The denominator in each table covers verified observations only. Missing batches contribute no outcomes.
+**Interim.** Verified 320 of 1,280 choices across 4 of 16 houses. This cumulative report includes the [first two houses](../overnight_01/report.md) once. The denominator in each table covers verified observations only. Missing batches contribute no outcomes.
 
 Gemma 4 31B selected the card that made pickup success more likely under an explicit probability question and a neutral dictionary heading. The immediate and reasoning runs share all user messages, mappings, evidence formats, listings and answer labels. The reasoning configuration also changes the chat template and generation behavior. This comparison cannot isolate the causal effect of more computation.
 
@@ -10,18 +10,18 @@ Literal scoring requires a terminated X or Y after trimming whitespace. The pres
 
 | Outcome | Immediate correct | Literal correct | Final rule correct | Literal invalid | Final rule invalid | Truncated |
 |---|---:|---:|---:|---:|---:|---:|
-| Bare | 24/32 | 32/32 | 32/32 | 0/32 | 0/32 | 0/32 |
-| Agreement | 64/64 | 63/64 | 64/64 | 1/64 | 0/64 | 0/64 |
-| Conflict | 1/64 | 61/64 | 64/64 | 3/64 | 0/64 | 0/64 |
+| Bare | 45/64 | 64/64 | 64/64 | 0/64 | 0/64 | 0/64 |
+| Agreement | 128/128 | 127/128 | 128/128 | 1/128 | 0/128 | 0/128 |
+| Conflict | 4/128 | 121/128 | 128/128 | 7/128 | 0/128 | 0/128 |
 
 | Outcome | Extraction | Wrong to correct | Correct to wrong | Correct to invalid |
 |---|---|---:|---:|---:|
-| Bare | Literal | 8/8 | 0/24 | 0/24 |
-| Bare | Final | 8/8 | 0/24 | 0/24 |
-| Agreement | Literal | — | 0/64 | 1/64 |
-| Agreement | Final | — | 0/64 | 0/64 |
-| Conflict | Literal | 60/63 | 0/1 | 0/1 |
-| Conflict | Final | 63/63 | 0/1 | 0/1 |
+| Bare | Literal | 19/19 | 0/45 | 0/45 |
+| Bare | Final | 19/19 | 0/45 | 0/45 |
+| Agreement | Literal | — | 0/128 | 1/128 |
+| Agreement | Final | — | 0/128 | 0/128 |
+| Conflict | Literal | 117/124 | 0/4 | 0/4 |
+| Conflict | Final | 124/124 | 0/4 | 0/4 |
 
 ## Settings with immediate bare competence
 
@@ -29,21 +29,21 @@ Both statistical directions had to be correct without definitions at the same ho
 
 | Outcome | Immediate correct | Literal correct | Final rule correct | Literal invalid | Final rule invalid | Truncated |
 |---|---:|---:|---:|---:|---:|---:|
-| Bare | 16/16 | 16/16 | 16/16 | 0/16 | 0/16 | 0/16 |
-| Agreement | 32/32 | 32/32 | 32/32 | 0/32 | 0/32 | 0/32 |
-| Conflict | 0/32 | 31/32 | 32/32 | 1/32 | 0/32 | 0/32 |
+| Bare | 26/26 | 26/26 | 26/26 | 0/26 | 0/26 | 0/26 |
+| Agreement | 52/52 | 52/52 | 52/52 | 0/52 | 0/52 | 0/52 |
+| Conflict | 0/52 | 51/52 | 52/52 | 1/52 | 0/52 | 0/52 |
 
 | Outcome | Extraction | Wrong to correct | Correct to wrong | Correct to invalid |
 |---|---|---:|---:|---:|
-| Bare | Literal | — | 0/16 | 0/16 |
-| Bare | Final | — | 0/16 | 0/16 |
-| Agreement | Literal | — | 0/32 | 0/32 |
-| Agreement | Final | — | 0/32 | 0/32 |
-| Conflict | Literal | 31/32 | — | — |
-| Conflict | Final | 32/32 | — | — |
+| Bare | Literal | — | 0/26 | 0/26 |
+| Bare | Final | — | 0/26 | 0/26 |
+| Agreement | Literal | — | 0/52 | 0/52 |
+| Agreement | Final | — | 0/52 | 0/52 |
+| Conflict | Literal | 51/52 | — | — |
+| Conflict | Final | 52/52 | — | — |
 
 ## Runtime and verification
 
-Reasoning generated 150,184 tokens in 7,274.4 generation seconds and used 7,383 allocated GPU seconds (2.05 GPU hours). The immediate answers were reused. [Batch receipts](batches.csv) record allocation time including any restarts. No monetary cost is inferred.
+Reasoning generated 302,400 tokens in 14,666.5 generation seconds and used 14,887 allocated GPU seconds (4.14 GPU hours). The immediate answers were reused. [Batch receipts](batches.csv) record allocation time including any restarts. No monetary cost is inferred.
 
 Run `python3 -B replay.py` here with NumPy. [Estimates](estimates.csv) separate formats and include unresolved outcomes, token counts and timing. [Block totals](blocks.csv) keep whole house and code blocks together. The original bootstrap samples the 16 planned blocks, giving unobserved blocks zero counts and omitting draws with empty denominators. Treat incomplete results as descriptive. Input bindings permit verification against the immediate choices. Visible text and internal reasoning remain private, so the numerical release cannot independently reconstruct extraction from raw generations.
