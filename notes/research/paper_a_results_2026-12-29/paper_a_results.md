@@ -1,6 +1,6 @@
 # Paper A experiments on prediction, goal assignment and reasoning
 
-**[DeepSeek lexical transfer and visible reasoning](deepseek_lexical_01/report.md)**
+**[DeepSeek final results and answer audit](deepseek_lexical_01/audit.md)** · [Full lexical and visible-work estimates](deepseek_lexical_01/report.md)
 
 **[Native ALFWorld selection evidence, paired forecasts and search decisions](native_selection_01/report.md)**
 
