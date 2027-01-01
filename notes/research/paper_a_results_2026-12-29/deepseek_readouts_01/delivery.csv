@@ -1,7 +1,7 @@
 panel,readout,goal,question,outcome,slots
-C32,yesno,explore,action,literal,641
+C32,yesno,explore,action,literal,642
 C32,yesno,explore,action,nonliteral,31
-C32,yesno,explore,action,unsent,2400
+C32,yesno,explore,action,unsent,2399
 C32,yesno,explore,state,literal,654
 C32,yesno,explore,state,nonliteral,17
 C32,yesno,explore,state,truncated,1
@@ -10,9 +10,9 @@ C32,yesno,retrieve,action,literal,646
 C32,yesno,retrieve,action,nonliteral,25
 C32,yesno,retrieve,action,truncated,1
 C32,yesno,retrieve,action,unsent,2400
-C32,yesno,retrieve,state,literal,604
-C32,yesno,retrieve,state,nonliteral,13
-C32,yesno,retrieve,state,unsent,2455
+C32,yesno,retrieve,state,literal,657
+C32,yesno,retrieve,state,nonliteral,15
+C32,yesno,retrieve,state,unsent,2400
 Dlabels,check0,explore,action,literal,16
 Dlabels,check1,explore,action,literal,16
 Dlabels,label0,explore,action,literal,192
