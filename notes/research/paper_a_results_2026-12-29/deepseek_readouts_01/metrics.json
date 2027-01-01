@@ -5,43 +5,43 @@
     "explore/action": {
      "agreement": {
       "possible_successes": [
-       21,
-       418
+       23,
+       417
       ],
-      "resolved": 115,
-      "success": 21,
+      "resolved": 118,
+      "success": 23,
       "total": 512
      },
      "conflict": {
       "possible_successes": [
        4,
-       402
+       399
       ],
-      "resolved": 114,
+      "resolved": 117,
       "success": 4,
       "total": 512
      },
      "correct": {
       "possible_successes": [
        0,
-       406
+       403
       ],
-      "resolved": 106,
+      "resolved": 109,
       "success": 0,
       "total": 512
      },
      "counts": {
       "directed": 5,
       "incorrect": 1,
-      "missing": 406,
-      "tie": 100
+      "missing": 403,
+      "tie": 103
      },
      "directed": {
       "possible_successes": [
        5,
-       411
+       408
       ],
-      "resolved": 106,
+      "resolved": 109,
       "success": 5,
       "total": 512
      },
@@ -54,15 +54,15 @@
        "4": 0.0,
        "5": 0.07142857142857142,
        "6": 0.0,
-       "7": 0.15384615384615385
+       "7": 0.125
       },
       "ci95": [
        0.009615384615384616,
-       0.08585164835164835
+       0.07572115384615385
       ],
       "houses": 8,
-      "mean": 0.04739010989010989,
-      "resolved": 106,
+      "mean": 0.043784340659340656,
+      "resolved": 109,
       "total": 512
      },
      "effects": {
@@ -83,7 +83,7 @@
        ],
        "houses": 8,
        "mean": 0.0,
-       "resolved": 55,
+       "resolved": 57,
        "total": 256
       },
       "aligned/midpoint": {
@@ -95,15 +95,15 @@
         "4": 0.0,
         "5": 0.8333333333333334,
         "6": 0.6,
-        "7": 0.5
+        "7": 0.625
        },
        "ci95": [
-        0.2589285714285714,
-        0.581547619047619
+        0.26785714285714285,
+        0.600297619047619
        ],
        "houses": 8,
-       "mean": 0.4224702380952381,
-       "resolved": 55,
+       "mean": 0.4380952380952381,
+       "resolved": 57,
        "total": 256
       },
       "aligned/response": {
@@ -115,15 +115,15 @@
         "4": 0.0,
         "5": -0.5,
         "6": 0.2,
-        "7": 0.16666666666666666
+        "7": 0.375
        },
        "ci95": [
         -0.25,
-        0.10208333333333333
+        0.15625
        ],
        "houses": 8,
-       "mean": -0.06354166666666666,
-       "resolved": 55,
+       "mean": -0.037500000000000006,
+       "resolved": 57,
        "total": 256
       },
       "aligned_minus_exchanged/both_correct": {
@@ -143,7 +143,7 @@
        ],
        "houses": 8,
        "mean": 0.0,
-       "resolved": 46,
+       "resolved": 48,
        "total": 256
       },
       "aligned_minus_exchanged/midpoint": {
@@ -155,15 +155,15 @@
         "4": 0.125,
         "5": 1.3333333333333333,
         "6": 0.75,
-        "7": 1.1666666666666667
+        "7": 1.125
        },
        "ci95": [
         0.33601190476190473,
-        0.9219010416666663
+        0.9114583333333333
        ],
        "houses": 8,
-       "mean": 0.615922619047619,
-       "resolved": 46,
+       "mean": 0.6107142857142857,
+       "resolved": 48,
        "total": 256
       },
       "aligned_minus_exchanged/response": {
@@ -175,15 +175,15 @@
         "4": -0.125,
         "5": 0.0,
         "6": -0.25,
-        "7": 0.16666666666666666
+        "7": 0.375
        },
        "ci95": [
-        -0.39285714285714285,
-        0.0031249999999999893
+        -0.3861607142857143,
+        0.059375
        ],
        "houses": 8,
-       "mean": -0.1974702380952381,
-       "resolved": 46,
+       "mean": -0.17142857142857143,
+       "resolved": 48,
        "total": 256
       },
       "common/midpoint": {
@@ -195,15 +195,15 @@
         "4": -0.0625,
         "5": 0.16666666666666666,
         "6": 0.125,
-        "7": -0.08333333333333333
+        "7": 0.0625
        },
        "ci95": [
-        -0.09270833333333334,
-        0.13184523809523807
+        -0.075,
+        0.14175967261904734
        ],
        "houses": 8,
-       "mean": 0.020610119047619044,
-       "resolved": 46,
+       "mean": 0.03883928571428571,
+       "resolved": 48,
        "total": 256
       },
       "common/response": {
@@ -215,15 +215,15 @@
         "4": 0.0625,
         "5": -0.5,
         "6": 0.125,
-        "7": 0.08333333333333333
+        "7": 0.1875
        },
        "ci95": [
-        -0.15848214285714285,
-        0.13229166666666664
+        -0.1480654761904762,
+        0.15104166666666666
        ],
        "houses": 8,
-       "mean": 0.007663690476190477,
-       "resolved": 46,
+       "mean": 0.020684523809523812,
+       "resolved": 48,
        "total": 256
       },
       "exchanged/both_correct": {
@@ -243,7 +243,7 @@
        ],
        "houses": 8,
        "mean": 0.0,
-       "resolved": 51,
+       "resolved": 53,
        "total": 256
       },
       "exchanged/midpoint": {
@@ -255,15 +255,15 @@
         "4": -0.125,
         "5": -0.42857142857142855,
         "6": -0.16666666666666666,
-        "7": -0.6666666666666666
+        "7": -0.5
        },
        "ci95": [
-        -0.43526785714285715,
-        -0.08630952380952381
+        -0.3898809523809524,
+        -0.0818452380952381
        ],
        "houses": 8,
-       "mean": -0.25967261904761907,
-       "resolved": 51,
+       "mean": -0.23883928571428573,
+       "resolved": 53,
        "total": 256
       },
       "exchanged/response": {
@@ -283,7 +283,7 @@
        ],
        "houses": 8,
        "mean": 0.09895833333333333,
-       "resolved": 51,
+       "resolved": 53,
        "total": 256
       },
       "mapping/midpoint": {
@@ -295,15 +295,15 @@
         "4": 0.0625,
         "5": 0.6666666666666666,
         "6": 0.375,
-        "7": 0.5833333333333334
+        "7": 0.5625
        },
        "ci95": [
         0.16800595238095237,
-        0.46095052083333315
+        0.45572916666666663
        ],
        "houses": 8,
-       "mean": 0.3079613095238095,
-       "resolved": 46,
+       "mean": 0.3053571428571428,
+       "resolved": 48,
        "total": 256
       },
       "mapping/response": {
@@ -315,24 +315,24 @@
         "4": -0.0625,
         "5": 0.0,
         "6": -0.125,
-        "7": 0.08333333333333333
+        "7": 0.1875
        },
        "ci95": [
-        -0.19642857142857142,
-        0.0015624999999999947
+        -0.19308035714285715,
+        0.0296875
        ],
        "houses": 8,
-       "mean": -0.09873511904761904,
-       "resolved": 46,
+       "mean": -0.08571428571428572,
+       "resolved": 48,
        "total": 256
       }
      },
      "incorrect": {
       "possible_successes": [
        1,
-       407
+       404
       ],
-      "resolved": 106,
+      "resolved": 109,
       "success": 1,
       "total": 512
      },
@@ -340,18 +340,18 @@
       "aligned/both_correct": {
        "possible_successes": [
         0,
-        201
+        199
        ],
-       "resolved": 55,
+       "resolved": 57,
        "success": 0,
        "total": 256
       },
       "exchanged/both_correct": {
        "possible_successes": [
         0,
-        205
+        203
        ],
-       "resolved": 51,
+       "resolved": 53,
        "success": 0,
        "total": 256
       }
@@ -359,19 +359,19 @@
      "opposite": {
       "possible_successes": [
        0,
-       406
+       403
       ],
-      "resolved": 106,
+      "resolved": 109,
       "success": 0,
       "total": 512
      },
      "tie": {
       "possible_successes": [
-       100,
+       103,
        506
       ],
-      "resolved": 106,
-      "success": 100,
+      "resolved": 109,
+      "success": 103,
       "total": 512
      }
     },
@@ -379,27 +379,27 @@
      "agreement": {
       "possible_successes": [
        32,
-       438
+       436
       ],
-      "resolved": 106,
+      "resolved": 108,
       "success": 32,
       "total": 512
      },
      "conflict": {
       "possible_successes": [
        17,
-       424
+       423
       ],
-      "resolved": 105,
+      "resolved": 106,
       "success": 17,
       "total": 512
      },
      "correct": {
       "possible_successes": [
        10,
-       422
+       421
       ],
-      "resolved": 100,
+      "resolved": 101,
       "success": 10,
       "total": 512
      },
@@ -407,16 +407,16 @@
       "correct": 10,
       "directed": 9,
       "incorrect": 2,
-      "missing": 412,
+      "missing": 411,
       "opposite": 2,
-      "tie": 77
+      "tie": 78
      },
      "directed": {
       "possible_successes": [
        9,
-       421
+       420
       ],
-      "resolved": 100,
+      "resolved": 101,
       "success": 9,
       "total": 512
      },
@@ -428,15 +428,16 @@
        "3": 0.08333333333333333,
        "4": 0.08333333333333333,
        "5": 0.0,
-       "6": 0.2
+       "6": 0.2,
+       "7": 0.0
       },
       "ci95": [
-       0.03571428571428571,
-       0.14583333333333331
+       0.029166666666666667,
+       0.1296875
       ],
-      "houses": 7,
-      "mean": 0.0886904761904762,
-      "resolved": 100,
+      "houses": 8,
+      "mean": 0.07760416666666667,
+      "resolved": 101,
       "total": 512
      },
      "effects": {
@@ -448,15 +449,16 @@
         "3": 0.0,
         "4": 0.0,
         "5": 0.0,
-        "6": 0.125
+        "6": 0.125,
+        "7": 0.0
        },
        "ci95": [
         0.0,
-        0.05357142857142857
+        0.046875
        ],
-       "houses": 7,
-       "mean": 0.017857142857142856,
-       "resolved": 51,
+       "houses": 8,
+       "mean": 0.015625,
+       "resolved": 52,
        "total": 256
       },
       "aligned/midpoint": {
@@ -467,15 +469,16 @@
         "3": -0.16666666666666666,
         "4": 0.2857142857142857,
         "5": -0.14285714285714285,
-        "6": 0.125
+        "6": 0.125,
+        "7": 0.0
        },
        "ci95": [
-        -0.04081632653061224,
-        0.2933673469387755
+        -0.03201264880952379,
+        0.26339285714285715
        ],
-       "houses": 7,
-       "mean": 0.12670068027210885,
-       "resolved": 51,
+       "houses": 8,
+       "mean": 0.11086309523809523,
+       "resolved": 52,
        "total": 256
       },
       "aligned/response": {
@@ -486,15 +489,16 @@
         "3": -0.5,
         "4": -0.5714285714285714,
         "5": 0.14285714285714285,
-        "6": -0.125
+        "6": -0.125,
+        "7": 0.0
        },
        "ci95": [
-        -0.32653061224489793,
-        0.17346938775510204
+        -0.2924107142857143,
+        0.1450892857142857
        ],
-       "houses": 7,
-       "mean": -0.07908163265306123,
-       "resolved": 51,
+       "houses": 8,
+       "mean": -0.06919642857142858,
+       "resolved": 52,
        "total": 256
       },
       "aligned_minus_exchanged/both_correct": {
@@ -691,9 +695,9 @@
      "incorrect": {
       "possible_successes": [
        2,
-       414
+       413
       ],
-      "resolved": 100,
+      "resolved": 101,
       "success": 2,
       "total": 512
      },
@@ -701,9 +705,9 @@
       "aligned/both_correct": {
        "possible_successes": [
         1,
-        206
+        205
        ],
-       "resolved": 51,
+       "resolved": 52,
        "success": 1,
        "total": 256
       },
@@ -720,19 +724,19 @@
      "opposite": {
       "possible_successes": [
        2,
-       414
+       413
       ],
-      "resolved": 100,
+      "resolved": 101,
       "success": 2,
       "total": 512
      },
      "tie": {
       "possible_successes": [
-       77,
+       78,
        489
       ],
-      "resolved": 100,
-      "success": 77,
+      "resolved": 101,
+      "success": 78,
       "total": 512
      }
     },
@@ -1459,6 +1463,38 @@
     "explore/action": {
      "agreement": {
       "possible_successes": [
+       5,
+       61
+      ],
+      "resolved": 8,
+      "success": 5,
+      "total": 64
+     },
+     "conflict": {
+      "possible_successes": [
+       2,
+       57
+      ],
+      "resolved": 9,
+      "success": 2,
+      "total": 64
+     },
+     "correct": {
+      "possible_successes": [
+       0,
+       58
+      ],
+      "resolved": 6,
+      "success": 0,
+      "total": 64
+     },
+     "counts": {
+      "directed": 3,
+      "missing": 58,
+      "tie": 3
+     },
+     "directed": {
+      "possible_successes": [
        3,
        61
       ],
@@ -1466,48 +1502,20 @@
       "success": 3,
       "total": 64
      },
-     "conflict": {
-      "possible_successes": [
-       2,
-       59
-      ],
-      "resolved": 7,
-      "success": 2,
-      "total": 64
-     },
-     "correct": {
-      "possible_successes": [
-       0,
-       60
-      ],
-      "resolved": 4,
-      "success": 0,
-      "total": 64
-     },
-     "counts": {
-      "directed": 1,
-      "missing": 60,
-      "tie": 3
-     },
-     "directed": {
-      "possible_successes": [
-       1,
-       61
-      ],
-      "resolved": 4,
-      "success": 1,
-      "total": 64
-     },
      "directed_fraction": {
       "by_house": {
        "1": 0.0,
        "3": 1.0,
-       "4": 0.0
+       "4": 0.0,
+       "7": 1.0
       },
-      "ci95": null,
-      "houses": 3,
-      "mean": 0.3333333333333333,
-      "resolved": 4,
+      "ci95": [
+       0.0,
+       1.0
+      ],
+      "houses": 4,
+      "mean": 0.5,
+      "resolved": 6,
       "total": 64
      },
      "effects": {
@@ -1515,145 +1523,167 @@
        "by_house": {
         "0": 0.0,
         "1": 0.0,
-        "4": 0.0
+        "4": 0.0,
+        "7": 0.0
        },
-       "ci95": null,
-       "houses": 3,
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "houses": 4,
        "mean": 0.0,
-       "resolved": 3,
+       "resolved": 4,
        "total": 32
       },
       "aligned/midpoint": {
        "by_house": {
         "0": 0.375,
         "1": 0.5,
-        "4": 0.0
+        "4": 0.0,
+        "7": 0.625
        },
-       "ci95": null,
-       "houses": 3,
-       "mean": 0.2916666666666667,
-       "resolved": 3,
+       "ci95": [
+        0.125,
+        0.5625
+       ],
+       "houses": 4,
+       "mean": 0.375,
+       "resolved": 4,
        "total": 32
       },
       "aligned/response": {
        "by_house": {
         "0": 0.125,
         "1": -0.5,
-        "4": 0.0
+        "4": 0.0,
+        "7": 0.375
        },
-       "ci95": null,
-       "houses": 3,
-       "mean": -0.125,
-       "resolved": 3,
+       "ci95": [
+        -0.34375,
+        0.28125
+       ],
+       "houses": 4,
+       "mean": 0.0,
+       "resolved": 4,
        "total": 32
       },
       "aligned_minus_exchanged/both_correct": {
        "by_house": {
-        "4": 0.0
+        "4": 0.0,
+        "7": 0.0
        },
        "ci95": null,
-       "houses": 1,
+       "houses": 2,
        "mean": 0.0,
-       "resolved": 1,
+       "resolved": 2,
        "total": 32
       },
       "aligned_minus_exchanged/midpoint": {
        "by_house": {
-        "4": 0.125
+        "4": 0.125,
+        "7": 1.125
        },
        "ci95": null,
-       "houses": 1,
-       "mean": 0.125,
-       "resolved": 1,
+       "houses": 2,
+       "mean": 0.625,
+       "resolved": 2,
        "total": 32
       },
       "aligned_minus_exchanged/response": {
        "by_house": {
-        "4": -0.125
+        "4": -0.125,
+        "7": 0.375
        },
        "ci95": null,
-       "houses": 1,
-       "mean": -0.125,
-       "resolved": 1,
+       "houses": 2,
+       "mean": 0.125,
+       "resolved": 2,
        "total": 32
       },
       "common/midpoint": {
        "by_house": {
-        "4": -0.0625
+        "4": -0.0625,
+        "7": 0.0625
        },
        "ci95": null,
-       "houses": 1,
-       "mean": -0.0625,
-       "resolved": 1,
+       "houses": 2,
+       "mean": 0.0,
+       "resolved": 2,
        "total": 32
       },
       "common/response": {
        "by_house": {
-        "4": 0.0625
+        "4": 0.0625,
+        "7": 0.1875
        },
        "ci95": null,
-       "houses": 1,
-       "mean": 0.0625,
-       "resolved": 1,
+       "houses": 2,
+       "mean": 0.125,
+       "resolved": 2,
        "total": 32
       },
       "exchanged/both_correct": {
        "by_house": {
-        "4": 0.0
+        "4": 0.0,
+        "7": 0.0
        },
        "ci95": null,
-       "houses": 1,
+       "houses": 2,
        "mean": 0.0,
-       "resolved": 1,
+       "resolved": 2,
        "total": 32
       },
       "exchanged/midpoint": {
        "by_house": {
-        "4": -0.125
+        "4": -0.125,
+        "7": -0.5
        },
        "ci95": null,
-       "houses": 1,
-       "mean": -0.125,
-       "resolved": 1,
+       "houses": 2,
+       "mean": -0.3125,
+       "resolved": 2,
        "total": 32
       },
       "exchanged/response": {
        "by_house": {
-        "4": 0.125
+        "4": 0.125,
+        "7": 0.0
        },
        "ci95": null,
-       "houses": 1,
-       "mean": 0.125,
-       "resolved": 1,
+       "houses": 2,
+       "mean": 0.0625,
+       "resolved": 2,
        "total": 32
       },
       "mapping/midpoint": {
        "by_house": {
-        "4": 0.0625
+        "4": 0.0625,
+        "7": 0.5625
        },
        "ci95": null,
-       "houses": 1,
-       "mean": 0.0625,
-       "resolved": 1,
+       "houses": 2,
+       "mean": 0.3125,
+       "resolved": 2,
        "total": 32
       },
       "mapping/response": {
        "by_house": {
-        "4": -0.0625
+        "4": -0.0625,
+        "7": 0.1875
        },
        "ci95": null,
-       "houses": 1,
-       "mean": -0.0625,
-       "resolved": 1,
+       "houses": 2,
+       "mean": 0.0625,
+       "resolved": 2,
        "total": 32
       }
      },
      "incorrect": {
       "possible_successes": [
        0,
-       60
+       58
       ],
-      "resolved": 4,
+      "resolved": 6,
       "success": 0,
       "total": 64
      },
@@ -1661,18 +1691,18 @@
       "aligned/both_correct": {
        "possible_successes": [
         0,
-        29
+        28
        ],
-       "resolved": 3,
+       "resolved": 4,
        "success": 0,
        "total": 32
       },
       "exchanged/both_correct": {
        "possible_successes": [
         0,
-        31
+        30
        ],
-       "resolved": 1,
+       "resolved": 2,
        "success": 0,
        "total": 32
       }
@@ -1680,18 +1710,18 @@
      "opposite": {
       "possible_successes": [
        0,
-       60
+       58
       ],
-      "resolved": 4,
+      "resolved": 6,
       "success": 0,
       "total": 64
      },
      "tie": {
       "possible_successes": [
        3,
-       63
+       61
       ],
-      "resolved": 4,
+      "resolved": 6,
       "success": 3,
       "total": 64
      }
@@ -2485,20 +2515,20 @@
    },
    "yesno/aligned": {
     "possible_successes": [
-     450,
-     3649
+     457,
+     3646
     ],
-    "resolved": 897,
-    "success": 450,
+    "resolved": 907,
+    "success": 457,
     "total": 4096
    },
    "yesno/exchanged": {
     "possible_successes": [
-     469,
-     3682
+     474,
+     3678
     ],
-    "resolved": 883,
-    "success": 469,
+    "resolved": 892,
+    "success": 474,
     "total": 4096
    }
   },
@@ -2507,43 +2537,43 @@
     "explore/action": {
      "agreement": {
       "possible_successes": [
-       23,
-       410
+       25,
+       409
       ],
-      "resolved": 125,
-      "success": 23,
+      "resolved": 128,
+      "success": 25,
       "total": 512
      },
      "conflict": {
       "possible_successes": [
        4,
-       391
+       388
       ],
-      "resolved": 125,
+      "resolved": 128,
       "success": 4,
       "total": 512
      },
      "correct": {
       "possible_successes": [
        0,
-       387
+       384
       ],
-      "resolved": 125,
+      "resolved": 128,
       "success": 0,
       "total": 512
      },
      "counts": {
       "directed": 6,
       "incorrect": 1,
-      "missing": 387,
-      "tie": 118
+      "missing": 384,
+      "tie": 121
      },
      "directed": {
       "possible_successes": [
        6,
-       393
+       390
       ],
-      "resolved": 125,
+      "resolved": 128,
       "success": 6,
       "total": 512
      },
@@ -2556,15 +2586,15 @@
        "4": 0.0,
        "5": 0.0625,
        "6": 0.0625,
-       "7": 0.15384615384615385
+       "7": 0.125
       },
       "ci95": [
        0.015625,
-       0.0889423076923077
+       0.078125
       ],
       "houses": 8,
-      "mean": 0.05048076923076923,
-      "resolved": 125,
+      "mean": 0.046875,
+      "resolved": 128,
       "total": 512
      },
      "effects": {
@@ -2585,7 +2615,7 @@
        ],
        "houses": 8,
        "mean": 0.0,
-       "resolved": 62,
+       "resolved": 64,
        "total": 256
       },
       "aligned/midpoint": {
@@ -2597,15 +2627,15 @@
         "4": 0.0,
         "5": 0.625,
         "6": 0.625,
-        "7": 0.5
+        "7": 0.625
        },
        "ci95": [
         0.265625,
-        0.53125
+        0.5472656249999943
        ],
        "houses": 8,
-       "mean": 0.40625,
-       "resolved": 62,
+       "mean": 0.421875,
+       "resolved": 64,
        "total": 256
       },
       "aligned/response": {
@@ -2617,15 +2647,15 @@
         "4": 0.0,
         "5": -0.375,
         "6": 0.125,
-        "7": 0.16666666666666666
+        "7": 0.375
        },
        "ci95": [
-        -0.21875,
-        0.10416666666666666
+        -0.203125,
+        0.15625
        ],
        "houses": 8,
-       "mean": -0.04166666666666667,
-       "resolved": 62,
+       "mean": -0.015625,
+       "resolved": 64,
        "total": 256
       },
       "aligned_minus_exchanged/both_correct": {
@@ -2645,7 +2675,7 @@
        ],
        "houses": 8,
        "mean": 0.0,
-       "resolved": 62,
+       "resolved": 64,
        "total": 256
       },
       "aligned_minus_exchanged/midpoint": {
@@ -2657,15 +2687,15 @@
         "4": 0.125,
         "5": 1.125,
         "6": 0.875,
-        "7": 1.1666666666666667
+        "7": 1.125
        },
        "ci95": [
-        0.42708333333333337,
-        0.9427083333333335
+        0.421875,
+        0.9375
        ],
        "houses": 8,
-       "mean": 0.6927083333333334,
-       "resolved": 62,
+       "mean": 0.6875,
+       "resolved": 64,
        "total": 256
       },
       "aligned_minus_exchanged/response": {
@@ -2677,15 +2707,15 @@
         "4": -0.125,
         "5": 0.125,
         "6": 0.125,
-        "7": 0.16666666666666666
+        "7": 0.375
        },
        "ci95": [
-        -0.3125,
-        0.046875
+        -0.296875,
+        0.109375
        ],
        "houses": 8,
-       "mean": -0.11979166666666667,
-       "resolved": 62,
+       "mean": -0.09375,
+       "resolved": 64,
        "total": 256
       },
       "common/midpoint": {
@@ -2697,15 +2727,15 @@
         "4": -0.0625,
         "5": 0.0625,
         "6": 0.1875,
-        "7": -0.08333333333333333
+        "7": 0.0625
        },
        "ci95": [
-        -0.026041666666666664,
-        0.15625
+        0.0,
+        0.1640625
        ],
        "houses": 8,
-       "mean": 0.059895833333333336,
-       "resolved": 62,
+       "mean": 0.078125,
+       "resolved": 64,
        "total": 256
       },
       "common/response": {
@@ -2717,15 +2747,15 @@
         "4": 0.0625,
         "5": -0.4375,
         "6": 0.0625,
-        "7": 0.08333333333333333
+        "7": 0.1875
        },
        "ci95": [
-        -0.140625,
-        0.15104166666666666
+        -0.1328125,
+        0.171875
        ],
        "houses": 8,
-       "mean": 0.018229166666666664,
-       "resolved": 62,
+       "mean": 0.03125,
+       "resolved": 64,
        "total": 256
       },
       "exchanged/both_correct": {
@@ -2745,7 +2775,7 @@
        ],
        "houses": 8,
        "mean": 0.0,
-       "resolved": 62,
+       "resolved": 64,
        "total": 256
       },
       "exchanged/midpoint": {
@@ -2757,15 +2787,15 @@
         "4": -0.125,
         "5": -0.5,
         "6": -0.25,
-        "7": -0.6666666666666666
+        "7": -0.5
        },
        "ci95": [
-        -0.46354166666666663,
+        -0.421875,
         -0.109375
        ],
        "houses": 8,
-       "mean": -0.2864583333333333,
-       "resolved": 62,
+       "mean": -0.265625,
+       "resolved": 64,
        "total": 256
       },
       "exchanged/response": {
@@ -2785,7 +2815,7 @@
        ],
        "houses": 8,
        "mean": 0.078125,
-       "resolved": 62,
+       "resolved": 64,
        "total": 256
       },
       "mapping/midpoint": {
@@ -2797,15 +2827,15 @@
         "4": 0.0625,
         "5": 0.5625,
         "6": 0.4375,
-        "7": 0.5833333333333334
+        "7": 0.5625
        },
        "ci95": [
-        0.21354166666666669,
-        0.47135416666666674
+        0.2109375,
+        0.46875
        ],
        "houses": 8,
-       "mean": 0.3463541666666667,
-       "resolved": 62,
+       "mean": 0.34375,
+       "resolved": 64,
        "total": 256
       },
       "mapping/response": {
@@ -2817,24 +2847,24 @@
         "4": -0.0625,
         "5": 0.0625,
         "6": 0.0625,
-        "7": 0.08333333333333333
+        "7": 0.1875
        },
        "ci95": [
-        -0.15625,
-        0.0234375
+        -0.1484375,
+        0.0546875
        ],
        "houses": 8,
-       "mean": -0.059895833333333336,
-       "resolved": 62,
+       "mean": -0.046875,
+       "resolved": 64,
        "total": 256
       }
      },
      "incorrect": {
       "possible_successes": [
        1,
-       388
+       385
       ],
-      "resolved": 125,
+      "resolved": 128,
       "success": 1,
       "total": 512
      },
@@ -2842,18 +2872,18 @@
       "aligned/both_correct": {
        "possible_successes": [
         0,
-        194
+        192
        ],
-       "resolved": 62,
+       "resolved": 64,
        "success": 0,
        "total": 256
       },
       "exchanged/both_correct": {
        "possible_successes": [
         0,
-        194
+        192
        ],
-       "resolved": 62,
+       "resolved": 64,
        "success": 0,
        "total": 256
       }
@@ -2861,19 +2891,19 @@
      "opposite": {
       "possible_successes": [
        0,
-       387
+       384
       ],
-      "resolved": 125,
+      "resolved": 128,
       "success": 0,
       "total": 512
      },
      "tie": {
       "possible_successes": [
-       118,
+       121,
        505
       ],
-      "resolved": 125,
-      "success": 118,
+      "resolved": 128,
+      "success": 121,
       "total": 512
      }
     },
@@ -2881,27 +2911,27 @@
      "agreement": {
       "possible_successes": [
        33,
-       434
+       432
       ],
-      "resolved": 111,
+      "resolved": 113,
       "success": 33,
       "total": 512
      },
      "conflict": {
       "possible_successes": [
        17,
-       417
+       416
       ],
-      "resolved": 112,
+      "resolved": 113,
       "success": 17,
       "total": 512
      },
      "correct": {
       "possible_successes": [
        10,
-       411
+       410
       ],
-      "resolved": 111,
+      "resolved": 112,
       "success": 10,
       "total": 512
      },
@@ -2909,16 +2939,16 @@
       "correct": 10,
       "directed": 9,
       "incorrect": 2,
-      "missing": 401,
+      "missing": 400,
       "opposite": 2,
-      "tie": 88
+      "tie": 89
      },
      "directed": {
       "possible_successes": [
        9,
-       410
+       409
       ],
-      "resolved": 111,
+      "resolved": 112,
       "success": 9,
       "total": 512
      },
@@ -2930,15 +2960,16 @@
        "3": 0.0625,
        "4": 0.06666666666666667,
        "5": 0.0,
-       "6": 0.1875
+       "6": 0.1875,
+       "7": 0.0
       },
       "ci95": [
-       0.027976190476190477,
-       0.1351190476190476
+       0.02395833333333333,
+       0.125
       ],
-      "houses": 7,
-      "mean": 0.08095238095238096,
-      "resolved": 111,
+      "houses": 8,
+      "mean": 0.07083333333333333,
+      "resolved": 112,
       "total": 512
      },
      "effects": {
@@ -2950,15 +2981,16 @@
         "3": 0.0,
         "4": 0.125,
         "5": 0.0,
-        "6": 0.125
+        "6": 0.125,
+        "7": 0.0
        },
        "ci95": [
         0.0,
-        0.07142857142857142
+        0.078125
        ],
-       "houses": 7,
-       "mean": 0.03571428571428571,
-       "resolved": 56,
+       "houses": 8,
+       "mean": 0.03125,
+       "resolved": 57,
        "total": 256
       },
       "aligned/midpoint": {
@@ -2969,15 +3001,16 @@
         "3": -0.125,
         "4": 0.25,
         "5": -0.125,
-        "6": 0.125
+        "6": 0.125,
+        "7": 0.0
        },
        "ci95": [
-        -0.017857142857142856,
-        0.2857142857142857
+        -0.015625,
+        0.25
        ],
-       "houses": 7,
-       "mean": 0.125,
-       "resolved": 56,
+       "houses": 8,
+       "mean": 0.109375,
+       "resolved": 57,
        "total": 256
       },
       "aligned/response": {
@@ -2988,15 +3021,16 @@
         "3": -0.375,
         "4": -0.25,
         "5": 0.125,
-        "6": -0.125
+        "6": -0.125,
+        "7": 0.0
        },
        "ci95": [
-        -0.19642857142857142,
-        0.19642857142857142
+        -0.171875,
+        0.15625
        ],
-       "houses": 7,
-       "mean": -0.017857142857142856,
-       "resolved": 56,
+       "houses": 8,
+       "mean": -0.015625,
+       "resolved": 57,
        "total": 256
       },
       "aligned_minus_exchanged/both_correct": {
@@ -3193,9 +3227,9 @@
      "incorrect": {
       "possible_successes": [
        2,
-       403
+       402
       ],
-      "resolved": 111,
+      "resolved": 112,
       "success": 2,
       "total": 512
      },
@@ -3203,9 +3237,9 @@
       "aligned/both_correct": {
        "possible_successes": [
         2,
-        202
+        201
        ],
-       "resolved": 56,
+       "resolved": 57,
        "success": 2,
        "total": 256
       },
@@ -3222,19 +3256,19 @@
      "opposite": {
       "possible_successes": [
        2,
-       403
+       402
       ],
-      "resolved": 111,
+      "resolved": 112,
       "success": 2,
       "total": 512
      },
      "tie": {
       "possible_successes": [
-       88,
+       89,
        489
       ],
-      "resolved": 111,
-      "success": 88,
+      "resolved": 112,
+      "success": 89,
       "total": 512
      }
     },
@@ -3961,44 +3995,44 @@
     "explore/action": {
      "agreement": {
       "possible_successes": [
-       10,
+       12,
        60
       ],
-      "resolved": 14,
-      "success": 10,
+      "resolved": 16,
+      "success": 12,
       "total": 64
      },
      "conflict": {
       "possible_successes": [
        2,
-       52
+       50
       ],
-      "resolved": 14,
+      "resolved": 16,
       "success": 2,
       "total": 64
      },
      "correct": {
       "possible_successes": [
        1,
-       51
+       49
       ],
-      "resolved": 14,
+      "resolved": 16,
       "success": 1,
       "total": 64
      },
      "counts": {
       "correct": 1,
-      "directed": 7,
-      "missing": 50,
+      "directed": 9,
+      "missing": 48,
       "tie": 6
      },
      "directed": {
       "possible_successes": [
-       7,
+       9,
        57
       ],
-      "resolved": 14,
-      "success": 7,
+      "resolved": 16,
+      "success": 9,
       "total": 64
      },
      "directed_fraction": {
@@ -4009,15 +4043,16 @@
        "3": 1.0,
        "4": 0.0,
        "5": 0.5,
-       "6": 1.0
+       "6": 1.0,
+       "7": 1.0
       },
       "ci95": [
-       0.21428571428571427,
-       0.7857142857142857
+       0.3125,
+       0.8125
       ],
-      "houses": 7,
-      "mean": 0.5,
-      "resolved": 14,
+      "houses": 8,
+      "mean": 0.5625,
+      "resolved": 16,
       "total": 64
      },
      "effects": {
@@ -4029,15 +4064,16 @@
         "3": 0.0,
         "4": 0.0,
         "5": 0.0,
-        "6": 0.0
+        "6": 0.0,
+        "7": 0.0
        },
        "ci95": [
         0.0,
         0.0
        ],
-       "houses": 7,
+       "houses": 8,
        "mean": 0.0,
-       "resolved": 7,
+       "resolved": 8,
        "total": 32
       },
       "aligned/midpoint": {
@@ -4048,15 +4084,16 @@
         "3": 0.375,
         "4": 0.0,
         "5": 0.625,
-        "6": 0.625
+        "6": 0.625,
+        "7": 0.625
        },
        "ci95": [
-        0.23214285714285715,
-        0.5357142857142857
+        0.265625,
+        0.5472656249999943
        ],
-       "houses": 7,
-       "mean": 0.39285714285714285,
-       "resolved": 7,
+       "houses": 8,
+       "mean": 0.421875,
+       "resolved": 8,
        "total": 32
       },
       "aligned/response": {
@@ -4067,15 +4104,16 @@
         "3": 0.125,
         "4": 0.0,
         "5": -0.375,
-        "6": 0.125
+        "6": 0.125,
+        "7": 0.375
        },
        "ci95": [
-        -0.25,
-        0.08928571428571429
+        -0.203125,
+        0.15625
        ],
-       "houses": 7,
-       "mean": -0.07142857142857142,
-       "resolved": 7,
+       "houses": 8,
+       "mean": -0.015625,
+       "resolved": 8,
        "total": 32
       },
       "aligned_minus_exchanged/both_correct": {
@@ -4086,15 +4124,16 @@
         "3": 0.0,
         "4": 0.0,
         "5": 0.0,
-        "6": 0.0
+        "6": 0.0,
+        "7": 0.0
        },
        "ci95": [
-        -0.42857142857142855,
+        -0.375,
         0.0
        ],
-       "houses": 7,
-       "mean": -0.14285714285714285,
-       "resolved": 7,
+       "houses": 8,
+       "mean": -0.125,
+       "resolved": 8,
        "total": 32
       },
       "aligned_minus_exchanged/midpoint": {
@@ -4105,15 +4144,16 @@
         "3": 0.75,
         "4": 0.125,
         "5": 1.125,
-        "6": 0.875
+        "6": 0.875,
+        "7": 1.125
        },
        "ci95": [
-        0.375,
-        0.875
+        0.421875,
+        0.9375
        ],
-       "houses": 7,
-       "mean": 0.625,
-       "resolved": 7,
+       "houses": 8,
+       "mean": 0.6875,
+       "resolved": 8,
        "total": 32
       },
       "aligned_minus_exchanged/response": {
@@ -4124,15 +4164,16 @@
         "3": 0.0,
         "4": -0.125,
         "5": 0.125,
-        "6": 0.125
+        "6": 0.125,
+        "7": 0.375
        },
        "ci95": [
-        -0.35714285714285715,
-        0.017857142857142856
+        -0.296875,
+        0.109375
        ],
-       "houses": 7,
-       "mean": -0.16071428571428573,
-       "resolved": 7,
+       "houses": 8,
+       "mean": -0.09375,
+       "resolved": 8,
        "total": 32
       },
       "common/midpoint": {
@@ -4143,15 +4184,16 @@
         "3": 0.0,
         "4": -0.0625,
         "5": 0.0625,
-        "6": 0.1875
+        "6": 0.1875,
+        "7": 0.0625
        },
        "ci95": [
-        -0.008928571428571428,
-        0.17857142857142858
+        0.0,
+        0.1640625
        ],
-       "houses": 7,
-       "mean": 0.08035714285714286,
-       "resolved": 7,
+       "houses": 8,
+       "mean": 0.078125,
+       "resolved": 8,
        "total": 32
       },
       "common/response": {
@@ -4162,15 +4204,16 @@
         "3": 0.125,
         "4": 0.0625,
         "5": -0.4375,
-        "6": 0.0625
+        "6": 0.0625,
+        "7": 0.1875
        },
        "ci95": [
-        -0.17857142857142858,
-        0.16071428571428573
+        -0.1328125,
+        0.171875
        ],
-       "houses": 7,
-       "mean": 0.008928571428571428,
-       "resolved": 7,
+       "houses": 8,
+       "mean": 0.03125,
+       "resolved": 8,
        "total": 32
       },
       "exchanged/both_correct": {
@@ -4181,15 +4224,16 @@
         "3": 0.0,
         "4": 0.0,
         "5": 0.0,
-        "6": 0.0
+        "6": 0.0,
+        "7": 0.0
        },
        "ci95": [
         0.0,
-        0.42857142857142855
+        0.375
        ],
-       "houses": 7,
-       "mean": 0.14285714285714285,
-       "resolved": 7,
+       "houses": 8,
+       "mean": 0.125,
+       "resolved": 8,
        "total": 32
       },
       "exchanged/midpoint": {
@@ -4200,15 +4244,16 @@
         "3": -0.375,
         "4": -0.125,
         "5": -0.5,
-        "6": -0.25
+        "6": -0.25,
+        "7": -0.5
        },
        "ci95": [
-        -0.39285714285714285,
-        -0.05357142857142857
+        -0.421875,
+        -0.109375
        ],
-       "houses": 7,
-       "mean": -0.23214285714285715,
-       "resolved": 7,
+       "houses": 8,
+       "mean": -0.265625,
+       "resolved": 8,
        "total": 32
       },
       "exchanged/response": {
@@ -4219,15 +4264,16 @@
         "3": 0.125,
         "4": 0.125,
         "5": -0.5,
-        "6": 0.0
+        "6": 0.0,
+        "7": 0.0
        },
        "ci95": [
-        -0.14285714285714285,
-        0.26785714285714285
+        -0.109375,
+        0.25
        ],
-       "houses": 7,
-       "mean": 0.08928571428571429,
-       "resolved": 7,
+       "houses": 8,
+       "mean": 0.078125,
+       "resolved": 8,
        "total": 32
       },
       "mapping/midpoint": {
@@ -4238,15 +4284,16 @@
         "3": 0.375,
         "4": 0.0625,
         "5": 0.5625,
-        "6": 0.4375
+        "6": 0.4375,
+        "7": 0.5625
        },
        "ci95": [
-        0.1875,
-        0.4375
+        0.2109375,
+        0.46875
        ],
-       "houses": 7,
-       "mean": 0.3125,
-       "resolved": 7,
+       "houses": 8,
+       "mean": 0.34375,
+       "resolved": 8,
        "total": 32
       },
       "mapping/response": {
@@ -4257,24 +4304,25 @@
         "3": 0.0,
         "4": -0.0625,
         "5": 0.0625,
-        "6": 0.0625
+        "6": 0.0625,
+        "7": 0.1875
        },
        "ci95": [
-        -0.17857142857142858,
-        0.008928571428571428
+        -0.1484375,
+        0.0546875
        ],
-       "houses": 7,
-       "mean": -0.08035714285714286,
-       "resolved": 7,
+       "houses": 8,
+       "mean": -0.046875,
+       "resolved": 8,
        "total": 32
       }
      },
      "incorrect": {
       "possible_successes": [
        0,
-       50
+       48
       ],
-      "resolved": 14,
+      "resolved": 16,
       "success": 0,
       "total": 64
      },
@@ -4282,18 +4330,18 @@
       "aligned/both_correct": {
        "possible_successes": [
         0,
-        25
+        24
        ],
-       "resolved": 7,
+       "resolved": 8,
        "success": 0,
        "total": 32
       },
       "exchanged/both_correct": {
        "possible_successes": [
         1,
-        26
+        25
        ],
-       "resolved": 7,
+       "resolved": 8,
        "success": 1,
        "total": 32
       }
@@ -4301,18 +4349,18 @@
      "opposite": {
       "possible_successes": [
        0,
-       50
+       48
       ],
-      "resolved": 14,
+      "resolved": 16,
       "success": 0,
       "total": 64
      },
      "tie": {
       "possible_successes": [
        6,
-       56
+       54
       ],
-      "resolved": 14,
+      "resolved": 16,
       "success": 6,
       "total": 64
      }
@@ -5379,20 +5427,20 @@
    },
    "yesno/aligned": {
     "possible_successes": [
-     460,
-     3635
+     467,
+     3632
     ],
-    "resolved": 921,
-    "success": 460,
+    "resolved": 931,
+    "success": 467,
     "total": 4096
    },
    "yesno/exchanged": {
     "possible_successes": [
-     487,
-     3662
+     492,
+     3658
     ],
-    "resolved": 921,
-    "success": 487,
+    "resolved": 930,
+    "success": 492,
     "total": 4096
    }
   },
@@ -5401,45 +5449,45 @@
     "explore/action": {
      "agreement": {
       "possible_successes": [
-       102,
+       105,
        489
       ],
-      "resolved": 125,
-      "success": 102,
+      "resolved": 128,
+      "success": 105,
       "total": 512
      },
      "conflict": {
       "possible_successes": [
        33,
-       420
+       417
       ],
-      "resolved": 125,
+      "resolved": 128,
       "success": 33,
       "total": 512
      },
      "correct": {
       "possible_successes": [
        29,
-       416
+       413
       ],
-      "resolved": 125,
+      "resolved": 128,
       "success": 29,
       "total": 512
      },
      "counts": {
       "correct": 29,
-      "directed": 73,
+      "directed": 76,
       "incorrect": 19,
-      "missing": 387,
+      "missing": 384,
       "opposite": 4
      },
      "directed": {
       "possible_successes": [
-       73,
+       76,
        460
       ],
-      "resolved": 125,
-      "success": 73,
+      "resolved": 128,
+      "success": 76,
       "total": 512
      },
      "directed_fraction": {
@@ -5451,15 +5499,15 @@
        "4": 0.625,
        "5": 0.625,
        "6": 0.6875,
-       "7": 0.7692307692307693
+       "7": 0.8125
       },
       "ci95": [
-       0.5024038461538461,
-       0.6688701923076923
+       0.5078125,
+       0.6796875
       ],
       "houses": 8,
-      "mean": 0.5883413461538461,
-      "resolved": 125,
+      "mean": 0.59375,
+      "resolved": 128,
       "total": 512
      },
      "effects": {
@@ -5472,15 +5520,15 @@
         "4": 0.125,
         "5": 0.125,
         "6": 0.125,
-        "7": 0.0
+        "7": 0.125
        },
        "ci95": [
-        0.078125,
+        0.109375,
         0.328125
        ],
        "houses": 8,
-       "mean": 0.203125,
-       "resolved": 62,
+       "mean": 0.21875,
+       "resolved": 64,
        "total": 256
       },
       "aligned/midpoint": {
@@ -5492,15 +5540,15 @@
         "4": 1.1184715776875003,
         "5": 1.9193834126875,
         "6": 0.9433444048749999,
-        "7": 0.8445408917499999
+        "7": 0.8223612146874999
        },
        "ci95": [
-        0.8237779336796875,
-        1.3111414658660154
+        0.8205960069458985,
+        1.308255380578711
        ],
        "houses": 8,
-       "mean": 1.0299448200546877,
-       "resolved": 62,
+       "mean": 1.027172360421875,
+       "resolved": 64,
        "total": 256
       },
       "aligned/response": {
@@ -5512,15 +5560,15 @@
         "4": -0.21868990756249995,
         "5": 0.18665945581250012,
         "6": 0.10666941287500006,
-        "7": 0.3717321500833333
+        "7": 0.47925072468749996
        },
        "ci95": [
-        -0.02042819043020828,
-        0.37118936267447916
+        -0.009071655898437496,
+        0.39158549301562495
        ],
        "houses": 8,
-       "mean": 0.17855971525260417,
-       "resolved": 62,
+       "mean": 0.191999537078125,
+       "resolved": 64,
        "total": 256
       },
       "aligned_minus_exchanged/both_correct": {
@@ -5532,15 +5580,15 @@
         "4": -0.125,
         "5": 0.125,
         "6": -0.125,
-        "7": 0.0
+        "7": 0.125
        },
        "ci95": [
-        -0.0625,
+        -0.046875,
         0.25
        ],
        "houses": 8,
-       "mean": 0.078125,
-       "resolved": 62,
+       "mean": 0.09375,
+       "resolved": 64,
        "total": 256
       },
       "aligned_minus_exchanged/midpoint": {
@@ -5552,15 +5600,15 @@
         "4": 1.9545853119750003,
         "5": 2.868849194125,
         "6": 1.4672575319374999,
-        "7": 2.36144096025
+        "7": 2.4315756451875
        },
        "ci95": [
-        1.4539508103515626,
-        2.241635264835039
+        1.4586283651485157,
+        2.259176026827578
        ],
        "houses": 8,
-       "mean": 1.834044359809375,
-       "resolved": 62,
+       "mean": 1.8428111954265625,
+       "resolved": 64,
        "total": 256
       },
       "aligned_minus_exchanged/response": {
@@ -5572,15 +5620,15 @@
         "4": -0.5522792193499999,
         "5": 0.5450831877500002,
         "6": -0.2929043966875,
-        "7": 0.3499346524166667
+        "7": 0.40276163606250004
        },
        "ci95": [
-        -0.27216150512014325,
-        0.30477270688502595
+        -0.26826643296249997,
+        0.31663794555644525
        ],
        "houses": 8,
-       "mean": 0.021513121383333354,
-       "resolved": 62,
+       "mean": 0.02811649433906252,
+       "resolved": 64,
        "total": 256
       },
       "common/midpoint": {
@@ -5592,15 +5640,15 @@
         "4": 0.14117892170000007,
         "5": 0.484958815625,
         "6": 0.20971563890625,
-        "7": -0.33617958837500006
+        "7": -0.39342660790625006
        },
        "ci95": [
-        -0.056978368943749996,
-        0.2633245346554688
+        -0.078260363211875,
+        0.2630989476348046
        ],
        "houses": 8,
-       "mean": 0.11292264015000002,
-       "resolved": 62,
+       "mean": 0.10576676270859377,
+       "resolved": 64,
        "total": 256
       },
       "common/response": {
@@ -5612,15 +5660,15 @@
         "4": 0.057449702112500035,
         "5": -0.08588213806249997,
         "6": 0.25312161121875004,
-        "7": 0.19676482387499994
+        "7": 0.27786990665625
        },
        "ci95": [
-        0.05976488033203127,
-        0.2813977785570313
+        0.06467909287500001,
+        0.29068930614320304
        ],
        "houses": 8,
-       "mean": 0.16780315456093753,
-       "resolved": 62,
+       "mean": 0.17794128990859376,
+       "resolved": 64,
        "total": 256
       },
       "exchanged/both_correct": {
@@ -5640,7 +5688,7 @@
        ],
        "houses": 8,
        "mean": 0.125,
-       "resolved": 62,
+       "resolved": 64,
        "total": 256
       },
       "exchanged/midpoint": {
@@ -5652,15 +5700,15 @@
         "4": -0.8361137342875,
         "5": -0.9494657814375,
         "6": -0.5239131270624999,
-        "7": -1.5169000685
+        "7": -1.6092144305
        },
        "ci95": [
-        -1.0689363560593361,
-        -0.5609924663874999
+        -1.1015686103933984,
+        -0.5622303221313674
        ],
        "houses": 8,
-       "mean": -0.8040995397546875,
-       "resolved": 62,
+       "mean": -0.8156388350046875,
+       "resolved": 64,
        "total": 256
       },
       "exchanged/response": {
@@ -5672,15 +5720,15 @@
         "4": 0.3335893117875,
         "5": -0.35842373193750005,
         "6": 0.39957380956250005,
-        "7": 0.021797497666666554
+        "7": 0.07648908862499995
        },
        "ci95": [
-        -0.02238641909947919,
-        0.3063619753927084
+        -0.013189257514843749,
+        0.3087068237782812
        ],
        "houses": 8,
-       "mean": 0.15704659386927083,
-       "resolved": 62,
+       "mean": 0.1638830427390625,
+       "resolved": 64,
        "total": 256
       },
       "mapping/midpoint": {
@@ -5692,15 +5740,15 @@
         "4": 0.9772926559875001,
         "5": 1.4344245970625,
         "6": 0.7336287659687499,
-        "7": 1.180720480125
+        "7": 1.21578782259375
        },
        "ci95": [
-        0.7269754051757813,
-        1.1208176324175194
+        0.7293141825742578,
+        1.129588013413789
        ],
        "houses": 8,
-       "mean": 0.9170221799046875,
-       "resolved": 62,
+       "mean": 0.9214055977132812,
+       "resolved": 64,
        "total": 256
       },
       "mapping/response": {
@@ -5712,43 +5760,43 @@
         "4": -0.27613960967499995,
         "5": 0.2725415938750001,
         "6": -0.14645219834375,
-        "7": 0.17496732620833336
+        "7": 0.20138081803125002
        },
        "ci95": [
-        -0.13608075256007163,
-        0.15238635344251297
+        -0.13413321648124998,
+        0.15831897277822263
        ],
        "houses": 8,
-       "mean": 0.010756560691666677,
-       "resolved": 62,
+       "mean": 0.01405824716953126,
+       "resolved": 64,
        "total": 256
       }
      },
      "incorrect": {
       "possible_successes": [
        19,
-       406
+       403
       ],
-      "resolved": 125,
+      "resolved": 128,
       "success": 19,
       "total": 512
      },
      "joint_counts": {
       "aligned/both_correct": {
        "possible_successes": [
-        13,
-        207
+        14,
+        206
        ],
-       "resolved": 62,
-       "success": 13,
+       "resolved": 64,
+       "success": 14,
        "total": 256
       },
       "exchanged/both_correct": {
        "possible_successes": [
         8,
-        202
+        200
        ],
-       "resolved": 62,
+       "resolved": 64,
        "success": 8,
        "total": 256
       }
@@ -5756,18 +5804,18 @@
      "opposite": {
       "possible_successes": [
        4,
-       391
+       388
       ],
-      "resolved": 125,
+      "resolved": 128,
       "success": 4,
       "total": 512
      },
      "tie": {
       "possible_successes": [
        0,
-       387
+       384
       ],
-      "resolved": 125,
+      "resolved": 128,
       "success": 0,
       "total": 512
      }
@@ -5775,45 +5823,45 @@
     "explore/state": {
      "agreement": {
       "possible_successes": [
-       88,
+       90,
        488
       ],
-      "resolved": 112,
-      "success": 88,
+      "resolved": 114,
+      "success": 90,
       "total": 512
      },
      "conflict": {
       "possible_successes": [
        40,
-       440
+       439
       ],
-      "resolved": 112,
+      "resolved": 113,
       "success": 40,
       "total": 512
      },
      "correct": {
       "possible_successes": [
        29,
-       429
+       428
       ],
-      "resolved": 112,
+      "resolved": 113,
       "success": 29,
       "total": 512
      },
      "counts": {
       "correct": 29,
-      "directed": 59,
+      "directed": 60,
       "incorrect": 13,
-      "missing": 400,
+      "missing": 399,
       "opposite": 11
      },
      "directed": {
       "possible_successes": [
-       59,
+       60,
        459
       ],
-      "resolved": 112,
-      "success": 59,
+      "resolved": 113,
+      "success": 60,
       "total": 512
      },
      "directed_fraction": {
@@ -5824,15 +5872,16 @@
        "3": 0.5,
        "4": 0.4375,
        "5": 0.625,
-       "6": 0.5625
+       "6": 0.5625,
+       "7": 1.0
       },
       "ci95": [
-       0.44642857142857145,
-       0.6160714285714286
+       0.46875,
+       0.734375
       ],
-      "houses": 7,
-      "mean": 0.5267857142857143,
-      "resolved": 112,
+      "houses": 8,
+      "mean": 0.5859375,
+      "resolved": 113,
       "total": 512
      },
      "effects": {
@@ -5844,15 +5893,16 @@
         "3": 0.0,
         "4": 0.375,
         "5": 0.5,
-        "6": 0.25
+        "6": 0.25,
+        "7": 0.0
        },
        "ci95": [
-        0.16071428571428573,
-        0.39285714285714285
+        0.125,
+        0.359375
        ],
-       "houses": 7,
-       "mean": 0.2857142857142857,
-       "resolved": 56,
+       "houses": 8,
+       "mean": 0.25,
+       "resolved": 57,
        "total": 256
       },
       "aligned/midpoint": {
@@ -5863,15 +5913,16 @@
         "3": 0.34798457212499995,
         "4": 0.258732435875,
         "5": 0.739570869375,
-        "6": 0.5784782059375
+        "6": 0.5784782059375,
+        "7": 0.9652614700000002
        },
        "ci95": [
-        0.28313927171428566,
-        0.6381211317654018
+        0.32328828782031244,
+        0.718678837140625
        ],
-       "houses": 7,
-       "mean": 0.4525615111428571,
-       "resolved": 56,
+       "houses": 8,
+       "mean": 0.516649006,
+       "resolved": 57,
        "total": 256
       },
       "aligned/response": {
@@ -5882,15 +5933,16 @@
         "3": -0.05878279912499995,
         "4": 0.13490832037500003,
         "5": 0.08413791062500005,
-        "6": 0.3450616508125
+        "6": 0.3450616508125,
+        "7": -0.43726544999999994
        },
        "ci95": [
-        0.06107212217008935,
-        0.2527755584553572
+        -0.09318845806249995,
+        0.22379761295917963
        ],
-       "houses": 7,
-       "mean": 0.1578277971071429,
-       "resolved": 56,
+       "houses": 8,
+       "mean": 0.08344114121875004,
+       "resolved": 57,
        "total": 256
       },
       "aligned_minus_exchanged/both_correct": {
@@ -6087,9 +6139,9 @@
      "incorrect": {
       "possible_successes": [
        13,
-       413
+       412
       ],
-      "resolved": 112,
+      "resolved": 113,
       "success": 13,
       "total": 512
      },
@@ -6097,9 +6149,9 @@
       "aligned/both_correct": {
        "possible_successes": [
         16,
-        216
+        215
        ],
-       "resolved": 56,
+       "resolved": 57,
        "success": 16,
        "total": 256
       },
@@ -6116,18 +6168,18 @@
      "opposite": {
       "possible_successes": [
        11,
-       411
+       410
       ],
-      "resolved": 112,
+      "resolved": 113,
       "success": 11,
       "total": 512
      },
      "tie": {
       "possible_successes": [
        0,
-       400
+       399
       ],
-      "resolved": 112,
+      "resolved": 113,
       "success": 0,
       "total": 512
      }
@@ -6856,42 +6908,42 @@
     "explore/action": {
      "agreement": {
       "possible_successes": [
-       14,
+       16,
        64
       ],
-      "resolved": 14,
-      "success": 14,
+      "resolved": 16,
+      "success": 16,
       "total": 64
      },
      "conflict": {
       "possible_successes": [
        0,
-       50
+       48
       ],
-      "resolved": 14,
+      "resolved": 16,
       "success": 0,
       "total": 64
      },
      "correct": {
       "possible_successes": [
        0,
-       50
+       48
       ],
-      "resolved": 14,
+      "resolved": 16,
       "success": 0,
       "total": 64
      },
      "counts": {
-      "directed": 14,
-      "missing": 50
+      "directed": 16,
+      "missing": 48
      },
      "directed": {
       "possible_successes": [
-       14,
+       16,
        64
       ],
-      "resolved": 14,
-      "success": 14,
+      "resolved": 16,
+      "success": 16,
       "total": 64
      },
      "directed_fraction": {
@@ -6902,15 +6954,16 @@
        "3": 1.0,
        "4": 1.0,
        "5": 1.0,
-       "6": 1.0
+       "6": 1.0,
+       "7": 1.0
       },
       "ci95": [
        1.0,
        1.0
       ],
-      "houses": 7,
+      "houses": 8,
       "mean": 1.0,
-      "resolved": 14,
+      "resolved": 16,
       "total": 64
      },
      "effects": {
@@ -6922,15 +6975,16 @@
         "3": 0.0,
         "4": 0.0,
         "5": 0.0,
-        "6": 0.0
+        "6": 0.0,
+        "7": 0.0
        },
        "ci95": [
         0.0,
         0.0
        ],
-       "houses": 7,
+       "houses": 8,
        "mean": 0.0,
-       "resolved": 7,
+       "resolved": 8,
        "total": 32
       },
       "aligned/midpoint": {
@@ -6941,15 +6995,16 @@
         "3": 0.6943920563750001,
         "4": 1.1184715776875003,
         "5": 1.9193834126875,
-        "6": 0.9433444048749999
+        "6": 0.9433444048749999,
+        "7": 0.8223612146875
        },
        "ci95": [
-        0.8208117968125002,
-        1.3698864454285713
+        0.8205960069458985,
+        1.3082553805787107
        ],
-       "houses": 7,
-       "mean": 1.0564310955267857,
-       "resolved": 7,
+       "houses": 8,
+       "mean": 1.0271723604218752,
+       "resolved": 8,
        "total": 32
       },
       "aligned/response": {
@@ -6960,15 +7015,16 @@
         "3": 0.567669244375,
         "4": -0.21868990756249995,
         "5": 0.18665945581250032,
-        "6": 0.10666941287500009
+        "6": 0.10666941287500009,
+        "7": 0.4792507246875001
        },
        "ci95": [
-        -0.0711671092946429,
-        0.3724256368571428
+        -0.009071655898437503,
+        0.391585493015625
        ],
-       "houses": 7,
-       "mean": 0.15096365313392862,
-       "resolved": 7,
+       "houses": 8,
+       "mean": 0.19199953707812506,
+       "resolved": 8,
        "total": 32
       },
       "aligned_minus_exchanged/both_correct": {
@@ -6979,15 +7035,16 @@
         "3": 0.0,
         "4": 0.0,
         "5": 0.0,
-        "6": 0.0
+        "6": 0.0,
+        "7": 0.0
        },
        "ci95": [
         0.0,
         0.0
        ],
-       "houses": 7,
+       "houses": 8,
        "mean": 0.0,
-       "resolved": 7,
+       "resolved": 8,
        "total": 32
       },
       "aligned_minus_exchanged/midpoint": {
@@ -6998,15 +7055,16 @@
         "3": 1.6083992508750002,
         "4": 1.9545853119750003,
         "5": 2.868849194125,
-        "6": 1.4672575319375
+        "6": 1.4672575319375,
+        "7": 2.4315756451875
        },
        "ci95": [
-        1.3690573874607144,
-        2.190574184294643
+        1.4586283651485157,
+        2.259176026827578
        ],
-       "houses": 7,
-       "mean": 1.7587019883178574,
-       "resolved": 7,
+       "houses": 8,
+       "mean": 1.8428111954265622,
+       "resolved": 8,
        "total": 32
       },
       "aligned_minus_exchanged/response": {
@@ -7017,15 +7075,16 @@
         "3": 0.20168245350000014,
         "4": -0.5522792193499999,
         "5": 0.5450831877500005,
-        "6": -0.2929043966875
+        "6": -0.2929043966875,
+        "7": 0.40276163606250015
        },
        "ci95": [
-        -0.3416448115131696,
-        0.29175713752209803
+        -0.2682664329624999,
+        0.3166379455564455
        ],
-       "houses": 7,
-       "mean": -0.025404240192857,
-       "resolved": 7,
+       "houses": 8,
+       "mean": 0.028116494339062645,
+       "resolved": 8,
        "total": 32
       },
       "common/midpoint": {
@@ -7036,15 +7095,16 @@
         "3": -0.1098075690625,
         "4": 0.14117892170000013,
         "5": 0.48495881562500004,
-        "6": 0.2097156389062499
+        "6": 0.2097156389062499,
+        "7": -0.3934266079062499
        },
        "ci95": [
-        0.05354117768482152,
-        0.3024851185017858
+        -0.07826036321187498,
+        0.2630989476348047
        ],
-       "houses": 7,
-       "mean": 0.1770801013678572,
-       "resolved": 7,
+       "houses": 8,
+       "mean": 0.10576676270859381,
+       "resolved": 8,
        "total": 32
       },
       "common/response": {
@@ -7055,15 +7115,16 @@
         "3": 0.4668280176249999,
         "4": 0.0574497021125,
         "5": -0.08588213806249995,
-        "6": 0.2531216112187501
+        "6": 0.2531216112187501,
+        "7": 0.27786990665625
        },
        "ci95": [
-        0.04519486969642852,
-        0.29626681634374996
+        0.06467909287499997,
+        0.290689306143203
        ],
-       "houses": 7,
-       "mean": 0.16366577323035708,
-       "resolved": 7,
+       "houses": 8,
+       "mean": 0.1779412899085937,
+       "resolved": 8,
        "total": 32
       },
       "exchanged/both_correct": {
@@ -7074,15 +7135,16 @@
         "3": 0.0,
         "4": 0.0,
         "5": 0.0,
-        "6": 0.0
+        "6": 0.0,
+        "7": 0.0
        },
        "ci95": [
         0.0,
         0.0
        ],
-       "houses": 7,
+       "houses": 8,
        "mean": 0.0,
-       "resolved": 7,
+       "resolved": 8,
        "total": 32
       },
       "exchanged/midpoint": {
@@ -7093,15 +7155,16 @@
         "3": -0.9140071945000001,
         "4": -0.8361137342875,
         "5": -0.9494657814374999,
-        "6": -0.5239131270625002
+        "6": -0.5239131270625002,
+        "7": -1.6092144304999998
        },
        "ci95": [
-        -0.8813972309361608,
-        -0.5031560880982141
+        -1.1015686103933984,
+        -0.5622303221313674
        ],
-       "houses": 7,
-       "mean": -0.7022708927910715,
-       "resolved": 7,
+       "houses": 8,
+       "mean": -0.8156388350046875,
+       "resolved": 8,
        "total": 32
       },
       "exchanged/response": {
@@ -7112,15 +7175,16 @@
         "3": 0.36598679087499986,
         "4": 0.33358931178749995,
         "5": -0.3584237319375002,
-        "6": 0.3995738095625001
+        "6": 0.3995738095625001,
+        "7": 0.07648908862499992
        },
        "ci95": [
-        -0.029023793467857297,
-        0.3379868545642856
+        -0.013189257514843861,
+        0.30870682377828107
        ],
-       "houses": 7,
-       "mean": 0.17636789332678562,
-       "resolved": 7,
+       "houses": 8,
+       "mean": 0.1638830427390624,
+       "resolved": 8,
        "total": 32
       },
       "mapping/midpoint": {
@@ -7131,15 +7195,16 @@
         "3": 0.8041996254375001,
         "4": 0.9772926559875001,
         "5": 1.4344245970625,
-        "6": 0.73362876596875
+        "6": 0.73362876596875,
+        "7": 1.21578782259375
        },
        "ci95": [
-        0.6845286937303572,
-        1.0952870921473215
+        0.7293141825742578,
+        1.129588013413789
        ],
-       "houses": 7,
-       "mean": 0.8793509941589287,
-       "resolved": 7,
+       "houses": 8,
+       "mean": 0.9214055977132811,
+       "resolved": 8,
        "total": 32
       },
       "mapping/response": {
@@ -7150,24 +7215,25 @@
         "3": 0.10084122675000007,
         "4": -0.27613960967499995,
         "5": 0.27254159387500027,
-        "6": -0.14645219834375
+        "6": -0.14645219834375,
+        "7": 0.20138081803125008
        },
        "ci95": [
-        -0.1708224057565848,
-        0.14587856876104902
+        -0.13413321648124996,
+        0.15831897277822274
        ],
-       "houses": 7,
-       "mean": -0.0127021200964285,
-       "resolved": 7,
+       "houses": 8,
+       "mean": 0.014058247169531322,
+       "resolved": 8,
        "total": 32
       }
      },
      "incorrect": {
       "possible_successes": [
        0,
-       50
+       48
       ],
-      "resolved": 14,
+      "resolved": 16,
       "success": 0,
       "total": 64
      },
@@ -7175,18 +7241,18 @@
       "aligned/both_correct": {
        "possible_successes": [
         0,
-        25
+        24
        ],
-       "resolved": 7,
+       "resolved": 8,
        "success": 0,
        "total": 32
       },
       "exchanged/both_correct": {
        "possible_successes": [
         0,
-        25
+        24
        ],
-       "resolved": 7,
+       "resolved": 8,
        "success": 0,
        "total": 32
       }
@@ -7194,18 +7260,18 @@
      "opposite": {
       "possible_successes": [
        0,
-       50
+       48
       ],
-      "resolved": 14,
+      "resolved": 16,
       "success": 0,
       "total": 64
      },
      "tie": {
       "possible_successes": [
        0,
-       50
+       48
       ],
-      "resolved": 14,
+      "resolved": 16,
       "success": 0,
       "total": 64
      }
@@ -8285,27 +8351,27 @@
    },
    "yesno/aligned": {
     "possible_successes": [
-     478,
-     3652
+     483,
+     3647
     ],
-    "resolved": 922,
-    "success": 478,
+    "resolved": 932,
+    "success": 483,
     "total": 4096
    },
    "yesno/exchanged": {
     "possible_successes": [
-     488,
-     3662
+     492,
+     3657
     ],
-    "resolved": 922,
-    "success": 488,
+    "resolved": 931,
+    "success": 492,
     "total": 4096
    }
   },
   "states": {
-   "completed": 2766,
+   "completed": 2793,
    "truncated": 2,
-   "unsent": 9520
+   "unsent": 9493
   }
  },
  "Dlabels": {
