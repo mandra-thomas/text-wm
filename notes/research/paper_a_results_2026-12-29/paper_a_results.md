@@ -2,6 +2,8 @@
 
 **[Fresh replication, relevance across four models, matched reasoning and search](overnight_01/report.md)**
 
+**[DeepSeek-V4-Pro results through 1 January, including alternative questions and the interim goal comparison](deepseek_readouts_01/report.md)**
+
 **[Direct choices under evidential wording and independent model baselines](open_31/report.md)**
 
 **[Why glossary rankings and direct choices differ](glossary_31/report.md)**
