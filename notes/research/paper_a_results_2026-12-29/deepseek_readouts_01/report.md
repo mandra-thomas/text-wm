@@ -19,7 +19,7 @@ The goal comparison below updates the earlier snapshot. For the additional direc
 | Direct choices with high reasoning | 480 | 480 | [Matched choices](../deepseek_choice_31/estimates.csv) |
 | Binary forecasts with unrelated definitions | 1,024 | 1,024 | [Relevance control](../deepseek_choice_31/report.md) |
 | Alternative questions and outcome labels | 800 | 800 | [Response formats](metrics.json) |
-| Retrieval versus exploration, crossed with question type | 2,884 | 12,288 | [Interim estimates](factorial.json) |
+| Retrieval versus exploration, crossed with question type | 2,887 | 12,288 | [Interim estimates](factorial.json) |
 
 The original direct choices supply the 1,280 reference observations for the wording study. The unrelated-object comparison reuses 1,280 binary forecasts from the table and ticket study. Its new answers concern success or failure after seeing a card. They do not measure a direct choice between unread cards.
 
@@ -59,7 +59,7 @@ The model often gave the same answer under both observations even when the proba
 
 The model predicts either whether a pickup will succeed or whether the target is present just before the pickup. In these scenarios the two outcomes coincide. The player's task is either to explore or to retrieve the target. At each goal and question, the analysis measures how much the preference for a code moves when its definition changes. The reference for each goal effect is exploration.
 
-**Interim result.** Of 32 scenarios, 7 have all 384 prompts. A further scenario has 196 prompts. Of 2,884 attempts, 2,793 returned literal replies, 89 returned other completed replies and 2 reached the token limit. All 2,884 had usable first-token scores. The other 9,404 prompts remain unobserved. The mapping interaction uses 7 scenarios with complete informative contrasts.
+**Interim result.** Of 32 scenarios, 7 have all 384 prompts. A further scenario has 199 prompts. Of 2,887 attempts, 2,796 returned literal replies, 89 returned other completed replies and 2 reached the token limit. All 2,887 had usable first-token scores. The other 9,401 prompts remain unobserved. The mapping interaction uses 7 scenarios with complete informative contrasts.
 
 | Change in the mapping component | Mean in natural log units | Descriptive 95% interval |
 |---|---:|---:|

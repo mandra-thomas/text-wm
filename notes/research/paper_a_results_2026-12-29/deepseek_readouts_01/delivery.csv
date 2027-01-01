@@ -6,10 +6,10 @@ C32,yesno,explore,state,literal,749
 C32,yesno,explore,state,nonliteral,18
 C32,yesno,explore,state,truncated,1
 C32,yesno,explore,state,unsent,2304
-C32,yesno,retrieve,action,literal,650
+C32,yesno,retrieve,action,literal,653
 C32,yesno,retrieve,action,nonliteral,25
 C32,yesno,retrieve,action,truncated,1
-C32,yesno,retrieve,action,unsent,2396
+C32,yesno,retrieve,action,unsent,2393
 C32,yesno,retrieve,state,literal,657
 C32,yesno,retrieve,state,nonliteral,15
 C32,yesno,retrieve,state,unsent,2400
