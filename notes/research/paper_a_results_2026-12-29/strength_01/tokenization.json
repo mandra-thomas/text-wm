@@ -1,0 +1,50 @@
+{
+ "numerals": {
+  "gemma": {
+   "1": "1",
+   "10": "1|0",
+   "100": "1|0|0",
+   "250": "2|5|0",
+   "50": "5|0",
+   "500": "5|0|0",
+   "750": "7|5|0",
+   "900": "9|0|0",
+   "950": "9|5|0",
+   "990": "9|9|0",
+   "999": "9|9|9"
+  },
+  "qwen": {
+   "1": "1",
+   "10": "1|0",
+   "100": "1|0|0",
+   "250": "2|5|0",
+   "50": "5|0",
+   "500": "5|0|0",
+   "750": "7|5|0",
+   "900": "9|0|0",
+   "950": "9|5|0",
+   "990": "9|9|0",
+   "999": "9|9|9"
+  }
+ },
+ "source": {
+  "gemma": {
+   "files": {
+    "chat_template.jinja": "ae53464bf3be25802b3a5b37def7fd89667067d7577049b3b2d74c4d8de4c6d4",
+    "config.json": "e967dd38bc5cfd38bd09a995a7bf4a754075df2b46aba68f7fbb5a791e6d8dd1",
+    "tokenizer.json": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f",
+    "tokenizer_config.json": "9f4fec4b1dc6ecddf8f4a92e9caea5971c0e67d81309f3f9066a2bee8c362633"
+   },
+   "revision": "842da3794eaa0b77d5f08bae87a17459d91ff475"
+  },
+  "qwen": {
+   "files": {
+    "chat_template.jinja": "af16f654968d47d09a6c604e00370b12dbc21f76456f59c9e98b82e84d9f6375",
+    "config.json": "191e0af232104ed8b65258cf3fb2b842e288008baca7633c11b82a1ac7203aab",
+    "tokenizer.json": "0997f410c57a1f4e53b09e4be8f4a172d90edd9564368fb0847030937229b9f3",
+    "tokenizer_config.json": "207c03c41a06a9c3b0cc527d8a56115159c1eac6b59a4ffae85b646e773d074e"
+   },
+   "revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0"
+  }
+ }
+}
