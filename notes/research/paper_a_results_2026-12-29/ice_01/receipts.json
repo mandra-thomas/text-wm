@@ -1,0 +1,110 @@
+{
+ "goals-gemma": {
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "journal": "91a647def21b0617262741b096e40a7416ebeb372697ff9ef823ffe71ad304fd",
+  "manifest_sha256": "82e05d9971720aa352cb667c1e81314ccdaed7cf79d077e9f7034dfdda48544d",
+  "model": [
+   "google/gemma-4-31B-it",
+   "842da3794eaa0b77d5f08bae87a17459d91ff475"
+  ],
+  "precision": "bf16",
+  "rows": 11776,
+  "seal": "1c9b70783ceac74428617c8faef3edaf351f0720f944a74242bf91c23ca88e61",
+  "tokens": [
+   10784,
+   3771
+  ],
+  "torch": "2.14.1+cu126",
+  "transformers": "5.23.0"
+ },
+ "goals-qwen": {
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "journal": "cab21a4f921d5f6eb3f06f5c835ca9bb40518fdfe7591ad691a213895b4b1e30",
+  "manifest_sha256": "82e05d9971720aa352cb667c1e81314ccdaed7cf79d077e9f7034dfdda48544d",
+  "model": [
+   "Qwen/Qwen3.8-27B",
+   "37561816e66b5b9153b1b64c10968c18c1e6f4a0"
+  ],
+  "precision": "bf16",
+  "rows": 11776,
+  "seal": "1c9b70783ceac74428617c8faef3edaf351f0720f944a74242bf91c23ca88e61",
+  "tokens": [
+   9175,
+   2665
+  ],
+  "torch": "2.14.1+cu126",
+  "transformers": "5.23.0"
+ },
+ "short-q8": {
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "journal": "787c4aa67b8bdde793e11a0988c13a27ee1f00f47ff9d1a7aebbe19828222170",
+  "manifest_sha256": "f33b7ea9d19117f7b08da1c6315444873e5a4fcde5fbe05a36c5167387344bcb",
+  "model": [
+   "Qwen/Qwen3-8B",
+   "b968826d9c46dd6066d109eabc6255188de91218"
+  ],
+  "precision": "bf16",
+  "rows": 1280,
+  "seal": "23c2e69cf354d5889d81472898dc0a5659dc667a2d4850247ff9bc19fb5da6fc",
+  "tokens": [
+   9454,
+   2753
+  ],
+  "torch": "2.14.1+cu126",
+  "transformers": "5.23.0"
+ },
+ "short-q9": {
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "journal": "d34d3c40e0f59967a961b0b54b9c3445fa8ff1f49f80a2417c3a1a2ba311d134",
+  "manifest_sha256": "f7481032d7e9b3a57a71145c4aa1ec72bc8b5aeed11a1021c6bb986c39a917f4",
+  "model": [
+   "Qwen/Qwen3.5-9B",
+   "c202236235762e1c871ad0ccb60c8ee5ba337b9a"
+  ],
+  "precision": "bf16",
+  "rows": 1280,
+  "seal": "23c2e69cf354d5889d81472898dc0a5659dc667a2d4850247ff9bc19fb5da6fc",
+  "tokens": [
+   9175,
+   2665
+  ],
+  "torch": "2.14.1+cu126",
+  "transformers": "5.23.0"
+ },
+ "strength-gemma": {
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "journal": "a46301f5774769daa2060b59e85a8df197317b6df7705ebee85f2ec0477d083b",
+  "manifest_sha256": "6906806ab301b10b0954d71feabf0e2916bd71e83a51132731abe1e3db66fdb2",
+  "model": [
+   "google/gemma-4-31B-it",
+   "842da3794eaa0b77d5f08bae87a17459d91ff475"
+  ],
+  "precision": "bf16",
+  "rows": 14080,
+  "seal": "a99e4844d445b36c193182f0f8184f198924743f4d7c3f93dcaf366b2393ad06",
+  "tokens": [
+   10784,
+   3771
+  ],
+  "torch": "2.14.1+cu126",
+  "transformers": "5.23.0"
+ },
+ "strength-qwen": {
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "journal": "ccfdbacf7f3e5da2208dd8b82fcad1c7ff5b484fcbd4cc91bc47560cd4fa6ff0",
+  "manifest_sha256": "6906806ab301b10b0954d71feabf0e2916bd71e83a51132731abe1e3db66fdb2",
+  "model": [
+   "Qwen/Qwen3.8-27B",
+   "37561816e66b5b9153b1b64c10968c18c1e6f4a0"
+  ],
+  "precision": "bf16",
+  "rows": 14080,
+  "seal": "a99e4844d445b36c193182f0f8184f198924743f4d7c3f93dcaf366b2393ad06",
+  "tokens": [
+   9175,
+   2665
+  ],
+  "torch": "2.14.1+cu126",
+  "transformers": "5.23.0"
+ }
+}

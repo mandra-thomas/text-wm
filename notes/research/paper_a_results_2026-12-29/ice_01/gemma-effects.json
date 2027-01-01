@@ -1,0 +1,1202 @@
+[
+ {
+  "entry": "original",
+  "listing": "A",
+  "mode": "strength",
+  "model": "gemma",
+  "outcome": "mapping_slope",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     -0.2067495192575362,
+     -0.032005136905635126
+    ]
+   },
+   "mean": -0.11036712819635983,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     -0.19699787053152495,
+     -0.02561267804902169
+    ]
+   }
+  }
+ },
+ {
+  "entry": "original",
+  "listing": "A",
+  "mode": "strength",
+  "model": "gemma",
+  "outcome": "mean_mapped_minus_bare_slope",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     -0.8132892300615546,
+     -0.5371606309721118
+    ]
+   },
+   "mean": -0.6720144502843991,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     -0.8384280238080356,
+     -0.5061985743972607
+    ]
+   }
+  }
+ },
+ {
+  "entry": "original",
+  "listing": "A",
+  "mode": "strength",
+  "model": "gemma",
+  "outcome": "mapping_intercept",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     20.31260177585227,
+     21.917372151598013
+    ]
+   },
+   "mean": 21.040110009943177,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     20.232321668217327,
+     21.847222135546875
+    ]
+   }
+  }
+ },
+ {
+  "entry": "original",
+  "listing": "A",
+  "mode": "strength",
+  "model": "gemma",
+  "outcome": "mean_mapped_minus_bare_intercept",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     -11.067551093572444,
+     -8.408715744069603
+    ]
+   },
+   "mean": -9.682599694602272,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     -11.347928144850853,
+     -8.0595647529652
+    ]
+   }
+  }
+ },
+ {
+  "entry": "A",
+  "listing": "A",
+  "mode": "strength",
+  "model": "gemma",
+  "outcome": "mapping_slope",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     -0.13254400604273872,
+     0.034001035912444424
+    ]
+   },
+   "mean": -0.04925646473826409,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     -0.12047740421939951,
+     0.022241157579376006
+    ]
+   }
+  }
+ },
+ {
+  "entry": "A",
+  "listing": "A",
+  "mode": "strength",
+  "model": "gemma",
+  "outcome": "mean_mapped_minus_bare_slope",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     -0.8341150905227664,
+     -0.5476385129572785
+    ]
+   },
+   "mean": -0.6881551824043441,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     -0.8569482595650041,
+     -0.5216069027254644
+    ]
+   }
+  }
+ },
+ {
+  "entry": "A",
+  "listing": "A",
+  "mode": "strength",
+  "model": "gemma",
+  "outcome": "mapping_intercept",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     19.52920633822798,
+     21.193954432457385
+    ]
+   },
+   "mean": 20.288105458096588,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     19.527677993430398,
+     21.028211254758524
+    ]
+   }
+  }
+ },
+ {
+  "entry": "A",
+  "listing": "A",
+  "mode": "strength",
+  "model": "gemma",
+  "outcome": "mean_mapped_minus_bare_intercept",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     -10.802390429882811,
+     -7.96687291187855
+    ]
+   },
+   "mean": -9.330676240767044,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     -10.951554428053978,
+     -7.741028366850144
+    ]
+   }
+  }
+ },
+ {
+  "entry": "B",
+  "listing": "A",
+  "mode": "strength",
+  "model": "gemma",
+  "outcome": "mapping_slope",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     -0.21864088459591288,
+     -0.07080071877064809
+    ]
+   },
+   "mean": -0.13877128547702222,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     -0.2205288707345222,
+     -0.055789577299631
+    ]
+   }
+  }
+ },
+ {
+  "entry": "B",
+  "listing": "A",
+  "mode": "strength",
+  "model": "gemma",
+  "outcome": "mean_mapped_minus_bare_slope",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     -0.8334773047876524,
+     -0.5307040718085348
+    ]
+   },
+   "mean": -0.6761252921954501,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     -0.8512849754750653,
+     -0.5061653618190392
+    ]
+   }
+  }
+ },
+ {
+  "entry": "B",
+  "listing": "A",
+  "mode": "strength",
+  "model": "gemma",
+  "outcome": "mapping_intercept",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     21.065401957865763,
+     22.726088763032667
+    ]
+   },
+   "mean": 21.84608622798295,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     21.08541930616122,
+     22.625004158203122
+    ]
+   }
+  }
+ },
+ {
+  "entry": "B",
+  "listing": "A",
+  "mode": "strength",
+  "model": "gemma",
+  "outcome": "mean_mapped_minus_bare_intercept",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     -11.445168482972301,
+     -9.075538056090199
+    ]
+   },
+   "mean": -10.23144334872159,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     -11.833330748135653,
+     -8.650538959161933
+    ]
+   }
+  }
+ },
+ {
+  "entry": "both",
+  "listing": "A",
+  "mode": "strength",
+  "model": "gemma",
+  "outcome": "mapping_slope",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     -0.1713309125495139,
+     -0.02344001738577688
+    ]
+   },
+   "mean": -0.0940138751076431,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     -0.1633790070354165,
+     -0.023594576026113104
+    ]
+   }
+  }
+ },
+ {
+  "entry": "both",
+  "listing": "A",
+  "mode": "strength",
+  "model": "gemma",
+  "outcome": "mean_mapped_minus_bare_slope",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     -0.8263966048780248,
+     -0.5460777698383812
+    ]
+   },
+   "mean": -0.6821402372998971,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     -0.8518734050228716,
+     -0.5174426138681258
+    ]
+   }
+  }
+ },
+ {
+  "entry": "both",
+  "listing": "A",
+  "mode": "strength",
+  "model": "gemma",
+  "outcome": "mapping_intercept",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     20.399099411585585,
+     21.903417801890978
+    ]
+   },
+   "mean": 21.067095843039773,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     20.356290819042968,
+     21.785250963201346
+    ]
+   }
+  }
+ },
+ {
+  "entry": "both",
+  "listing": "A",
+  "mode": "strength",
+  "model": "gemma",
+  "outcome": "mean_mapped_minus_bare_intercept",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     -11.11718554979581,
+     -8.54581390679155
+    ]
+   },
+   "mean": -9.78105979474432,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     -11.359982419628906,
+     -8.2211601903054
+    ]
+   }
+  }
+ },
+ {
+  "entry": "original",
+  "listing": "B",
+  "mode": "strength",
+  "model": "gemma",
+  "outcome": "mapping_slope",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     0.02008429544739425,
+     0.14854904634756788
+    ]
+   },
+   "mean": 0.08130917128752718,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     0.014450222853195424,
+     0.1486083459527439
+    ]
+   }
+  }
+ },
+ {
+  "entry": "original",
+  "listing": "B",
+  "mode": "strength",
+  "model": "gemma",
+  "outcome": "mean_mapped_minus_bare_slope",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     -0.75973042424065,
+     -0.43633674688989227
+    ]
+   },
+   "mean": -0.5955767349457781,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     -0.7802011302538439,
+     -0.41551733491037024
+    ]
+   }
+  }
+ },
+ {
+  "entry": "original",
+  "listing": "B",
+  "mode": "strength",
+  "model": "gemma",
+  "outcome": "mapping_intercept",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     20.801643303586648,
+     21.905271552556815
+    ]
+   },
+   "mean": 21.32329309588068,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     20.617195737020594,
+     22.05352923284801
+    ]
+   }
+  }
+ },
+ {
+  "entry": "original",
+  "listing": "B",
+  "mode": "strength",
+  "model": "gemma",
+  "outcome": "mean_mapped_minus_bare_intercept",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     7.916949034694601,
+     10.92451046631747
+    ]
+   },
+   "mean": 9.370636700994318,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     7.95880016619318,
+     10.757415189080255
+    ]
+   }
+  }
+ },
+ {
+  "entry": "A",
+  "listing": "B",
+  "mode": "strength",
+  "model": "gemma",
+  "outcome": "mapping_slope",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     0.05306300782780838,
+     0.19603359275884322
+    ]
+   },
+   "mean": 0.1190270770399742,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     0.04037864205209322,
+     0.19813297492450063
+    ]
+   }
+  }
+ },
+ {
+  "entry": "A",
+  "listing": "B",
+  "mode": "strength",
+  "model": "gemma",
+  "outcome": "mean_mapped_minus_bare_slope",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     -0.7726071950411088,
+     -0.4401694498158988
+    ]
+   },
+   "mean": -0.6066414230718917,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     -0.7976418818421956,
+     -0.41608182364202745
+    ]
+   }
+  }
+ },
+ {
+  "entry": "A",
+  "listing": "B",
+  "mode": "strength",
+  "model": "gemma",
+  "outcome": "mapping_intercept",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     21.60626701759588,
+     22.89421695607244
+    ]
+   },
+   "mean": 22.20499392684659,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     21.452591132421876,
+     22.957230615696023
+    ]
+   }
+  }
+ },
+ {
+  "entry": "A",
+  "listing": "B",
+  "mode": "strength",
+  "model": "gemma",
+  "outcome": "mean_mapped_minus_bare_intercept",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     8.310834846271305,
+     11.33599613556463
+    ]
+   },
+   "mean": 9.808104753551135,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     8.484223037890624,
+     11.091668514328834
+    ]
+   }
+  }
+ },
+ {
+  "entry": "B",
+  "listing": "B",
+  "mode": "strength",
+  "model": "gemma",
+  "outcome": "mapping_slope",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     0.0021391603084609844,
+     0.16337582661999245
+    ]
+   },
+   "mean": 0.07671792861631907,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     0.011822340397806958,
+     0.1426918561745008
+    ]
+   }
+  }
+ },
+ {
+  "entry": "B",
+  "listing": "B",
+  "mode": "strength",
+  "model": "gemma",
+  "outcome": "mean_mapped_minus_bare_slope",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     -0.7342301379203825,
+     -0.4220581023486433
+    ]
+   },
+   "mean": -0.581929560505294,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     -0.7509915761051055,
+     -0.4123029627813838
+    ]
+   }
+  }
+ },
+ {
+  "entry": "B",
+  "listing": "B",
+  "mode": "strength",
+  "model": "gemma",
+  "outcome": "mapping_intercept",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     19.688327336736506,
+     20.996914905237926
+    ]
+   },
+   "mean": 20.286177568892043,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     19.721776352130682,
+     20.850658187659796
+    ]
+   }
+  }
+ },
+ {
+  "entry": "B",
+  "listing": "B",
+  "mode": "strength",
+  "model": "gemma",
+  "outcome": "mean_mapped_minus_bare_intercept",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     7.068922817471591,
+     10.141697662269175
+    ]
+   },
+   "mean": 8.556178753551135,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     7.042655301100852,
+     10.087539865447443
+    ]
+   }
+  }
+ },
+ {
+  "entry": "both",
+  "listing": "B",
+  "mode": "strength",
+  "model": "gemma",
+  "outcome": "mapping_slope",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     0.03184827046163762,
+     0.177114738202659
+    ]
+   },
+   "mean": 0.09787250282814661,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     0.03510433190763614,
+     0.16251877482131635
+    ]
+   }
+  }
+ },
+ {
+  "entry": "both",
+  "listing": "B",
+  "mode": "strength",
+  "model": "gemma",
+  "outcome": "mean_mapped_minus_bare_slope",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     -0.7502479806798145,
+     -0.4342792801162511
+    ]
+   },
+   "mean": -0.5942854917885928,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     -0.7731030925486592,
+     -0.41737844835181453
+    ]
+   }
+  }
+ },
+ {
+  "entry": "both",
+  "listing": "B",
+  "mode": "strength",
+  "model": "gemma",
+  "outcome": "mapping_intercept",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     20.7124725850941,
+     21.916467468146305
+    ]
+   },
+   "mean": 21.245585747869317,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     20.654834704580963,
+     21.84494092582564
+    ]
+   }
+  }
+ },
+ {
+  "entry": "both",
+  "listing": "B",
+  "mode": "strength",
+  "model": "gemma",
+  "outcome": "mean_mapped_minus_bare_intercept",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     7.713932579909445,
+     10.719782314754971
+    ]
+   },
+   "mean": 9.182141753551136,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     7.799732223597301,
+     10.56702230089666
+    ]
+   }
+  }
+ },
+ {
+  "entry": "original",
+  "listing": "both",
+  "mode": "strength",
+  "model": "gemma",
+  "outcome": "mapping_slope",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     -0.040343832266123265,
+     0.010003822660798046
+    ]
+   },
+   "mean": -0.014528978454416398,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     -0.053952647999209145,
+     0.02500256886968076
+    ]
+   }
+  }
+ },
+ {
+  "entry": "original",
+  "listing": "both",
+  "mode": "strength",
+  "model": "gemma",
+  "outcome": "mean_mapped_minus_bare_slope",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     -0.7778294282286796,
+     -0.4941810168727247
+    ]
+   },
+   "mean": -0.6337955926150884,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     -0.7784116807404536,
+     -0.49238269451017164
+    ]
+   }
+  }
+ },
+ {
+  "entry": "original",
+  "listing": "both",
+  "mode": "strength",
+  "model": "gemma",
+  "outcome": "mapping_intercept",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     20.62863573943537,
+     21.883616599609375
+    ]
+   },
+   "mean": 21.181701552911928,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     20.633236912144884,
+     21.741234720534447
+    ]
+   }
+  }
+ },
+ {
+  "entry": "original",
+  "listing": "both",
+  "mode": "strength",
+  "model": "gemma",
+  "outcome": "mean_mapped_minus_bare_intercept",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     -0.916336620072799,
+     0.5677524201615752
+    ]
+   },
+   "mean": -0.15598149680397794,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     -1.356685160023083,
+     1.0691683262872855
+    ]
+   }
+  }
+ },
+ {
+  "entry": "A",
+  "listing": "both",
+  "mode": "strength",
+  "model": "gemma",
+  "outcome": "mapping_slope",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     0.003833621034939374,
+     0.06532479311301091
+    ]
+   },
+   "mean": 0.03488530615085504,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     -0.0037259492223802276,
+     0.06984352359669002
+    ]
+   }
+  }
+ },
+ {
+  "entry": "A",
+  "listing": "both",
+  "mode": "strength",
+  "model": "gemma",
+  "outcome": "mean_mapped_minus_bare_slope",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     -0.7872394482712679,
+     -0.5094271693498609
+    ]
+   },
+   "mean": -0.6473983027381178,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     -0.7936946146536367,
+     -0.5031663457576209
+    ]
+   }
+  }
+ },
+ {
+  "entry": "A",
+  "listing": "both",
+  "mode": "strength",
+  "model": "gemma",
+  "outcome": "mapping_intercept",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     20.65687177564808,
+     21.997711807297584
+    ]
+   },
+   "mean": 21.24654969247159,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     20.67706357009943,
+     21.825440959117543
+    ]
+   }
+  }
+ },
+ {
+  "entry": "A",
+  "listing": "both",
+  "mode": "strength",
+  "model": "gemma",
+  "outcome": "mean_mapped_minus_bare_intercept",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     -0.5834595451970884,
+     0.9915933544389194
+    ]
+   },
+   "mean": 0.2387142563920449,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     -0.8836865436789771,
+     1.3717185820134932
+    ]
+   }
+  }
+ },
+ {
+  "entry": "B",
+  "listing": "both",
+  "mode": "strength",
+  "model": "gemma",
+  "outcome": "mapping_slope",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     -0.048625175828749236,
+     -0.01176727785034586
+    ]
+   },
+   "mean": -0.031026678430351635,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     -0.0661257104396563,
+     0.00408611727825007
+    ]
+   }
+  }
+ },
+ {
+  "entry": "B",
+  "listing": "both",
+  "mode": "strength",
+  "model": "gemma",
+  "outcome": "mean_mapped_minus_bare_slope",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     -0.7777039988051776,
+     -0.48475404066744227
+    ]
+   },
+   "mean": -0.6290274263503719,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     -0.7751405809737316,
+     -0.48442878415336227
+    ]
+   }
+  }
+ },
+ {
+  "entry": "B",
+  "listing": "both",
+  "mode": "strength",
+  "model": "gemma",
+  "outcome": "mapping_intercept",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     20.442871929527698,
+     21.825438911106176
+    ]
+   },
+   "mean": 21.0661318984375,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     20.497287336487926,
+     21.644768419034094
+    ]
+   }
+  }
+ },
+ {
+  "entry": "B",
+  "listing": "both",
+  "mode": "strength",
+  "model": "gemma",
+  "outcome": "mean_mapped_minus_bare_intercept",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     -1.5352187574751421,
+     -0.19738092304687585
+    ]
+   },
+   "mean": -0.8376322975852277,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     -2.064470193146307,
+     0.41267873593749815
+    ]
+   }
+  }
+ },
+ {
+  "entry": "both",
+  "listing": "both",
+  "mode": "strength",
+  "model": "gemma",
+  "outcome": "mapping_slope",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     -0.012418675980448313,
+     0.01569648460013741
+    ]
+   },
+   "mean": 0.0019293138602517624,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     -0.019013764403187555,
+     0.02238731154067509
+    ]
+   }
+  }
+ },
+ {
+  "entry": "both",
+  "listing": "both",
+  "mode": "strength",
+  "model": "gemma",
+  "outcome": "mean_mapped_minus_bare_slope",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     -0.7816745113523441,
+     -0.49774467709417297
+    ]
+   },
+   "mean": -0.638212864544245,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     -0.7852633757760954,
+     -0.49416970482141104
+    ]
+   }
+  }
+ },
+ {
+  "entry": "both",
+  "listing": "both",
+  "mode": "strength",
+  "model": "gemma",
+  "outcome": "mapping_intercept",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     20.55882767948774,
+     21.90158594045188
+    ]
+   },
+   "mean": 21.156340795454543,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     20.611406689328835,
+     21.714120357186612
+    ]
+   }
+  }
+ },
+ {
+  "entry": "both",
+  "listing": "both",
+  "mode": "strength",
+  "model": "gemma",
+  "outcome": "mean_mapped_minus_bare_intercept",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     -1.034387123672763,
+     0.3558702710227268
+    ]
+   },
+   "mean": -0.29945902059659124,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     -1.4354071032537288,
+     0.8718400542746795
+    ]
+   }
+  }
+ }
+]

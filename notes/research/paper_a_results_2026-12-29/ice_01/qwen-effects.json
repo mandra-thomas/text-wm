@@ -1,0 +1,1202 @@
+[
+ {
+  "entry": "original",
+  "listing": "A",
+  "mode": "strength",
+  "model": "qwen",
+  "outcome": "mapping_slope",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     0.007553040112198805,
+     0.01002448673222895
+    ]
+   },
+   "mean": 0.008865841959353676,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     0.007638391437549724,
+     0.010072292628390149
+    ]
+   }
+  }
+ },
+ {
+  "entry": "original",
+  "listing": "A",
+  "mode": "strength",
+  "model": "qwen",
+  "outcome": "mean_mapped_minus_bare_slope",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     -0.005746961202221306,
+     -0.0008369492307985716
+    ]
+   },
+   "mean": -0.003299333489781947,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     -0.005447139348593975,
+     -0.0010955678219820633
+    ]
+   }
+  }
+ },
+ {
+  "entry": "original",
+  "listing": "A",
+  "mode": "strength",
+  "model": "qwen",
+  "outcome": "mapping_intercept",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     0.8132990113458807,
+     0.8554687507102272
+    ]
+   },
+   "mean": 0.8346946058238636,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     0.8124089961825284,
+     0.8566228678977272
+    ]
+   }
+  }
+ },
+ {
+  "entry": "original",
+  "listing": "A",
+  "mode": "strength",
+  "model": "qwen",
+  "outcome": "mean_mapped_minus_bare_intercept",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     -0.4335959509410511,
+     -0.3735773450106534
+    ]
+   },
+   "mean": -0.4037642123579545,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     -0.4359020056995738,
+     -0.3705610917968749
+    ]
+   }
+  }
+ },
+ {
+  "entry": "A",
+  "listing": "A",
+  "mode": "strength",
+  "model": "qwen",
+  "outcome": "mapping_slope",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     0.006106829633859927,
+     0.008570652320555865
+    ]
+   },
+   "mean": 0.007388373909434135,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     0.006322038838234622,
+     0.008422979039239324
+    ]
+   }
+  }
+ },
+ {
+  "entry": "A",
+  "listing": "A",
+  "mode": "strength",
+  "model": "qwen",
+  "outcome": "mean_mapped_minus_bare_slope",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     -0.004342971199585503,
+     0.0002281397937834785
+    ]
+   },
+   "mean": -0.0020652689856950892,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     -0.004336384914252596,
+     0.0002713520413913732
+    ]
+   }
+  }
+ },
+ {
+  "entry": "A",
+  "listing": "A",
+  "mode": "strength",
+  "model": "qwen",
+  "outcome": "mapping_intercept",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     0.8131192310724431,
+     0.8533380797230115
+    ]
+   },
+   "mean": 0.8331853764204544,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     0.8094815361683237,
+     0.8555575440696022
+    ]
+   }
+  }
+ },
+ {
+  "entry": "A",
+  "listing": "A",
+  "mode": "strength",
+  "model": "qwen",
+  "outcome": "mean_mapped_minus_bare_intercept",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     -0.45117411704545457,
+     -0.3874289921164773
+    ]
+   },
+   "mean": -0.42054334374999996,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     -0.4527698949396307,
+     -0.387606544477983
+    ]
+   }
+  }
+ },
+ {
+  "entry": "B",
+  "listing": "A",
+  "mode": "strength",
+  "model": "qwen",
+  "outcome": "mapping_slope",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     0.009766228859799475,
+     0.011865601960604655
+    ]
+   },
+   "mean": 0.01084038034562865,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     0.009637087831184703,
+     0.012127921633271465
+    ]
+   }
+  }
+ },
+ {
+  "entry": "B",
+  "listing": "A",
+  "mode": "strength",
+  "model": "qwen",
+  "outcome": "mean_mapped_minus_bare_slope",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     -0.006556261098712959,
+     -0.0017789390988933933
+    ]
+   },
+   "mean": -0.004122867697018952,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     -0.006234338119988759,
+     -0.0019941652362544344
+    ]
+   }
+  }
+ },
+ {
+  "entry": "B",
+  "listing": "A",
+  "mode": "strength",
+  "model": "qwen",
+  "outcome": "mapping_intercept",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     0.8126775496271306,
+     0.860529111541193
+    ]
+   },
+   "mean": 0.8368252776988636,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     0.8162264544566761,
+     0.8581343207031249
+    ]
+   }
+  }
+ },
+ {
+  "entry": "B",
+  "listing": "A",
+  "mode": "strength",
+  "model": "qwen",
+  "outcome": "mean_mapped_minus_bare_intercept",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     -0.4081143502663352,
+     -0.3467684786754261
+    ]
+   },
+   "mean": -0.37766335724431815,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     -0.4062500100674715,
+     -0.3488103628728693
+    ]
+   }
+  }
+ },
+ {
+  "entry": "both",
+  "listing": "A",
+  "mode": "strength",
+  "model": "qwen",
+  "outcome": "mapping_slope",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     0.008215537552836032,
+     0.009901594207124758
+    ]
+   },
+   "mean": 0.009114377127531395,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     0.008211338237118832,
+     0.01004520024766885
+    ]
+   }
+  }
+ },
+ {
+  "entry": "both",
+  "listing": "A",
+  "mode": "strength",
+  "model": "qwen",
+  "outcome": "mean_mapped_minus_bare_slope",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     -0.005413793247052865,
+     -0.0008181145007079934
+    ]
+   },
+   "mean": -0.0030940683413570205,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     -0.005173468322010997,
+     -0.000960371157771241
+    ]
+   }
+  }
+ },
+ {
+  "entry": "both",
+  "listing": "A",
+  "mode": "strength",
+  "model": "qwen",
+  "outcome": "mapping_intercept",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     0.8141412895241477,
+     0.8556030273703834
+    ]
+   },
+   "mean": 0.835005327059659,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     0.8141424044300425,
+     0.8550692486949574
+    ]
+   }
+  }
+ },
+ {
+  "entry": "both",
+  "listing": "A",
+  "mode": "strength",
+  "model": "qwen",
+  "outcome": "mean_mapped_minus_bare_intercept",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     -0.42631504765625,
+     -0.36980648834339486
+    ]
+   },
+   "mean": -0.39910335049715906,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     -0.42755794984019885,
+     -0.3706920248934659
+    ]
+   }
+  }
+ },
+ {
+  "entry": "original",
+  "listing": "B",
+  "mode": "strength",
+  "model": "qwen",
+  "outcome": "mapping_slope",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     -0.010067953042081565,
+     -0.00821582511344003
+    ]
+   },
+   "mean": -0.009129029347593343,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     -0.01017555222625332,
+     -0.00810712961752334
+    ]
+   }
+  }
+ },
+ {
+  "entry": "original",
+  "listing": "B",
+  "mode": "strength",
+  "model": "qwen",
+  "outcome": "mean_mapped_minus_bare_slope",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     -0.00662523796399883,
+     -0.0004765388085552485
+    ]
+   },
+   "mean": -0.0036572810702053316,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     -0.006142652535382189,
+     -0.0010870112824200439
+    ]
+   }
+  }
+ },
+ {
+  "entry": "original",
+  "listing": "B",
+  "mode": "strength",
+  "model": "qwen",
+  "outcome": "mapping_intercept",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     0.8107244232599431,
+     0.8613281267045453
+    ]
+   },
+   "mean": 0.8369140603693181,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     0.8164928007102272,
+     0.8578657656605112
+    ]
+   }
+  }
+ },
+ {
+  "entry": "original",
+  "listing": "B",
+  "mode": "strength",
+  "model": "qwen",
+  "outcome": "mean_mapped_minus_bare_intercept",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     0.36079545498934656,
+     0.42542613709161925
+    ]
+   },
+   "mean": 0.3940873586647727,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     0.3615922080788352,
+     0.42800292766335224
+    ]
+   }
+  }
+ },
+ {
+  "entry": "A",
+  "listing": "B",
+  "mode": "strength",
+  "model": "qwen",
+  "outcome": "mapping_slope",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     -0.013299776527124683,
+     -0.01095883684610955
+    ]
+   },
+   "mean": -0.012163941252160786,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     -0.013471168285590675,
+     -0.010908650063333256
+    ]
+   }
+  }
+ },
+ {
+  "entry": "A",
+  "listing": "B",
+  "mode": "strength",
+  "model": "qwen",
+  "outcome": "mean_mapped_minus_bare_slope",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     -0.007891083318414203,
+     -0.001616342753356854
+    ]
+   },
+   "mean": -0.00481670462566511,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     -0.0072738750512718366,
+     -0.0023224457218744008
+    ]
+   }
+  }
+ },
+ {
+  "entry": "A",
+  "listing": "B",
+  "mode": "strength",
+  "model": "qwen",
+  "outcome": "mapping_intercept",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     0.8164062464488636,
+     0.8680752735262783
+    ]
+   },
+   "mean": 0.8433061001420454,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     0.8231533983842328,
+     0.8636385751242897
+    ]
+   }
+  }
+ },
+ {
+  "entry": "A",
+  "listing": "B",
+  "mode": "strength",
+  "model": "qwen",
+  "outcome": "mean_mapped_minus_bare_intercept",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     0.3424183110262784,
+     0.40980556656605105
+    ]
+   },
+   "mean": 0.3749112095170454,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     0.34339486590909085,
+     0.4080255526278409
+    ]
+   }
+  }
+ },
+ {
+  "entry": "B",
+  "listing": "B",
+  "mode": "strength",
+  "model": "qwen",
+  "outcome": "mapping_slope",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     -0.008834009603553765,
+     -0.006432255241220441
+    ]
+   },
+   "mean": -0.007672027051488119,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     -0.008697366304547222,
+     -0.0066221835694156555
+    ]
+   }
+  }
+ },
+ {
+  "entry": "B",
+  "listing": "B",
+  "mode": "strength",
+  "model": "qwen",
+  "outcome": "mean_mapped_minus_bare_slope",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     -0.005064291257600787,
+     0.00025381530449765724
+    ]
+   },
+   "mean": -0.0025451949676002536,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     -0.004814557636464995,
+     -0.000182150583396161
+    ]
+   }
+  }
+ },
+ {
+  "entry": "B",
+  "listing": "B",
+  "mode": "strength",
+  "model": "qwen",
+  "outcome": "mapping_intercept",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     0.8124112151633522,
+     0.8554687521484374
+    ]
+   },
+   "mean": 0.8343394865056817,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     0.8127663287642044,
+     0.855646311097301
+    ]
+   }
+  }
+ },
+ {
+  "entry": "B",
+  "listing": "B",
+  "mode": "strength",
+  "model": "qwen",
+  "outcome": "mean_mapped_minus_bare_intercept",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     0.3787286888849431,
+     0.4377663331853693
+    ]
+   },
+   "mean": 0.4099786896306818,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     0.3758877776100852,
+     0.445046164897017
+    ]
+   }
+  }
+ },
+ {
+  "entry": "both",
+  "listing": "B",
+  "mode": "strength",
+  "model": "qwen",
+  "outcome": "mapping_slope",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     -0.01074978971765159,
+     -0.009014349443606578
+    ]
+   },
+   "mean": -0.009917984151824452,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     -0.010771484636740686,
+     -0.009068533692458683
+    ]
+   }
+  }
+ },
+ {
+  "entry": "both",
+  "listing": "B",
+  "mode": "strength",
+  "model": "qwen",
+  "outcome": "mean_mapped_minus_bare_slope",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     -0.006380577804441769,
+     -0.0007518060411846183
+    ]
+   },
+   "mean": -0.003680949796632682,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     -0.005888101938567075,
+     -0.0013746690848631365
+    ]
+   }
+  }
+ },
+ {
+  "entry": "both",
+  "listing": "B",
+  "mode": "strength",
+  "model": "qwen",
+  "outcome": "mapping_intercept",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     0.8156505216352982,
+     0.8606190078036221
+    ]
+   },
+   "mean": 0.8388227933238636,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     0.8199129846946023,
+     0.8579989229580965
+    ]
+   }
+  }
+ },
+ {
+  "entry": "both",
+  "listing": "B",
+  "mode": "strength",
+  "model": "qwen",
+  "outcome": "mean_mapped_minus_bare_intercept",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     0.36256988440163346,
+     0.42200928774857943
+    ]
+   },
+   "mean": 0.3924449495738636,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     0.361372496368963,
+     0.42511540802556813
+    ]
+   }
+  }
+ },
+ {
+  "entry": "original",
+  "listing": "both",
+  "mode": "strength",
+  "model": "qwen",
+  "outcome": "mapping_slope",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     -0.000740800098145134,
+     0.0004565212999026597
+    ]
+   },
+   "mean": -0.00013159369411983425,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     -0.000999121132322598,
+     0.0007193629944524082
+    ]
+   }
+  }
+ },
+ {
+  "entry": "original",
+  "listing": "both",
+  "mode": "strength",
+  "model": "qwen",
+  "outcome": "mean_mapped_minus_bare_slope",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     -0.005896866936772551,
+     -0.0008708965884215116
+    ]
+   },
+   "mean": -0.0034783072799936406,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     -0.005234447015997116,
+     -0.0017086081440361649
+    ]
+   }
+  }
+ },
+ {
+  "entry": "original",
+  "listing": "both",
+  "mode": "strength",
+  "model": "qwen",
+  "outcome": "mapping_intercept",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     0.813520952006392,
+     0.8568448094371449
+    ]
+   },
+   "mean": 0.8358043330965909,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     0.8164506387606533,
+     0.8550714727272725
+    ]
+   }
+  }
+ },
+ {
+  "entry": "original",
+  "listing": "both",
+  "mode": "strength",
+  "model": "qwen",
+  "outcome": "mean_mapped_minus_bare_intercept",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     -0.015802558265269894,
+     0.006081328941761362
+    ]
+   },
+   "mean": -0.004838426846590916,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     -0.027432533114346604,
+     0.017977611026278414
+    ]
+   }
+  }
+ },
+ {
+  "entry": "A",
+  "listing": "both",
+  "mode": "strength",
+  "model": "qwen",
+  "outcome": "mapping_slope",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     -0.0031668550877690786,
+     -0.001562682542040126
+    ]
+   },
+   "mean": -0.0023877836713633253,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     -0.0031699112463448352,
+     -0.0016280173458730833
+    ]
+   }
+  }
+ },
+ {
+  "entry": "A",
+  "listing": "both",
+  "mode": "strength",
+  "model": "qwen",
+  "outcome": "mean_mapped_minus_bare_slope",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     -0.0058781940726134055,
+     -0.0008495831891343292
+    ]
+   },
+   "mean": -0.0034409868056801004,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     -0.005291528738573422,
+     -0.001593463529567462
+    ]
+   }
+  }
+ },
+ {
+  "entry": "A",
+  "listing": "both",
+  "mode": "strength",
+  "model": "qwen",
+  "outcome": "mapping_intercept",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     0.8158291864080256,
+     0.8594637788618608
+    ]
+   },
+   "mean": 0.8382457382812499,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     0.8181374275390624,
+     0.8580433217684659
+    ]
+   }
+  }
+ },
+ {
+  "entry": "A",
+  "listing": "both",
+  "mode": "strength",
+  "model": "qwen",
+  "outcome": "mean_mapped_minus_bare_intercept",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     -0.03919568203125,
+     -0.00741187602982959
+    ]
+   },
+   "mean": -0.022816067116477275,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     -0.04470107165305399,
+     -0.00044280253018470094
+    ]
+   }
+  }
+ },
+ {
+  "entry": "B",
+  "listing": "both",
+  "mode": "strength",
+  "model": "qwen",
+  "outcome": "mapping_slope",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     0.0008685396351160276,
+     0.0023075387801757296
+    ]
+   },
+   "mean": 0.0015841766470702668,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     0.0007529953127191093,
+     0.002458189406557388
+    ]
+   }
+  }
+ },
+ {
+  "entry": "B",
+  "listing": "both",
+  "mode": "strength",
+  "model": "qwen",
+  "outcome": "mean_mapped_minus_bare_slope",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     -0.005453908800242836,
+     -0.0010548800073702828
+    ]
+   },
+   "mean": -0.003334031332309603,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     -0.0048916177162556945,
+     -0.0017512192135171313
+    ]
+   }
+  }
+ },
+ {
+  "entry": "B",
+  "listing": "both",
+  "mode": "strength",
+  "model": "qwen",
+  "outcome": "mapping_intercept",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     0.8139637232244318,
+     0.8562677528675425
+    ]
+   },
+   "mean": 0.8355823821022728,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     0.8167602423916903,
+     0.8544489058771305
+    ]
+   }
+  }
+ },
+ {
+  "entry": "B",
+  "listing": "both",
+  "mode": "strength",
+  "model": "qwen",
+  "outcome": "mean_mapped_minus_bare_intercept",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     0.0060369275035511314,
+     0.02663351385830966
+    ]
+   },
+   "mean": 0.01615766619318182,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     -0.005903773268821032,
+     0.03822023299893464
+    ]
+   }
+  }
+ },
+ {
+  "entry": "both",
+  "listing": "both",
+  "mode": "strength",
+  "model": "qwen",
+  "outcome": "mapping_slope",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     -0.000721738666108585,
+     -5.3446499563183175e-05
+    ]
+   },
+   "mean": -0.0004018035121465298,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     -0.000911411399525431,
+     0.00012541441150849226
+    ]
+   }
+  }
+ },
+ {
+  "entry": "both",
+  "listing": "both",
+  "mode": "strength",
+  "model": "qwen",
+  "outcome": "mean_mapped_minus_bare_slope",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     -0.005635332243670692,
+     -0.0009392262073489666
+    ]
+   },
+   "mean": -0.00338750906899485,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     -0.00501580513219283,
+     -0.0017457040894521068
+    ]
+   }
+  }
+ },
+ {
+  "entry": "both",
+  "listing": "both",
+  "mode": "strength",
+  "model": "qwen",
+  "outcome": "mapping_intercept",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     0.8152743257501774,
+     0.857666012437855
+    ]
+   },
+   "mean": 0.8369140601917613,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     0.8181146774857955,
+     0.8555802763538706
+    ]
+   }
+  }
+ },
+ {
+  "entry": "both",
+  "listing": "both",
+  "mode": "strength",
+  "model": "qwen",
+  "outcome": "mean_mapped_minus_bare_intercept",
+  "resampling": {
+   "code": {
+    "blocks": 16,
+    "ci95": [
+     -0.009676855575284101,
+     0.003351921555397711
+    ]
+   },
+   "mean": -0.0033292004616477357,
+   "n": 64,
+   "object": {
+    "blocks": 64,
+    "ci95": [
+     -0.022882637548828133,
+     0.016558272345525555
+    ]
+   }
+  }
+ }
+]

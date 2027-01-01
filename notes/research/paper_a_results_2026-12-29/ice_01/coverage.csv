@@ -1,0 +1,7 @@
+model,sample,stage,form,n,generations,literal,explicit,truncated,malformed,extra_text,reasoning_cues,generated_tokens,noncandidate,winner_literal_different,first_top_different,mass,min_mass
+q8,fresh,pilot,table,640,640,640,640,0,0,0,0,1280,0,0,0,0.9996447086866231,0.9989020297656794
+q8,fresh,pilot,tickets,640,640,640,640,0,0,0,0,1280,0,0,0,0.9994500648620328,0.9980204034426756
+q9,fresh,pilot,table,640,640,0,0,0,640,0,0,2560,0,0,0,0.9886403957332718,0.9817501543659075
+q9,fresh,pilot,tickets,640,640,0,0,0,640,0,0,2560,0,0,0,0.9913670226021679,0.9821195007708615
+q9,fresh,marker_sensitivity,table,640,640,640,640,0,0,0,0,2560,0,0,0,0.9886403957332718,0.9817501543659075
+q9,fresh,marker_sensitivity,tickets,640,640,640,640,0,0,0,0,2560,0,0,0,0.9913670226021679,0.9821195007708615
