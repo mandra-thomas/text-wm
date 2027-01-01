@@ -378,45 +378,45 @@
     "explore/state": {
      "agreement": {
       "possible_successes": [
-       35,
+       36,
        433
       ],
-      "resolved": 114,
-      "success": 35,
+      "resolved": 115,
+      "success": 36,
       "total": 512
      },
      "conflict": {
       "possible_successes": [
-       18,
+       19,
        418
       ],
-      "resolved": 112,
-      "success": 18,
+      "resolved": 113,
+      "success": 19,
       "total": 512
      },
      "correct": {
       "possible_successes": [
-       11,
+       12,
        416
       ],
-      "resolved": 107,
-      "success": 11,
+      "resolved": 108,
+      "success": 12,
       "total": 512
      },
      "counts": {
-      "correct": 11,
+      "correct": 12,
       "directed": 11,
       "incorrect": 2,
-      "missing": 405,
+      "missing": 404,
       "opposite": 2,
       "tie": 81
      },
      "directed": {
       "possible_successes": [
        11,
-       416
+       415
       ],
-      "resolved": 107,
+      "resolved": 108,
       "success": 11,
       "total": 512
      },
@@ -429,15 +429,15 @@
        "4": 0.08333333333333333,
        "5": 0.0,
        "6": 0.2,
-       "7": 0.2857142857142857
+       "7": 0.25
       },
       "ci95": [
-       0.052083333333333336,
-       0.1805933779761903
+       0.05208333333333333,
+       0.17083333333333334
       ],
       "houses": 8,
-      "mean": 0.11331845238095238,
-      "resolved": 107,
+      "mean": 0.10885416666666667,
+      "resolved": 108,
       "total": 512
      },
      "effects": {
@@ -705,9 +705,9 @@
      "incorrect": {
       "possible_successes": [
        2,
-       407
+       406
       ],
-      "resolved": 107,
+      "resolved": 108,
       "success": 2,
       "total": 512
      },
@@ -734,18 +734,18 @@
      "opposite": {
       "possible_successes": [
        2,
-       407
+       406
       ],
-      "resolved": 107,
+      "resolved": 108,
       "success": 2,
       "total": 512
      },
      "tie": {
       "possible_successes": [
        81,
-       486
+       485
       ],
-      "resolved": 107,
+      "resolved": 108,
       "success": 81,
       "total": 512
      }
@@ -2525,20 +2525,20 @@
    },
    "yesno/aligned": {
     "possible_successes": [
-     465,
+     466,
      3641
     ],
-    "resolved": 920,
-    "success": 465,
+    "resolved": 921,
+    "success": 466,
     "total": 4096
    },
    "yesno/exchanged": {
     "possible_successes": [
-     480,
+     482,
      3672
     ],
-    "resolved": 904,
-    "success": 480,
+    "resolved": 906,
+    "success": 482,
     "total": 4096
    }
   },
@@ -2920,45 +2920,45 @@
     "explore/state": {
      "agreement": {
       "possible_successes": [
-       36,
+       37,
        429
       ],
-      "resolved": 119,
-      "success": 36,
+      "resolved": 120,
+      "success": 37,
       "total": 512
      },
      "conflict": {
       "possible_successes": [
-       18,
+       19,
        410
       ],
-      "resolved": 120,
-      "success": 18,
+      "resolved": 121,
+      "success": 19,
       "total": 512
      },
      "correct": {
       "possible_successes": [
-       11,
+       12,
        404
       ],
-      "resolved": 119,
-      "success": 11,
+      "resolved": 120,
+      "success": 12,
       "total": 512
      },
      "counts": {
-      "correct": 11,
+      "correct": 12,
       "directed": 11,
       "incorrect": 2,
-      "missing": 393,
+      "missing": 392,
       "opposite": 2,
       "tie": 93
      },
      "directed": {
       "possible_successes": [
        11,
-       404
+       403
       ],
-      "resolved": 119,
+      "resolved": 120,
       "success": 11,
       "total": 512
      },
@@ -2971,15 +2971,15 @@
        "4": 0.06666666666666667,
        "5": 0.0,
        "6": 0.1875,
-       "7": 0.25
+       "7": 0.2222222222222222
       },
       "ci95": [
        0.046875,
-       0.16458333333333333
+       0.15711805555555555
       ],
       "houses": 8,
-      "mean": 0.10208333333333333,
-      "resolved": 119,
+      "mean": 0.09861111111111111,
+      "resolved": 120,
       "total": 512
      },
      "effects": {
@@ -3247,9 +3247,9 @@
      "incorrect": {
       "possible_successes": [
        2,
-       395
+       394
       ],
-      "resolved": 119,
+      "resolved": 120,
       "success": 2,
       "total": 512
      },
@@ -3276,18 +3276,18 @@
      "opposite": {
       "possible_successes": [
        2,
-       395
+       394
       ],
-      "resolved": 119,
+      "resolved": 120,
       "success": 2,
       "total": 512
      },
      "tie": {
       "possible_successes": [
        93,
-       486
+       485
       ],
-      "resolved": 119,
+      "resolved": 120,
       "success": 93,
       "total": 512
      }
@@ -5447,20 +5447,20 @@
    },
    "yesno/aligned": {
     "possible_successes": [
-     475,
+     476,
      3627
     ],
-    "resolved": 944,
-    "success": 475,
+    "resolved": 945,
+    "success": 476,
     "total": 4096
    },
    "yesno/exchanged": {
     "possible_successes": [
-     498,
+     500,
      3651
     ],
-    "resolved": 943,
-    "success": 498,
+    "resolved": 945,
+    "success": 500,
     "total": 4096
    }
   },
@@ -5843,45 +5843,45 @@
     "explore/state": {
      "agreement": {
       "possible_successes": [
-       94,
+       95,
        486
       ],
-      "resolved": 120,
-      "success": 94,
+      "resolved": 121,
+      "success": 95,
       "total": 512
      },
      "conflict": {
       "possible_successes": [
        43,
-       435
+       434
       ],
-      "resolved": 120,
+      "resolved": 121,
       "success": 43,
       "total": 512
      },
      "correct": {
       "possible_successes": [
        31,
-       423
+       422
       ],
-      "resolved": 120,
+      "resolved": 121,
       "success": 31,
       "total": 512
      },
      "counts": {
       "correct": 31,
-      "directed": 63,
+      "directed": 64,
       "incorrect": 14,
-      "missing": 392,
+      "missing": 391,
       "opposite": 12
      },
      "directed": {
       "possible_successes": [
-       63,
+       64,
        455
       ],
-      "resolved": 120,
-      "success": 63,
+      "resolved": 121,
+      "success": 64,
       "total": 512
      },
      "directed_fraction": {
@@ -5893,15 +5893,15 @@
        "4": 0.4375,
        "5": 0.625,
        "6": 0.5625,
-       "7": 0.5
+       "7": 0.5555555555555556
       },
       "ci95": [
        0.453125,
        0.609375
       ],
       "houses": 8,
-      "mean": 0.5234375,
-      "resolved": 120,
+      "mean": 0.5303819444444444,
+      "resolved": 121,
       "total": 512
      },
      "effects": {
@@ -6169,9 +6169,9 @@
      "incorrect": {
       "possible_successes": [
        14,
-       406
+       405
       ],
-      "resolved": 120,
+      "resolved": 121,
       "success": 14,
       "total": 512
      },
@@ -6198,18 +6198,18 @@
      "opposite": {
       "possible_successes": [
        12,
-       404
+       403
       ],
-      "resolved": 120,
+      "resolved": 121,
       "success": 12,
       "total": 512
      },
      "tie": {
       "possible_successes": [
        0,
-       392
+       391
       ],
-      "resolved": 120,
+      "resolved": 121,
       "success": 0,
       "total": 512
      }
@@ -8382,26 +8382,26 @@
    "yesno/aligned": {
     "possible_successes": [
      489,
-     3640
+     3639
     ],
-    "resolved": 945,
+    "resolved": 946,
     "success": 489,
     "total": 4096
    },
    "yesno/exchanged": {
     "possible_successes": [
-     500,
-     3652
+     501,
+     3651
     ],
-    "resolved": 944,
-    "success": 500,
+    "resolved": 946,
+    "success": 501,
     "total": 4096
    }
   },
   "states": {
-   "completed": 2831,
+   "completed": 2838,
    "truncated": 2,
-   "unsent": 9455
+   "unsent": 9448
   }
  },
  "Dlabels": {
