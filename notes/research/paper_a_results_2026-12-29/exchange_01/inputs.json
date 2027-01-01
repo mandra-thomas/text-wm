@@ -1,0 +1,11 @@
+{
+  "open_31/controls/observations.json.gz": "74c483f4bbc7a6aa1f53e8027a24f8a65cc4be9fd8d6494e7f0fccc6abaa3184",
+  "open_31/gemma/observations.json.gz": "f16a6963ab5b879777c18edf5f6081d5ad8cb2607668e9a329fbf5f8c058436c",
+  "open_31/ms/observations.json.gz": "583f80f017c0b24d9ed7f56e9e63a4286dc81dc38af65ed92c76aabd7928d878",
+  "open_31/ol/observations.json.gz": "b8bcfa5079a9c8d8cb5b83acc4729b5dda2d32b681c3b0cb30b8362139c04135",
+  "open_31/qwen/observations.json.gz": "87418ba0a7bd384b4d48550e9b71fdc885c25ebac650085c2230eaa51f56422a",
+  "overnight_01/control-ms/observations.json.gz": "8b5226833f79f402d444785ebdc62733b10a763d286e66d3105eee240cb35ae9",
+  "overnight_01/control-ol/observations.json.gz": "efdb78a3fcdd376028fd329d78fd1871a22b03c2f80cef395cf44fa0fadbbcbe",
+  "overnight_01/control-qwen/observations.json.gz": "f25bf9975ce397a57c2cbeca85ee70414eb664a1574284d5f42f0ee312827453",
+  "overnight_01/fresh/observations.json.gz": "7577af7f901ed3eb9d190f8f711a6b2da70eae5951e457809aed9d0ad65fffdd"
+}

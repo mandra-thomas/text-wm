@@ -1,5 +1,9 @@
 # Paper A experiments on prediction, goal assignment and reasoning
 
+**[Direct-choice exchanges, baseline eligibility and exact-length sensitivity](exchange_01/report.md)**
+
+**[Six completed checkpoints in the 64-house Yes/No ranking study](replication/cross_model_results.md)**
+
 **[Fresh replication, relevance across four models, matched reasoning and search](overnight_01/report.md)**
 
 **[DeepSeek-V4-Pro results through 1 January, including alternative questions and the interim goal comparison](deepseek_readouts_01/report.md)**

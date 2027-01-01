@@ -1,0 +1,50 @@
+{
+  "gemma": {
+    "gpu_seconds": 604,
+    "journal": "921190a7659803a0f55975e7f855002b216f2d50ef5c01b8df43e26d9387603e",
+    "new": 3072,
+    "reused": 4608,
+    "revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+    "scores": "d0c27cdcb7536c9207b4b378887a847fdc06507bbf354a92e67fb07ca734009b"
+  },
+  "llama": {
+    "gpu_seconds": 247,
+    "journal": "db5aa40c38c883e307fd41d2ad63d98dfd8421667255b68337a808f109e6f501",
+    "new": 7680,
+    "reused": 0,
+    "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+    "scores": "8b98ad60d5f7b415e2b402c6bcc4a3b3b9b41cbf9865f1d3d1d3bfb1497747e8"
+  },
+  "mistral": {
+    "gpu_seconds": 246,
+    "journal": "864c098733dada21911d703803ee797e96c42d786a712e98d587c8678bcc77d1",
+    "new": 7680,
+    "reused": 0,
+    "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+    "scores": "029eaa0d7c9f8edd82052f3b9d33b456f063eeb74069ca05c6f3197696034ce0"
+  },
+  "olmo": {
+    "gpu_seconds": 260,
+    "journal": "6f6946791015dd2a5db91276eb43797dec72729fd886e004a7e482e46c20230c",
+    "new": 7680,
+    "reused": 0,
+    "revision": "470b1fba1ae01581f270116362ee4aa1b97f4c84",
+    "scores": "84841dcd54f47e4669a805b6cf60363c552c66c2acc9f306122386c5f381906b"
+  },
+  "q8": {
+    "gpu_seconds": 411,
+    "journal": "ae1759363aea4512110ed569bd718ddd7dc1ed97160e9f0331ce9bf08c4c57c0",
+    "new": 7680,
+    "reused": 0,
+    "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "scores": "ccba403a5a3b991eca316cdd71c34427060b19ad3a5e034188890f73ed31fdb0"
+  },
+  "qwen": {
+    "gpu_seconds": 754,
+    "journal": "0f31b7a84dcb6db4277c5bf09dc26241febc294b3da9e69b778a57b6ddbb4f39",
+    "new": 3072,
+    "reused": 4608,
+    "revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+    "scores": "ba2850b7d78e73fecd9b2afe1709f00f491921abdf40a511aafcb6f987bef323"
+  }
+}
