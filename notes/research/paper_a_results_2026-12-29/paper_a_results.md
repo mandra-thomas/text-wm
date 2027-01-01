@@ -1,5 +1,7 @@
 # Paper A experiments on prediction, goal assignment and reasoning
 
+**[Directional evidence tracking and stricter bare-choice checks](direction_01/report.md)**
+
 **[Question wording and dictionary headings across five independent checkpoints](crossed_01/report.md)**
 
 **[DeepSeek direct-choice relevance controls](deepseek_relevance_01/report.md)**
