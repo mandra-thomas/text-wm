@@ -8,11 +8,9 @@ table,unrelated,completed,literal,508
 table,unrelated,truncated,truncated,4
 tickets,bare,completed,literal,124
 tickets,bare,truncated,truncated,4
-tickets,filler,completed,literal,123
+tickets,filler,completed,literal,127
 tickets,filler,truncated,truncated,1
-tickets,filler,unsent,unsent,4
 tickets,relevant,completed,literal,506
 tickets,relevant,truncated,truncated,6
-tickets,unrelated,completed,literal,479
-tickets,unrelated,truncated,truncated,15
-tickets,unrelated,unsent,unsent,18
+tickets,unrelated,completed,literal,495
+tickets,unrelated,truncated,truncated,17

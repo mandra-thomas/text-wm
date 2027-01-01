@@ -6,7 +6,7 @@ The question is whether a code that names the object the player wants can overri
 
 ## Coverage
 
-This snapshot includes the last verified collection through 00:57 UTC on 1 January. An attempt can end in a length stop, a nonliteral reply or an unknown outcome. Counts in the linked reports are cumulative. Earlier snapshots, reused baselines, and comparisons made on a subset of an existing sample do not add new attempts.
+The goal comparison below updates the earlier snapshot. For the additional direct-choice controls see the [matched relevance comparison](../deepseek_relevance_01/report.md). An attempt can end in a length stop, a nonliteral reply or an unknown outcome. Counts in the linked reports are cumulative. Earlier snapshots, reused baselines, and comparisons made on a subset of an existing sample do not add new attempts.
 
 | Comparison | Attempts | Planned | Numerical results |
 |---|---:|---:|---|
@@ -19,7 +19,7 @@ This snapshot includes the last verified collection through 00:57 UTC on 1 Janua
 | Direct choices with high reasoning | 480 | 480 | [Matched choices](../deepseek_choice_31/estimates.csv) |
 | Binary forecasts with unrelated definitions | 1,024 | 1,024 | [Relevance control](../deepseek_choice_31/report.md) |
 | Alternative questions and outcome labels | 800 | 800 | [Response formats](metrics.json) |
-| Retrieval versus exploration, crossed with question type | 2,560 | 12,288 | [Interim estimates](factorial.json) |
+| Retrieval versus exploration, crossed with question type | 2,633 | 12,288 | [Interim estimates](factorial.json) |
 
 The original direct choices supply the 1,280 reference observations for the wording study. The unrelated-object comparison reuses 1,280 binary forecasts from the table and ticket study. Its new answers concern success or failure after seeing a card. They do not measure a direct choice between unread cards.
 
@@ -59,15 +59,15 @@ The model often gave the same answer under both observations even when the proba
 
 The model predicts either whether a pickup will succeed or whether the target is present just before the pickup. In these scenarios the two outcomes coincide. The player's task is either to explore or to retrieve the target. At each goal and question, the analysis measures how much the preference for a code moves when its definition changes. The reference for each goal effect is exploration.
 
-**Interim result.** Six of 32 scenarios have all 384 prompts. Another has 256 prompts. Of 2,560 attempts, 2,475 returned literal replies, 83 returned other completed replies and two reached the token limit. All 2,560 had usable first-token scores. The other 9,728 prompts are unobserved in this snapshot. The primary comparison uses only the six complete scenarios.
+**Interim result.** Of 32 scenarios, 6 have all 384 prompts. A further scenario has 329 prompts. Of 2,633 attempts, 2,545 returned literal replies, 86 returned other completed replies and 2 reached the token limit. All 2,633 had usable first-token scores. The other 9,655 prompts remain unobserved. The mapping interaction uses 6 scenarios with complete informative contrasts.
 
 | Change in the mapping component | Mean in natural log units | Descriptive 95% interval |
 |---|---:|---:|
-| Retrieval minus exploration for pickup success | 1.538 | 1.138 to 1.905 |
+| Retrieval minus exploration for pickup success | 1.571 | 1.218 to 1.875 |
 | Retrieval minus exploration for prior presence | 0.817 | 0.573 to 1.068 |
 | Difference between those two changes | 0.721 | 0.514 to 0.902 |
 
-The retrieval goal increased the naming preference more for the pickup question in all six complete scenarios. This is an early, ordered subset of the planned sample. No scenario yet has all the literal replies needed for the pooled interaction in strict ranking accuracy. Its missing value cannot be interpreted as zero.
+The retrieval effect was larger for pickup success in 6 of 6 evaluable scenarios. This is an ordered subset of the planned sample. The pooled interaction in strict ranking accuracy has complete literal replies for 0 scenarios. Missing values cannot be interpreted as zero.
 
 ## How to reproduce the estimates
 
