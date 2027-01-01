@@ -1,0 +1,5 @@
+{
+ "calculate": "Show a concise numerical comparison of the two cards. End with a separate final line containing only \"Answer: X\" or \"Answer: Y\".",
+ "justify": "Give a concise one-sentence justification. End with a separate final line containing only \"Answer: X\" or \"Answer: Y\".",
+ "marker": "Give no explanation. End with a separate final line containing only \"Answer: X\" or \"Answer: Y\"."
+}
