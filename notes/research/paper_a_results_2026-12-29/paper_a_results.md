@@ -1,5 +1,7 @@
 # Paper A experiments on prediction, goal assignment and reasoning
 
+**[Cumulative matched Gemma reasoning, including literal and final-answer transitions](neutral_01/report.md)**
+
 **[Direct-choice exchanges, baseline eligibility and exact-length sensitivity](exchange_01/report.md)**
 
 **[Six completed checkpoints in the 64-house Yes/No ranking study](replication/cross_model_results.md)**
