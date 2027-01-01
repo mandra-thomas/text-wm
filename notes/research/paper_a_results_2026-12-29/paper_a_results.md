@@ -1,5 +1,9 @@
 # Paper A experiments on prediction, goal assignment and reasoning
 
+**[Complete separate card forecasts on 64 houses for Gemma and Qwen3.8](prose_complete_01/report.md)**
+
+**[Gemma direct choices with exact, synonymous, descriptive and unrelated definitions](lexical_01/report.md)**
+
 **[DeepSeek final results and answer audit](deepseek_lexical_01/audit.md)** · [Full lexical and visible-work estimates](deepseek_lexical_01/report.md)
 
 **[Native ALFWorld selection evidence, paired forecasts and search decisions](native_selection_01/report.md)**

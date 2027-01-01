@@ -42,7 +42,7 @@ def lexical(rows):
         y,z=get(p,1)['y'],get(p,-1)['y']
         for sub,keep in [('all',True),('common',both)]:
             def add(name,v):S.add(b,f,sub,p,name,v,keep)
-            add('exchange_changed',None not in (y,z) and y!=z);add('unresolved',None in (y,z))
+            add('exchange_changed',None not in (y,z) and y!=z);add('exchange_unresolved',None in (y,z))
             if p!='unrelated':
                 directed=int(y==1 and z==-1);add('directed',directed)
                 add('directed_minus_exact',directed-int(get('exact',1)['y']==1 and get('exact',-1)['y']==-1))
@@ -50,5 +50,5 @@ def lexical(rows):
             z=get(p,m);ok=z['y']==r;key='accuracy' if p=='unrelated' else 'agreement' if m==r else 'conflict'
             for sub,keep in [('all',True),('common',recognized(m))]:
                 S.add(b,f,sub,p,key,ok,keep)
-                for kind in ('literal','truncated','unresolved','malformed'):S.add(b,f,sub,p,kind,z['kind']==kind,keep)
+                for kind in ('literal','truncated','unresolved','malformed'):S.add(b,f,sub,p,'reply_unresolved' if kind=='unresolved' else kind,z['kind']==kind,keep)
  return S
