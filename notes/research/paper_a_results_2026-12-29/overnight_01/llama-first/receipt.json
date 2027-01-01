@@ -1,0 +1,16 @@
+{
+ "bindings": "2ee1c17a400b166ec9ae733f32dd1038e101b5babc235c9de9c1d006e35be7a8",
+ "checkpoint": "meta-llama/Llama-3.1-8B-Instruct",
+ "gpu_seconds": 217,
+ "greedy": true,
+ "journal": "7ccffdf48e6606b55fda487cabdaabc6b6ee0bce05e5fe9d1518b77d41237941",
+ "manifest": "2ad36ab4a0cd1853df6c2cf92e7130a2858c677674f62910935ef9c7536a9ba9",
+ "mode": "short",
+ "model": "llama",
+ "observations": "d191a578c064e10689df34cb7a278e9b8fbc2b98ef03155a7f1433c7087a7d6d",
+ "precision": "bf16",
+ "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+ "rows": 1024,
+ "snapshot": "2f15d29820cb374095401c1ee6de33945fcb31ea6ec520e9c0e1d022ff483404",
+ "token_cap": 128
+}

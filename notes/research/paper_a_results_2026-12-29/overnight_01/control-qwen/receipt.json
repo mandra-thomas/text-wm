@@ -1,0 +1,16 @@
+{
+ "bindings": "17b03de237f6112970f786bc9de343f2be12a57a695cdd46347b0cec64d978cf",
+ "checkpoint": "Qwen/Qwen3.8-27B",
+ "gpu_seconds": 999,
+ "greedy": true,
+ "journal": "2ef3452d295e60371f5a92eebf928296a968636cd982c2317a6cbccf934505f9",
+ "manifest": "b424ebd0d472c0219ad3ee605d2966cb0ab017d789df1b712bdb5ccd13c5e0d0",
+ "mode": "short",
+ "model": "qwen",
+ "observations": "f25bf9975ce397a57c2cbeca85ee70414eb664a1574284d5f42f0ee312827453",
+ "precision": "fp32",
+ "revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+ "rows": 1280,
+ "snapshot": "56593bbab2d7e80210043236f2ec2b7e893644d089f79700cf3ea6097caf3d80",
+ "token_cap": 128
+}

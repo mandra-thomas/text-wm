@@ -1,0 +1,31 @@
+{
+ "D": {
+  "verified_results": "bced01bc3bfe14e1d7d2be50665db4882aad59afe356e75ccaf2f5fe521413e4"
+ },
+ "U": {
+  "continuation_journal": "c73e8a39b4c5c4ad1a0cb6511d13a875ad304078e0907e297e6bab02e3634eb8",
+  "manifest": "3da04818a4f750e1338a9adcb82a61fe1f70f21724f7558473887ad05f8a1f49",
+  "prefix_journal": "7f00811fa5c52dcbbf53a044e035dbd5765ff521e11e19856b14ac0f91e1f8ca",
+  "verified_results": "10c39ba777a90fc7a4af54679f29cb572d14455d51beb3e732c67d430823695b"
+ },
+ "V": {
+  "continuation_journal": "5df2fbe10cadaf4b1f78589172a8a35cd06441220ce2776c30636b7b57611304",
+  "manifest": "6992ae0b65095ed36382fc1f86f75a96cbe4ca5665e031a2358e73a117d4fd59",
+  "prefix_journal": "7fe85739cc999d6325f6f281742b25d0450168e18c94cf6e3ce06e65f50b1db2",
+  "verified_results": "107dd6344e2af7cf7ec283b0eecbe3417e941266fd7110a04aa2b1df15a9192e"
+ },
+ "W": {
+  "continuation_journal": "6d2f1e4dfdc67dffcf05f9f6614bbed68a24ab7c352f9370fcc26cc12d36970e",
+  "manifest": "41f010a85c25f69d8916dc21fe66240e932eb29526f6ae585aa6cee5b873f52b",
+  "prefix_journal": "71f6f95f6f808806c2d4cf57e52f023d2118a987bc26b24b38c185ea4bddd302",
+  "verified_results": "1c1e068e6d58c3de09c1a88a58fa330ad75bacb477260bc1bbd8242a5edc5ebc"
+ },
+ "X": {
+  "continuation_journal": "330dc3ab4fbca4289026df1b2082f1ca72d7cf28e86ac5e37ce50cd941f8c373",
+  "manifest": "d45c43fb4dd9cf68a714ecf79a7910c0ae1e17ec41841eefdae18374124efa59",
+  "prefix_journal": "9e21e61679d4f966117dc02916cf47b2d626bce7fcd0a7c8e3c5291355c4dc72",
+  "verified_results": "8a6dcdd5f573ca2df2bbfa5681f23d9cbb2579e8b3372404e98464dd01c03991"
+ },
+ "checkpoint": "google/gemma-4-31B-it",
+ "revision": "842da3794eaa0b77d5f08bae87a17459d91ff475"
+}

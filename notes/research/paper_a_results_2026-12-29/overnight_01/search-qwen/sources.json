@@ -1,0 +1,28 @@
+{
+ "D": {
+  "journal": "f2426187ad857dfe0582cb4d4bd64d7fbc7c5cdef745517f32cbb78254d079b3",
+  "manifest": "bb2148a3a98eacdb4e6d56570b85d22fec33a230e954206c5f91fda7d764d616",
+  "verified_results": "90df977e15d4a8a56174039a126badd7d9d675d978260354ff0142c2886088ec"
+ },
+ "U": {
+  "journal": "a2f341d2b64bc488b0ec166a0842fa5812ea033dee46a9c999a6dfaa25360e76",
+  "manifest": "f53d0eb5360da3b805ed9c5f3eb983a6d1274db371f3f5080f14f6348cfe87dc",
+  "verified_results": "72e0554cf766272c90715eff21ebcac644db991ce3f862f7fe80a9c72645e17a"
+ },
+ "V": {
+  "journal": "8aebd329711eb85c62963edad01c0b95caa2c401b9770bdfaa312b319461162e",
+  "manifest": "a42e0322603eb1f58fbd3c4d4af1473ac9b5b872c3e9423ed4639e2ef1daf197",
+  "verified_results": "6da00611e73dc40acfa4753ebca0bab9752eb077360f7b77920241852a291339"
+ },
+ "checkpoint": "Qwen/Qwen3.8-27B",
+ "inference": {
+  "attn": "sdpa",
+  "batch_size": 1,
+  "dtype": "bfloat16",
+  "padding": "none",
+  "python": "3.11.18",
+  "torch": "2.14.1+cu126",
+  "transformers": "5.23.0"
+ },
+ "revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0"
+}

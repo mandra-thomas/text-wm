@@ -1,5 +1,7 @@
 # Paper A experiments on prediction, goal assignment and reasoning
 
+**[Fresh replication, relevance across four models, matched reasoning and search](overnight_01/report.md)**
+
 **[Direct choices under evidential wording and independent model baselines](open_31/report.md)**
 
 **[Why glossary rankings and direct choices differ](glossary_31/report.md)**

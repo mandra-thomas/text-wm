@@ -1,0 +1,16 @@
+{
+ "bindings": "175226104c48f43fd360b6dec26f92c64ba0a6dde7a7a71ea4a617006af2e710",
+ "checkpoint": "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16",
+ "gpu_seconds": 1103,
+ "greedy": true,
+ "journal": "b4d608ddd0f08631c8d36f9098a1d0f6d74e51510bf6c62ee29136a163b3065a",
+ "manifest": "880f0b5f2105e586b0cb6fc51536c75ed08eb27261bb6746f1fd8cbae55fbe32",
+ "mode": "short",
+ "model": "ne",
+ "observations": "cdf8212c177070a0db15f742d3c2b7377b6aa599a8f12d66f27d26b9ea813a7d",
+ "precision": "bf16",
+ "revision": "bf77c3174f68ad409e1c2aa60daeb46e32d1c606",
+ "rows": 2048,
+ "snapshot": "5557c04317e50d4adc82a2b49520a28dc09a708d4528a33fdf00f009a94eeb29",
+ "token_cap": 128
+}

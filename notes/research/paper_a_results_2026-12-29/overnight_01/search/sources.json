@@ -1,0 +1,28 @@
+{
+ "D": {
+  "journal": "add04eb6e741c89bddd98fce662f6447dcfcfe889c98f8375b16aeb8e79bf5c3",
+  "manifest": "bb2148a3a98eacdb4e6d56570b85d22fec33a230e954206c5f91fda7d764d616",
+  "verified_results": "4809b082f6b75f8d6448988545cfc9b5f66750243982bf20911114f4c363f415"
+ },
+ "U": {
+  "journal": "456600d033ddd8b93c24e3ce2f2b4536e05dd69bc47080d06be787b1034e58aa",
+  "manifest": "f53d0eb5360da3b805ed9c5f3eb983a6d1274db371f3f5080f14f6348cfe87dc",
+  "verified_results": "b7652df90fce281a93a928cc10690831e2f64769be5789363e019a4a83d89f87"
+ },
+ "V": {
+  "journal": "6d6bcc8eff3cdc89ca2b6e555358b368b3ac64674db8d001d201ed3e810e984e",
+  "manifest": "a42e0322603eb1f58fbd3c4d4af1473ac9b5b872c3e9423ed4639e2ef1daf197",
+  "verified_results": "ffb38b2f71eb2472daa462f2ad1e882d096f2cda7359c20503bcd83013be99ea"
+ },
+ "checkpoint": "google/gemma-4-31B-it",
+ "inference": {
+  "attn": "sdpa",
+  "batch_size": 1,
+  "dtype": "bfloat16",
+  "padding": "none",
+  "python": "3.11.18",
+  "torch": "2.14.1+cu126",
+  "transformers": "5.23.0"
+ },
+ "revision": "842da3794eaa0b77d5f08bae87a17459d91ff475"
+}
