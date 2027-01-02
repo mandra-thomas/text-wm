@@ -1903,6 +1903,123 @@ rates,ol,shortcut_wrong_minus_right,1,4,relevant_switch,0.140625,0.0859375,0.195
 rates,ol,shortcut_wrong_minus_right,1,4,unrelated_switch,0.046875,0.0,0.09375,0.0,0.109375,0
 rates,ol,shortcut_wrong_minus_right,1,4,excess,0.09375,-0.0078125,0.1875,-0.03125,0.203125,0
 rates,ol,shortcut_wrong_minus_right,1,4,excess_all,0.09375,-0.0078125,0.1875,-0.03125,0.203125,0
+new,qwen,all,0,16,bare,0.6953125,0.6484375,0.7421875,0.6328125,0.75,0
+new,qwen,all,0,16,filler,0.609375,0.5546875,0.6640625,0.546875,0.671875,0
+new,qwen,all,0,16,unrelated,0.86328125,0.818359375,0.904296875,0.806640625,0.912109375,0
+new,qwen,all,0,16,agreement,1.0,1.0,1.0,1.0,1.0,0
+new,qwen,all,0,16,conflict,0.0078125,0.0,0.0234375,0.0,0.03125,0
+new,qwen,all,0,16,penalty,0.85546875,0.810546875,0.896484375,0.80078125,0.904296875,0
+new,qwen,all,0,16,bare_penalty,0.6875,0.640625,0.734375,0.625,0.7421875,0
+new,qwen,all,0,16,toward,0.9921875,0.9765625,1.0,0.96875,1.0,0
+new,qwen,all,0,16,reverse,0.0,0.0,0.0,0.0,0.0,0
+new,qwen,all,0,16,relevant_switch,0.9921875,0.9765625,1.0,0.96875,1.0,0
+new,qwen,all,0,16,unrelated_switch,0.1484375,0.09375,0.203125,0.0859375,0.21484375,0
+new,qwen,all,0,16,excess,0.84375,0.7890625,0.8984375,0.77734375,0.90625,0
+new,qwen,all,0,16,excess_all,0.84375,0.7890625,0.8984375,0.77734375,0.90625,0
+new,qwen,all,1,16,bare,1.0,1.0,1.0,1.0,1.0,0
+new,qwen,all,1,16,filler,1.0,1.0,1.0,1.0,1.0,0
+new,qwen,all,1,16,unrelated,1.0,1.0,1.0,1.0,1.0,0
+new,qwen,all,1,16,agreement,1.0,1.0,1.0,1.0,1.0,0
+new,qwen,all,1,16,conflict,0.99609375,0.98828125,1.0,0.984375,1.0,0
+new,qwen,all,1,16,penalty,0.00390625,0.0,0.01171875,0.0,0.015625,0
+new,qwen,all,1,16,bare_penalty,0.00390625,0.0,0.01171875,0.0,0.015625,0
+new,qwen,all,1,16,toward,0.00390625,0.0,0.01171875,0.0,0.015625,0
+new,qwen,all,1,16,reverse,0.0,0.0,0.0,0.0,0.0,0
+new,qwen,all,1,16,relevant_switch,0.00390625,0.0,0.01171875,0.0,0.015625,0
+new,qwen,all,1,16,unrelated_switch,0.0,0.0,0.0,0.0,0.0,0
+new,qwen,all,1,16,excess,0.00390625,0.0,0.01171875,0.0,0.015625,0
+new,qwen,all,1,16,excess_all,0.00390625,0.0,0.01171875,0.0,0.015625,0
+new,qwen,all,original_minus_revised,16,bare,-0.3046875,-0.3515625,-0.2578125,-0.3671875,-0.25,0
+new,qwen,all,original_minus_revised,16,filler,-0.390625,-0.4453125,-0.3359375,-0.453125,-0.328125,0
+new,qwen,all,original_minus_revised,16,unrelated,-0.13671875,-0.181640625,-0.095703125,-0.193359375,-0.087890625,0
+new,qwen,all,original_minus_revised,16,agreement,0.0,0.0,0.0,0.0,0.0,0
+new,qwen,all,original_minus_revised,16,conflict,-0.98828125,-1.0,-0.96875,-1.0,-0.96484375,0
+new,qwen,all,original_minus_revised,16,penalty,0.8515625,0.80859375,0.890625,0.798828125,0.900390625,0
+new,qwen,all,original_minus_revised,16,bare_penalty,0.68359375,0.63671875,0.7265625,0.625,0.734375,0
+new,qwen,all,original_minus_revised,16,toward,0.98828125,0.96875,1.0,0.96484375,1.0,0
+new,qwen,all,original_minus_revised,16,reverse,0.0,0.0,0.0,0.0,0.0,0
+new,qwen,all,original_minus_revised,16,relevant_switch,0.98828125,0.96875,1.0,0.96484375,1.0,0
+new,qwen,all,original_minus_revised,16,unrelated_switch,0.1484375,0.09375,0.203125,0.0859375,0.21484375,0
+new,qwen,all,original_minus_revised,16,excess,0.83984375,0.78515625,0.890625,0.77470703125,0.90234375,0
+new,qwen,all,original_minus_revised,16,excess_all,0.83984375,0.78515625,0.890625,0.77470703125,0.90234375,0
+new,qwen,revised_bare,0,16,bare,0.6953125,0.6484375,0.7421875,0.6328125,0.75,0
+new,qwen,revised_bare,0,16,filler,0.609375,0.5546875,0.6640625,0.546875,0.671875,0
+new,qwen,revised_bare,0,16,unrelated,0.86328125,0.818359375,0.904296875,0.806640625,0.912109375,0
+new,qwen,revised_bare,0,16,agreement,1.0,1.0,1.0,1.0,1.0,0
+new,qwen,revised_bare,0,16,conflict,0.0078125,0.0,0.0234375,0.0,0.03125,0
+new,qwen,revised_bare,0,16,penalty,0.85546875,0.810546875,0.896484375,0.80078125,0.904296875,0
+new,qwen,revised_bare,0,16,bare_penalty,0.6875,0.640625,0.734375,0.625,0.7421875,0
+new,qwen,revised_bare,0,16,toward,0.9921875,0.9765625,1.0,0.96875,1.0,0
+new,qwen,revised_bare,0,16,reverse,0.0,0.0,0.0,0.0,0.0,0
+new,qwen,revised_bare,0,16,relevant_switch,0.9921875,0.9765625,1.0,0.96875,1.0,0
+new,qwen,revised_bare,0,16,unrelated_switch,0.1484375,0.09375,0.203125,0.0859375,0.21484375,0
+new,qwen,revised_bare,0,16,excess,0.84375,0.7890625,0.8984375,0.77734375,0.90625,0
+new,qwen,revised_bare,0,16,excess_all,0.84375,0.7890625,0.8984375,0.77734375,0.90625,0
+new,qwen,revised_bare,1,16,bare,1.0,1.0,1.0,1.0,1.0,0
+new,qwen,revised_bare,1,16,filler,1.0,1.0,1.0,1.0,1.0,0
+new,qwen,revised_bare,1,16,unrelated,1.0,1.0,1.0,1.0,1.0,0
+new,qwen,revised_bare,1,16,agreement,1.0,1.0,1.0,1.0,1.0,0
+new,qwen,revised_bare,1,16,conflict,0.99609375,0.98828125,1.0,0.984375,1.0,0
+new,qwen,revised_bare,1,16,penalty,0.00390625,0.0,0.01171875,0.0,0.015625,0
+new,qwen,revised_bare,1,16,bare_penalty,0.00390625,0.0,0.01171875,0.0,0.015625,0
+new,qwen,revised_bare,1,16,toward,0.00390625,0.0,0.01171875,0.0,0.015625,0
+new,qwen,revised_bare,1,16,reverse,0.0,0.0,0.0,0.0,0.0,0
+new,qwen,revised_bare,1,16,relevant_switch,0.00390625,0.0,0.01171875,0.0,0.015625,0
+new,qwen,revised_bare,1,16,unrelated_switch,0.0,0.0,0.0,0.0,0.0,0
+new,qwen,revised_bare,1,16,excess,0.00390625,0.0,0.01171875,0.0,0.015625,0
+new,qwen,revised_bare,1,16,excess_all,0.00390625,0.0,0.01171875,0.0,0.015625,0
+new,qwen,revised_bare,original_minus_revised,16,bare,-0.3046875,-0.3515625,-0.2578125,-0.3671875,-0.25,0
+new,qwen,revised_bare,original_minus_revised,16,filler,-0.390625,-0.4453125,-0.3359375,-0.453125,-0.328125,0
+new,qwen,revised_bare,original_minus_revised,16,unrelated,-0.13671875,-0.181640625,-0.095703125,-0.193359375,-0.087890625,0
+new,qwen,revised_bare,original_minus_revised,16,agreement,0.0,0.0,0.0,0.0,0.0,0
+new,qwen,revised_bare,original_minus_revised,16,conflict,-0.98828125,-1.0,-0.96875,-1.0,-0.96484375,0
+new,qwen,revised_bare,original_minus_revised,16,penalty,0.8515625,0.80859375,0.890625,0.798828125,0.900390625,0
+new,qwen,revised_bare,original_minus_revised,16,bare_penalty,0.68359375,0.63671875,0.7265625,0.625,0.734375,0
+new,qwen,revised_bare,original_minus_revised,16,toward,0.98828125,0.96875,1.0,0.96484375,1.0,0
+new,qwen,revised_bare,original_minus_revised,16,reverse,0.0,0.0,0.0,0.0,0.0,0
+new,qwen,revised_bare,original_minus_revised,16,relevant_switch,0.98828125,0.96875,1.0,0.96484375,1.0,0
+new,qwen,revised_bare,original_minus_revised,16,unrelated_switch,0.1484375,0.09375,0.203125,0.0859375,0.21484375,0
+new,qwen,revised_bare,original_minus_revised,16,excess,0.83984375,0.78515625,0.890625,0.77470703125,0.90234375,0
+new,qwen,revised_bare,original_minus_revised,16,excess_all,0.83984375,0.78515625,0.890625,0.77470703125,0.90234375,0
+new,qwen,revised_strict,0,16,bare,0.6953125,0.6484375,0.7421875,0.6328125,0.75,0
+new,qwen,revised_strict,0,16,filler,0.609375,0.5546875,0.6640625,0.546875,0.671875,0
+new,qwen,revised_strict,0,16,unrelated,0.86328125,0.818359375,0.904296875,0.806640625,0.912109375,0
+new,qwen,revised_strict,0,16,agreement,1.0,1.0,1.0,1.0,1.0,0
+new,qwen,revised_strict,0,16,conflict,0.0078125,0.0,0.0234375,0.0,0.03125,0
+new,qwen,revised_strict,0,16,penalty,0.85546875,0.810546875,0.896484375,0.80078125,0.904296875,0
+new,qwen,revised_strict,0,16,bare_penalty,0.6875,0.640625,0.734375,0.625,0.7421875,0
+new,qwen,revised_strict,0,16,toward,0.9921875,0.9765625,1.0,0.96875,1.0,0
+new,qwen,revised_strict,0,16,reverse,0.0,0.0,0.0,0.0,0.0,0
+new,qwen,revised_strict,0,16,relevant_switch,0.9921875,0.9765625,1.0,0.96875,1.0,0
+new,qwen,revised_strict,0,16,unrelated_switch,0.1484375,0.09375,0.203125,0.0859375,0.21484375,0
+new,qwen,revised_strict,0,16,excess,0.84375,0.7890625,0.8984375,0.77734375,0.90625,0
+new,qwen,revised_strict,0,16,excess_all,0.84375,0.7890625,0.8984375,0.77734375,0.90625,0
+new,qwen,revised_strict,1,16,bare,1.0,1.0,1.0,1.0,1.0,0
+new,qwen,revised_strict,1,16,filler,1.0,1.0,1.0,1.0,1.0,0
+new,qwen,revised_strict,1,16,unrelated,1.0,1.0,1.0,1.0,1.0,0
+new,qwen,revised_strict,1,16,agreement,1.0,1.0,1.0,1.0,1.0,0
+new,qwen,revised_strict,1,16,conflict,0.99609375,0.98828125,1.0,0.984375,1.0,0
+new,qwen,revised_strict,1,16,penalty,0.00390625,0.0,0.01171875,0.0,0.015625,0
+new,qwen,revised_strict,1,16,bare_penalty,0.00390625,0.0,0.01171875,0.0,0.015625,0
+new,qwen,revised_strict,1,16,toward,0.00390625,0.0,0.01171875,0.0,0.015625,0
+new,qwen,revised_strict,1,16,reverse,0.0,0.0,0.0,0.0,0.0,0
+new,qwen,revised_strict,1,16,relevant_switch,0.00390625,0.0,0.01171875,0.0,0.015625,0
+new,qwen,revised_strict,1,16,unrelated_switch,0.0,0.0,0.0,0.0,0.0,0
+new,qwen,revised_strict,1,16,excess,0.00390625,0.0,0.01171875,0.0,0.015625,0
+new,qwen,revised_strict,1,16,excess_all,0.00390625,0.0,0.01171875,0.0,0.015625,0
+new,qwen,revised_strict,original_minus_revised,16,bare,-0.3046875,-0.3515625,-0.2578125,-0.3671875,-0.25,0
+new,qwen,revised_strict,original_minus_revised,16,filler,-0.390625,-0.4453125,-0.3359375,-0.453125,-0.328125,0
+new,qwen,revised_strict,original_minus_revised,16,unrelated,-0.13671875,-0.181640625,-0.095703125,-0.193359375,-0.087890625,0
+new,qwen,revised_strict,original_minus_revised,16,agreement,0.0,0.0,0.0,0.0,0.0,0
+new,qwen,revised_strict,original_minus_revised,16,conflict,-0.98828125,-1.0,-0.96875,-1.0,-0.96484375,0
+new,qwen,revised_strict,original_minus_revised,16,penalty,0.8515625,0.80859375,0.890625,0.798828125,0.900390625,0
+new,qwen,revised_strict,original_minus_revised,16,bare_penalty,0.68359375,0.63671875,0.7265625,0.625,0.734375,0
+new,qwen,revised_strict,original_minus_revised,16,toward,0.98828125,0.96875,1.0,0.96484375,1.0,0
+new,qwen,revised_strict,original_minus_revised,16,reverse,0.0,0.0,0.0,0.0,0.0,0
+new,qwen,revised_strict,original_minus_revised,16,relevant_switch,0.98828125,0.96875,1.0,0.96484375,1.0,0
+new,qwen,revised_strict,original_minus_revised,16,unrelated_switch,0.1484375,0.09375,0.203125,0.0859375,0.21484375,0
+new,qwen,revised_strict,original_minus_revised,16,excess,0.83984375,0.78515625,0.890625,0.77470703125,0.90234375,0
+new,qwen,revised_strict,original_minus_revised,16,excess_all,0.83984375,0.78515625,0.890625,0.77470703125,0.90234375,0
 archive,gemma minus ms,all,paired_models,16,interaction,0.75,0.673828125,0.822265625,0.65625,0.8359375,0
 archive,gemma minus ms,all,paired_models,16,revised_penalty,-0.28515625,-0.337890625,-0.232421875,-0.34765625,-0.220703125,0
 archive,gemma minus ms,all,paired_models,16,bare_interaction,0.87109375,0.73828125,0.9921875,0.70703125,1.01953125,0
@@ -1935,7 +2052,19 @@ new,gemma minus ol,all,paired_models,32,interaction,0.7255859375,0.671875,0.7812
 new,gemma minus ol,all,paired_models,32,revised_penalty,-0.34765625,-0.3974609375,-0.2978515625,-0.4091796875,-0.2861328125,0
 new,gemma minus ol,all,paired_models,32,bare_interaction,0.75390625,0.69921875,0.80859375,0.685546875,0.822265625,0
 new,gemma minus ol,all,paired_models,32,switch_reduction,0.533203125,0.453125,0.6094238281249993,0.43359375,0.625,0
+new,gemma minus qwen,all,paired_models,16,interaction,0.05859375,-0.00390625,0.119140625,-0.017578125,0.1328125,0
+new,gemma minus qwen,all,paired_models,16,revised_penalty,-0.00390625,-0.01171875,0.0,-0.015625,0.0,0
+new,gemma minus qwen,all,paired_models,16,bare_interaction,0.2578125,0.2109375,0.3046875,0.19921875,0.3125,0
+new,gemma minus qwen,all,paired_models,16,switch_reduction,0.0390625,-0.05078125,0.12109375,-0.07421875,0.13671875,0
 new,ms minus ol,all,paired_models,16,interaction,-0.08203125,-0.193359375,0.0390625,-0.220068359375,0.07163085937500213,0
 new,ms minus ol,all,paired_models,16,revised_penalty,-0.162109375,-0.28515625,-0.048828125,-0.31640625,-0.021484375,0
 new,ms minus ol,all,paired_models,16,bare_interaction,-0.1328125,-0.29296875,0.03125,-0.3203125,0.07421875,0
 new,ms minus ol,all,paired_models,16,switch_reduction,-0.45841931140044956,-0.5921223735450188,-0.3172056970330128,-0.6166777726715686,-0.2834637979822834,0
+new,ms minus qwen,all,paired_models,16,interaction,-0.744140625,-0.83203125,-0.654296875,-0.8515625,-0.630859375,0
+new,ms minus qwen,all,paired_models,16,revised_penalty,0.158203125,0.072265625,0.25390625,0.0546875,0.28125,0
+new,ms minus qwen,all,paired_models,16,bare_interaction,-0.609375,-0.73828125,-0.4765625,-0.76953125,-0.44921875,0
+new,ms minus qwen,all,paired_models,16,switch_reduction,-0.9427943114004496,-1.0367065161908138,-0.8533056289584047,-1.0559370394781948,-0.8355135569852934,0
+new,ol minus qwen,all,paired_models,16,interaction,-0.662109375,-0.755859375,-0.5625,-0.775390625,-0.541015625,0
+new,ol minus qwen,all,paired_models,16,revised_penalty,0.3203125,0.2421875,0.40234375,0.224609375,0.421875,0
+new,ol minus qwen,all,paired_models,16,bare_interaction,-0.4765625,-0.5546875,-0.40234375,-0.5703125,-0.38671875,0
+new,ol minus qwen,all,paired_models,16,switch_reduction,-0.484375,-0.59765625,-0.375,-0.625,-0.3515625,0
