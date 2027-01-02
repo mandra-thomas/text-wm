@@ -1,6 +1,6 @@
 # Completed Gemma choices across evidence strengths
 
-**Partial.** Verified 4,608 of 11,520 fixed-denominator choices. Each batch contains whole scenario blocks. The denominator-20 baseline and available denominator-100 bridge are separate.
+**Partial.** Verified 8,064 of 11,520 fixed-denominator choices. Each batch contains whole scenario blocks. The denominator-20 baseline and available denominator-100 bridge are separate.
 
 ## Change from 99% to 99.9% reliability
 
