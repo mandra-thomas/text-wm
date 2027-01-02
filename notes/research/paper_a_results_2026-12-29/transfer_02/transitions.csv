@@ -2334,11 +2334,11 @@ confirmation,gemma,state,order,0,filler,128,128,124,0.03125,,124,4,0,0,0,0,0,0,0
 confirmation,gemma,state,order,1,agreement,128,128,128,0.0,,128,0,0,0,0,0,0,0,0
 confirmation,gemma,state,order,1,conflict,128,1,10,-0.0703125,-0.10546875,0,1,0,10,117,0,0,0,0
 confirmation,gemma,state,order,1,unrelated,256,255,246,0.03515625,,245,10,0,1,0,0,0,0,0
-confirmation,qwen,code,all,all,agreement,128,128,128,0.0,,128,0,0,0,0,0,0,0,0
-confirmation,qwen,code,all,all,bare,64,64,64,0.0,,64,0,0,0,0,0,0,0,0
-confirmation,qwen,code,all,all,conflict,128,128,127,0.0078125,0.0078125,127,1,0,0,0,0,0,0,0
-confirmation,qwen,code,all,all,filler,64,64,64,0.0,,64,0,0,0,0,0,0,0,0
-confirmation,qwen,code,all,all,unrelated,256,256,256,0.0,,256,0,0,0,0,0,0,0,0
+confirmation,qwen,code,all,all,agreement,256,256,256,0.0,,256,0,0,0,0,0,0,0,0
+confirmation,qwen,code,all,all,bare,128,128,128,0.0,,128,0,0,0,0,0,0,0,0
+confirmation,qwen,code,all,all,conflict,256,250,249,0.00390625,0.00390625,244,6,0,5,1,0,0,0,0
+confirmation,qwen,code,all,all,filler,128,128,128,0.0,,128,0,0,0,0,0,0,0,0
+confirmation,qwen,code,all,all,unrelated,512,512,512,0.0,,512,0,0,0,0,0,0,0,0
 confirmation,qwen,code,block,0,agreement,8,8,8,0.0,,8,0,0,0,0,0,0,0,0
 confirmation,qwen,code,block,0,bare,4,4,4,0.0,,4,0,0,0,0,0,0,0,0
 confirmation,qwen,code,block,0,conflict,8,8,8,0.0,0.0,8,0,0,0,0,0,0,0,0
@@ -2379,16 +2379,96 @@ confirmation,qwen,code,block,15,bare,4,4,4,0.0,,4,0,0,0,0,0,0,0,0
 confirmation,qwen,code,block,15,conflict,8,8,8,0.0,0.0,8,0,0,0,0,0,0,0,0
 confirmation,qwen,code,block,15,filler,4,4,4,0.0,,4,0,0,0,0,0,0,0,0
 confirmation,qwen,code,block,15,unrelated,16,16,16,0.0,,16,0,0,0,0,0,0,0,0
+confirmation,qwen,code,block,16,agreement,8,8,8,0.0,,8,0,0,0,0,0,0,0,0
+confirmation,qwen,code,block,16,bare,4,4,4,0.0,,4,0,0,0,0,0,0,0,0
+confirmation,qwen,code,block,16,conflict,8,8,8,0.0,0.0,8,0,0,0,0,0,0,0,0
+confirmation,qwen,code,block,16,filler,4,4,4,0.0,,4,0,0,0,0,0,0,0,0
+confirmation,qwen,code,block,16,unrelated,16,16,16,0.0,,16,0,0,0,0,0,0,0,0
+confirmation,qwen,code,block,17,agreement,8,8,8,0.0,,8,0,0,0,0,0,0,0,0
+confirmation,qwen,code,block,17,bare,4,4,4,0.0,,4,0,0,0,0,0,0,0,0
+confirmation,qwen,code,block,17,conflict,8,8,8,0.0,0.0,8,0,0,0,0,0,0,0,0
+confirmation,qwen,code,block,17,filler,4,4,4,0.0,,4,0,0,0,0,0,0,0,0
+confirmation,qwen,code,block,17,unrelated,16,16,16,0.0,,16,0,0,0,0,0,0,0,0
+confirmation,qwen,code,block,18,agreement,8,8,8,0.0,,8,0,0,0,0,0,0,0,0
+confirmation,qwen,code,block,18,bare,4,4,4,0.0,,4,0,0,0,0,0,0,0,0
+confirmation,qwen,code,block,18,conflict,8,8,8,0.0,0.0,8,0,0,0,0,0,0,0,0
+confirmation,qwen,code,block,18,filler,4,4,4,0.0,,4,0,0,0,0,0,0,0,0
+confirmation,qwen,code,block,18,unrelated,16,16,16,0.0,,16,0,0,0,0,0,0,0,0
+confirmation,qwen,code,block,19,agreement,8,8,8,0.0,,8,0,0,0,0,0,0,0,0
+confirmation,qwen,code,block,19,bare,4,4,4,0.0,,4,0,0,0,0,0,0,0,0
+confirmation,qwen,code,block,19,conflict,8,8,8,0.0,0.0,8,0,0,0,0,0,0,0,0
+confirmation,qwen,code,block,19,filler,4,4,4,0.0,,4,0,0,0,0,0,0,0,0
+confirmation,qwen,code,block,19,unrelated,16,16,16,0.0,,16,0,0,0,0,0,0,0,0
 confirmation,qwen,code,block,2,agreement,8,8,8,0.0,,8,0,0,0,0,0,0,0,0
 confirmation,qwen,code,block,2,bare,4,4,4,0.0,,4,0,0,0,0,0,0,0,0
 confirmation,qwen,code,block,2,conflict,8,8,8,0.0,0.0,8,0,0,0,0,0,0,0,0
 confirmation,qwen,code,block,2,filler,4,4,4,0.0,,4,0,0,0,0,0,0,0,0
 confirmation,qwen,code,block,2,unrelated,16,16,16,0.0,,16,0,0,0,0,0,0,0,0
+confirmation,qwen,code,block,20,agreement,8,8,8,0.0,,8,0,0,0,0,0,0,0,0
+confirmation,qwen,code,block,20,bare,4,4,4,0.0,,4,0,0,0,0,0,0,0,0
+confirmation,qwen,code,block,20,conflict,8,8,7,0.125,0.125,7,1,0,0,0,0,0,0,0
+confirmation,qwen,code,block,20,filler,4,4,4,0.0,,4,0,0,0,0,0,0,0,0
+confirmation,qwen,code,block,20,unrelated,16,16,16,0.0,,16,0,0,0,0,0,0,0,0
+confirmation,qwen,code,block,21,agreement,8,8,8,0.0,,8,0,0,0,0,0,0,0,0
+confirmation,qwen,code,block,21,bare,4,4,4,0.0,,4,0,0,0,0,0,0,0,0
+confirmation,qwen,code,block,21,conflict,8,8,8,0.0,0.0,8,0,0,0,0,0,0,0,0
+confirmation,qwen,code,block,21,filler,4,4,4,0.0,,4,0,0,0,0,0,0,0,0
+confirmation,qwen,code,block,21,unrelated,16,16,16,0.0,,16,0,0,0,0,0,0,0,0
+confirmation,qwen,code,block,22,agreement,8,8,8,0.0,,8,0,0,0,0,0,0,0,0
+confirmation,qwen,code,block,22,bare,4,4,4,0.0,,4,0,0,0,0,0,0,0,0
+confirmation,qwen,code,block,22,conflict,8,7,8,-0.125,-0.125,7,0,0,1,0,0,0,0,0
+confirmation,qwen,code,block,22,filler,4,4,4,0.0,,4,0,0,0,0,0,0,0,0
+confirmation,qwen,code,block,22,unrelated,16,16,16,0.0,,16,0,0,0,0,0,0,0,0
+confirmation,qwen,code,block,23,agreement,8,8,8,0.0,,8,0,0,0,0,0,0,0,0
+confirmation,qwen,code,block,23,bare,4,4,4,0.0,,4,0,0,0,0,0,0,0,0
+confirmation,qwen,code,block,23,conflict,8,8,8,0.0,0.0,8,0,0,0,0,0,0,0,0
+confirmation,qwen,code,block,23,filler,4,4,4,0.0,,4,0,0,0,0,0,0,0,0
+confirmation,qwen,code,block,23,unrelated,16,16,16,0.0,,16,0,0,0,0,0,0,0,0
+confirmation,qwen,code,block,24,agreement,8,8,8,0.0,,8,0,0,0,0,0,0,0,0
+confirmation,qwen,code,block,24,bare,4,4,4,0.0,,4,0,0,0,0,0,0,0,0
+confirmation,qwen,code,block,24,conflict,8,8,8,0.0,0.0,8,0,0,0,0,0,0,0,0
+confirmation,qwen,code,block,24,filler,4,4,4,0.0,,4,0,0,0,0,0,0,0,0
+confirmation,qwen,code,block,24,unrelated,16,16,16,0.0,,16,0,0,0,0,0,0,0,0
+confirmation,qwen,code,block,25,agreement,8,8,8,0.0,,8,0,0,0,0,0,0,0,0
+confirmation,qwen,code,block,25,bare,4,4,4,0.0,,4,0,0,0,0,0,0,0,0
+confirmation,qwen,code,block,25,conflict,8,8,8,0.0,0.0,8,0,0,0,0,0,0,0,0
+confirmation,qwen,code,block,25,filler,4,4,4,0.0,,4,0,0,0,0,0,0,0,0
+confirmation,qwen,code,block,25,unrelated,16,16,16,0.0,,16,0,0,0,0,0,0,0,0
+confirmation,qwen,code,block,26,agreement,8,8,8,0.0,,8,0,0,0,0,0,0,0,0
+confirmation,qwen,code,block,26,bare,4,4,4,0.0,,4,0,0,0,0,0,0,0,0
+confirmation,qwen,code,block,26,conflict,8,8,8,0.0,0.0,8,0,0,0,0,0,0,0,0
+confirmation,qwen,code,block,26,filler,4,4,4,0.0,,4,0,0,0,0,0,0,0,0
+confirmation,qwen,code,block,26,unrelated,16,16,16,0.0,,16,0,0,0,0,0,0,0,0
+confirmation,qwen,code,block,27,agreement,8,8,8,0.0,,8,0,0,0,0,0,0,0,0
+confirmation,qwen,code,block,27,bare,4,4,4,0.0,,4,0,0,0,0,0,0,0,0
+confirmation,qwen,code,block,27,conflict,8,8,8,0.0,0.0,8,0,0,0,0,0,0,0,0
+confirmation,qwen,code,block,27,filler,4,4,4,0.0,,4,0,0,0,0,0,0,0,0
+confirmation,qwen,code,block,27,unrelated,16,16,16,0.0,,16,0,0,0,0,0,0,0,0
+confirmation,qwen,code,block,28,agreement,8,8,8,0.0,,8,0,0,0,0,0,0,0,0
+confirmation,qwen,code,block,28,bare,4,4,4,0.0,,4,0,0,0,0,0,0,0,0
+confirmation,qwen,code,block,28,conflict,8,4,5,-0.125,-0.125,2,2,0,3,1,0,0,0,0
+confirmation,qwen,code,block,28,filler,4,4,4,0.0,,4,0,0,0,0,0,0,0,0
+confirmation,qwen,code,block,28,unrelated,16,16,16,0.0,,16,0,0,0,0,0,0,0,0
+confirmation,qwen,code,block,29,agreement,8,8,8,0.0,,8,0,0,0,0,0,0,0,0
+confirmation,qwen,code,block,29,bare,4,4,4,0.0,,4,0,0,0,0,0,0,0,0
+confirmation,qwen,code,block,29,conflict,8,8,8,0.0,0.0,8,0,0,0,0,0,0,0,0
+confirmation,qwen,code,block,29,filler,4,4,4,0.0,,4,0,0,0,0,0,0,0,0
+confirmation,qwen,code,block,29,unrelated,16,16,16,0.0,,16,0,0,0,0,0,0,0,0
 confirmation,qwen,code,block,3,agreement,8,8,8,0.0,,8,0,0,0,0,0,0,0,0
 confirmation,qwen,code,block,3,bare,4,4,4,0.0,,4,0,0,0,0,0,0,0,0
 confirmation,qwen,code,block,3,conflict,8,8,8,0.0,0.0,8,0,0,0,0,0,0,0,0
 confirmation,qwen,code,block,3,filler,4,4,4,0.0,,4,0,0,0,0,0,0,0,0
 confirmation,qwen,code,block,3,unrelated,16,16,16,0.0,,16,0,0,0,0,0,0,0,0
+confirmation,qwen,code,block,30,agreement,8,8,8,0.0,,8,0,0,0,0,0,0,0,0
+confirmation,qwen,code,block,30,bare,4,4,4,0.0,,4,0,0,0,0,0,0,0,0
+confirmation,qwen,code,block,30,conflict,8,7,8,-0.125,-0.125,7,0,0,1,0,0,0,0,0
+confirmation,qwen,code,block,30,filler,4,4,4,0.0,,4,0,0,0,0,0,0,0,0
+confirmation,qwen,code,block,30,unrelated,16,16,16,0.0,,16,0,0,0,0,0,0,0,0
+confirmation,qwen,code,block,31,agreement,8,8,8,0.0,,8,0,0,0,0,0,0,0,0
+confirmation,qwen,code,block,31,bare,4,4,4,0.0,,4,0,0,0,0,0,0,0,0
+confirmation,qwen,code,block,31,conflict,8,8,6,0.25,0.25,6,2,0,0,0,0,0,0,0
+confirmation,qwen,code,block,31,filler,4,4,4,0.0,,4,0,0,0,0,0,0,0,0
+confirmation,qwen,code,block,31,unrelated,16,16,16,0.0,,16,0,0,0,0,0,0,0,0
 confirmation,qwen,code,block,4,agreement,8,8,8,0.0,,8,0,0,0,0,0,0,0,0
 confirmation,qwen,code,block,4,bare,4,4,4,0.0,,4,0,0,0,0,0,0,0,0
 confirmation,qwen,code,block,4,conflict,8,8,8,0.0,0.0,8,0,0,0,0,0,0,0,0
@@ -2419,71 +2499,71 @@ confirmation,qwen,code,block,9,bare,4,4,4,0.0,,4,0,0,0,0,0,0,0,0
 confirmation,qwen,code,block,9,conflict,8,8,8,0.0,0.0,8,0,0,0,0,0,0,0,0
 confirmation,qwen,code,block,9,filler,4,4,4,0.0,,4,0,0,0,0,0,0,0,0
 confirmation,qwen,code,block,9,unrelated,16,16,16,0.0,,16,0,0,0,0,0,0,0,0
-confirmation,qwen,code,crossed,"(-1, -1, -1)",agreement,16,16,16,0.0,,16,0,0,0,0,0,0,0,0
-confirmation,qwen,code,crossed,"(-1, -1, -1)",conflict,16,16,16,0.0,0.0,16,0,0,0,0,0,0,0,0
-confirmation,qwen,code,crossed,"(-1, -1, -1)",unrelated,32,32,32,0.0,,32,0,0,0,0,0,0,0,0
-confirmation,qwen,code,crossed,"(-1, -1, 0)",bare,16,16,16,0.0,,16,0,0,0,0,0,0,0,0
-confirmation,qwen,code,crossed,"(-1, -1, 0)",filler,16,16,16,0.0,,16,0,0,0,0,0,0,0,0
-confirmation,qwen,code,crossed,"(-1, -1, 1)",agreement,16,16,16,0.0,,16,0,0,0,0,0,0,0,0
-confirmation,qwen,code,crossed,"(-1, -1, 1)",conflict,16,16,16,0.0,0.0,16,0,0,0,0,0,0,0,0
-confirmation,qwen,code,crossed,"(-1, -1, 1)",unrelated,32,32,32,0.0,,32,0,0,0,0,0,0,0,0
-confirmation,qwen,code,crossed,"(-1, 1, -1)",agreement,16,16,16,0.0,,16,0,0,0,0,0,0,0,0
-confirmation,qwen,code,crossed,"(-1, 1, -1)",conflict,16,16,16,0.0,0.0,16,0,0,0,0,0,0,0,0
-confirmation,qwen,code,crossed,"(-1, 1, -1)",unrelated,32,32,32,0.0,,32,0,0,0,0,0,0,0,0
-confirmation,qwen,code,crossed,"(-1, 1, 0)",bare,16,16,16,0.0,,16,0,0,0,0,0,0,0,0
-confirmation,qwen,code,crossed,"(-1, 1, 0)",filler,16,16,16,0.0,,16,0,0,0,0,0,0,0,0
-confirmation,qwen,code,crossed,"(-1, 1, 1)",agreement,16,16,16,0.0,,16,0,0,0,0,0,0,0,0
-confirmation,qwen,code,crossed,"(-1, 1, 1)",conflict,16,16,15,0.0625,0.0625,15,1,0,0,0,0,0,0,0
-confirmation,qwen,code,crossed,"(-1, 1, 1)",unrelated,32,32,32,0.0,,32,0,0,0,0,0,0,0,0
-confirmation,qwen,code,crossed,"(1, -1, -1)",agreement,16,16,16,0.0,,16,0,0,0,0,0,0,0,0
-confirmation,qwen,code,crossed,"(1, -1, -1)",conflict,16,16,16,0.0,0.0,16,0,0,0,0,0,0,0,0
-confirmation,qwen,code,crossed,"(1, -1, -1)",unrelated,32,32,32,0.0,,32,0,0,0,0,0,0,0,0
-confirmation,qwen,code,crossed,"(1, -1, 0)",bare,16,16,16,0.0,,16,0,0,0,0,0,0,0,0
-confirmation,qwen,code,crossed,"(1, -1, 0)",filler,16,16,16,0.0,,16,0,0,0,0,0,0,0,0
-confirmation,qwen,code,crossed,"(1, -1, 1)",agreement,16,16,16,0.0,,16,0,0,0,0,0,0,0,0
-confirmation,qwen,code,crossed,"(1, -1, 1)",conflict,16,16,16,0.0,0.0,16,0,0,0,0,0,0,0,0
-confirmation,qwen,code,crossed,"(1, -1, 1)",unrelated,32,32,32,0.0,,32,0,0,0,0,0,0,0,0
-confirmation,qwen,code,crossed,"(1, 1, -1)",agreement,16,16,16,0.0,,16,0,0,0,0,0,0,0,0
-confirmation,qwen,code,crossed,"(1, 1, -1)",conflict,16,16,16,0.0,0.0,16,0,0,0,0,0,0,0,0
-confirmation,qwen,code,crossed,"(1, 1, -1)",unrelated,32,32,32,0.0,,32,0,0,0,0,0,0,0,0
-confirmation,qwen,code,crossed,"(1, 1, 0)",bare,16,16,16,0.0,,16,0,0,0,0,0,0,0,0
-confirmation,qwen,code,crossed,"(1, 1, 0)",filler,16,16,16,0.0,,16,0,0,0,0,0,0,0,0
-confirmation,qwen,code,crossed,"(1, 1, 1)",agreement,16,16,16,0.0,,16,0,0,0,0,0,0,0,0
-confirmation,qwen,code,crossed,"(1, 1, 1)",conflict,16,16,16,0.0,0.0,16,0,0,0,0,0,0,0,0
-confirmation,qwen,code,crossed,"(1, 1, 1)",unrelated,32,32,32,0.0,,32,0,0,0,0,0,0,0,0
-confirmation,qwen,code,direction,-1,agreement,64,64,64,0.0,,64,0,0,0,0,0,0,0,0
-confirmation,qwen,code,direction,-1,bare,32,32,32,0.0,,32,0,0,0,0,0,0,0,0
-confirmation,qwen,code,direction,-1,conflict,64,64,63,0.015625,0.015625,63,1,0,0,0,0,0,0,0
-confirmation,qwen,code,direction,-1,filler,32,32,32,0.0,,32,0,0,0,0,0,0,0,0
-confirmation,qwen,code,direction,-1,unrelated,128,128,128,0.0,,128,0,0,0,0,0,0,0,0
-confirmation,qwen,code,direction,1,agreement,64,64,64,0.0,,64,0,0,0,0,0,0,0,0
-confirmation,qwen,code,direction,1,bare,32,32,32,0.0,,32,0,0,0,0,0,0,0,0
-confirmation,qwen,code,direction,1,conflict,64,64,64,0.0,0.0,64,0,0,0,0,0,0,0,0
-confirmation,qwen,code,direction,1,filler,32,32,32,0.0,,32,0,0,0,0,0,0,0,0
-confirmation,qwen,code,direction,1,unrelated,128,128,128,0.0,,128,0,0,0,0,0,0,0,0
-confirmation,qwen,code,letter,-1,agreement,64,64,64,0.0,,64,0,0,0,0,0,0,0,0
-confirmation,qwen,code,letter,-1,bare,32,32,32,0.0,,32,0,0,0,0,0,0,0,0
-confirmation,qwen,code,letter,-1,conflict,64,64,64,0.0,0.0,64,0,0,0,0,0,0,0,0
-confirmation,qwen,code,letter,-1,filler,32,32,32,0.0,,32,0,0,0,0,0,0,0,0
-confirmation,qwen,code,letter,-1,unrelated,128,128,128,0.0,,128,0,0,0,0,0,0,0,0
-confirmation,qwen,code,letter,1,agreement,64,64,64,0.0,,64,0,0,0,0,0,0,0,0
-confirmation,qwen,code,letter,1,bare,32,32,32,0.0,,32,0,0,0,0,0,0,0,0
-confirmation,qwen,code,letter,1,conflict,64,64,63,0.015625,0.015625,63,1,0,0,0,0,0,0,0
-confirmation,qwen,code,letter,1,filler,32,32,32,0.0,,32,0,0,0,0,0,0,0,0
-confirmation,qwen,code,letter,1,unrelated,128,128,128,0.0,,128,0,0,0,0,0,0,0,0
-confirmation,qwen,code,order,-1,agreement,64,64,64,0.0,,64,0,0,0,0,0,0,0,0
-confirmation,qwen,code,order,-1,conflict,64,64,64,0.0,0.0,64,0,0,0,0,0,0,0,0
-confirmation,qwen,code,order,-1,unrelated,128,128,128,0.0,,128,0,0,0,0,0,0,0,0
-confirmation,qwen,code,order,0,bare,64,64,64,0.0,,64,0,0,0,0,0,0,0,0
-confirmation,qwen,code,order,0,filler,64,64,64,0.0,,64,0,0,0,0,0,0,0,0
-confirmation,qwen,code,order,1,agreement,64,64,64,0.0,,64,0,0,0,0,0,0,0,0
-confirmation,qwen,code,order,1,conflict,64,64,63,0.015625,0.015625,63,1,0,0,0,0,0,0,0
-confirmation,qwen,code,order,1,unrelated,128,128,128,0.0,,128,0,0,0,0,0,0,0,0
-confirmation,qwen,state,all,all,agreement,128,128,128,0.0,,128,0,0,0,0,0,0,0,0
-confirmation,qwen,state,all,all,bare,64,64,25,0.609375,,25,39,0,0,0,0,0,0,0
-confirmation,qwen,state,all,all,conflict,128,0,2,-0.015625,-0.2421875,0,0,0,2,126,0,0,0,0
-confirmation,qwen,state,all,all,filler,64,64,14,0.78125,,14,50,0,0,0,0,0,0,0
-confirmation,qwen,state,all,all,unrelated,256,250,192,0.2265625,,190,60,0,2,4,0,0,0,0
+confirmation,qwen,code,crossed,"(-1, -1, -1)",agreement,32,32,32,0.0,,32,0,0,0,0,0,0,0,0
+confirmation,qwen,code,crossed,"(-1, -1, -1)",conflict,32,31,32,-0.03125,-0.03125,31,0,0,1,0,0,0,0,0
+confirmation,qwen,code,crossed,"(-1, -1, -1)",unrelated,64,64,64,0.0,,64,0,0,0,0,0,0,0,0
+confirmation,qwen,code,crossed,"(-1, -1, 0)",bare,32,32,32,0.0,,32,0,0,0,0,0,0,0,0
+confirmation,qwen,code,crossed,"(-1, -1, 0)",filler,32,32,32,0.0,,32,0,0,0,0,0,0,0,0
+confirmation,qwen,code,crossed,"(-1, -1, 1)",agreement,32,32,32,0.0,,32,0,0,0,0,0,0,0,0
+confirmation,qwen,code,crossed,"(-1, -1, 1)",conflict,32,30,31,-0.03125,-0.03125,30,0,0,1,1,0,0,0,0
+confirmation,qwen,code,crossed,"(-1, -1, 1)",unrelated,64,64,64,0.0,,64,0,0,0,0,0,0,0,0
+confirmation,qwen,code,crossed,"(-1, 1, -1)",agreement,32,32,32,0.0,,32,0,0,0,0,0,0,0,0
+confirmation,qwen,code,crossed,"(-1, 1, -1)",conflict,32,32,31,0.03125,0.03125,31,1,0,0,0,0,0,0,0
+confirmation,qwen,code,crossed,"(-1, 1, -1)",unrelated,64,64,64,0.0,,64,0,0,0,0,0,0,0,0
+confirmation,qwen,code,crossed,"(-1, 1, 0)",bare,32,32,32,0.0,,32,0,0,0,0,0,0,0,0
+confirmation,qwen,code,crossed,"(-1, 1, 0)",filler,32,32,32,0.0,,32,0,0,0,0,0,0,0,0
+confirmation,qwen,code,crossed,"(-1, 1, 1)",agreement,32,32,32,0.0,,32,0,0,0,0,0,0,0,0
+confirmation,qwen,code,crossed,"(-1, 1, 1)",conflict,32,30,31,-0.03125,-0.03125,29,1,0,2,0,0,0,0,0
+confirmation,qwen,code,crossed,"(-1, 1, 1)",unrelated,64,64,64,0.0,,64,0,0,0,0,0,0,0,0
+confirmation,qwen,code,crossed,"(1, -1, -1)",agreement,32,32,32,0.0,,32,0,0,0,0,0,0,0,0
+confirmation,qwen,code,crossed,"(1, -1, -1)",conflict,32,32,31,0.03125,0.03125,31,1,0,0,0,0,0,0,0
+confirmation,qwen,code,crossed,"(1, -1, -1)",unrelated,64,64,64,0.0,,64,0,0,0,0,0,0,0,0
+confirmation,qwen,code,crossed,"(1, -1, 0)",bare,32,32,32,0.0,,32,0,0,0,0,0,0,0,0
+confirmation,qwen,code,crossed,"(1, -1, 0)",filler,32,32,32,0.0,,32,0,0,0,0,0,0,0,0
+confirmation,qwen,code,crossed,"(1, -1, 1)",agreement,32,32,32,0.0,,32,0,0,0,0,0,0,0,0
+confirmation,qwen,code,crossed,"(1, -1, 1)",conflict,32,32,31,0.03125,0.03125,31,1,0,0,0,0,0,0,0
+confirmation,qwen,code,crossed,"(1, -1, 1)",unrelated,64,64,64,0.0,,64,0,0,0,0,0,0,0,0
+confirmation,qwen,code,crossed,"(1, 1, -1)",agreement,32,32,32,0.0,,32,0,0,0,0,0,0,0,0
+confirmation,qwen,code,crossed,"(1, 1, -1)",conflict,32,32,31,0.03125,0.03125,31,1,0,0,0,0,0,0,0
+confirmation,qwen,code,crossed,"(1, 1, -1)",unrelated,64,64,64,0.0,,64,0,0,0,0,0,0,0,0
+confirmation,qwen,code,crossed,"(1, 1, 0)",bare,32,32,32,0.0,,32,0,0,0,0,0,0,0,0
+confirmation,qwen,code,crossed,"(1, 1, 0)",filler,32,32,32,0.0,,32,0,0,0,0,0,0,0,0
+confirmation,qwen,code,crossed,"(1, 1, 1)",agreement,32,32,32,0.0,,32,0,0,0,0,0,0,0,0
+confirmation,qwen,code,crossed,"(1, 1, 1)",conflict,32,31,31,0.0,0.0,30,1,0,1,0,0,0,0,0
+confirmation,qwen,code,crossed,"(1, 1, 1)",unrelated,64,64,64,0.0,,64,0,0,0,0,0,0,0,0
+confirmation,qwen,code,direction,-1,agreement,128,128,128,0.0,,128,0,0,0,0,0,0,0,0
+confirmation,qwen,code,direction,-1,bare,64,64,64,0.0,,64,0,0,0,0,0,0,0,0
+confirmation,qwen,code,direction,-1,conflict,128,123,125,-0.015625,-0.015625,121,2,0,4,1,0,0,0,0
+confirmation,qwen,code,direction,-1,filler,64,64,64,0.0,,64,0,0,0,0,0,0,0,0
+confirmation,qwen,code,direction,-1,unrelated,256,256,256,0.0,,256,0,0,0,0,0,0,0,0
+confirmation,qwen,code,direction,1,agreement,128,128,128,0.0,,128,0,0,0,0,0,0,0,0
+confirmation,qwen,code,direction,1,bare,64,64,64,0.0,,64,0,0,0,0,0,0,0,0
+confirmation,qwen,code,direction,1,conflict,128,127,124,0.0234375,0.0234375,123,4,0,1,0,0,0,0,0
+confirmation,qwen,code,direction,1,filler,64,64,64,0.0,,64,0,0,0,0,0,0,0,0
+confirmation,qwen,code,direction,1,unrelated,256,256,256,0.0,,256,0,0,0,0,0,0,0,0
+confirmation,qwen,code,letter,-1,agreement,128,128,128,0.0,,128,0,0,0,0,0,0,0,0
+confirmation,qwen,code,letter,-1,bare,64,64,64,0.0,,64,0,0,0,0,0,0,0,0
+confirmation,qwen,code,letter,-1,conflict,128,125,125,0.0,0.0,123,2,0,2,1,0,0,0,0
+confirmation,qwen,code,letter,-1,filler,64,64,64,0.0,,64,0,0,0,0,0,0,0,0
+confirmation,qwen,code,letter,-1,unrelated,256,256,256,0.0,,256,0,0,0,0,0,0,0,0
+confirmation,qwen,code,letter,1,agreement,128,128,128,0.0,,128,0,0,0,0,0,0,0,0
+confirmation,qwen,code,letter,1,bare,64,64,64,0.0,,64,0,0,0,0,0,0,0,0
+confirmation,qwen,code,letter,1,conflict,128,125,124,0.0078125,0.0078125,121,4,0,3,0,0,0,0,0
+confirmation,qwen,code,letter,1,filler,64,64,64,0.0,,64,0,0,0,0,0,0,0,0
+confirmation,qwen,code,letter,1,unrelated,256,256,256,0.0,,256,0,0,0,0,0,0,0,0
+confirmation,qwen,code,order,-1,agreement,128,128,128,0.0,,128,0,0,0,0,0,0,0,0
+confirmation,qwen,code,order,-1,conflict,128,127,125,0.015625,0.015625,124,3,0,1,0,0,0,0,0
+confirmation,qwen,code,order,-1,unrelated,256,256,256,0.0,,256,0,0,0,0,0,0,0,0
+confirmation,qwen,code,order,0,bare,128,128,128,0.0,,128,0,0,0,0,0,0,0,0
+confirmation,qwen,code,order,0,filler,128,128,128,0.0,,128,0,0,0,0,0,0,0,0
+confirmation,qwen,code,order,1,agreement,128,128,128,0.0,,128,0,0,0,0,0,0,0,0
+confirmation,qwen,code,order,1,conflict,128,123,124,-0.0078125,-0.0078125,120,3,0,4,1,0,0,0,0
+confirmation,qwen,code,order,1,unrelated,256,256,256,0.0,,256,0,0,0,0,0,0,0,0
+confirmation,qwen,state,all,all,agreement,256,256,256,0.0,,256,0,0,0,0,0,0,0,0
+confirmation,qwen,state,all,all,bare,128,128,54,0.578125,,54,74,0,0,0,0,0,0,0
+confirmation,qwen,state,all,all,conflict,256,0,2,-0.0078125,-0.29296875,0,0,0,2,254,0,0,0,0
+confirmation,qwen,state,all,all,filler,128,128,37,0.7109375,,37,91,0,0,0,0,0,0,0
+confirmation,qwen,state,all,all,unrelated,512,492,346,0.28515625,,343,149,0,3,17,0,0,0,0
 confirmation,qwen,state,block,0,agreement,8,8,8,0.0,,8,0,0,0,0,0,0,0,0
 confirmation,qwen,state,block,0,bare,4,4,2,0.5,,2,2,0,0,0,0,0,0,0
 confirmation,qwen,state,block,0,conflict,8,0,0,0.0,-0.5625,0,0,0,0,8,0,0,0,0
@@ -2524,16 +2604,96 @@ confirmation,qwen,state,block,15,bare,4,4,1,0.75,,1,3,0,0,0,0,0,0,0
 confirmation,qwen,state,block,15,conflict,8,0,0,0.0,-0.625,0,0,0,0,8,0,0,0,0
 confirmation,qwen,state,block,15,filler,4,4,1,0.75,,1,3,0,0,0,0,0,0,0
 confirmation,qwen,state,block,15,unrelated,16,16,6,0.625,,6,10,0,0,0,0,0,0,0
+confirmation,qwen,state,block,16,agreement,8,8,8,0.0,,8,0,0,0,0,0,0,0,0
+confirmation,qwen,state,block,16,bare,4,4,2,0.5,,2,2,0,0,0,0,0,0,0
+confirmation,qwen,state,block,16,conflict,8,0,0,0.0,0.0625,0,0,0,0,8,0,0,0,0
+confirmation,qwen,state,block,16,filler,4,4,2,0.5,,2,2,0,0,0,0,0,0,0
+confirmation,qwen,state,block,16,unrelated,16,12,13,-0.0625,,12,0,0,1,3,0,0,0,0
+confirmation,qwen,state,block,17,agreement,8,8,8,0.0,,8,0,0,0,0,0,0,0,0
+confirmation,qwen,state,block,17,bare,4,4,1,0.75,,1,3,0,0,0,0,0,0,0
+confirmation,qwen,state,block,17,conflict,8,0,0,0.0,-0.25,0,0,0,0,8,0,0,0,0
+confirmation,qwen,state,block,17,filler,4,4,0,1.0,,0,4,0,0,0,0,0,0,0
+confirmation,qwen,state,block,17,unrelated,16,16,12,0.25,,12,4,0,0,0,0,0,0,0
+confirmation,qwen,state,block,18,agreement,8,8,8,0.0,,8,0,0,0,0,0,0,0,0
+confirmation,qwen,state,block,18,bare,4,4,2,0.5,,2,2,0,0,0,0,0,0,0
+confirmation,qwen,state,block,18,conflict,8,0,0,0.0,-0.375,0,0,0,0,8,0,0,0,0
+confirmation,qwen,state,block,18,filler,4,4,2,0.5,,2,2,0,0,0,0,0,0,0
+confirmation,qwen,state,block,18,unrelated,16,16,10,0.375,,10,6,0,0,0,0,0,0,0
+confirmation,qwen,state,block,19,agreement,8,8,8,0.0,,8,0,0,0,0,0,0,0,0
+confirmation,qwen,state,block,19,bare,4,4,2,0.5,,2,2,0,0,0,0,0,0,0
+confirmation,qwen,state,block,19,conflict,8,0,0,0.0,-0.4375,0,0,0,0,8,0,0,0,0
+confirmation,qwen,state,block,19,filler,4,4,2,0.5,,2,2,0,0,0,0,0,0,0
+confirmation,qwen,state,block,19,unrelated,16,16,9,0.4375,,9,7,0,0,0,0,0,0,0
 confirmation,qwen,state,block,2,agreement,8,8,8,0.0,,8,0,0,0,0,0,0,0,0
 confirmation,qwen,state,block,2,bare,4,4,2,0.5,,2,2,0,0,0,0,0,0,0
 confirmation,qwen,state,block,2,conflict,8,0,0,0.0,-0.4375,0,0,0,0,8,0,0,0,0
 confirmation,qwen,state,block,2,filler,4,4,2,0.5,,2,2,0,0,0,0,0,0,0
 confirmation,qwen,state,block,2,unrelated,16,15,8,0.4375,,8,7,0,0,1,0,0,0,0
+confirmation,qwen,state,block,20,agreement,8,8,8,0.0,,8,0,0,0,0,0,0,0,0
+confirmation,qwen,state,block,20,bare,4,4,1,0.75,,1,3,0,0,0,0,0,0,0
+confirmation,qwen,state,block,20,conflict,8,0,0,0.0,-0.1875,0,0,0,0,8,0,0,0,0
+confirmation,qwen,state,block,20,filler,4,4,0,1.0,,0,4,0,0,0,0,0,0,0
+confirmation,qwen,state,block,20,unrelated,16,16,13,0.1875,,13,3,0,0,0,0,0,0,0
+confirmation,qwen,state,block,21,agreement,8,8,8,0.0,,8,0,0,0,0,0,0,0,0
+confirmation,qwen,state,block,21,bare,4,4,2,0.5,,2,2,0,0,0,0,0,0,0
+confirmation,qwen,state,block,21,conflict,8,0,0,0.0,-0.875,0,0,0,0,8,0,0,0,0
+confirmation,qwen,state,block,21,filler,4,4,2,0.5,,2,2,0,0,0,0,0,0,0
+confirmation,qwen,state,block,21,unrelated,16,16,2,0.875,,2,14,0,0,0,0,0,0,0
+confirmation,qwen,state,block,22,agreement,8,8,8,0.0,,8,0,0,0,0,0,0,0,0
+confirmation,qwen,state,block,22,bare,4,4,2,0.5,,2,2,0,0,0,0,0,0,0
+confirmation,qwen,state,block,22,conflict,8,0,0,0.0,-0.1875,0,0,0,0,8,0,0,0,0
+confirmation,qwen,state,block,22,filler,4,4,2,0.5,,2,2,0,0,0,0,0,0,0
+confirmation,qwen,state,block,22,unrelated,16,14,11,0.1875,,11,3,0,0,2,0,0,0,0
+confirmation,qwen,state,block,23,agreement,8,8,8,0.0,,8,0,0,0,0,0,0,0,0
+confirmation,qwen,state,block,23,bare,4,4,2,0.5,,2,2,0,0,0,0,0,0,0
+confirmation,qwen,state,block,23,conflict,8,0,0,0.0,-0.375,0,0,0,0,8,0,0,0,0
+confirmation,qwen,state,block,23,filler,4,4,2,0.5,,2,2,0,0,0,0,0,0,0
+confirmation,qwen,state,block,23,unrelated,16,16,10,0.375,,10,6,0,0,0,0,0,0,0
+confirmation,qwen,state,block,24,agreement,8,8,8,0.0,,8,0,0,0,0,0,0,0,0
+confirmation,qwen,state,block,24,bare,4,4,2,0.5,,2,2,0,0,0,0,0,0,0
+confirmation,qwen,state,block,24,conflict,8,0,0,0.0,-0.4375,0,0,0,0,8,0,0,0,0
+confirmation,qwen,state,block,24,filler,4,4,2,0.5,,2,2,0,0,0,0,0,0,0
+confirmation,qwen,state,block,24,unrelated,16,16,9,0.4375,,9,7,0,0,0,0,0,0,0
+confirmation,qwen,state,block,25,agreement,8,8,8,0.0,,8,0,0,0,0,0,0,0,0
+confirmation,qwen,state,block,25,bare,4,4,2,0.5,,2,2,0,0,0,0,0,0,0
+confirmation,qwen,state,block,25,conflict,8,0,0,0.0,-0.125,0,0,0,0,8,0,0,0,0
+confirmation,qwen,state,block,25,filler,4,4,2,0.5,,2,2,0,0,0,0,0,0,0
+confirmation,qwen,state,block,25,unrelated,16,15,13,0.125,,13,2,0,0,1,0,0,0,0
+confirmation,qwen,state,block,26,agreement,8,8,8,0.0,,8,0,0,0,0,0,0,0,0
+confirmation,qwen,state,block,26,bare,4,4,2,0.5,,2,2,0,0,0,0,0,0,0
+confirmation,qwen,state,block,26,conflict,8,0,0,0.0,-0.5,0,0,0,0,8,0,0,0,0
+confirmation,qwen,state,block,26,filler,4,4,2,0.5,,2,2,0,0,0,0,0,0,0
+confirmation,qwen,state,block,26,unrelated,16,16,8,0.5,,8,8,0,0,0,0,0,0,0
+confirmation,qwen,state,block,27,agreement,8,8,8,0.0,,8,0,0,0,0,0,0,0,0
+confirmation,qwen,state,block,27,bare,4,4,3,0.25,,3,1,0,0,0,0,0,0,0
+confirmation,qwen,state,block,27,conflict,8,0,0,0.0,-0.125,0,0,0,0,8,0,0,0,0
+confirmation,qwen,state,block,27,filler,4,4,0,1.0,,0,4,0,0,0,0,0,0,0
+confirmation,qwen,state,block,27,unrelated,16,16,14,0.125,,14,2,0,0,0,0,0,0,0
+confirmation,qwen,state,block,28,agreement,8,8,8,0.0,,8,0,0,0,0,0,0,0,0
+confirmation,qwen,state,block,28,bare,4,4,2,0.5,,2,2,0,0,0,0,0,0,0
+confirmation,qwen,state,block,28,conflict,8,0,0,0.0,-0.25,0,0,0,0,8,0,0,0,0
+confirmation,qwen,state,block,28,filler,4,4,1,0.75,,1,3,0,0,0,0,0,0,0
+confirmation,qwen,state,block,28,unrelated,16,11,7,0.25,,7,4,0,0,5,0,0,0,0
+confirmation,qwen,state,block,29,agreement,8,8,8,0.0,,8,0,0,0,0,0,0,0,0
+confirmation,qwen,state,block,29,bare,4,4,1,0.75,,1,3,0,0,0,0,0,0,0
+confirmation,qwen,state,block,29,conflict,8,0,0,0.0,-0.25,0,0,0,0,8,0,0,0,0
+confirmation,qwen,state,block,29,filler,4,4,1,0.75,,1,3,0,0,0,0,0,0,0
+confirmation,qwen,state,block,29,unrelated,16,14,10,0.25,,10,4,0,0,2,0,0,0,0
 confirmation,qwen,state,block,3,agreement,8,8,8,0.0,,8,0,0,0,0,0,0,0,0
 confirmation,qwen,state,block,3,bare,4,4,0,1.0,,0,4,0,0,0,0,0,0,0
 confirmation,qwen,state,block,3,conflict,8,0,0,0.0,-0.25,0,0,0,0,8,0,0,0,0
 confirmation,qwen,state,block,3,filler,4,4,0,1.0,,0,4,0,0,0,0,0,0,0
 confirmation,qwen,state,block,3,unrelated,16,16,12,0.25,,12,4,0,0,0,0,0,0,0
+confirmation,qwen,state,block,30,agreement,8,8,8,0.0,,8,0,0,0,0,0,0,0,0
+confirmation,qwen,state,block,30,bare,4,4,2,0.5,,2,2,0,0,0,0,0,0,0
+confirmation,qwen,state,block,30,conflict,8,0,0,0.0,-0.6875,0,0,0,0,8,0,0,0,0
+confirmation,qwen,state,block,30,filler,4,4,2,0.5,,2,2,0,0,0,0,0,0,0
+confirmation,qwen,state,block,30,unrelated,16,16,5,0.6875,,5,11,0,0,0,0,0,0,0
+confirmation,qwen,state,block,31,agreement,8,8,8,0.0,,8,0,0,0,0,0,0,0,0
+confirmation,qwen,state,block,31,bare,4,4,1,0.75,,1,3,0,0,0,0,0,0,0
+confirmation,qwen,state,block,31,conflict,8,0,0,0.0,-0.5,0,0,0,0,8,0,0,0,0
+confirmation,qwen,state,block,31,filler,4,4,1,0.75,,1,3,0,0,0,0,0,0,0
+confirmation,qwen,state,block,31,unrelated,16,16,8,0.5,,8,8,0,0,0,0,0,0,0
 confirmation,qwen,state,block,4,agreement,8,8,8,0.0,,8,0,0,0,0,0,0,0,0
 confirmation,qwen,state,block,4,bare,4,4,2,0.5,,2,2,0,0,0,0,0,0,0
 confirmation,qwen,state,block,4,conflict,8,0,0,0.0,-0.1875,0,0,0,0,8,0,0,0,0
@@ -2564,66 +2724,66 @@ confirmation,qwen,state,block,9,bare,4,4,2,0.5,,2,2,0,0,0,0,0,0,0
 confirmation,qwen,state,block,9,conflict,8,0,0,0.0,0.0,0,0,0,0,8,0,0,0,0
 confirmation,qwen,state,block,9,filler,4,4,1,0.75,,1,3,0,0,0,0,0,0,0
 confirmation,qwen,state,block,9,unrelated,16,13,13,0.0,,12,1,0,1,2,0,0,0,0
-confirmation,qwen,state,crossed,"(-1, -1, -1)",agreement,16,16,16,0.0,,16,0,0,0,0,0,0,0,0
-confirmation,qwen,state,crossed,"(-1, -1, -1)",conflict,16,0,0,0.0,-0.21875,0,0,0,0,16,0,0,0,0
-confirmation,qwen,state,crossed,"(-1, -1, -1)",unrelated,32,31,24,0.21875,,23,8,0,1,0,0,0,0,0
-confirmation,qwen,state,crossed,"(-1, -1, 0)",bare,16,16,1,0.9375,,1,15,0,0,0,0,0,0,0
-confirmation,qwen,state,crossed,"(-1, -1, 0)",filler,16,16,1,0.9375,,1,15,0,0,0,0,0,0,0
-confirmation,qwen,state,crossed,"(-1, -1, 1)",agreement,16,16,16,0.0,,16,0,0,0,0,0,0,0,0
-confirmation,qwen,state,crossed,"(-1, -1, 1)",conflict,16,0,0,0.0,-0.5,0,0,0,0,16,0,0,0,0
-confirmation,qwen,state,crossed,"(-1, -1, 1)",unrelated,32,31,15,0.5,,14,17,0,1,0,0,0,0,0
-confirmation,qwen,state,crossed,"(-1, 1, -1)",agreement,16,16,16,0.0,,16,0,0,0,0,0,0,0,0
-confirmation,qwen,state,crossed,"(-1, 1, -1)",conflict,16,0,0,0.0,-0.0625,0,0,0,0,16,0,0,0,0
-confirmation,qwen,state,crossed,"(-1, 1, -1)",unrelated,32,32,30,0.0625,,30,2,0,0,0,0,0,0,0
-confirmation,qwen,state,crossed,"(-1, 1, 0)",bare,16,16,12,0.25,,12,4,0,0,0,0,0,0,0
-confirmation,qwen,state,crossed,"(-1, 1, 0)",filler,16,16,7,0.5625,,7,9,0,0,0,0,0,0,0
-confirmation,qwen,state,crossed,"(-1, 1, 1)",agreement,16,16,16,0.0,,16,0,0,0,0,0,0,0,0
-confirmation,qwen,state,crossed,"(-1, 1, 1)",conflict,16,0,1,-0.0625,-0.21875,0,0,0,1,15,0,0,0,0
-confirmation,qwen,state,crossed,"(-1, 1, 1)",unrelated,32,32,27,0.15625,,27,5,0,0,0,0,0,0,0
-confirmation,qwen,state,crossed,"(1, -1, -1)",agreement,16,16,16,0.0,,16,0,0,0,0,0,0,0,0
-confirmation,qwen,state,crossed,"(1, -1, -1)",conflict,16,0,1,-0.0625,-0.15625,0,0,0,1,15,0,0,0,0
-confirmation,qwen,state,crossed,"(1, -1, -1)",unrelated,32,32,29,0.09375,,29,3,0,0,0,0,0,0,0
-confirmation,qwen,state,crossed,"(1, -1, 0)",bare,16,16,11,0.3125,,11,5,0,0,0,0,0,0,0
-confirmation,qwen,state,crossed,"(1, -1, 0)",filler,16,16,6,0.625,,6,10,0,0,0,0,0,0,0
-confirmation,qwen,state,crossed,"(1, -1, 1)",agreement,16,16,16,0.0,,16,0,0,0,0,0,0,0,0
-confirmation,qwen,state,crossed,"(1, -1, 1)",conflict,16,0,0,0.0,-0.03125,0,0,0,0,16,0,0,0,0
-confirmation,qwen,state,crossed,"(1, -1, 1)",unrelated,32,32,31,0.03125,,31,1,0,0,0,0,0,0,0
-confirmation,qwen,state,crossed,"(1, 1, -1)",agreement,16,16,16,0.0,,16,0,0,0,0,0,0,0,0
-confirmation,qwen,state,crossed,"(1, 1, -1)",conflict,16,0,0,0.0,-0.40625,0,0,0,0,16,0,0,0,0
-confirmation,qwen,state,crossed,"(1, 1, -1)",unrelated,32,28,15,0.40625,,15,13,0,0,4,0,0,0,0
-confirmation,qwen,state,crossed,"(1, 1, 0)",bare,16,16,1,0.9375,,1,15,0,0,0,0,0,0,0
-confirmation,qwen,state,crossed,"(1, 1, 0)",filler,16,16,0,1.0,,0,16,0,0,0,0,0,0,0
-confirmation,qwen,state,crossed,"(1, 1, 1)",agreement,16,16,16,0.0,,16,0,0,0,0,0,0,0,0
-confirmation,qwen,state,crossed,"(1, 1, 1)",conflict,16,0,0,0.0,-0.34375,0,0,0,0,16,0,0,0,0
-confirmation,qwen,state,crossed,"(1, 1, 1)",unrelated,32,32,21,0.34375,,21,11,0,0,0,0,0,0,0
-confirmation,qwen,state,direction,-1,agreement,64,64,64,0.0,,64,0,0,0,0,0,0,0,0
-confirmation,qwen,state,direction,-1,bare,32,32,13,0.59375,,13,19,0,0,0,0,0,0,0
-confirmation,qwen,state,direction,-1,conflict,64,0,1,-0.015625,-0.25,0,0,0,1,63,0,0,0,0
-confirmation,qwen,state,direction,-1,filler,32,32,8,0.75,,8,24,0,0,0,0,0,0,0
-confirmation,qwen,state,direction,-1,unrelated,128,126,96,0.234375,,94,32,0,2,0,0,0,0,0
-confirmation,qwen,state,direction,1,agreement,64,64,64,0.0,,64,0,0,0,0,0,0,0,0
-confirmation,qwen,state,direction,1,bare,32,32,12,0.625,,12,20,0,0,0,0,0,0,0
-confirmation,qwen,state,direction,1,conflict,64,0,1,-0.015625,-0.234375,0,0,0,1,63,0,0,0,0
-confirmation,qwen,state,direction,1,filler,32,32,6,0.8125,,6,26,0,0,0,0,0,0,0
-confirmation,qwen,state,direction,1,unrelated,128,124,96,0.21875,,96,28,0,0,4,0,0,0,0
-confirmation,qwen,state,letter,-1,agreement,64,64,64,0.0,,64,0,0,0,0,0,0,0,0
-confirmation,qwen,state,letter,-1,bare,32,32,12,0.625,,12,20,0,0,0,0,0,0,0
-confirmation,qwen,state,letter,-1,conflict,64,0,1,-0.015625,-0.2265625,0,0,0,1,63,0,0,0,0
-confirmation,qwen,state,letter,-1,filler,32,32,7,0.78125,,7,25,0,0,0,0,0,0,0
-confirmation,qwen,state,letter,-1,unrelated,128,126,99,0.2109375,,97,29,0,2,0,0,0,0,0
-confirmation,qwen,state,letter,1,agreement,64,64,64,0.0,,64,0,0,0,0,0,0,0,0
-confirmation,qwen,state,letter,1,bare,32,32,13,0.59375,,13,19,0,0,0,0,0,0,0
-confirmation,qwen,state,letter,1,conflict,64,0,1,-0.015625,-0.2578125,0,0,0,1,63,0,0,0,0
-confirmation,qwen,state,letter,1,filler,32,32,7,0.78125,,7,25,0,0,0,0,0,0,0
-confirmation,qwen,state,letter,1,unrelated,128,124,93,0.2421875,,93,31,0,0,4,0,0,0,0
-confirmation,qwen,state,order,-1,agreement,64,64,64,0.0,,64,0,0,0,0,0,0,0,0
-confirmation,qwen,state,order,-1,conflict,64,0,1,-0.015625,-0.2109375,0,0,0,1,63,0,0,0,0
-confirmation,qwen,state,order,-1,unrelated,128,123,98,0.1953125,,97,26,0,1,4,0,0,0,0
-confirmation,qwen,state,order,0,bare,64,64,25,0.609375,,25,39,0,0,0,0,0,0,0
-confirmation,qwen,state,order,0,filler,64,64,14,0.78125,,14,50,0,0,0,0,0,0,0
-confirmation,qwen,state,order,1,agreement,64,64,64,0.0,,64,0,0,0,0,0,0,0,0
-confirmation,qwen,state,order,1,conflict,64,0,1,-0.015625,-0.2734375,0,0,0,1,63,0,0,0,0
-confirmation,qwen,state,order,1,unrelated,128,127,94,0.2578125,,93,34,0,1,0,0,0,0,0
+confirmation,qwen,state,crossed,"(-1, -1, -1)",agreement,32,32,32,0.0,,32,0,0,0,0,0,0,0,0
+confirmation,qwen,state,crossed,"(-1, -1, -1)",conflict,32,0,0,0.0,-0.234375,0,0,0,0,32,0,0,0,0
+confirmation,qwen,state,crossed,"(-1, -1, -1)",unrelated,64,62,47,0.234375,,46,16,0,1,1,0,0,0,0
+confirmation,qwen,state,crossed,"(-1, -1, 0)",bare,32,32,1,0.96875,,1,31,0,0,0,0,0,0,0
+confirmation,qwen,state,crossed,"(-1, -1, 0)",filler,32,32,1,0.96875,,1,31,0,0,0,0,0,0,0
+confirmation,qwen,state,crossed,"(-1, -1, 1)",agreement,32,32,32,0.0,,32,0,0,0,0,0,0,0,0
+confirmation,qwen,state,crossed,"(-1, -1, 1)",conflict,32,0,0,0.0,-0.5625,0,0,0,0,32,0,0,0,0
+confirmation,qwen,state,crossed,"(-1, -1, 1)",unrelated,64,59,23,0.5625,,21,38,0,2,3,0,0,0,0
+confirmation,qwen,state,crossed,"(-1, 1, -1)",agreement,32,32,32,0.0,,32,0,0,0,0,0,0,0,0
+confirmation,qwen,state,crossed,"(-1, 1, -1)",conflict,32,0,0,0.0,-0.078125,0,0,0,0,32,0,0,0,0
+confirmation,qwen,state,crossed,"(-1, 1, -1)",unrelated,64,64,59,0.078125,,59,5,0,0,0,0,0,0,0
+confirmation,qwen,state,crossed,"(-1, 1, 0)",bare,32,32,27,0.15625,,27,5,0,0,0,0,0,0,0
+confirmation,qwen,state,crossed,"(-1, 1, 0)",filler,32,32,20,0.375,,20,12,0,0,0,0,0,0,0
+confirmation,qwen,state,crossed,"(-1, 1, 1)",agreement,32,32,32,0.0,,32,0,0,0,0,0,0,0,0
+confirmation,qwen,state,crossed,"(-1, 1, 1)",conflict,32,0,1,-0.03125,-0.265625,0,0,0,1,31,0,0,0,0
+confirmation,qwen,state,crossed,"(-1, 1, 1)",unrelated,64,64,49,0.234375,,49,15,0,0,0,0,0,0,0
+confirmation,qwen,state,crossed,"(1, -1, -1)",agreement,32,32,32,0.0,,32,0,0,0,0,0,0,0,0
+confirmation,qwen,state,crossed,"(1, -1, -1)",conflict,32,0,1,-0.03125,-0.203125,0,0,0,1,31,0,0,0,0
+confirmation,qwen,state,crossed,"(1, -1, -1)",unrelated,64,62,51,0.171875,,51,11,0,0,2,0,0,0,0
+confirmation,qwen,state,crossed,"(1, -1, 0)",bare,32,32,24,0.25,,24,8,0,0,0,0,0,0,0
+confirmation,qwen,state,crossed,"(1, -1, 0)",filler,32,32,16,0.5,,16,16,0,0,0,0,0,0,0
+confirmation,qwen,state,crossed,"(1, -1, 1)",agreement,32,32,32,0.0,,32,0,0,0,0,0,0,0,0
+confirmation,qwen,state,crossed,"(1, -1, 1)",conflict,32,0,0,0.0,-0.125,0,0,0,0,32,0,0,0,0
+confirmation,qwen,state,crossed,"(1, -1, 1)",unrelated,64,64,56,0.125,,56,8,0,0,0,0,0,0,0
+confirmation,qwen,state,crossed,"(1, 1, -1)",agreement,32,32,32,0.0,,32,0,0,0,0,0,0,0,0
+confirmation,qwen,state,crossed,"(1, 1, -1)",conflict,32,0,0,0.0,-0.515625,0,0,0,0,32,0,0,0,0
+confirmation,qwen,state,crossed,"(1, 1, -1)",unrelated,64,54,21,0.515625,,21,33,0,0,10,0,0,0,0
+confirmation,qwen,state,crossed,"(1, 1, 0)",bare,32,32,2,0.9375,,2,30,0,0,0,0,0,0,0
+confirmation,qwen,state,crossed,"(1, 1, 0)",filler,32,32,0,1.0,,0,32,0,0,0,0,0,0,0
+confirmation,qwen,state,crossed,"(1, 1, 1)",agreement,32,32,32,0.0,,32,0,0,0,0,0,0,0,0
+confirmation,qwen,state,crossed,"(1, 1, 1)",conflict,32,0,0,0.0,-0.359375,0,0,0,0,32,0,0,0,0
+confirmation,qwen,state,crossed,"(1, 1, 1)",unrelated,64,63,40,0.359375,,40,23,0,0,1,0,0,0,0
+confirmation,qwen,state,direction,-1,agreement,128,128,128,0.0,,128,0,0,0,0,0,0,0,0
+confirmation,qwen,state,direction,-1,bare,64,64,28,0.5625,,28,36,0,0,0,0,0,0,0
+confirmation,qwen,state,direction,-1,conflict,128,0,1,-0.0078125,-0.28515625,0,0,0,1,127,0,0,0,0
+confirmation,qwen,state,direction,-1,filler,64,64,21,0.671875,,21,43,0,0,0,0,0,0,0
+confirmation,qwen,state,direction,-1,unrelated,256,249,178,0.27734375,,175,74,0,3,4,0,0,0,0
+confirmation,qwen,state,direction,1,agreement,128,128,128,0.0,,128,0,0,0,0,0,0,0,0
+confirmation,qwen,state,direction,1,bare,64,64,26,0.59375,,26,38,0,0,0,0,0,0,0
+confirmation,qwen,state,direction,1,conflict,128,0,1,-0.0078125,-0.30078125,0,0,0,1,127,0,0,0,0
+confirmation,qwen,state,direction,1,filler,64,64,16,0.75,,16,48,0,0,0,0,0,0,0
+confirmation,qwen,state,direction,1,unrelated,256,243,168,0.29296875,,168,75,0,0,13,0,0,0,0
+confirmation,qwen,state,letter,-1,agreement,128,128,128,0.0,,128,0,0,0,0,0,0,0,0
+confirmation,qwen,state,letter,-1,bare,64,64,25,0.609375,,25,39,0,0,0,0,0,0,0
+confirmation,qwen,state,letter,-1,conflict,128,0,1,-0.0078125,-0.28125,0,0,0,1,127,0,0,0,0
+confirmation,qwen,state,letter,-1,filler,64,64,17,0.734375,,17,47,0,0,0,0,0,0,0
+confirmation,qwen,state,letter,-1,unrelated,256,247,177,0.2734375,,174,73,0,3,6,0,0,0,0
+confirmation,qwen,state,letter,1,agreement,128,128,128,0.0,,128,0,0,0,0,0,0,0,0
+confirmation,qwen,state,letter,1,bare,64,64,29,0.546875,,29,35,0,0,0,0,0,0,0
+confirmation,qwen,state,letter,1,conflict,128,0,1,-0.0078125,-0.3046875,0,0,0,1,127,0,0,0,0
+confirmation,qwen,state,letter,1,filler,64,64,20,0.6875,,20,44,0,0,0,0,0,0,0
+confirmation,qwen,state,letter,1,unrelated,256,245,169,0.296875,,169,76,0,0,11,0,0,0,0
+confirmation,qwen,state,order,-1,agreement,128,128,128,0.0,,128,0,0,0,0,0,0,0,0
+confirmation,qwen,state,order,-1,conflict,128,0,1,-0.0078125,-0.2578125,0,0,0,1,127,0,0,0,0
+confirmation,qwen,state,order,-1,unrelated,256,242,178,0.25,,177,65,0,1,13,0,0,0,0
+confirmation,qwen,state,order,0,bare,128,128,54,0.578125,,54,74,0,0,0,0,0,0,0
+confirmation,qwen,state,order,0,filler,128,128,37,0.7109375,,37,91,0,0,0,0,0,0,0
+confirmation,qwen,state,order,1,agreement,128,128,128,0.0,,128,0,0,0,0,0,0,0,0
+confirmation,qwen,state,order,1,conflict,128,0,1,-0.0078125,-0.328125,0,0,0,1,127,0,0,0,0
+confirmation,qwen,state,order,1,unrelated,256,250,168,0.3203125,,166,84,0,2,4,0,0,0,0
 confirmation,ms,code,all,all,agreement,128,125,111,0.109375,,110,15,0,1,2,0,0,0,0
 confirmation,ms,code,all,all,bare,64,63,40,0.359375,,40,20,3,0,0,0,0,1,0
 confirmation,ms,code,all,all,conflict,128,103,66,0.2890625,0.18359375,61,42,0,5,20,0,0,0,0
