@@ -1,5 +1,7 @@
 # Paper A experiments on prediction, goal assignment and reasoning
 
+**[Does organizing evidence by code reduce interference?](display_02/report.md)**
+
 **[Prospective display, asymmetric evidence and grouping studies](display_02/plan.md)** · [Frozen inventory](display_02/inventory.json)
 
 **[Gemma choices across two wordings and six evidence levels](strength_wording_02/report.md)**
