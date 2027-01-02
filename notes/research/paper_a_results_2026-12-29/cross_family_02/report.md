@@ -43,6 +43,7 @@ The [prospective plan](plan.md) separates bare development, independent evaluati
 |---|---|---:|---:|---:|---:|
 | Gemma 4 31B | dev | 32/32 | 4/4 | 16/16 | 0 |
 | Mistral Small 3.2 24B | dev | 29/32 | 3/4 | 13/16 | 0 |
+| OLMo 3.1 32B | dev | 29/32 | 2/4 | 13/16 | 0 |
 | Qwen3.8 27B | dev | 32/32 | 4/4 | 16/16 | 0 |
 
 Development uses only the last four fresh houses. Presence and simple screens use 16 original houses. The pilot analysis has both literal and recoverable final scoring. A final answer can be recovered from a terminated reply ending with one exact marked line. Text before a marker need not respect the request. See [the Gemma reference](../intermediate_01/report.md). A request for no explanation often produced substantial preceding text. Lengths exclude the stop token from visible counts, and separate native prefix lengths where a validated boundary exists. Missing lengths remain unavailable.
