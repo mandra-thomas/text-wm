@@ -1,0 +1,5 @@
+study,model,contrast,n,estimate,low,high
+archive,ol,code minus state,16,1.109375,0.9375,1.28125
+archive,ms,code minus state,16,-0.03125,-0.2421875,0.1875
+archive,gemma,code minus state,16,0.125,0.07421875,0.17578125
+archive,qwen,code minus state,16,0.4140625,0.3203125,0.51171875
