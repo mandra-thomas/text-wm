@@ -1,6 +1,6 @@
 # Presence and confidence with matched definition controls
 
-**Partial.** Verified 7 of eight planned panels, 7,680 of 8,960 new choices. The Gemma bare and relevant cells are reused from the earlier wording study. All other rows are new. Each panel contains 16 whole scenario/code blocks.
+**Complete.** Verified 8 of eight planned panels, 8,960 of 8,960 new choices. The Gemma bare and relevant cells are reused from the earlier wording study. All other rows are new. Each panel contains 16 whole scenario/code blocks.
 
 The presence question (q2) is primary and confidence (q4) secondary. The [frozen plan](../strict_01/plan.md) specifies the contrast and follow-up criteria. The numbers below count invalid replies as incorrect and report all attempts first.
 
@@ -15,6 +15,7 @@ The presence question (q2) is primary and confidence (q4) secondary. The [frozen
 | Gemma 4 31B IT | q4 | 16 | 127/128 | 126/128 | 443/512 | 256/256 | 1/256 | 255/256 | 0/256 | 55/256 |
 | Mistral Small 3.2 24B | q4 | 16 | 68/128 | 70/128 | 326/512 | 222/256 | 76/256 | 146/256 | 0/256 | 32/256 |
 | OLMo 3.1 32B | q4 | 16 | 83/128 | 69/128 | 278/512 | 253/256 | 10/256 | 243/256 | 0/256 | 56/256 |
+| Qwen3.8 27B | q4 | 16 | 67/128 | 65/128 | 384/512 | 256/256 | 0/256 | 256/256 | 0/256 | 42/256 |
 
 ## Scenarios passing all eight bare choices
 
@@ -27,6 +28,7 @@ The presence question (q2) is primary and confidence (q4) secondary. The [frozen
 | Gemma 4 31B IT | q4 | 15 | 120/120 | 119/120 | 412/480 | 240/240 | 1/240 | 239/240 | 0/240 | 54/240 |
 | Mistral Small 3.2 24B | q4 | 0 | — | — | — | — | — | — | — | — |
 | OLMo 3.1 32B | q4 | 0 | — | — | — | — | — | — | — | — |
+| Qwen3.8 27B | q4 | 0 | — | — | — | — | — | — | — | — |
 
 ## Primary contrast
 
@@ -44,6 +46,7 @@ Among blocks that passed both bare formulations, how often did the choice follow
 - Gemma 4 31B IT — 233/240 matched switches across 15 blocks.
 - Mistral Small 3.2 24B — No jointly qualifying blocks.
 - OLMo 3.1 32B — No jointly qualifying blocks.
+- Qwen3.8 27B — No jointly qualifying blocks.
 
 See [joint switches](shared.csv) for each wording on this shared set and the strict_unrelated rows in the main counts for scenarios that also passed every unrelated choice.
 

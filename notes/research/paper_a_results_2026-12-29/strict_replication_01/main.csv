@@ -20,3 +20,6 @@ ol,original,immediate,table,q4,neutral,strict_unrelated,0,,,,,,,,,,,,,,,,,,,,,,,
 qwen,original,immediate,table,q2,neutral,all,16,128,92,0,28,0,36,0,36,100,64,28,36,256,256,0,256,0,0,0,0,0,0,512,384,0,256,60,0,128,93,0,16,0,0,0,0
 qwen,original,immediate,table,q2,neutral,strict,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 qwen,original,immediate,table,q2,neutral,strict_unrelated,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+qwen,original,immediate,table,q4,neutral,all,16,128,67,0,3,0,61,0,65,125,63,1,61,256,256,0,256,0,0,0,0,0,0,512,384,0,256,42,0,128,65,0,16,0,0,0,0
+qwen,original,immediate,table,q4,neutral,strict,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+qwen,original,immediate,table,q4,neutral,strict_unrelated,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
