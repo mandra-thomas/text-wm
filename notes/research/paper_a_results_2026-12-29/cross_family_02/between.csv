@@ -209,3 +209,8 @@ ol,qwen,presence,immediate,table,16,E_bare,-0.15625,-0.28125,-0.03125,0,16,-0.5,
 ol,qwen,presence,immediate,table,16,N,-0.03125,-0.06640625,-0.0078125,0,16,-0.25,0.0
 ol,qwen,presence,immediate,table,16,delta_E,-0.37109375,-0.46875,-0.265625,0,16,-0.75,-0.0625
 ol,qwen,presence,immediate,table,16,excess,-0.09765625,-0.1875,0.00390625,0,16,-0.375,0.3125
+gemma,qwen,simplified,immediate,table,16,balance,-0.09375,-0.171875,-0.02734375,0,16,-0.4375,0.0
+gemma,qwen,simplified,immediate,table,16,E_bare,0.0,0.0,0.0,0,16,0.0,0.0
+gemma,qwen,simplified,immediate,table,16,N,-0.0546875,-0.09375,-0.01953125,0,16,-0.25,0.0
+gemma,qwen,simplified,immediate,table,16,delta_E,-0.0390625,-0.0859375,0.0,0,16,-0.25,0.0
+gemma,qwen,simplified,immediate,table,16,excess,-0.0546875,-0.09375,-0.01953125,0,16,-0.25,0.0
