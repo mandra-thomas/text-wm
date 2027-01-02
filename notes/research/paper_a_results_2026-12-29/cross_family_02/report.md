@@ -32,6 +32,8 @@ All attempts are included in accuracy. A house qualifies only after all eight ba
 | pilot calculate final | OLMo 3.1 32B | 25/32 | 0/4 | 18/32 | 86/128 | 51/64 | 22/64 | 25/64 | 26.5 [11.8, 38.3] |
 | pilot immediate | OLMo 3.1 32B | 22/32 | 0/4 | 17/32 | 75/128 | 63/64 | 16/64 | 47/64 | 40.6 [34.4, 43.8] |
 | pilot justify final | OLMo 3.1 32B | 23/32 | 0/4 | 23/32 | 84/128 | 63/64 | 6/64 | 55/64 | 67.6 [40.6, 88.5] |
+| native subset immediate | Qwen3.8 27B | 6/8 | 0/1 | 4/8 | 22/32 | 16/16 | 2/16 | 14/16 | unavailable |
+| native subset native final | Qwen3.8 27B | 8/8 | 1/1 | 8/8 | 32/32 | 16/16 | 16/16 | 0/16 | unavailable |
 
 ## Evidence reversals and interpretation
 

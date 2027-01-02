@@ -11,3 +11,5 @@ ol,pilot,calculate final,immediate,4,0.09375,0.03125,0.15625,0,4,0.0,0.1875
 ol,pilot,calculate final,justify final,4,0.25,0.15625,0.34375,0,4,0.125,0.375
 ol,pilot,justify literal,immediate,4,-0.25,-0.3125,-0.171875,0,4,-0.3125,-0.125
 ol,pilot,justify final,immediate,4,-0.15625,-0.21875,-0.125,0,4,-0.25,-0.125
+qwen,native subset,native literal,immediate,1,0.875,,,0,1,0.875,0.875
+qwen,native subset,native final,immediate,1,0.875,,,0,1,0.875,0.875

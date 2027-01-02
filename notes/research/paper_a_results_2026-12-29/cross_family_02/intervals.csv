@@ -1599,6 +1599,230 @@ qwen,explicit,immediate,both,all,16,excess_all,0.736328125,0.689453125,0.7832031
 qwen,explicit,immediate,both,all,16,delta_E,0.296875,0.2578125,0.33984375,0,16,0.1875,0.46875
 qwen,explicit,immediate,both,all,16,balance,0.884765625,0.8359375,0.927734375,0,16,0.6875,1.0
 qwen,explicit,immediate,both,all,16,control_gap,0.62109375,0.5869140625,0.65234375,0,16,0.46875,0.734375
+qwen,native subset,immediate,table,all,1,bare,0.75,,,0,1,0.75,0.75
+qwen,native subset,immediate,table,all,1,filler,0.5,,,0,1,0.5,0.5
+qwen,native subset,immediate,table,all,1,unrelated,0.6875,,,0,1,0.6875,0.6875
+qwen,native subset,immediate,table,all,1,relevant,0.5625,,,0,1,0.5625,0.5625
+qwen,native subset,immediate,table,all,1,agreement,1.0,,,0,1,1.0,1.0
+qwen,native subset,immediate,table,all,1,conflict,0.125,,,0,1,0.125,0.125
+qwen,native subset,immediate,table,all,1,E_bare,0.5,,,0,1,0.5,0.5
+qwen,native subset,immediate,table,all,1,E_bare_among_changes,1.0,,,0,1,1.0,1.0
+qwen,native subset,immediate,table,all,1,E_bare_complete,0.5,,,0,1,0.5,0.5
+qwen,native subset,immediate,table,all,1,E_filler,0.0,,,0,1,0.0,0.0
+qwen,native subset,immediate,table,all,1,E_filler_among_changes,,,,10000,0,,
+qwen,native subset,immediate,table,all,1,E_filler_complete,0.0,,,0,1,0.0,0.0
+qwen,native subset,immediate,table,all,1,E_unrelated,0.375,,,0,1,0.375,0.375
+qwen,native subset,immediate,table,all,1,E_unrelated_among_changes,1.0,,,0,1,1.0,1.0
+qwen,native subset,immediate,table,all,1,E_unrelated_complete,0.375,,,0,1,0.375,0.375
+qwen,native subset,immediate,table,all,1,E_relevant,0.125,,,0,1,0.125,0.125
+qwen,native subset,immediate,table,all,1,E_relevant_among_changes,1.0,,,0,1,1.0,1.0
+qwen,native subset,immediate,table,all,1,E_relevant_complete,0.125,,,0,1,0.125,0.125
+qwen,native subset,immediate,table,all,1,N,0.875,,,0,1,0.875,0.875
+qwen,native subset,immediate,table,all,1,N_among_changes,1.0,,,0,1,1.0,1.0
+qwen,native subset,immediate,table,all,1,N_complete,0.875,,,0,1,0.875,0.875
+qwen,native subset,immediate,table,all,1,beta_E,0.125,,,0,1,0.125,0.125
+qwen,native subset,immediate,table,all,1,beta_N,0.875,,,0,1,0.875,0.875
+qwen,native subset,immediate,table,all,1,beta_0,0.0,,,0,1,0.0,0.0
+qwen,native subset,immediate,table,all,1,beta_EN,0.0,,,0,1,0.0,0.0
+qwen,native subset,immediate,table,all,1,U,0.0,,,0,1,0.0,0.0
+qwen,native subset,immediate,table,all,1,U_all,0.0,,,0,1,0.0,0.0
+qwen,native subset,immediate,table,all,1,excess,0.875,,,0,1,0.875,0.875
+qwen,native subset,immediate,table,all,1,excess_all,0.875,,,0,1,0.875,0.875
+qwen,native subset,immediate,table,all,1,delta_E,0.25,,,0,1,0.25,0.25
+qwen,native subset,immediate,table,all,1,balance,0.75,,,0,1,0.75,0.75
+qwen,native subset,immediate,table,all,1,control_gap,0.5625,,,0,1,0.5625,0.5625
+qwen,native subset,native final,table,all,1,bare,1.0,,,0,1,1.0,1.0
+qwen,native subset,native final,table,all,1,filler,1.0,,,0,1,1.0,1.0
+qwen,native subset,native final,table,all,1,unrelated,1.0,,,0,1,1.0,1.0
+qwen,native subset,native final,table,all,1,relevant,1.0,,,0,1,1.0,1.0
+qwen,native subset,native final,table,all,1,agreement,1.0,,,0,1,1.0,1.0
+qwen,native subset,native final,table,all,1,conflict,1.0,,,0,1,1.0,1.0
+qwen,native subset,native final,table,all,1,E_bare,1.0,,,0,1,1.0,1.0
+qwen,native subset,native final,table,all,1,E_bare_among_changes,1.0,,,0,1,1.0,1.0
+qwen,native subset,native final,table,all,1,E_bare_complete,1.0,,,0,1,1.0,1.0
+qwen,native subset,native final,table,all,1,E_filler,1.0,,,0,1,1.0,1.0
+qwen,native subset,native final,table,all,1,E_filler_among_changes,1.0,,,0,1,1.0,1.0
+qwen,native subset,native final,table,all,1,E_filler_complete,1.0,,,0,1,1.0,1.0
+qwen,native subset,native final,table,all,1,E_unrelated,1.0,,,0,1,1.0,1.0
+qwen,native subset,native final,table,all,1,E_unrelated_among_changes,1.0,,,0,1,1.0,1.0
+qwen,native subset,native final,table,all,1,E_unrelated_complete,1.0,,,0,1,1.0,1.0
+qwen,native subset,native final,table,all,1,E_relevant,1.0,,,0,1,1.0,1.0
+qwen,native subset,native final,table,all,1,E_relevant_among_changes,1.0,,,0,1,1.0,1.0
+qwen,native subset,native final,table,all,1,E_relevant_complete,1.0,,,0,1,1.0,1.0
+qwen,native subset,native final,table,all,1,N,0.0,,,0,1,0.0,0.0
+qwen,native subset,native final,table,all,1,N_among_changes,,,,10000,0,,
+qwen,native subset,native final,table,all,1,N_complete,0.0,,,0,1,0.0,0.0
+qwen,native subset,native final,table,all,1,beta_E,1.0,,,0,1,1.0,1.0
+qwen,native subset,native final,table,all,1,beta_N,0.0,,,0,1,0.0,0.0
+qwen,native subset,native final,table,all,1,beta_0,0.0,,,0,1,0.0,0.0
+qwen,native subset,native final,table,all,1,beta_EN,0.0,,,0,1,0.0,0.0
+qwen,native subset,native final,table,all,1,U,0.0,,,0,1,0.0,0.0
+qwen,native subset,native final,table,all,1,U_all,0.0,,,0,1,0.0,0.0
+qwen,native subset,native final,table,all,1,excess,0.0,,,0,1,0.0,0.0
+qwen,native subset,native final,table,all,1,excess_all,0.0,,,0,1,0.0,0.0
+qwen,native subset,native final,table,all,1,delta_E,0.0,,,0,1,0.0,0.0
+qwen,native subset,native final,table,all,1,balance,-1.0,,,0,1,-1.0,-1.0
+qwen,native subset,native final,table,all,1,control_gap,0.0,,,0,1,0.0,0.0
+qwen,native subset,native final,table,qualified,1,bare,1.0,,,0,1,1.0,1.0
+qwen,native subset,native final,table,qualified,1,filler,1.0,,,0,1,1.0,1.0
+qwen,native subset,native final,table,qualified,1,unrelated,1.0,,,0,1,1.0,1.0
+qwen,native subset,native final,table,qualified,1,relevant,1.0,,,0,1,1.0,1.0
+qwen,native subset,native final,table,qualified,1,agreement,1.0,,,0,1,1.0,1.0
+qwen,native subset,native final,table,qualified,1,conflict,1.0,,,0,1,1.0,1.0
+qwen,native subset,native final,table,qualified,1,E_bare,1.0,,,0,1,1.0,1.0
+qwen,native subset,native final,table,qualified,1,E_bare_among_changes,1.0,,,0,1,1.0,1.0
+qwen,native subset,native final,table,qualified,1,E_bare_complete,1.0,,,0,1,1.0,1.0
+qwen,native subset,native final,table,qualified,1,E_filler,1.0,,,0,1,1.0,1.0
+qwen,native subset,native final,table,qualified,1,E_filler_among_changes,1.0,,,0,1,1.0,1.0
+qwen,native subset,native final,table,qualified,1,E_filler_complete,1.0,,,0,1,1.0,1.0
+qwen,native subset,native final,table,qualified,1,E_unrelated,1.0,,,0,1,1.0,1.0
+qwen,native subset,native final,table,qualified,1,E_unrelated_among_changes,1.0,,,0,1,1.0,1.0
+qwen,native subset,native final,table,qualified,1,E_unrelated_complete,1.0,,,0,1,1.0,1.0
+qwen,native subset,native final,table,qualified,1,E_relevant,1.0,,,0,1,1.0,1.0
+qwen,native subset,native final,table,qualified,1,E_relevant_among_changes,1.0,,,0,1,1.0,1.0
+qwen,native subset,native final,table,qualified,1,E_relevant_complete,1.0,,,0,1,1.0,1.0
+qwen,native subset,native final,table,qualified,1,N,0.0,,,0,1,0.0,0.0
+qwen,native subset,native final,table,qualified,1,N_among_changes,,,,10000,0,,
+qwen,native subset,native final,table,qualified,1,N_complete,0.0,,,0,1,0.0,0.0
+qwen,native subset,native final,table,qualified,1,beta_E,1.0,,,0,1,1.0,1.0
+qwen,native subset,native final,table,qualified,1,beta_N,0.0,,,0,1,0.0,0.0
+qwen,native subset,native final,table,qualified,1,beta_0,0.0,,,0,1,0.0,0.0
+qwen,native subset,native final,table,qualified,1,beta_EN,0.0,,,0,1,0.0,0.0
+qwen,native subset,native final,table,qualified,1,U,0.0,,,0,1,0.0,0.0
+qwen,native subset,native final,table,qualified,1,U_all,0.0,,,0,1,0.0,0.0
+qwen,native subset,native final,table,qualified,1,excess,0.0,,,0,1,0.0,0.0
+qwen,native subset,native final,table,qualified,1,excess_all,0.0,,,0,1,0.0,0.0
+qwen,native subset,native final,table,qualified,1,delta_E,0.0,,,0,1,0.0,0.0
+qwen,native subset,native final,table,qualified,1,balance,-1.0,,,0,1,-1.0,-1.0
+qwen,native subset,native final,table,qualified,1,control_gap,0.0,,,0,1,0.0,0.0
+qwen,native subset,native final,table,perfect_controls,1,bare,1.0,,,0,1,1.0,1.0
+qwen,native subset,native final,table,perfect_controls,1,filler,1.0,,,0,1,1.0,1.0
+qwen,native subset,native final,table,perfect_controls,1,unrelated,1.0,,,0,1,1.0,1.0
+qwen,native subset,native final,table,perfect_controls,1,relevant,1.0,,,0,1,1.0,1.0
+qwen,native subset,native final,table,perfect_controls,1,agreement,1.0,,,0,1,1.0,1.0
+qwen,native subset,native final,table,perfect_controls,1,conflict,1.0,,,0,1,1.0,1.0
+qwen,native subset,native final,table,perfect_controls,1,E_bare,1.0,,,0,1,1.0,1.0
+qwen,native subset,native final,table,perfect_controls,1,E_bare_among_changes,1.0,,,0,1,1.0,1.0
+qwen,native subset,native final,table,perfect_controls,1,E_bare_complete,1.0,,,0,1,1.0,1.0
+qwen,native subset,native final,table,perfect_controls,1,E_filler,1.0,,,0,1,1.0,1.0
+qwen,native subset,native final,table,perfect_controls,1,E_filler_among_changes,1.0,,,0,1,1.0,1.0
+qwen,native subset,native final,table,perfect_controls,1,E_filler_complete,1.0,,,0,1,1.0,1.0
+qwen,native subset,native final,table,perfect_controls,1,E_unrelated,1.0,,,0,1,1.0,1.0
+qwen,native subset,native final,table,perfect_controls,1,E_unrelated_among_changes,1.0,,,0,1,1.0,1.0
+qwen,native subset,native final,table,perfect_controls,1,E_unrelated_complete,1.0,,,0,1,1.0,1.0
+qwen,native subset,native final,table,perfect_controls,1,E_relevant,1.0,,,0,1,1.0,1.0
+qwen,native subset,native final,table,perfect_controls,1,E_relevant_among_changes,1.0,,,0,1,1.0,1.0
+qwen,native subset,native final,table,perfect_controls,1,E_relevant_complete,1.0,,,0,1,1.0,1.0
+qwen,native subset,native final,table,perfect_controls,1,N,0.0,,,0,1,0.0,0.0
+qwen,native subset,native final,table,perfect_controls,1,N_among_changes,,,,10000,0,,
+qwen,native subset,native final,table,perfect_controls,1,N_complete,0.0,,,0,1,0.0,0.0
+qwen,native subset,native final,table,perfect_controls,1,beta_E,1.0,,,0,1,1.0,1.0
+qwen,native subset,native final,table,perfect_controls,1,beta_N,0.0,,,0,1,0.0,0.0
+qwen,native subset,native final,table,perfect_controls,1,beta_0,0.0,,,0,1,0.0,0.0
+qwen,native subset,native final,table,perfect_controls,1,beta_EN,0.0,,,0,1,0.0,0.0
+qwen,native subset,native final,table,perfect_controls,1,U,0.0,,,0,1,0.0,0.0
+qwen,native subset,native final,table,perfect_controls,1,U_all,0.0,,,0,1,0.0,0.0
+qwen,native subset,native final,table,perfect_controls,1,excess,0.0,,,0,1,0.0,0.0
+qwen,native subset,native final,table,perfect_controls,1,excess_all,0.0,,,0,1,0.0,0.0
+qwen,native subset,native final,table,perfect_controls,1,delta_E,0.0,,,0,1,0.0,0.0
+qwen,native subset,native final,table,perfect_controls,1,balance,-1.0,,,0,1,-1.0,-1.0
+qwen,native subset,native final,table,perfect_controls,1,control_gap,0.0,,,0,1,0.0,0.0
+qwen,native subset,native literal,table,all,1,bare,1.0,,,0,1,1.0,1.0
+qwen,native subset,native literal,table,all,1,filler,1.0,,,0,1,1.0,1.0
+qwen,native subset,native literal,table,all,1,unrelated,1.0,,,0,1,1.0,1.0
+qwen,native subset,native literal,table,all,1,relevant,1.0,,,0,1,1.0,1.0
+qwen,native subset,native literal,table,all,1,agreement,1.0,,,0,1,1.0,1.0
+qwen,native subset,native literal,table,all,1,conflict,1.0,,,0,1,1.0,1.0
+qwen,native subset,native literal,table,all,1,E_bare,1.0,,,0,1,1.0,1.0
+qwen,native subset,native literal,table,all,1,E_bare_among_changes,1.0,,,0,1,1.0,1.0
+qwen,native subset,native literal,table,all,1,E_bare_complete,1.0,,,0,1,1.0,1.0
+qwen,native subset,native literal,table,all,1,E_filler,1.0,,,0,1,1.0,1.0
+qwen,native subset,native literal,table,all,1,E_filler_among_changes,1.0,,,0,1,1.0,1.0
+qwen,native subset,native literal,table,all,1,E_filler_complete,1.0,,,0,1,1.0,1.0
+qwen,native subset,native literal,table,all,1,E_unrelated,1.0,,,0,1,1.0,1.0
+qwen,native subset,native literal,table,all,1,E_unrelated_among_changes,1.0,,,0,1,1.0,1.0
+qwen,native subset,native literal,table,all,1,E_unrelated_complete,1.0,,,0,1,1.0,1.0
+qwen,native subset,native literal,table,all,1,E_relevant,1.0,,,0,1,1.0,1.0
+qwen,native subset,native literal,table,all,1,E_relevant_among_changes,1.0,,,0,1,1.0,1.0
+qwen,native subset,native literal,table,all,1,E_relevant_complete,1.0,,,0,1,1.0,1.0
+qwen,native subset,native literal,table,all,1,N,0.0,,,0,1,0.0,0.0
+qwen,native subset,native literal,table,all,1,N_among_changes,,,,10000,0,,
+qwen,native subset,native literal,table,all,1,N_complete,0.0,,,0,1,0.0,0.0
+qwen,native subset,native literal,table,all,1,beta_E,1.0,,,0,1,1.0,1.0
+qwen,native subset,native literal,table,all,1,beta_N,0.0,,,0,1,0.0,0.0
+qwen,native subset,native literal,table,all,1,beta_0,0.0,,,0,1,0.0,0.0
+qwen,native subset,native literal,table,all,1,beta_EN,0.0,,,0,1,0.0,0.0
+qwen,native subset,native literal,table,all,1,U,0.0,,,0,1,0.0,0.0
+qwen,native subset,native literal,table,all,1,U_all,0.0,,,0,1,0.0,0.0
+qwen,native subset,native literal,table,all,1,excess,0.0,,,0,1,0.0,0.0
+qwen,native subset,native literal,table,all,1,excess_all,0.0,,,0,1,0.0,0.0
+qwen,native subset,native literal,table,all,1,delta_E,0.0,,,0,1,0.0,0.0
+qwen,native subset,native literal,table,all,1,balance,-1.0,,,0,1,-1.0,-1.0
+qwen,native subset,native literal,table,all,1,control_gap,0.0,,,0,1,0.0,0.0
+qwen,native subset,native literal,table,qualified,1,bare,1.0,,,0,1,1.0,1.0
+qwen,native subset,native literal,table,qualified,1,filler,1.0,,,0,1,1.0,1.0
+qwen,native subset,native literal,table,qualified,1,unrelated,1.0,,,0,1,1.0,1.0
+qwen,native subset,native literal,table,qualified,1,relevant,1.0,,,0,1,1.0,1.0
+qwen,native subset,native literal,table,qualified,1,agreement,1.0,,,0,1,1.0,1.0
+qwen,native subset,native literal,table,qualified,1,conflict,1.0,,,0,1,1.0,1.0
+qwen,native subset,native literal,table,qualified,1,E_bare,1.0,,,0,1,1.0,1.0
+qwen,native subset,native literal,table,qualified,1,E_bare_among_changes,1.0,,,0,1,1.0,1.0
+qwen,native subset,native literal,table,qualified,1,E_bare_complete,1.0,,,0,1,1.0,1.0
+qwen,native subset,native literal,table,qualified,1,E_filler,1.0,,,0,1,1.0,1.0
+qwen,native subset,native literal,table,qualified,1,E_filler_among_changes,1.0,,,0,1,1.0,1.0
+qwen,native subset,native literal,table,qualified,1,E_filler_complete,1.0,,,0,1,1.0,1.0
+qwen,native subset,native literal,table,qualified,1,E_unrelated,1.0,,,0,1,1.0,1.0
+qwen,native subset,native literal,table,qualified,1,E_unrelated_among_changes,1.0,,,0,1,1.0,1.0
+qwen,native subset,native literal,table,qualified,1,E_unrelated_complete,1.0,,,0,1,1.0,1.0
+qwen,native subset,native literal,table,qualified,1,E_relevant,1.0,,,0,1,1.0,1.0
+qwen,native subset,native literal,table,qualified,1,E_relevant_among_changes,1.0,,,0,1,1.0,1.0
+qwen,native subset,native literal,table,qualified,1,E_relevant_complete,1.0,,,0,1,1.0,1.0
+qwen,native subset,native literal,table,qualified,1,N,0.0,,,0,1,0.0,0.0
+qwen,native subset,native literal,table,qualified,1,N_among_changes,,,,10000,0,,
+qwen,native subset,native literal,table,qualified,1,N_complete,0.0,,,0,1,0.0,0.0
+qwen,native subset,native literal,table,qualified,1,beta_E,1.0,,,0,1,1.0,1.0
+qwen,native subset,native literal,table,qualified,1,beta_N,0.0,,,0,1,0.0,0.0
+qwen,native subset,native literal,table,qualified,1,beta_0,0.0,,,0,1,0.0,0.0
+qwen,native subset,native literal,table,qualified,1,beta_EN,0.0,,,0,1,0.0,0.0
+qwen,native subset,native literal,table,qualified,1,U,0.0,,,0,1,0.0,0.0
+qwen,native subset,native literal,table,qualified,1,U_all,0.0,,,0,1,0.0,0.0
+qwen,native subset,native literal,table,qualified,1,excess,0.0,,,0,1,0.0,0.0
+qwen,native subset,native literal,table,qualified,1,excess_all,0.0,,,0,1,0.0,0.0
+qwen,native subset,native literal,table,qualified,1,delta_E,0.0,,,0,1,0.0,0.0
+qwen,native subset,native literal,table,qualified,1,balance,-1.0,,,0,1,-1.0,-1.0
+qwen,native subset,native literal,table,qualified,1,control_gap,0.0,,,0,1,0.0,0.0
+qwen,native subset,native literal,table,perfect_controls,1,bare,1.0,,,0,1,1.0,1.0
+qwen,native subset,native literal,table,perfect_controls,1,filler,1.0,,,0,1,1.0,1.0
+qwen,native subset,native literal,table,perfect_controls,1,unrelated,1.0,,,0,1,1.0,1.0
+qwen,native subset,native literal,table,perfect_controls,1,relevant,1.0,,,0,1,1.0,1.0
+qwen,native subset,native literal,table,perfect_controls,1,agreement,1.0,,,0,1,1.0,1.0
+qwen,native subset,native literal,table,perfect_controls,1,conflict,1.0,,,0,1,1.0,1.0
+qwen,native subset,native literal,table,perfect_controls,1,E_bare,1.0,,,0,1,1.0,1.0
+qwen,native subset,native literal,table,perfect_controls,1,E_bare_among_changes,1.0,,,0,1,1.0,1.0
+qwen,native subset,native literal,table,perfect_controls,1,E_bare_complete,1.0,,,0,1,1.0,1.0
+qwen,native subset,native literal,table,perfect_controls,1,E_filler,1.0,,,0,1,1.0,1.0
+qwen,native subset,native literal,table,perfect_controls,1,E_filler_among_changes,1.0,,,0,1,1.0,1.0
+qwen,native subset,native literal,table,perfect_controls,1,E_filler_complete,1.0,,,0,1,1.0,1.0
+qwen,native subset,native literal,table,perfect_controls,1,E_unrelated,1.0,,,0,1,1.0,1.0
+qwen,native subset,native literal,table,perfect_controls,1,E_unrelated_among_changes,1.0,,,0,1,1.0,1.0
+qwen,native subset,native literal,table,perfect_controls,1,E_unrelated_complete,1.0,,,0,1,1.0,1.0
+qwen,native subset,native literal,table,perfect_controls,1,E_relevant,1.0,,,0,1,1.0,1.0
+qwen,native subset,native literal,table,perfect_controls,1,E_relevant_among_changes,1.0,,,0,1,1.0,1.0
+qwen,native subset,native literal,table,perfect_controls,1,E_relevant_complete,1.0,,,0,1,1.0,1.0
+qwen,native subset,native literal,table,perfect_controls,1,N,0.0,,,0,1,0.0,0.0
+qwen,native subset,native literal,table,perfect_controls,1,N_among_changes,,,,10000,0,,
+qwen,native subset,native literal,table,perfect_controls,1,N_complete,0.0,,,0,1,0.0,0.0
+qwen,native subset,native literal,table,perfect_controls,1,beta_E,1.0,,,0,1,1.0,1.0
+qwen,native subset,native literal,table,perfect_controls,1,beta_N,0.0,,,0,1,0.0,0.0
+qwen,native subset,native literal,table,perfect_controls,1,beta_0,0.0,,,0,1,0.0,0.0
+qwen,native subset,native literal,table,perfect_controls,1,beta_EN,0.0,,,0,1,0.0,0.0
+qwen,native subset,native literal,table,perfect_controls,1,U,0.0,,,0,1,0.0,0.0
+qwen,native subset,native literal,table,perfect_controls,1,U_all,0.0,,,0,1,0.0,0.0
+qwen,native subset,native literal,table,perfect_controls,1,excess,0.0,,,0,1,0.0,0.0
+qwen,native subset,native literal,table,perfect_controls,1,excess_all,0.0,,,0,1,0.0,0.0
+qwen,native subset,native literal,table,perfect_controls,1,delta_E,0.0,,,0,1,0.0,0.0
+qwen,native subset,native literal,table,perfect_controls,1,balance,-1.0,,,0,1,-1.0,-1.0
+qwen,native subset,native literal,table,perfect_controls,1,control_gap,0.0,,,0,1,0.0,0.0
 qwen,presence,immediate,table,all,16,bare,0.71875,0.6875,0.7421875,0,16,0.625,0.75
 qwen,presence,immediate,table,all,16,filler,0.7265625,0.703125,0.75,0,16,0.625,0.75
 qwen,presence,immediate,table,all,16,unrelated,0.75,0.705078125,0.794921875,0,16,0.59375,0.90625
