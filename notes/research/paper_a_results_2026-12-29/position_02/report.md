@@ -24,6 +24,7 @@ Verified samples follow. A 16-house result for Gemma or Qwen is interim. Mistral
 
 | Checkpoint | Houses | State grouping | Code grouping | Code minus state |
 |---|---:|---:|---:|---:|
+| Gemma 4 31B | 16 | -18.0 [-26.6, -9.8] | 0.0 [0.0, 0.0] | 18.0 [9.8, 26.6] |
 | Mistral Small 3.2 24B | 16 | 28.9 [17.6, 39.5] | 18.4 [3.5, 35.5] | -10.5 [-25.8, 6.2] |
 | OLMo 3.1 32B | 32 | -29.3 [-37.1, -21.7] | 55.5 [45.7, 65.0] | 84.8 [69.9, 99.2] |
 
