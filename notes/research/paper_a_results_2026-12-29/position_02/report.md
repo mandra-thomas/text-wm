@@ -6,7 +6,41 @@ The [analysis plan](plan.md) and [predictions](predictions.csv) were frozen afte
 
 ## Independent confirmation
 
-The 32-house OLMo endpoint is pending. No partial journal contributes to this decision.
+The 32-house OLMo confirmation met the positive lower-bound criterion.
+
+| Code-grouped condition | Better code first | Better code second | First minus second |
+|---|---:|---:|---:|
+| Bare | 119/128 | 128/128 | -7.0 [-11.7, -3.1] |
+| Filler | 127/128 | 128/128 | -0.8 [-2.3, 0.0] |
+| Unrelated | 508/512 | 426/512 | 16.0 [11.1, 21.1] |
+| Agreement | 256/256 | 250/256 | 2.3 [0.8, 4.3] |
+| Conflict | 236/256 | 53/256 | 71.5 [63.7, 78.9] |
+
+With conflict, moving the better code from first to second lost 185 correct answers and gained 2. Both were correct in 51 pairs and both wrong in 18. Incomplete pairs numbered 0. The conflict-specific difference was 55.5 [45.7, 65.0] points. It was positive in 30 of 32 houses, zero in 0 and negative in 2. House estimates ranged from -12.5 to 100.0 points.
+
+In the 7 houses with every bare, filler and unrelated choice correct, conflict accuracy was 54/56 versus 8/56. This performance-selected subset is secondary.
+
+Verified samples follow. A 16-house result for Gemma or Qwen is interim. Mistral has 16 planned houses.
+
+| Checkpoint | Houses | State grouping | Code grouping | Code minus state |
+|---|---:|---:|---:|---:|
+| OLMo 3.1 32B | 32 | -29.3 [-37.1, -21.7] | 55.5 [45.7, 65.0] | 84.8 [69.9, 99.2] |
+
+### Independent predictions
+
+Conflict columns are mean predicted probabilities of being correct, expressed as percentages. Choice accuracy is the percentage of hard predictions matching completed choices.
+
+| OLMo, code grouped | Log loss | Brier | Choice accuracy | Conflict first | Conflict second | Predicted interaction |
+|---|---:|---:|---:|---:|---:|---:|
+| Evidence | 0.4496 | 0.1349 | 87.1 | 72.2 | 72.2 | 0.0 |
+| Evidence, listing and letter | 0.4172 | 0.1265 | 87.1 | 82.8 | 61.5 | 0.0 |
+| Shared additive | 0.3472 | 0.1077 | 85.7 | 40.5 | 11.5 | 4.2 |
+| Shared with conflict term | 0.3439 | 0.1022 | 87.8 | 45.9 | 6.6 | 17.6 |
+| Display-specific additive | 0.2451 | 0.0632 | 93.0 | 85.3 | 20.9 | 58.0 |
+| Display-specific with conflict term | 0.2453 | 0.0634 | 93.0 | 89.7 | 15.8 | 70.5 |
+| Transfer from state grouping | 0.7840 | 0.2378 | 66.3 | 5.9 | 0.9 | -34.0 |
+
+Adding a conflict term to the display-specific model changed mean log loss by 0.0003 [-0.0048, 0.0052] nats per choice. Negative favors the additional term. Training without conflict predicted 94.4% and 83.8% conflict accuracy with the better code first and second. Observed rates were 92.2% and 20.7%.
 
 ## Retrospective comparison on 16 houses
 
@@ -50,6 +84,23 @@ The fitted models predict the probability of choosing code A. Conflict columns a
 Adding a conflict term to the display-specific model changed mean log loss by -0.0025 [-0.0091, 0.0041] nats per choice. Negative favors the additional term. Training without conflict predicted 94.4% and 84.1% conflict accuracy with the better code first and second. Observed rates were 89.1% and 14.1%.
 
 Allowing the additive weights to vary by display captured much of the observed interaction. The explicit conflict term predicted its magnitude more closely. The paired loss interval includes zero. These development comparisons do not establish that the extra term is needed or that the model internally combines cues in this way.
+
+## Four-house transfer pilots
+
+The grouping pilot changes the order of labeled triples within common wording. The rate pilot breaks the shortcut of choosing the larger occupied count. The rows below summarize conflict-specific positional dependence. These are exploratory treatments on reused houses.
+
+| Model | Study | Display | Interaction |
+|---|---|---|---:|
+| OLMo 3.1 32B | factor | State, generic | 10.2 [0.8, 20.3] |
+| OLMo 3.1 32B | factor | State, explicit | 12.5 [-7.8, 40.6] |
+| OLMo 3.1 32B | factor | Code, generic | 16.4 [-1.6, 34.4] |
+| OLMo 3.1 32B | factor | Code, explicit | 21.1 [-4.7, 46.9] |
+| OLMo 3.1 32B | shortcut right | state | -48.4 [-78.1, -18.8] |
+| OLMo 3.1 32B | shortcut right | code | 38.3 [9.4, 62.5] |
+| OLMo 3.1 32B | shortcut wrong | state | -43.0 [-70.3, -12.5] |
+| OLMo 3.1 32B | shortcut wrong | code | -28.9 [-39.1, -14.1] |
+| OLMo 3.1 32B | symmetric | state | -53.1 [-75.0, -34.4] |
+| OLMo 3.1 32B | symmetric | code | 45.3 [26.6, 65.6] |
 
 ## Reproduction
 
