@@ -1,0 +1,10 @@
+model,sample,planned,available,valid,status
+ds,original,2560,0,0,unobserved
+ds,repeat,128,0,0,unobserved
+ds,rates,3200,0,0,unobserved
+ds,fresh,2560,0,0,unobserved
+ds,wording1,1280,0,0,unobserved
+ds,wording0,1280,0,0,unobserved
+ll,original,2560,256,256,partial
+ll,pickup,1280,128,128,partial
+ll,fresh,5120,0,0,unobserved

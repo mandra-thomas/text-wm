@@ -1,0 +1,26 @@
+{
+  "hosted_design": "52b7797374b5c1cf93196bf9962eef281d678ef8d1e7db8163517db3b9afd545",
+  "hosted_keys": "350eb22d1ea3f9cc10d8f0c8d2b6eeed9356ddf3ae86d03af7cef7eec42ea69c",
+  "llama": {
+    "fresh-ll": "PENDING",
+    "matched-ll": "PENDING"
+  },
+  "llama_asof": "2027-01-02T11:29:17.116642+00:00",
+  "previous": "fc595b88d1124b12d39f90b2ac8a3f7c66ee159bd647ddfe7c998a7bb6198ad6",
+  "sha256": {
+    "position_02/coefficients.csv": "8ca683dc9e598a58156f9ffd10e2aded8f6be16a7327a7e9e9d7f91a2140db07",
+    "position_02/fit.py": "7bc5dd59c9fb42e2f4d357d48521769629f854e32c4040ddd097130fe6a051c1",
+    "position_02/predictions.csv": "f7ce8ba9e1cbed18772c7bb1597c4d777c99449ddc6983990491ee841f9e0a3c",
+    "predictive_02/assignments.json.gz": "8615355ccbb6a76bb961e850a1fa8030a4fb933a32cbc5b6e46c3bb0645bb414",
+    "predictive_02/extended.json": "9a440ceb3138d082cba2474840fcc3f37fb97dd0a3ef98bd268907c7b49fcf44",
+    "predictive_02/forecasts.csv": "7a834d6ac5c80abf238d1ca3daa50ef15eb27d5d2934dbfbfd4d2910aa5fbb6f",
+    "predictive_02/freeze.py": "2a4db3058a30a87bc9ec9d7631e6c5681095d9cf5702af1d9d0a906b7496e1f0",
+    "predictive_02/hosted.json.gz": "46d0fd091404820e62aaa8a4f1345a12e50649de5c0919d8eea856e180f37698",
+    "predictive_02/plan.md": "ec54b7864108fd6d52c2c134c88dd538b310213466e3e2b9da7f4bce4ec55659",
+    "transfer_02/manifest-00.json.gz": "fe50e989a8e8517c6bf11c6d8efcdab867f812cd30b20820fbaa4d5f40b6b5a9",
+    "transfer_02/manifest-01.json.gz": "e32db254c7b35e95aecb4735d178b6953123f850181b1806649350734b815662",
+    "transfer_02/reuse.json": "91ec12c5a4e28b4d30bebe5a4d9fabaceabcafe30528a163de53b85bd0bb9ac3"
+  },
+  "source": "f4e2b5542fab291cd78914a7e4e9573d9f6cc1b8",
+  "utc": "2027-01-02T11:30:32.941101+00:00"
+}
