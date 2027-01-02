@@ -6,6 +6,8 @@
 
 **[Matched Gemma intermediate choices, recovery and formatting control](intermediate_01/report.md)**
 
+**What the marker condition tested.** Gemma was asked to give no explanation and end with a marked answer. In 1,278 of 1,280 replies it produced text before that marker. The other two replies lacked a valid marker. Replies averaged 291 visible tokens. On conflicts, 471 of 512 final answers were correct, but all 510 valid marked answers had preceding text. This comparison cannot isolate the effect of formatting alone. See the [response counts](intermediate_01/estimates.csv), [lengths](intermediate_01/lengths.csv) and [extraction rule](intermediate_01/extract.py).
+
 **[Completed Gemma choices at fixed-denominator evidence strengths](strength_choices_01/report.md)**
 
 **[Verify all-eight bare competence, direction changes and matched definition controls](strict_01/report.md)**
