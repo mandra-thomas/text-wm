@@ -1,5 +1,7 @@
 # Paper A experiments on prediction, goal assignment and reasoning
 
+**[Gemma conflict accuracy rose from 6 to 256 of 256 with a revised evidence display](cross_family_02/gemma_display.md)**
+
 **[When do definitions override statistical evidence across families?](cross_family_02/report.md)**
 
 **[Matched unrelated and filler controls on 32 fresh houses](fresh_controls_02/report.md)**
