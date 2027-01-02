@@ -9,6 +9,7 @@ factor,ol,"difference in grouping effects, explicit minus generic",4,0.0234375,-
 fresh,gemma,code minus state,32,0.130859375,0.0703125,0.193359375
 fresh,ms,code minus state,16,-0.10546875,-0.2578125,0.0625
 fresh,ol,code minus state,32,0.84765625,0.69921875,0.9921875
+fresh,qwen,code minus state,16,0.25,0.1640625,0.33984375
 rate_2_4,ol,code minus state,4,0.8125,0.34375,1.09375
 rate_4_2,ol,code minus state,4,0.25,-0.1875,0.5625
 rate_4_7,ol,code minus state,4,0.8125,0.34375,1.09375
