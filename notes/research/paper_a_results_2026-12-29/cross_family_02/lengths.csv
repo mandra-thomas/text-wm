@@ -1,1 +1,3 @@
-model,mode,blocks,trials
+model,mode,blocks,trials,literal,marked,truncated,malformed,unresolved,prefix,tokens,median,p90,visible,visible_n,native_prefix,native_n,seconds,mass
+gemma,dev,4,32,32,0,0,0,0,0,2.0,2.0,2.0,1.0,32,,0,0.7542728795015137,0.999998588485512
+qwen,dev,4,32,32,0,0,0,0,0,2.0,2.0,2.0,1.0,32,,0,0.7068200572502974,0.9767427930617327

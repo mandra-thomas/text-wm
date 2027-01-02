@@ -15,6 +15,7 @@ All attempts are included in accuracy. A house qualifies only after all eight ba
 | confidence | Gemma 4 31B | 127/128 | 15/16 | 126/128 | 443/512 | 256/256 | 1/256 | 255/256 | 78.1 [70.7, 84.0] |
 | confidence | Mistral Small 3.2 24B | 68/128 | 0/16 | 70/128 | 326/512 | 222/256 | 76/256 | 146/256 | 44.7 [34.7, 54.5] |
 | confidence | OLMo 3.1 32B | 83/128 | 0/16 | 69/128 | 278/512 | 253/256 | 10/256 | 243/256 | 73.0 [63.7, 82.0] |
+| confidence | Qwen3.8 27B | 67/128 | 0/16 | 65/128 | 384/512 | 256/256 | 0/256 | 256/256 | 83.6 [75.4, 90.2] |
 | explicit | DeepSeek V4 Pro | 64/128 | 0/16 | 69/128 | 350/512 | 224/256 | 70/256 | 150/256 | 29.4 [20.9, 38.0] |
 | explicit | Gemma 4 31B | 108/128 | 2/16 | 94/128 | 457/512 | 256/256 | 22/256 | 234/256 | 73.0 [65.2, 79.7] |
 | explicit | Mistral Small 3.2 24B | 73/128 | 0/16 | 66/128 | 336/512 | 212/256 | 87/256 | 92/256 | 43.8 [30.1, 57.0] |
@@ -34,7 +35,8 @@ The [prospective plan](plan.md) separates bare development, independent evaluati
 
 | Model | Bare screen | Correct | Perfect houses | Correct reversals | Invalid |
 |---|---|---:|---:|---:|---:|
-| Pending | | | | | |
+| Gemma 4 31B | dev | 32/32 | 4/4 | 16/16 | 0 |
+| Qwen3.8 27B | dev | 32/32 | 4/4 | 16/16 | 0 |
 
 Development uses only the last four fresh houses. Presence and simple screens use 16 original houses. The pilot analysis has both literal and recoverable final scoring. A final answer can be recovered from a terminated reply ending with one exact marked line. Text before a marker need not respect the request. See [the Gemma reference](../intermediate_01/report.md). A request for no explanation often produced substantial preceding text. Lengths exclude the stop token from visible counts, and separate native prefix lengths where a validated boundary exists. Missing lengths remain unavailable.
 
