@@ -1,5 +1,6 @@
 index,model,study,blocks,rows,seconds,invalid
 0,gemma,new,16,2560,2026,0
+2,gemma,new,16,2560,2016,0
 9,ms,new,16,2560,726,26
 10,ol,new,32,5120,2038,0
 11,ol,factor,4,2560,1161,0
