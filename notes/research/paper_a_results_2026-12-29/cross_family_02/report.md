@@ -46,6 +46,8 @@ The [prospective plan](plan.md) separates bare development, independent evaluati
 | Model | Bare screen | Correct | Perfect houses | Correct reversals | Invalid |
 |---|---|---:|---:|---:|---:|
 | Gemma 4 31B | dev | 32/32 | 4/4 | 16/16 | 0 |
+| Llama 3.3 70B | presence | 105/128 | 0/16 | 41/64 | 0 |
+| Llama 3.3 70B | simple | 127/128 | 15/16 | 63/64 | 0 |
 | Mistral Small 3.2 24B | dev | 29/32 | 3/4 | 13/16 | 0 |
 | OLMo 3.1 32B | dev | 29/32 | 2/4 | 13/16 | 0 |
 | Qwen3.8 27B | dev | 32/32 | 4/4 | 16/16 | 0 |
