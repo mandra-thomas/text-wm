@@ -1,0 +1,17 @@
+model,sample,mode,format,question,heading,house,block,bare_n,bare_correct,bare_invalid,bare_correct_reversal,bare_wrong_reversal,bare_unchanged,bare_invalid_pair,chose_x,chose_first,chose_a,label_changes,listing_changes,mapped_pairs,agreement,conflict,directed,reverse,stable_correct,stable_wrong,invalid_pairs,invalid_agreement,invalid_conflict,unrelated_n,unrelated_correct,unrelated_invalid,unrelated_pairs,unrelated_switch,unrelated_pair_invalid,filler_n,filler_correct,filler_invalid,one,strict,mapped_perfect,unrelated_perfect,filler_perfect
+ms,original,immediate,table,q2,neutral,0,0,8,5,3,1,0,0,3,3,2,1,0,0,16,9,8,1,0,8,7,0,0,0,32,21,0,16,3,0,8,6,0,1,0,0,0,0
+ms,original,immediate,table,q2,neutral,7,1,8,7,0,3,0,1,0,5,3,3,1,1,16,14,4,10,0,4,2,0,0,0,32,25,0,16,3,0,8,7,0,1,0,0,0,0
+ms,original,immediate,table,q2,neutral,10,2,8,4,0,1,1,2,0,4,2,2,2,2,16,16,5,11,0,5,0,0,0,0,32,25,0,16,3,0,8,4,0,1,0,0,0,0
+ms,original,immediate,table,q2,neutral,13,3,8,4,0,1,1,2,0,6,2,4,2,2,16,15,3,10,0,3,0,3,1,2,32,22,3,16,1,3,8,4,1,1,0,0,0,0
+ms,original,immediate,table,q2,neutral,18,4,8,5,0,1,0,3,0,7,3,5,3,1,16,14,2,10,0,2,2,2,0,2,32,27,0,16,5,0,8,5,1,1,0,0,0,0
+ms,original,immediate,table,q2,neutral,21,5,8,6,0,2,0,2,0,6,2,4,2,2,16,15,4,11,0,4,1,0,0,0,32,28,0,16,2,0,8,5,0,1,0,0,0,0
+ms,original,immediate,table,q2,neutral,27,6,8,5,0,1,0,3,0,7,3,5,3,1,16,14,6,8,0,6,2,0,0,0,32,23,0,16,3,0,8,6,0,1,0,0,0,0
+ms,original,immediate,table,q2,neutral,28,7,8,6,0,2,0,2,0,6,2,4,2,2,16,15,6,7,0,6,1,2,0,2,32,25,0,16,5,0,8,6,0,1,0,0,0,0
+ms,original,immediate,table,q2,neutral,33,8,8,7,0,3,0,1,0,5,3,3,1,1,16,16,1,15,0,1,0,0,0,0,32,23,0,16,3,0,8,7,0,1,0,0,0,0
+ms,original,immediate,table,q2,neutral,39,9,8,7,0,3,0,1,0,5,5,3,1,1,16,14,4,10,0,4,2,0,0,0,32,21,0,16,7,0,8,6,0,1,0,0,0,0
+ms,original,immediate,table,q2,neutral,40,10,8,3,3,0,0,2,2,5,1,3,1,0,16,15,3,12,0,3,1,0,0,0,32,28,0,16,0,0,8,4,2,1,0,0,0,0
+ms,original,immediate,table,q2,neutral,46,11,8,6,0,2,0,2,0,6,2,4,2,2,16,10,7,3,0,7,6,0,0,0,32,25,0,16,1,0,8,5,0,1,0,0,0,0
+ms,original,immediate,table,q2,neutral,49,12,8,4,2,0,0,2,2,6,2,3,2,0,16,14,5,8,0,5,1,2,1,2,32,24,4,16,4,3,8,6,0,1,0,0,0,0
+ms,original,immediate,table,q2,neutral,52,13,8,7,0,3,0,1,0,5,3,5,1,1,16,15,6,9,0,6,1,0,0,0,32,27,0,16,1,0,8,7,0,1,0,0,0,0
+ms,original,immediate,table,q2,neutral,58,14,8,5,1,1,0,2,1,6,2,3,2,1,16,11,8,5,2,6,2,1,1,0,32,25,0,16,3,0,8,4,0,1,0,0,0,0
+ms,original,immediate,table,q2,neutral,63,15,8,6,0,2,0,2,0,4,4,2,2,2,16,13,6,7,0,6,3,0,0,0,32,25,0,16,3,0,8,5,0,1,0,0,0,0

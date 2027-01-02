@@ -1,5 +1,7 @@
 # Paper A experiments on prediction, goal assignment and reasoning
 
+**[Matched presence and confidence choices across model families](strict_replication_01/report.md)**
+
 **[Matched Gemma intermediate choices, recovery and formatting control](intermediate_01/report.md)**
 
 **[Completed Gemma choices at fixed-denominator evidence strengths](strength_choices_01/report.md)**
