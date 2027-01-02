@@ -1,6 +1,6 @@
 # Does organizing evidence by code reduce interference?
 
-**New acquisition** covers 10,880 of 37,184 planned choices in 3 of 14 batches. Only complete verified batches enter the tables. The archival comparison is retrospective. The [frozen plan](plan.md) and [inventory](inventory.json) distinguish the new samples and the earlier Qwen materials.
+**New acquisition** covers 13,440 of 37,184 planned choices in 4 of 14 batches. Only complete verified batches enter the tables. The archival comparison is retrospective. The [frozen plan](plan.md) and [inventory](inventory.json) distinguish the new samples and the earlier Qwen materials.
 
 Each house has two possible cards. The more informative one can denote the target object or its competitor. The penalty is unrelated accuracy minus accuracy when the statistically better card names the competitor. A positive reduction means a smaller penalty when the two frequencies for each code appear together. Excess switching compares changes after exchanging relevant definitions with changes after exchanging unrelated ones. Effects are in percentage points with 95% paired house intervals.
 
@@ -10,15 +10,19 @@ Planned samples include 32 houses for Gemma, OLMo and Qwen, and 16 for Mistral. 
 
 | Model | Display | Houses | Bare | Bare perfect | Filler | Unrelated | Agreement | Conflict | Toward target | Excess switching |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Mistral Small 3.2 24B | State | 16 | 86/128 | 1 | 83/128 | 370/512 | 184/256 | 116/256 | 73/256 | 3.3 [-7.9, 12.5] |
+| Mistral Small 3.2 24B | Code | 16 | 103/128 | 3 | 106/128 | 421/512 | 236/256 | 169/256 | 70/256 | 13.6 [3.0, 23.8] |
 | OLMo 3.1 32B | State | 32 | 165/256 | 0 | 140/256 | 606/1024 | 504/512 | 28/512 | 476/512 | 69.9 [64.3, 75.6] |
 | OLMo 3.1 32B | Code | 32 | 247/256 | 24 | 255/256 | 934/1024 | 506/512 | 289/512 | 217/512 | 34.2 [29.1, 39.3] |
 
 | Model | Penalty reduction | Bare-reference reduction | Excess switching reduction | Remaining code-grouped penalty |
 |---|---:|---:|---:|---:|
+| Mistral Small 3.2 24B | 10.7 [2.9, 18.2] | 7.4 [-3.9, 19.5] | -10.3 [-18.5, -1.9] | 16.2 [7.2, 26.2] |
 | OLMo 3.1 32B | 18.9 [14.5, 23.3] | 18.9 [13.7, 24.2] | 35.7 [29.5, 41.8] | 34.8 [29.8, 39.7] |
 
 Among houses perfect on every bare and unrelated choice under the code-grouped presentation, conflict accuracy was as follows.
 
+- Mistral Small 3.2 24B had no qualifying houses.
 - OLMo 3.1 32B had 62/112 in 7 houses.
 
 OLMo 3.1 32B had a remaining code-grouped penalty of 34.8 [28.6, 40.9] points using the prespecified simultaneous interval.
