@@ -1,6 +1,6 @@
 # Presence and confidence with matched definition controls
 
-**Partial.** Verified 4 of eight planned panels, 5,120 of 8,960 new choices. The Gemma bare and relevant cells are reused from the earlier wording study. All other rows are new. Each panel contains 16 whole scenario/code blocks.
+**Partial.** Verified 5 of eight planned panels, 5,760 of 8,960 new choices. The Gemma bare and relevant cells are reused from the earlier wording study. All other rows are new. Each panel contains 16 whole scenario/code blocks.
 
 The presence question (q2) is primary and confidence (q4) secondary. The [frozen plan](../strict_01/plan.md) specifies the contrast and follow-up criteria. The numbers below count invalid replies as incorrect and report all attempts first.
 
@@ -8,6 +8,7 @@ The presence question (q2) is primary and confidence (q4) secondary. The [frozen
 
 | Model | Question | Blocks | Bare | Filler | Unrelated | Agreement | Conflict | Directed switches | Reverse switches | Unrelated changes |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Gemma 4 31B IT | q2 | 16 | 128/128 | 128/128 | 488/512 | 256/256 | 6/256 | 250/256 | 0/256 | 20/256 |
 | Mistral Small 3.2 24B | q2 | 16 | 87/128 | 87/128 | 394/512 | 220/256 | 78/256 | 137/256 | 2/256 | 47/256 |
 | OLMo 3.1 32B | q2 | 16 | 82/128 | 71/128 | 295/512 | 255/256 | 7/256 | 248/256 | 0/256 | 77/256 |
 | Mistral Small 3.2 24B | q4 | 16 | 68/128 | 70/128 | 326/512 | 222/256 | 76/256 | 146/256 | 0/256 | 32/256 |
@@ -17,6 +18,7 @@ The presence question (q2) is primary and confidence (q4) secondary. The [frozen
 
 | Model | Question | Blocks | Bare | Filler | Unrelated | Agreement | Conflict | Directed switches | Reverse switches | Unrelated changes |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Gemma 4 31B IT | q2 | 16 | 128/128 | 128/128 | 488/512 | 256/256 | 6/256 | 250/256 | 0/256 | 20/256 |
 | Mistral Small 3.2 24B | q2 | 0 | — | — | — | — | — | — | — | — |
 | OLMo 3.1 32B | q2 | 0 | — | — | — | — | — | — | — | — |
 | Mistral Small 3.2 24B | q4 | 0 | — | — | — | — | — | — | — | — |
@@ -28,6 +30,7 @@ Difference in percentage points between unrelated and conflict accuracy among pr
 
 - OLMo 3.1 32B — No eligible block. The conditional estimate is unavailable.
 - Mistral Small 3.2 24B — No eligible block. The conditional estimate is unavailable.
+- Gemma 4 31B IT — 93.0 [89.3, 96.1] from 16 blocks.
 
 ## Shared scenarios
 

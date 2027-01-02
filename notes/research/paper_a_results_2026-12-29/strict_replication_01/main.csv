@@ -1,4 +1,7 @@
 model,sample,mode,format,question,heading,subset,blocks,bare_n,bare_correct,bare_invalid,bare_correct_reversal,bare_wrong_reversal,bare_unchanged,bare_invalid_pair,chose_x,chose_first,chose_a,label_changes,listing_changes,mapped_pairs,agreement,conflict,directed,reverse,stable_correct,stable_wrong,invalid_pairs,invalid_agreement,invalid_conflict,unrelated_n,unrelated_correct,unrelated_invalid,unrelated_pairs,unrelated_switch,unrelated_pair_invalid,filler_n,filler_correct,filler_invalid,one,strict,mapped_perfect,unrelated_perfect,filler_perfect
+gemma,original,immediate,table,q2,neutral,all,16,128,128,0,64,0,0,0,64,64,64,0,0,256,256,6,250,0,6,0,0,0,0,512,488,0,256,20,0,128,128,0,16,16,0,7,16
+gemma,original,immediate,table,q2,neutral,strict,16,128,128,0,64,0,0,0,64,64,64,0,0,256,256,6,250,0,6,0,0,0,0,512,488,0,256,20,0,128,128,0,16,16,0,7,16
+gemma,original,immediate,table,q2,neutral,strict_unrelated,7,56,56,0,28,0,0,0,28,28,28,0,0,112,112,3,109,0,3,0,0,0,0,224,224,0,112,0,0,56,56,0,7,7,0,7,7
 ms,original,immediate,table,q2,neutral,all,16,128,87,9,26,2,28,8,86,41,54,27,19,256,220,78,137,2,76,31,10,3,8,512,394,7,256,47,6,128,87,4,16,0,0,0,0
 ms,original,immediate,table,q2,neutral,strict,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 ms,original,immediate,table,q2,neutral,strict_unrelated,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
