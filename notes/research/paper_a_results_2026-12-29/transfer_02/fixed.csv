@@ -7,3 +7,7 @@ rates,ol,code,a,4,16,0,0,16,0
 rates,ol,code,a,16,16,0,0,16,0
 rates,ol,code,b,4,16,2,0,14,0
 rates,ol,code,b,16,16,1,0,15,0
+challenge,ol,code,a,4,128,2,1,125,0
+challenge,ol,code,a,16,128,2,3,123,0
+challenge,ol,code,b,4,128,58,0,70,0
+challenge,ol,code,b,16,128,61,0,67,0

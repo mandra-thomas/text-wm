@@ -261,3 +261,19 @@ rates,ol,code,rates,no_evidence,m l x d occ marg,7,7,7,leave_house_out
 rates,ol,code,complementary_to_asymmetric,additive,E m l x d,6,6,6,external
 rates,ol,code,complementary_to_asymmetric,occupied,occ m l x d,6,6,6,external
 rates,ol,code,complementary_to_asymmetric,direction,r m l x d,6,6,6,external
+challenge,ol,code,four_house_pilot,evidence,E,2,2,2,external
+challenge,ol,code,four_house_pilot,additive,E m l x d,6,6,6,external
+challenge,ol,code,four_house_pilot,direction,r m l x d,6,6,6,external
+challenge,ol,code,four_house_pilot,no_name,E l x d,5,5,5,external
+challenge,ol,code,four_house_pilot,no_listing,E m x d,5,5,5,external
+challenge,ol,code,four_house_pilot,no_letter,E m l d,5,5,5,external
+challenge,ol,code,four_house_pilot,conflict_position,E m l x d conflict_first,7,7,7,external
+challenge,ol,code,four_house_pilot,occupied,occ m l x d,6,6,6,external
+challenge,ol,code,four_house_pilot,marginal,marg m l x d,6,6,6,external
+challenge,ol,code,four_house_pilot,empty,empty m l x d,6,6,6,external
+challenge,ol,code,four_house_pilot,with_occupied,E m l x d occ,7,7,7,external
+challenge,ol,code,four_house_pilot,with_marginal,E m l x d marg,7,7,7,external
+challenge,ol,code,four_house_pilot,both,E m l x d occ marg,8,8,8,external
+challenge,ol,code,four_house_pilot,with_direction,E m l x d r,7,7,7,external
+challenge,ol,code,four_house_pilot,full,E m l x d occ marg empty r,10,9,9,external
+challenge,ol,code,four_house_pilot,no_evidence,m l x d occ marg,7,7,7,external

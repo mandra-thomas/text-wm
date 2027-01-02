@@ -8,7 +8,7 @@ We reused 384 bare answers from the [pickup baseline](../ice_02/report.md) and [
 
 - Matched dictionary panels, 3,456 new choices — awaiting verified data
 - Independent confirmation, 5,120 choices — awaiting verified data
-- OLMo shortcut confirmation, 1,024 choices — awaiting verified data
+- OLMo shortcut confirmation, 1,024 choices — verified and included
 
 The penalty is unrelated accuracy minus conflict accuracy. The position interaction compares the advantage of listing the better code first under conflict with the same advantage under unrelated definitions. Effects below are percentage points with paired 95% intervals.
 
@@ -47,6 +47,8 @@ Across all 1,600 code-grouped pilot decisions, leaving one house out at a time g
 
 - OLMo 3.1 32B grouped by state — 46/64 versus 16/64 when the occupied shortcut agrees versus disagrees with the better code.
 - OLMo 3.1 32B grouped by code — 64/64 versus 3/64 when the occupied shortcut agrees versus disagrees with the better code.
+
+On the independent 16-house rate test, 256 choices separated occupied from marginal frequency. OLMo chose the larger occupied count 190 times and greater marginal frequency 66 times, with 0 invalid. The paired difference was 48.4 [40.6, 57.0] points.
 
 ### Grouping and wording in isolation
 
