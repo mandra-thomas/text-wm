@@ -6,7 +6,7 @@ archive,qwen,code minus state,16,0.4140625,0.3203125,0.51171875
 factor,ol,code minus state,4,0.07421875,-0.078125,0.24609375
 factor,ol,explicit minus generic,4,0.03515625,-0.046875,0.13671875
 factor,ol,"difference in grouping effects, explicit minus generic",4,0.0234375,-0.1328125,0.171875
-fresh,gemma,code minus state,16,0.1796875,0.09765625,0.265625
+fresh,gemma,code minus state,32,0.130859375,0.0703125,0.193359375
 fresh,ms,code minus state,16,-0.10546875,-0.2578125,0.0625
 fresh,ol,code minus state,32,0.84765625,0.69921875,0.9921875
 rate_2_4,ol,code minus state,4,0.8125,0.34375,1.09375
