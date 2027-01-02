@@ -1,5 +1,7 @@
 # Paper A experiments on prediction, goal assignment and reasoning
 
+**[Matched unrelated and filler controls on 32 fresh houses](fresh_controls_02/report.md)**
+
 **[Matched presence and confidence choices across model families](strict_replication_01/report.md)**
 
 **[Matched Gemma intermediate choices, recovery and formatting control](intermediate_01/report.md)**

@@ -1,0 +1,12 @@
+{
+  "checkpoint": "google/gemma-4-31B-it",
+  "gpu_seconds": 2024,
+  "journal": "18cbc3de8eb5296c040385062c348d2982aeda478d913b5750502d2fcf6e8983",
+  "manifest": "e18836b1a831ed7b0d8ef29b04598dd1dd7a05a25ba4eed7c4bf5433986fae79",
+  "new_records": 2560,
+  "precision": "fp32",
+  "reused": 2560,
+  "reused_journal": "2400e41d173f3d193b91256cbc1ea0945a7bd61e64eb9608249bc305c70fc272",
+  "revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "snapshot": "d8c1c1c6e68bb3d69ea48d0bb97fa1cf3b787ef4c2beff454d4bdec8dff54c24"
+}
