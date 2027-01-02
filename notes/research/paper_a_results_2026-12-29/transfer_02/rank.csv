@@ -215,6 +215,18 @@ earlier_fresh,qwen,code,same_display,no_listing,E m x d,5,5,5,leave_house_out
 earlier_fresh,qwen,code,same_display,no_letter,E m l d,5,5,5,leave_house_out
 earlier_fresh,qwen,code,same_display,conflict_position,E m l x d conflict_first,7,7,7,leave_house_out
 earlier_fresh,qwen,code,no_conflict,additive,E m l x d,6,6,6,leave_house_out
+earlier_fresh,qwen,code,other_display,additive,E m l x d,6,6,6,leave_house_out
+earlier_fresh,qwen,code,pooled_displays,additive,E m l x d,6,6,6,leave_house_out
+earlier_fresh,qwen,state,same_display,evidence,E,2,2,2,leave_house_out
+earlier_fresh,qwen,state,same_display,additive,E m l x d,6,6,6,leave_house_out
+earlier_fresh,qwen,state,same_display,direction,r m l x d,6,6,6,leave_house_out
+earlier_fresh,qwen,state,same_display,no_name,E l x d,5,5,5,leave_house_out
+earlier_fresh,qwen,state,same_display,no_listing,E m x d,5,5,5,leave_house_out
+earlier_fresh,qwen,state,same_display,no_letter,E m l d,5,5,5,leave_house_out
+earlier_fresh,qwen,state,same_display,conflict_position,E m l x d conflict_first,7,7,7,leave_house_out
+earlier_fresh,qwen,state,no_conflict,additive,E m l x d,6,6,6,leave_house_out
+earlier_fresh,qwen,state,other_display,additive,E m l x d,6,6,6,leave_house_out
+earlier_fresh,qwen,state,pooled_displays,additive,E m l x d,6,6,6,leave_house_out
 factor,ol,00,other_wording,additive,E m l x d,6,6,6,leave_house_out
 factor,ol,00,other_grouping,additive,E m l x d,6,6,6,leave_house_out
 factor,ol,01,other_wording,additive,E m l x d,6,6,6,leave_house_out
