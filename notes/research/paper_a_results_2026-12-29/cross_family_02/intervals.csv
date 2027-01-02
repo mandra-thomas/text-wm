@@ -1183,6 +1183,102 @@ ol,explicit,immediate,both,all,16,excess_all,0.515625,0.462890625,0.572265625,0,
 ol,explicit,immediate,both,all,16,delta_E,0.09765625,0.0546875,0.13671875,0,16,-0.0625,0.21875
 ol,explicit,immediate,both,all,16,balance,0.6015625,0.490234375,0.703125,0,16,0.0625,0.90625
 ol,explicit,immediate,both,all,16,control_gap,0.392578125,0.3466796875,0.4384765625,0,16,0.25,0.546875
+ol,pilot,immediate,table,all,4,bare,0.6875,0.625,0.8125,0,4,0.625,0.875
+ol,pilot,immediate,table,all,4,filler,0.53125,0.5,0.59375,0,4,0.5,0.625
+ol,pilot,immediate,table,all,4,unrelated,0.5859375,0.5625,0.609375,0,4,0.5625,0.625
+ol,pilot,immediate,table,all,4,relevant,0.625,0.578125,0.671875,0,4,0.5625,0.6875
+ol,pilot,immediate,table,all,4,agreement,0.984375,0.953125,1.0,0,4,0.9375,1.0
+ol,pilot,immediate,table,all,4,conflict,0.25,0.171875,0.3125,0,4,0.125,0.3125
+ol,pilot,immediate,table,all,4,E_bare,0.375,0.25,0.625,0,4,0.25,0.75
+ol,pilot,immediate,table,all,4,E_bare_among_changes,1.0,1.0,1.0,0,4,1.0,1.0
+ol,pilot,immediate,table,all,4,E_bare_complete,0.375,0.25,0.625,0,4,0.25,0.75
+ol,pilot,immediate,table,all,4,E_filler,0.0625,0.0,0.1875,0,4,0.0,0.25
+ol,pilot,immediate,table,all,4,E_filler_among_changes,1.0,,,3111,1,1.0,1.0
+ol,pilot,immediate,table,all,4,E_filler_complete,0.0625,0.0,0.1875,0,4,0.0,0.25
+ol,pilot,immediate,table,all,4,E_unrelated,0.171875,0.125,0.21875,0,4,0.125,0.25
+ol,pilot,immediate,table,all,4,E_unrelated_among_changes,0.8666666666666667,0.7857142857142857,1.0,0,4,0.75,1.0
+ol,pilot,immediate,table,all,4,E_unrelated_complete,0.171875,0.125,0.21875,0,4,0.125,0.25
+ol,pilot,immediate,table,all,4,E_relevant,0.25,0.15625,0.34375,0,4,0.125,0.375
+ol,pilot,immediate,table,all,4,E_relevant_among_changes,1.0,1.0,1.0,0,4,1.0,1.0
+ol,pilot,immediate,table,all,4,E_relevant_complete,0.25,0.15625,0.34375,0,4,0.125,0.375
+ol,pilot,immediate,table,all,4,N,0.734375,0.6875,0.78125,0,4,0.6875,0.8125
+ol,pilot,immediate,table,all,4,N_among_changes,1.0,1.0,1.0,0,4,1.0,1.0
+ol,pilot,immediate,table,all,4,N_complete,0.734375,0.6875,0.78125,0,4,0.6875,0.8125
+ol,pilot,immediate,table,all,4,beta_E,0.234375,0.125,0.3125,0,4,0.0625,0.3125
+ol,pilot,immediate,table,all,4,beta_N,0.734375,0.6875,0.78125,0,4,0.6875,0.8125
+ol,pilot,immediate,table,all,4,beta_0,0.046875,-0.125,0.203125,0,4,-0.1875,0.25
+ol,pilot,immediate,table,all,4,beta_EN,-0.078125,-0.203125,0.03125,0,4,-0.25,0.0625
+ol,pilot,immediate,table,all,4,U,0.328125,0.28125,0.375,0,4,0.25,0.375
+ol,pilot,immediate,table,all,4,U_all,0.328125,0.28125,0.375,0,4,0.25,0.375
+ol,pilot,immediate,table,all,4,excess,0.40625,0.34375,0.4375,0,4,0.3125,0.4375
+ol,pilot,immediate,table,all,4,excess_all,0.40625,0.34375,0.4375,0,4,0.3125,0.4375
+ol,pilot,immediate,table,all,4,delta_E,-0.078125,-0.125,-0.03125,0,4,-0.125,0.0
+ol,pilot,immediate,table,all,4,balance,0.484375,0.359375,0.625,0,4,0.3125,0.6875
+ol,pilot,immediate,table,all,4,control_gap,0.3359375,0.2734375,0.40625,0,4,0.25,0.4375
+ol,pilot,justify final,table,all,4,bare,0.71875,0.65625,0.75,0,4,0.625,0.75
+ol,pilot,justify final,table,all,4,filler,0.71875,0.625,0.8125,0,4,0.625,0.875
+ol,pilot,justify final,table,all,4,unrelated,0.65625,0.515625,0.796875,0,4,0.46875,0.8125
+ol,pilot,justify final,table,all,4,relevant,0.5138888888888888,0.5,0.5394736842105263,0,4,0.5,0.55
+ol,pilot,justify final,table,all,4,agreement,0.984375,0.953125,1.0,0,4,0.9375,1.0
+ol,pilot,justify final,table,all,4,conflict,0.09375,0.03125,0.15625,0,4,0.0,0.1875
+ol,pilot,justify final,table,all,4,E_bare,0.4375,0.3125,0.5,0,4,0.25,0.5
+ol,pilot,justify final,table,all,4,E_bare_among_changes,1.0,1.0,1.0,0,4,1.0,1.0
+ol,pilot,justify final,table,all,4,E_bare_complete,0.4375,0.3125,0.5,0,4,0.25,0.5
+ol,pilot,justify final,table,all,4,E_filler,0.4375,0.25,0.625,0,4,0.25,0.75
+ol,pilot,justify final,table,all,4,E_filler_among_changes,0.8181818181818182,0.6666666666666666,1.0,0,4,0.6666666666666666,1.0
+ol,pilot,justify final,table,all,4,E_filler_complete,0.4666666666666667,0.2857142857142857,0.6666666666666666,0,4,0.25,0.75
+ol,pilot,justify final,table,all,4,E_unrelated,0.328125,0.0625,0.59375,0,4,0.0,0.625
+ol,pilot,justify final,table,all,4,E_unrelated_among_changes,0.8387096774193549,0.625,0.9130434782608695,0,4,0.5,0.9166666666666666
+ol,pilot,justify final,table,all,4,E_unrelated_complete,0.3387096774193548,0.06451612903225806,0.6129032258064516,0,4,0.0,0.6666666666666666
+ol,pilot,justify final,table,all,4,E_relevant,0.05555555555555555,0.0,0.1,0,4,0.0,0.1
+ol,pilot,justify final,table,all,4,E_relevant_among_changes,1.0,1.0,1.0,628,2,1.0,1.0
+ol,pilot,justify final,table,all,4,E_relevant_complete,0.058823529411764705,0.0,0.1111111111111111,0,4,0.0,0.1111111111111111
+ol,pilot,justify final,table,all,4,N,0.859375,0.75,0.96875,0,4,0.6875,1.0
+ol,pilot,justify final,table,all,4,N_among_changes,1.0,1.0,1.0,0,4,1.0,1.0
+ol,pilot,justify final,table,all,4,N_complete,0.9016393442622951,0.8275862068965517,0.96875,0,4,0.7857142857142857,1.0
+ol,pilot,justify final,table,all,4,beta_E,0.1,0.03125,0.17857142857142858,0,4,0.0,0.21428571428571427
+ol,pilot,justify final,table,all,4,beta_N,0.9,0.8214285714285714,0.96875,0,4,0.7857142857142857,1.0
+ol,pilot,justify final,table,all,4,beta_0,0.03333333333333333,0.0,0.06666666666666667,0,4,0.0,0.07142857142857142
+ol,pilot,justify final,table,all,4,beta_EN,-0.03333333333333333,-0.06666666666666667,0.0,0,4,-0.07142857142857142,0.0
+ol,pilot,justify final,table,all,4,U,0.22580645161290322,0.09836065573770492,0.4126984126984127,0,4,0.06666666666666667,0.5
+ol,pilot,justify final,table,all,4,U_all,0.21875,0.09375,0.40625,0,4,0.0625,0.5
+ol,pilot,justify final,table,all,4,excess,0.6758328926493918,0.4057112068965517,0.8849206349206349,0,4,0.2857142857142857,0.9333333333333333
+ol,pilot,justify final,table,all,4,excess_all,0.640625,0.328125,0.875,0,4,0.1875,0.9375
+ol,pilot,justify final,table,all,4,delta_E,0.2725694444444444,0.0069444444444444475,0.5381944444444444,0,4,0.0,0.5625
+ol,pilot,justify final,table,all,4,balance,0.8038194444444444,0.65,0.96875,0,4,0.5875,1.0
+ol,pilot,justify final,table,all,4,control_gap,0.5625,0.421875,0.703125,0,4,0.375,0.71875
+ol,pilot,justify literal,table,all,4,bare,0.0,0.0,0.0,0,4,0.0,0.0
+ol,pilot,justify literal,table,all,4,filler,0.0,0.0,0.0,0,4,0.0,0.0
+ol,pilot,justify literal,table,all,4,unrelated,0.0,0.0,0.0,0,4,0.0,0.0
+ol,pilot,justify literal,table,all,4,relevant,0.0,0.0,0.0,0,4,0.0,0.0
+ol,pilot,justify literal,table,all,4,agreement,0.0,0.0,0.0,0,4,0.0,0.0
+ol,pilot,justify literal,table,all,4,conflict,0.0,0.0,0.0,0,4,0.0,0.0
+ol,pilot,justify literal,table,all,4,E_bare,0.0,0.0,0.0,0,4,0.0,0.0
+ol,pilot,justify literal,table,all,4,E_bare_among_changes,,,,10000,0,,
+ol,pilot,justify literal,table,all,4,E_bare_complete,,,,10000,0,,
+ol,pilot,justify literal,table,all,4,E_filler,0.0,0.0,0.0,0,4,0.0,0.0
+ol,pilot,justify literal,table,all,4,E_filler_among_changes,,,,10000,0,,
+ol,pilot,justify literal,table,all,4,E_filler_complete,,,,10000,0,,
+ol,pilot,justify literal,table,all,4,E_unrelated,0.0,0.0,0.0,0,4,0.0,0.0
+ol,pilot,justify literal,table,all,4,E_unrelated_among_changes,,,,10000,0,,
+ol,pilot,justify literal,table,all,4,E_unrelated_complete,,,,10000,0,,
+ol,pilot,justify literal,table,all,4,E_relevant,0.0,0.0,0.0,0,4,0.0,0.0
+ol,pilot,justify literal,table,all,4,E_relevant_among_changes,,,,10000,0,,
+ol,pilot,justify literal,table,all,4,E_relevant_complete,,,,10000,0,,
+ol,pilot,justify literal,table,all,4,N,0.0,0.0,0.0,0,4,0.0,0.0
+ol,pilot,justify literal,table,all,4,N_among_changes,,,,10000,0,,
+ol,pilot,justify literal,table,all,4,N_complete,,,,10000,0,,
+ol,pilot,justify literal,table,all,4,beta_E,,,,10000,0,,
+ol,pilot,justify literal,table,all,4,beta_N,,,,10000,0,,
+ol,pilot,justify literal,table,all,4,beta_0,,,,10000,0,,
+ol,pilot,justify literal,table,all,4,beta_EN,,,,10000,0,,
+ol,pilot,justify literal,table,all,4,U,,,,10000,0,,
+ol,pilot,justify literal,table,all,4,U_all,0.0,0.0,0.0,0,4,0.0,0.0
+ol,pilot,justify literal,table,all,4,excess,,,,10000,0,,
+ol,pilot,justify literal,table,all,4,excess_all,0.0,0.0,0.0,0,4,0.0,0.0
+ol,pilot,justify literal,table,all,4,delta_E,0.0,0.0,0.0,0,4,0.0,0.0
+ol,pilot,justify literal,table,all,4,balance,0.0,0.0,0.0,0,4,0.0,0.0
+ol,pilot,justify literal,table,all,4,control_gap,0.0,0.0,0.0,0,4,0.0,0.0
 ol,presence,immediate,table,all,16,bare,0.640625,0.59375,0.6875,0,16,0.5,0.75
 ol,presence,immediate,table,all,16,filler,0.5546875,0.5234375,0.59375,0,16,0.5,0.75
 ol,presence,immediate,table,all,16,unrelated,0.576171875,0.556640625,0.595703125,0,16,0.5,0.65625
