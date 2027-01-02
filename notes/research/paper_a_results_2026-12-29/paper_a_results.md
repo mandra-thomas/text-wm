@@ -1,5 +1,7 @@
 # Paper A experiments on prediction, goal assignment and reasoning
 
+**[Position interaction and frozen behavioral predictions](position_02/plan.md)** · [Predictions](position_02/predictions.csv)
+
 **[Does organizing evidence by code reduce interference?](display_02/report.md)**
 
 **[Prospective display, asymmetric evidence and grouping studies](display_02/plan.md)** · [Frozen inventory](display_02/inventory.json)

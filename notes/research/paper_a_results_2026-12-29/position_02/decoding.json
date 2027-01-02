@@ -1,0 +1,6402 @@
+[
+ {
+  "letter": "Y",
+  "token": "ebcb9f18a8d99f681ee89166c16ed3c58b4366ad9e05f656e52bad43df21a769",
+  "xy_gap": -1.375
+ },
+ {
+  "letter": "Y",
+  "token": "ca44fd42db950756d1dd7aa00cf3bb07afbe9d33358286f00eb14806f904a511",
+  "xy_gap": -4.75
+ },
+ {
+  "letter": "Y",
+  "token": "89672c5d4fee118633fae7dd66448c7943880d5926ccb0362c8ae5b9c2138ccd",
+  "xy_gap": -1.375
+ },
+ {
+  "letter": "X",
+  "token": "5d77b2bc3af083206c091c08af931a04b57caa4607c21c7d4b8d3078dd03a66e",
+  "xy_gap": 3.0
+ },
+ {
+  "letter": "X",
+  "token": "0d3682b34e6e47d0b1a0f3d5e2e0eed7a7f5ae267e8fea65cbd41b0ca37b6d3d",
+  "xy_gap": 1.875
+ },
+ {
+  "letter": "X",
+  "token": "2d0cc185d8a563eb4600b56830eb75633f19f72f0d02d5ece0e81585622446cf",
+  "xy_gap": 2.0
+ },
+ {
+  "letter": "X",
+  "token": "8873d6da8f784fe16bec704f1ccc7f4ae6577d03f42cf49c1fa9d77766524539",
+  "xy_gap": 2.25
+ },
+ {
+  "letter": "X",
+  "token": "b83e4e104309e0a6d23c596d5307da6613c9ef97f528fbba4e7a34589c04ea58",
+  "xy_gap": 1.25
+ },
+ {
+  "letter": "X",
+  "token": "6988fb10c02057a5bf85c2a12004753163e2529e794ea9646aad6cc59e68ffef",
+  "xy_gap": 3.0
+ },
+ {
+  "letter": "Y",
+  "token": "b2c80289d9a712797f2c8ac9564c4a719e5e00c168d35c5470fa3584f00c1e9d",
+  "xy_gap": -2.25
+ },
+ {
+  "letter": "X",
+  "token": "0347544a93e7908bc2ca028fc47f086c31f05babc30aab143b22b6e6f76e45da",
+  "xy_gap": 2.625
+ },
+ {
+  "letter": "Y",
+  "token": "21be9e44386f54e62ac3a916a8d923e182649005379bb49ccf46ab31f1fb2c13",
+  "xy_gap": -1.5
+ },
+ {
+  "letter": "X",
+  "token": "c7543f62eca57a09588c2adbb66c1ed385ec0ef86cb3a39d115dd3384dca2f82",
+  "xy_gap": 1.875
+ },
+ {
+  "letter": "X",
+  "token": "641d9780d2018d1c9132f6d73c0d7b9487f3f23fe09c9db219cddf09f7f18d81",
+  "xy_gap": 3.5
+ },
+ {
+  "letter": "X",
+  "token": "904878a3d53e5f3f52673fcc6b3653adffdb62e7156c118b88bbe549a91c8faa",
+  "xy_gap": 3.125
+ },
+ {
+  "letter": "X",
+  "token": "9aeb2b6adbff8a489580a8afe4b01f6917abe9b628f7aaf3eac0a17bf289445b",
+  "xy_gap": 0.625
+ },
+ {
+  "letter": "X",
+  "token": "668999dcd3de083a9c7968710dc48ea961c8cf8fbf7dc4ea967eb4f02f106229",
+  "xy_gap": 4.75
+ },
+ {
+  "letter": "Y",
+  "token": "3c17bf9cc168c81cd3f8bf15352bdce3a9e395a65d13942194677bd2ebbe980b",
+  "xy_gap": -4.0
+ },
+ {
+  "letter": "X",
+  "token": "25a6056c01c3eb29462d86980c3075b3d9a3aaf987c3b9f41a2e49608ba73b35",
+  "xy_gap": 2.875
+ },
+ {
+  "letter": "X",
+  "token": "b997e59dd9f28ec769c5b0da081736b3caa36a585184935b31d12a200d9935db",
+  "xy_gap": 5.75
+ },
+ {
+  "letter": "Y",
+  "token": "0ef8ecf41455e0efb85a0c6fa0bf6eac2497f3c8d35019cab145910243cc38ef",
+  "xy_gap": -2.75
+ },
+ {
+  "letter": "X",
+  "token": "6a27b22114792757a41b7b700f7d8b2569ba939015981494b9adf1dfc8b7b889",
+  "xy_gap": 2.625
+ },
+ {
+  "letter": "X",
+  "token": "13bd2007e98d923b4f7c3148a2a28c0e667d23a33c6fab9697b62ab0464d74e9",
+  "xy_gap": 1.5
+ },
+ {
+  "letter": "X",
+  "token": "300373af3c4d242649d9266f8c44680af486b0e94c2ccb8966989153b51b2a68",
+  "xy_gap": 1.875
+ },
+ {
+  "letter": "Y",
+  "token": "976e1d0272c0f208fda973a68b96f8db8dafdec8e262306e81088a3eba9094fc",
+  "xy_gap": -3.5
+ },
+ {
+  "letter": "X",
+  "token": "e1e05662dc9bfc20518fce173b4bb43bd874d952290c1bcb2829fec6fd7e9c76",
+  "xy_gap": 3.625
+ },
+ {
+  "letter": "Y",
+  "token": "c7701c78d4d98f401840920efaa5c507d1882626792ea2846f78bcbdd7cec4f9",
+  "xy_gap": -2.625
+ },
+ {
+  "letter": "X",
+  "token": "bfd862fb1d230a9594711facdb976b7274859e2be50a9d0ca420534110df6efb",
+  "xy_gap": 3.875
+ },
+ {
+  "letter": "X",
+  "token": "d1d09a80a6bfce475ac62447a1537036a955f2e4336579319c441da46c962462",
+  "xy_gap": 4.375
+ },
+ {
+  "letter": "X",
+  "token": "1cec522ac4346e032521e9abe074b2c8baac9eb14aa30f581d6c83464395bee6",
+  "xy_gap": 1.875
+ },
+ {
+  "letter": "X",
+  "token": "69aa0db9baa33f14b0c48c1f571b6fb330796ecc5ef53ea463bef6d524333029",
+  "xy_gap": 4.5
+ },
+ {
+  "letter": "X",
+  "token": "012bae7406ea3cdb165baea6194810d04c617b9d16f1ffb6e80b12847e73bca2",
+  "xy_gap": 3.625
+ },
+ {
+  "letter": "X",
+  "token": "5a78409f421c1afe2fc7c64b5213fadf86c14514baee701300095077686b6b4f",
+  "xy_gap": 4.0
+ },
+ {
+  "letter": "X",
+  "token": "ba26efcf9ebb72b49fdde7b546e9492ef6dd9611e22f7df4f682595c96f2c440",
+  "xy_gap": 5.5
+ },
+ {
+  "letter": "Y",
+  "token": "92cdef4f60a09d34d72d75c621176ddf1f5552d6e6b4a9b015450e35c80203d0",
+  "xy_gap": -2.75
+ },
+ {
+  "letter": "Y",
+  "token": "7ad93aa440f24ce7f40d49f10614b562b3950623995007ea2bfb4b29cfd13865",
+  "xy_gap": -3.125
+ },
+ {
+  "letter": "Y",
+  "token": "d8c81ab4f926151792c5cf373568ec122b52a766ff45c41fc8274c1713c9f869",
+  "xy_gap": -5.0
+ },
+ {
+  "letter": "Y",
+  "token": "6989f453827d762a48a65f00951be9d3303287b574ecf283c55a589ba453753c",
+  "xy_gap": -2.375
+ },
+ {
+  "letter": "Y",
+  "token": "e59c860b9f55287781fc65f43d8dbc7349a7d11740819c2a4fd3047d03d3d259",
+  "xy_gap": -1.5
+ },
+ {
+  "letter": "Y",
+  "token": "03ffad028ec5bd256a7c93594184f22917aa0d61cbeee8b67f5a3fb484a47627",
+  "xy_gap": -2.5
+ },
+ {
+  "letter": "Y",
+  "token": "f76985092845a4693d1886913e7f2a7b824c2efa88e77b579857adb51ac661ac",
+  "xy_gap": -3.375
+ },
+ {
+  "letter": "Y",
+  "token": "804d6f145f73b54c390533e4463f02a9ef126e30f8cf28c443c4a375b6ef25a2",
+  "xy_gap": -6.25
+ },
+ {
+  "letter": "Y",
+  "token": "2f3987477cb965d61b35be035094fa2ca593c987fffc6a735ebc23e2e62aa906",
+  "xy_gap": -1.125
+ },
+ {
+  "letter": "X",
+  "token": "9954eab22417d263e7d3417bf6f1b9b30723b574e6c8143de6274d33e6bad6be",
+  "xy_gap": 1.375
+ },
+ {
+  "letter": "X",
+  "token": "54640cc5500707ee6b6599cfa3b3c5fbced42786f4ca3be9ad52e1e4d3615932",
+  "xy_gap": 5.375
+ },
+ {
+  "letter": "X",
+  "token": "266ab23389f7b6020ccb83052c72b3fe7e6343e160b4baa597f58211977af44a",
+  "xy_gap": 5.5
+ },
+ {
+  "letter": "Y",
+  "token": "5dc12586ad6e97779b780bfbbab17b3d3b9bd44e82f6697534768edc01843e87",
+  "xy_gap": -1.125
+ },
+ {
+  "letter": "Y",
+  "token": "b2e405aeefca44ad99397895e6a640e7143120e5377791385682463830fd4216",
+  "xy_gap": -0.875
+ },
+ {
+  "letter": "Y",
+  "token": "2c67d0ed25112127ec24e3ca224ad169395d4c577afaa87d8d602466b71f3cfd",
+  "xy_gap": -3.375
+ },
+ {
+  "letter": "X",
+  "token": "ab98e085c39f8cfc25a0757d84251979537380c36e78238aa6c9aefcf14951c6",
+  "xy_gap": 5.625
+ },
+ {
+  "letter": "Y",
+  "token": "bc5f2ed244329e508343cdee42825f16e3350be982c75a2f78f6fc836a70e68a",
+  "xy_gap": -1.25
+ },
+ {
+  "letter": "Y",
+  "token": "c3ee74e7ae078d8ae9fbb89d4549586bc9b398fad424916befdf91633fe4fd4c",
+  "xy_gap": -3.25
+ },
+ {
+  "letter": "Y",
+  "token": "17c3f9d45f854fe39990d682f46ccadbe5582f3292721fdc4d2cfc55c063ebfe",
+  "xy_gap": -4.875
+ },
+ {
+  "letter": "X",
+  "token": "5dd6e1780a87b0ffae34712aa88325a6a325c9129ea834ccd2788ae1edce5ebd",
+  "xy_gap": 3.75
+ },
+ {
+  "letter": "X",
+  "token": "8f90f1928a2f6ae603b39b6cfaa45927afb41d77551fbffbad73d6801574dc42",
+  "xy_gap": 3.0
+ },
+ {
+  "letter": "X",
+  "token": "a6ef3ce81d9e4b703b07b74a5d8f31b2693dd4806a7299805391e3bf6300ca00",
+  "xy_gap": 3.5
+ },
+ {
+  "letter": "X",
+  "token": "2cc29d5df80d63a143a728d5a6080b06d9236c1f7996f2d49ea1740f4b7a1eac",
+  "xy_gap": 5.375
+ },
+ {
+  "letter": "Y",
+  "token": "8d2a6c5c815c7983fdbb05a8ffe6c1bded68206451ed6aa6de2e8c9c414a30c2",
+  "xy_gap": -2.875
+ },
+ {
+  "letter": "Y",
+  "token": "19fbce1b34e168c8a7ffb45095f0f6cc94cf04c0abf05477937270d9743db33d",
+  "xy_gap": -2.25
+ },
+ {
+  "letter": "X",
+  "token": "1123b3abe6d69a8585115e2994f9ec35d22858e0d50dab413725e903e08573e8",
+  "xy_gap": 1.75
+ },
+ {
+  "letter": "X",
+  "token": "06dd2004fbda72d80e29d35ab0a92a8b45b899be891c315a1836c9ce9457f021",
+  "xy_gap": 3.375
+ },
+ {
+  "letter": "Y",
+  "token": "ab0781bb8a7f019c12883c443cd0dfbf57784b2b5993d17ca096f1e96b6d03ef",
+  "xy_gap": -1.5
+ },
+ {
+  "letter": "Y",
+  "token": "dbe21a2730029a22257c2ecc86d70c88da6bb7e5ede08973f7570fd70b864198",
+  "xy_gap": -2.75
+ },
+ {
+  "letter": "Y",
+  "token": "253f7d2c2ebce0773761652a861ba45994b15e15a0c247b86518326194f40494",
+  "xy_gap": -1.875
+ },
+ {
+  "letter": "X",
+  "token": "f5be0257a29ecbcace0913857e8be69bb19c317f3e5158c88d9ab5143b28d37b",
+  "xy_gap": 2.625
+ },
+ {
+  "letter": "X",
+  "token": "202d729d567ebd7c6a6b29bdc86a6700cc6dbc4852f183d418e4e6f8bc7c8847",
+  "xy_gap": 6.25
+ },
+ {
+  "letter": "X",
+  "token": "e44cb362080bbd5d1b915227d8186fbca113b0612c757fff54aa005faf216f4d",
+  "xy_gap": 4.125
+ },
+ {
+  "letter": "Y",
+  "token": "1d0f0eca1593aba1f407c9af8c1c154ad8411584fe56ebc4b175adfea0cdcd05",
+  "xy_gap": -3.0
+ },
+ {
+  "letter": "X",
+  "token": "c0f1083e2a1578b2cf8bf135528d558be9e506dcbbf3aab73818b6a779ed15b5",
+  "xy_gap": 4.5
+ },
+ {
+  "letter": "X",
+  "token": "7ec06224f5c759cd41dee5440610abf75ec6cfb30b4cf03ea9ce4104ce90845a",
+  "xy_gap": 6.375
+ },
+ {
+  "letter": "Y",
+  "token": "eb9602f6bf3e3ec1eb11d27f43b81ca309dbead640c786ccd2196db15ad6b4cb",
+  "xy_gap": -3.625
+ },
+ {
+  "letter": "Y",
+  "token": "727b5e0df08e8c71c7a74ceae0e40c5fde66af919cfcc84d736111ac97534d99",
+  "xy_gap": -6.0
+ },
+ {
+  "letter": "X",
+  "token": "79a4ea860bccff1b3e6ede7d7b9c9bf61a992a9bb0c74b1e095abe5e729cdac3",
+  "xy_gap": 4.625
+ },
+ {
+  "letter": "X",
+  "token": "a76ceb7fe59b8af9e884299275f089529e8f1421c2402a0b90d2b02f8b3bcca1",
+  "xy_gap": 1.5
+ },
+ {
+  "letter": "X",
+  "token": "b52a1c1416fdf7ee06d648dc7e7aabee0cdd6f8739fec78a5e77227905b0a271",
+  "xy_gap": 0.875
+ },
+ {
+  "letter": "X",
+  "token": "1b57d3087a543a3d9ba35d5110a2b80a1fae8bb991d09df03be8c7db54357b93",
+  "xy_gap": 2.125
+ },
+ {
+  "letter": "X",
+  "token": "a786fb3f38c65da1ecb0454e82bfc75d55400daf99dfdb569e783d2ce31a1a09",
+  "xy_gap": 6.125
+ },
+ {
+  "letter": "X",
+  "token": "aa021f3262be48bddb47862d2f9ab25959651efb8983a2937803d43af62bd415",
+  "xy_gap": 2.75
+ },
+ {
+  "letter": "Y",
+  "token": "737ffe81ea993145b3fda4c90dfb8610f23a03ba75aeff08083b0d469d04f234",
+  "xy_gap": -2.875
+ },
+ {
+  "letter": "Y",
+  "token": "eb922e16484d8ec52f6799c0333e4542fd7ddc1e975b2f822e8bf8c974b277d0",
+  "xy_gap": -2.125
+ },
+ {
+  "letter": "Y",
+  "token": "1f77596989b4266e889332f9b332e91a7283c21d6446d8fd318a328c2cfc7856",
+  "xy_gap": -1.875
+ },
+ {
+  "letter": "X",
+  "token": "e8cbf27a85b1d25a1ca2273f92045ed61d131f97d03b13474e0d3557cc02c3e6",
+  "xy_gap": 0.0
+ },
+ {
+  "letter": "X",
+  "token": "c6b19051e00b27ab7599fb44a1e96c3e52a3404049e2f1f94e63db60db5262a3",
+  "xy_gap": 1.875
+ },
+ {
+  "letter": "Y",
+  "token": "48727fd256ffb2a04aa67f4165491db44811ab6a88e8d7f275841e78a569ba82",
+  "xy_gap": -1.875
+ },
+ {
+  "letter": "Y",
+  "token": "56531f5975f5c1290aabc164890565db621df9a1e047ed73e0db0e598be28bf7",
+  "xy_gap": -1.375
+ },
+ {
+  "letter": "X",
+  "token": "ea27e2cda13751f37a109d74594f6b7708f12347e5fc8d4dd5e95babddb1f34a",
+  "xy_gap": 1.375
+ },
+ {
+  "letter": "Y",
+  "token": "ae8f8d406a244c72ff839362bec847ebc705167c31418554be312d32d5090a84",
+  "xy_gap": -1.125
+ },
+ {
+  "letter": "Y",
+  "token": "07711021ef445c9bf875d301a9aa4ff7f1eec497bc8da5d51eaae72561f4a3ee",
+  "xy_gap": -2.625
+ },
+ {
+  "letter": "X",
+  "token": "bc211451c4c3c76e3c34117c2fb4d1fd7c49cfbcc279b420484fc357747ef14e",
+  "xy_gap": 2.625
+ },
+ {
+  "letter": "Y",
+  "token": "f9f1ab54fccd1fa38f6fde26e10916df2f261480d398e93030fcef4e0ff0d20b",
+  "xy_gap": -2.875
+ },
+ {
+  "letter": "Y",
+  "token": "1acc99753f3e308aa11f748d41bbc4bfe2cc677d25f3bb46e8f083f11c836309",
+  "xy_gap": -1.875
+ },
+ {
+  "letter": "X",
+  "token": "2abe3f1ab3c0dd79e47d2b1b0eef364ef81471d98233aca0c064e226ac10f019",
+  "xy_gap": 6.25
+ },
+ {
+  "letter": "X",
+  "token": "362e12d0b893ca09d7066d225289a2b697885200e999f57a145ee96546865227",
+  "xy_gap": 1.5
+ },
+ {
+  "letter": "X",
+  "token": "d7921d15de34c0c98f13334e7f64732a9f4a4c100a0183892c1558ce21061677",
+  "xy_gap": 2.125
+ },
+ {
+  "letter": "Y",
+  "token": "4ca8196bb56f189c92ff8e618eb4cc825932894e9b232749d56c7e8b90088d64",
+  "xy_gap": -4.0
+ },
+ {
+  "letter": "Y",
+  "token": "5086a7a0ac8b87fd1c671b89b6d92c001a102f40a56ce612facfe3ed01c1ee52",
+  "xy_gap": -0.5
+ },
+ {
+  "letter": "X",
+  "token": "a65cc43665ef93334230ac00f683aa64d2abb15cf0951ad223ab272aff80a353",
+  "xy_gap": 2.25
+ },
+ {
+  "letter": "Y",
+  "token": "5fd32fa87f4cd4c7f6ab5ec327e54ddda1c8da24b17d91fdbfa6742c7e3eb0e7",
+  "xy_gap": -1.375
+ },
+ {
+  "letter": "Y",
+  "token": "9efe850137942efb477d6bc6c18b61db24acde91105d2c8f85b8fb049f877012",
+  "xy_gap": -3.375
+ },
+ {
+  "letter": "X",
+  "token": "2a9dbe560758e527437ac76244adc3f117332337aa21b152c6f82c7142422ae2",
+  "xy_gap": 2.375
+ },
+ {
+  "letter": "X",
+  "token": "2a7b1a9b6591b7b720506b3b1d38cec7c26baafd13e9966725ac65f806dcffe2",
+  "xy_gap": 4.0
+ },
+ {
+  "letter": "Y",
+  "token": "402421b30d989fa1d204148237b3483574a2c2f27f622c62cddbcf6c3a7333ef",
+  "xy_gap": -2.125
+ },
+ {
+  "letter": "X",
+  "token": "fb0f8dee4e6b3f185af4c5f294b1c246600f504a8c7efd080d3656cb4f0b330b",
+  "xy_gap": 1.375
+ },
+ {
+  "letter": "Y",
+  "token": "12041e4e2e34713a2dccdb154801b3b8e837c120988cea2f154799aaebc4bea6",
+  "xy_gap": -2.875
+ },
+ {
+  "letter": "X",
+  "token": "82ae6bbac086af9ef89cdd76e75a7acb406cfca5ad2ab8072051d65b3a831966",
+  "xy_gap": 3.875
+ },
+ {
+  "letter": "Y",
+  "token": "8036e1de454ad6e3327ea655b94bb2783527645e05dae05237fa45276298d055",
+  "xy_gap": -4.625
+ },
+ {
+  "letter": "Y",
+  "token": "4af65c92d5bc8b1389a4d8f4a215bca603a2117e3ab540242be50592e08fecae",
+  "xy_gap": -0.5
+ },
+ {
+  "letter": "X",
+  "token": "7f1ada6313de087e9992d466f210cd63e15786aae01cd2e468fcdc28942d58ce",
+  "xy_gap": 4.375
+ },
+ {
+  "letter": "Y",
+  "token": "f643317a2fa45d9773fddaf7df36c102bd8801eea30a60cd189ad0d105e7068a",
+  "xy_gap": -1.75
+ },
+ {
+  "letter": "Y",
+  "token": "6c45ad257468631bd3711d89f167e7fb88ea783e98a580bb2187b0a567c3c76c",
+  "xy_gap": -1.25
+ },
+ {
+  "letter": "X",
+  "token": "34bcba70f8ad52c512e8d1921c2d275a07799c483c0b5e380e0e9729cc56bb22",
+  "xy_gap": 0.0
+ },
+ {
+  "letter": "X",
+  "token": "f092578a52bcf3aa80c28c6c5df6bba72657d05b0c6ac9d0d09e4d5c2fd1d412",
+  "xy_gap": 0.25
+ },
+ {
+  "letter": "X",
+  "token": "849c3077979e881640cf5d22cc6f4fbad267fbdb6b8f11b81d12610a5a03085a",
+  "xy_gap": 5.625
+ },
+ {
+  "letter": "X",
+  "token": "56dc2b05731c243208b9c2080e852d2b663e4d9529bdde59e722cb820e3981aa",
+  "xy_gap": 1.75
+ },
+ {
+  "letter": "X",
+  "token": "ee68ac7591e6bb9c2dfff926b5d04c2a9047afa875fff086733c3b1b2bdf7aaa",
+  "xy_gap": 6.125
+ },
+ {
+  "letter": "Y",
+  "token": "96eeaa4d70b0b010d5f96feb09ee4823638005a19f821be70a168e30ae5c1430",
+  "xy_gap": -2.75
+ },
+ {
+  "letter": "Y",
+  "token": "69fc94481459012275185e2095748659a46f1b27f7e8fcccf6d568335e3c8f10",
+  "xy_gap": -0.625
+ },
+ {
+  "letter": "Y",
+  "token": "1eca0a4e871f70d7781aeab65f5b79635f57636f7e7db6977cc81e8858076331",
+  "xy_gap": -2.125
+ },
+ {
+  "letter": "X",
+  "token": "80eedf809cc79292981f140b72ffc0d05cdb7f1ac54a473901625a2f25dfb2b5",
+  "xy_gap": 4.25
+ },
+ {
+  "letter": "Y",
+  "token": "0df778d8aac32f33f216fdfcb3df451594764d21560dd07ff06bfa75c05a3215",
+  "xy_gap": -1.625
+ },
+ {
+  "letter": "Y",
+  "token": "a94b1f13b69397920344f3c0a82856bdfc1d5100ef8ff7304b8a05e278a73473",
+  "xy_gap": -4.375
+ },
+ {
+  "letter": "X",
+  "token": "00a2986afa283421938c1a3f78b69d64d79de598502e27b5b1a44aacfea07941",
+  "xy_gap": 2.25
+ },
+ {
+  "letter": "Y",
+  "token": "a1989eff3f911163fc93682dea90c5003d14e5d7221cc9f098f1f40e6f125669",
+  "xy_gap": -2.125
+ },
+ {
+  "letter": "Y",
+  "token": "7757c02793f034d1c732bb6d7a4f8ba1465e1b1cd42878f75cfa38c73bf2f397",
+  "xy_gap": -3.75
+ },
+ {
+  "letter": "Y",
+  "token": "3cef5f9479cee6778b6ff670c1890ab4ff8c09f2fb01b7b2c1d765b24124db75",
+  "xy_gap": -2.25
+ },
+ {
+  "letter": "Y",
+  "token": "8cad0fd01b13b263cb5876dc733ec90d74fe39cc5b265134dd743cd43e118f0e",
+  "xy_gap": -2.625
+ },
+ {
+  "letter": "Y",
+  "token": "ba1eff78a38321bc02b1660332d835a2a0c9383e8694607d5b6b9cf521847781",
+  "xy_gap": -5.125
+ },
+ {
+  "letter": "Y",
+  "token": "1c75b2146989d1722d462c96d98c60634174e1524a2df518850536b6ec495ffc",
+  "xy_gap": -4.125
+ },
+ {
+  "letter": "X",
+  "token": "158c7b8c084e6f63378820509e79e4cebbf39db5ee4870a0c49edba9fe26f899",
+  "xy_gap": 6.75
+ },
+ {
+  "letter": "Y",
+  "token": "ce90e5ef2a3f33410d8b18f13b847cd52196495011b652517c07bea6a20ca7e3",
+  "xy_gap": -3.5
+ },
+ {
+  "letter": "X",
+  "token": "70476ca0de936b25ea3b1c15aae37a0950bfe797b8d1a4b1ea5dbaeafcfb65f8",
+  "xy_gap": 4.0
+ },
+ {
+  "letter": "X",
+  "token": "6eabab66478df9d6c314c30f7d0f3ca29650b67b10e9729961152c8052168ada",
+  "xy_gap": 1.25
+ },
+ {
+  "letter": "Y",
+  "token": "2a70f29eef30069863ef84aff24e846cc4be4df204b4b2bbf9b8790ef1d644ab",
+  "xy_gap": -3.5
+ },
+ {
+  "letter": "X",
+  "token": "0c1bf6161555b6e7174bb95036295aff385ff10d8bd4ef8256dc18228c5e5e41",
+  "xy_gap": 3.875
+ },
+ {
+  "letter": "Y",
+  "token": "2432168d5fca674ef0398fb9d52565dcc53a0918d9ce939be1a2699a5dc565d0",
+  "xy_gap": -3.125
+ },
+ {
+  "letter": "X",
+  "token": "964468eabd6ea551b1a8db8cbe558462c9ff3b56d63444a2ae8434272ca5e4f5",
+  "xy_gap": 3.875
+ },
+ {
+  "letter": "Y",
+  "token": "0e8a869fba6bd81ddc764b4ae46f950db1d3c2603c150892b818beeb2a006bdb",
+  "xy_gap": -3.125
+ },
+ {
+  "letter": "X",
+  "token": "09ae97a4d5421f5e459f4f0f33d126e61daa7d1eee577c1af06f34543cbda02e",
+  "xy_gap": 5.625
+ },
+ {
+  "letter": "Y",
+  "token": "e217690d0c099596cceddc5bfe854502dc0d354b6705d8152c18b471457cc03c",
+  "xy_gap": -2.375
+ },
+ {
+  "letter": "X",
+  "token": "5f6fc62b77cef9a371fe6fc7711a88c6db3c6964d0252df5f7bf921a2c6b64d7",
+  "xy_gap": 2.375
+ },
+ {
+  "letter": "Y",
+  "token": "9970203734fcb861c5887ba0a23abf6b0a63c564467d8d72d45e65789772a924",
+  "xy_gap": -4.25
+ },
+ {
+  "letter": "Y",
+  "token": "728137d51f57644a31721fdc9aca4e5d0b50a1df60fa309d5fa5896bb1bfea86",
+  "xy_gap": -1.75
+ },
+ {
+  "letter": "Y",
+  "token": "add82fdab770bf8d41a0afced2f316402bb94589240721147d91624c7e3586f7",
+  "xy_gap": -1.5
+ },
+ {
+  "letter": "Y",
+  "token": "ead3cbb2d30512c488a17c16bb23a0080dd16543b67cf1297902830722de8da0",
+  "xy_gap": -1.0
+ },
+ {
+  "letter": "X",
+  "token": "e60122f6d1ae9d671e8a47f82230de6419fa2cf156b24b87f7fab2e38395c7c0",
+  "xy_gap": 1.125
+ },
+ {
+  "letter": "Y",
+  "token": "93c9a721d30abfad050b25dd1181333323d6578906a27bae507f78fcfb77d0aa",
+  "xy_gap": -1.875
+ },
+ {
+  "letter": "Y",
+  "token": "12e8dd0b3d48478d856822c06fc4bce5b323fcaf59ac08cea627bbe51a3b0ec0",
+  "xy_gap": -2.25
+ },
+ {
+  "letter": "X",
+  "token": "3189c22ce3d20aa4ed637f165add40ccff6218ece09f58e951f3c2c8cfa7f284",
+  "xy_gap": 2.75
+ },
+ {
+  "letter": "X",
+  "token": "6229fcdb91347fa6fbaf97a693194bf2b8d57738d2c89f4a3f47b8914c1b6213",
+  "xy_gap": 0.875
+ },
+ {
+  "letter": "X",
+  "token": "f31c78b7d22b29c122db99081ba8a451fac55e68d315f96b6e62a24106a51db7",
+  "xy_gap": 4.25
+ },
+ {
+  "letter": "Y",
+  "token": "800602dd629f8e4c1686845a128eed802330e35d6964779d38a32e9c4472d318",
+  "xy_gap": -5.25
+ },
+ {
+  "letter": "X",
+  "token": "a230c1dd1f5c00d24a98b1492ddd76cd86f1564329d5add2f297fbe0c61164b4",
+  "xy_gap": 0.625
+ },
+ {
+  "letter": "Y",
+  "token": "8cba0edeb3a1326fcd54541bd4cd0c9b59044ccfea2b96335dec2061af32a44d",
+  "xy_gap": -0.5
+ },
+ {
+  "letter": "X",
+  "token": "e7b334442cb0273736c03e9c75e6788a526392c266cf51aa685a6330b18b4945",
+  "xy_gap": 0.625
+ },
+ {
+  "letter": "Y",
+  "token": "06360f049f2d03e89471dce0528e5c346cc52c568538654a903062afdb1258b9",
+  "xy_gap": -2.625
+ },
+ {
+  "letter": "X",
+  "token": "5c5b33744f9817a5e175e72a6ada8ab4604d9f4c8007d77a3717a6a3252f39df",
+  "xy_gap": 2.875
+ },
+ {
+  "letter": "Y",
+  "token": "6dadc8e87a910da79361a52c300af185550ebc1e78c13b050b9a500aab737322",
+  "xy_gap": -2.625
+ },
+ {
+  "letter": "Y",
+  "token": "8b19083232e7d40bbb03c00bcbcfde18e08a75c8e0bbf3383d39e882f7ef1355",
+  "xy_gap": -2.875
+ },
+ {
+  "letter": "Y",
+  "token": "62b8473b9940d8fba339756535827d0467716fb30fdb18deb0df097c925fb2ea",
+  "xy_gap": -1.625
+ },
+ {
+  "letter": "Y",
+  "token": "497865c46eeb4ce7d9f452774c4ef859239293d5b331f06c8193fe3394a0af7c",
+  "xy_gap": -3.375
+ },
+ {
+  "letter": "X",
+  "token": "53c8b46ad5be3232af8d2b3d9a490438dfd3bedd9577599e27d7245c95183a09",
+  "xy_gap": 4.25
+ },
+ {
+  "letter": "X",
+  "token": "32e50a37d68af4814f145c17ed2f5ff5792395d13d62ee593c0cedae73f71ac5",
+  "xy_gap": 1.125
+ },
+ {
+  "letter": "Y",
+  "token": "23a149c2b44d85be31c0e0ee54c833eeea843ac83243dfa017800d36238dc117",
+  "xy_gap": -5.75
+ },
+ {
+  "letter": "X",
+  "token": "566a3d9726049a7e648f8e555d3172919309b431854b5c6e027c35916669dbbf",
+  "xy_gap": 2.75
+ },
+ {
+  "letter": "X",
+  "token": "01e3aea3001408b7bd05b3b028c9d7872fa91c454f04c1227554587ad7e239f8",
+  "xy_gap": 3.5
+ },
+ {
+  "letter": "X",
+  "token": "9564f01b4cb272d39b30926f8dfb02e1d87ce04de833dd18b669ecc931ab7d19",
+  "xy_gap": 1.5
+ },
+ {
+  "letter": "X",
+  "token": "ee3994b2e77c8358b5204b2f8b40c240631126bf26879713170ae2ee97c22410",
+  "xy_gap": 6.125
+ },
+ {
+  "letter": "X",
+  "token": "ff868168d5b702ee1679a7d55a5b30e0747ae1abc173e79d2de1b49ff0b9ff63",
+  "xy_gap": 2.5
+ },
+ {
+  "letter": "Y",
+  "token": "2a2fa959d52670974b3727887eba4ceadaf4130aca589891cee9df77ac90f086",
+  "xy_gap": -4.875
+ },
+ {
+  "letter": "X",
+  "token": "d12c12493bb400cab51e104735ba2997d44e41aa25b3ecad39ca500017afd647",
+  "xy_gap": 1.375
+ },
+ {
+  "letter": "Y",
+  "token": "c2606db6b16d9594deb0153565903f9ede32974efa8f21595f47b23ca79cf8f6",
+  "xy_gap": -0.875
+ },
+ {
+  "letter": "Y",
+  "token": "81e1f6ab51f2f9e21a3c4063ea132f7a7734888077e56ed49ad02c1d9bd2a98c",
+  "xy_gap": -2.25
+ },
+ {
+  "letter": "Y",
+  "token": "5f5e7acfd997027bbe1db4f3ba90a4569fd7bc95964353aee8efec0d0ca85387",
+  "xy_gap": -0.25
+ },
+ {
+  "letter": "X",
+  "token": "ea0ad9db8bc29405136e6ec5e2ae0b493d5f2231f857b80d6c296c6936412113",
+  "xy_gap": 5.25
+ },
+ {
+  "letter": "X",
+  "token": "0f1eb8137ea58c26bf498b60ae9a285b24ea671c93ce32c96ee5f269f3651234",
+  "xy_gap": 7.125
+ },
+ {
+  "letter": "Y",
+  "token": "64be7c9a6fc99bc1168eb27247827bb019dcbafe1d17a8c9449897ffc031855d",
+  "xy_gap": -5.25
+ },
+ {
+  "letter": "Y",
+  "token": "b54c1c9b63b6555407bf1e8be0d65a0b22f37c533a213f54b730c0f2ed956bd9",
+  "xy_gap": -3.375
+ },
+ {
+  "letter": "X",
+  "token": "d1e27227d234cda17faa0689416d18a79dfbf4477b707f1201fb8b3ca8ef4171",
+  "xy_gap": 3.5
+ },
+ {
+  "letter": "Y",
+  "token": "9898710577910504b603b4386d2d0c648732b1a02f39345429279c010dcce4f7",
+  "xy_gap": -1.625
+ },
+ {
+  "letter": "Y",
+  "token": "340b36347177f37550faeb4e324eebc89f4981ca4335c3c3bd6eb187cf57bb7d",
+  "xy_gap": -3.25
+ },
+ {
+  "letter": "X",
+  "token": "649547bc20039f95b3027db814499bc9e43b4ba4b60b55b686d655da576a956e",
+  "xy_gap": 2.0
+ },
+ {
+  "letter": "X",
+  "token": "f7f1c8254cdf236d73b8a958238fac085d4f72082e4e9e9902a565a09b5ea69a",
+  "xy_gap": 2.625
+ },
+ {
+  "letter": "X",
+  "token": "9324fecc4d537a9cf446b20e30300d1003cf076808c69535e309076514098da4",
+  "xy_gap": 4.75
+ },
+ {
+  "letter": "Y",
+  "token": "f0c1a3ad128cbdd132470240c6f90e115fafa6af8cfcf7d6867f5c3149e926b6",
+  "xy_gap": -1.625
+ },
+ {
+  "letter": "Y",
+  "token": "5e62032bf4556b68ba637f68d0fa0e754bd3334c23634d2055fdbbe1c11bc1c7",
+  "xy_gap": -1.875
+ },
+ {
+  "letter": "Y",
+  "token": "ae623b6dd4205607763e6205574e7c0d96d42b323b40c19ac0de56c97cf2d97d",
+  "xy_gap": -2.25
+ },
+ {
+  "letter": "X",
+  "token": "bc472a5e1c7ba02017a77f4fef815d7d61295c7069aec61efc55f7259ce45c64",
+  "xy_gap": 3.25
+ },
+ {
+  "letter": "X",
+  "token": "9978547e39709022d868219d45b9f5d5f3ad0ef1994a47f365ac6237f63656bf",
+  "xy_gap": 5.5
+ },
+ {
+  "letter": "Y",
+  "token": "8af67174f46b18d37da226be8dc0ae3d340c2ebf4fe498c4ab9d16ea4a3a7789",
+  "xy_gap": -3.0
+ },
+ {
+  "letter": "X",
+  "token": "8d35bf4bf02238c0427312601dba768ab9f6a21a8bd8d6d2fb3e958cfa5a5dae",
+  "xy_gap": 3.75
+ },
+ {
+  "letter": "Y",
+  "token": "7d8ebc8da06027e26b437a8ae72db2eff4df413ea9ab906f164c02d3c19b3149",
+  "xy_gap": -2.25
+ },
+ {
+  "letter": "Y",
+  "token": "830deba86c916ee901df7b3bd843ed6406dc4edc157c3cc94f3fa81f9632bc90",
+  "xy_gap": -1.5
+ },
+ {
+  "letter": "X",
+  "token": "3bc63951e5ef5478c32044f77f289b5035fe57d79af3730c6b5df3c8d8dde213",
+  "xy_gap": 1.25
+ },
+ {
+  "letter": "Y",
+  "token": "57938d10ece38257a4c12241834028955cced21c058f92758eb5322e4f8330dd",
+  "xy_gap": -1.625
+ },
+ {
+  "letter": "Y",
+  "token": "aa8f047c6502103713b551e891dfa7c9a659441e8402c2b2b8561cadb8d4faa2",
+  "xy_gap": -1.625
+ },
+ {
+  "letter": "X",
+  "token": "c63a95cb4ef3561b11b2fafc00b61b79cf52742144b0de5e536250949154ff0e",
+  "xy_gap": 1.125
+ },
+ {
+  "letter": "Y",
+  "token": "325861e98327e2c1688a19a2204e1b83fe3360408c0d4722350c157aa2d67207",
+  "xy_gap": -1.625
+ },
+ {
+  "letter": "Y",
+  "token": "1d7a1355f3444e866e03148e852f7089e0f25bac26961c736d82f49bc557cd72",
+  "xy_gap": -3.75
+ },
+ {
+  "letter": "Y",
+  "token": "5059355ec28977506ac21b81cd6a943e19179f9fac6cb72e99cda7ec5d0d195b",
+  "xy_gap": -3.125
+ },
+ {
+  "letter": "X",
+  "token": "ce3a318cab05ed79a7b5ad8e97f5dc7254020b7c213a42b1bcd30db01cb7cf3d",
+  "xy_gap": 3.75
+ },
+ {
+  "letter": "X",
+  "token": "1ffc6ef47060622e1672dff105302eb7b9079ded8079ce5bbcac713d9fba09bb",
+  "xy_gap": 1.375
+ },
+ {
+  "letter": "Y",
+  "token": "e60cd878b956555c8a771fc8439e966c6b7a674ee73d47cfb7d726e854d000a2",
+  "xy_gap": -4.375
+ },
+ {
+  "letter": "Y",
+  "token": "6382e170e474103f0063dd70a3c8bf51fbb4ac10d8023ed9b992897d4961cfbf",
+  "xy_gap": -5.875
+ },
+ {
+  "letter": "X",
+  "token": "7a518685ec0f1b3409a82ccb0c804c9feed31ffa6e028bdd33807034b00cfd36",
+  "xy_gap": 4.375
+ },
+ {
+  "letter": "X",
+  "token": "8a85d30036128edfe84007be8908a0c4bcc375261b1fab6a59b585e37c847b68",
+  "xy_gap": 0.875
+ },
+ {
+  "letter": "Y",
+  "token": "b4c0ace8f564bdf1a5a678796250329c0c46905c536b606cb59b130154284a25",
+  "xy_gap": -1.625
+ },
+ {
+  "letter": "Y",
+  "token": "a823335a834ce2c9c4728a7004e77ada4ea73f51da63bd9b06a55e2449757c6c",
+  "xy_gap": -3.25
+ },
+ {
+  "letter": "X",
+  "token": "a2f5e71a810b61fe0d9d0b6a8fbe26713483b7d1acc99f7e1a4e87083e671022",
+  "xy_gap": 0.375
+ },
+ {
+  "letter": "X",
+  "token": "261c88fd8ac723a6c462af46232516c6211862cbb9425919f98c530af9e74cfe",
+  "xy_gap": 3.125
+ },
+ {
+  "letter": "Y",
+  "token": "8bea3d35e83f85360480b86d444863a848058b0964127c0ad3823225f2917375",
+  "xy_gap": -1.0
+ },
+ {
+  "letter": "Y",
+  "token": "cfdc6de7f0985616b383a1d781b01481b89bcf533505c6877e5da1a909a7fee9",
+  "xy_gap": -5.25
+ },
+ {
+  "letter": "X",
+  "token": "f9e26a87831a41fb693ea02ea3ebbab432a3606fcb72d2f4c032ba9d283c8ce1",
+  "xy_gap": 5.75
+ },
+ {
+  "letter": "X",
+  "token": "0ac48ec9bb9b4083d21066b0329bdc3df641c2514bb8a1d4c8d31f92cd2f63b7",
+  "xy_gap": 1.25
+ },
+ {
+  "letter": "X",
+  "token": "cd218cefed5dd1a59626d171dd7961701463448478852940c56aa08f0a995d6c",
+  "xy_gap": 0.625
+ },
+ {
+  "letter": "X",
+  "token": "266bc0060bb5caed8da3838c4e0628a6b4df93bea7a0920dbac079297e9468f6",
+  "xy_gap": 2.25
+ },
+ {
+  "letter": "X",
+  "token": "b9319faab8c025a023a303439f1c964312ff82917273c229b4487da5df324bfc",
+  "xy_gap": 3.625
+ },
+ {
+  "letter": "Y",
+  "token": "8903d1f628452f18674e90d4623d25174dcf256caf72cda81282fa1a4fb043d9",
+  "xy_gap": -2.125
+ },
+ {
+  "letter": "X",
+  "token": "34d2a83683dde641cfb51f5b8d4b994751b8abf5c4d3c898c667d29cc807f104",
+  "xy_gap": 1.75
+ },
+ {
+  "letter": "X",
+  "token": "1853b1082a4f22486fd8a94c715e154a9fd4d0a937b4fb60608440d54031c86d",
+  "xy_gap": 5.5
+ },
+ {
+  "letter": "Y",
+  "token": "3529976b7a4e88b31b978d1e157f79bb2b94480f9a727ba6695442400aed7153",
+  "xy_gap": -1.25
+ },
+ {
+  "letter": "X",
+  "token": "a81d7ea040f4e746ec760ab981b7dd6bbae12ba32c12a029ef266ba266f8e59d",
+  "xy_gap": 1.125
+ },
+ {
+  "letter": "Y",
+  "token": "3c139af20c9ae0c15db9afefc29ee872f68c269473b0f183310016f7c23ec95a",
+  "xy_gap": -1.75
+ },
+ {
+  "letter": "X",
+  "token": "6829399aec86aa1a4eda1b510ec8297909b8cac57f4e9bc6c826fdb25fd86eef",
+  "xy_gap": 2.75
+ },
+ {
+  "letter": "X",
+  "token": "2fc6f5a55d0be9c751ac89a024c7805583b070af8830ad5abb7faf3d4c7efe56",
+  "xy_gap": 2.375
+ },
+ {
+  "letter": "Y",
+  "token": "ef322b7c3378d7511bb8a0a247fdf388357600bc7ebb6d8581cee23a6cd376f4",
+  "xy_gap": -5.875
+ },
+ {
+  "letter": "X",
+  "token": "966295d0f414d71a22ee98a702c5c7c79da8a17890a8ea044e43618f82e26c7e",
+  "xy_gap": 4.375
+ },
+ {
+  "letter": "X",
+  "token": "78c44d6cd480aac973b2387d6961eabf16ea8797914ad5f1b0ac8618b1895445",
+  "xy_gap": 3.375
+ },
+ {
+  "letter": "Y",
+  "token": "844bf4a74c762ffe1f35f59836a185360d0e7af65f49ca5675ee6f9c3a379859",
+  "xy_gap": -2.5
+ },
+ {
+  "letter": "Y",
+  "token": "a428ae7f239fad6684abdf6d318da0fe217c3b11a6ba75be6fc7767fc95e8823",
+  "xy_gap": -2.0
+ },
+ {
+  "letter": "X",
+  "token": "933a5ff2f9f9d891d7a41a4f5d49208ae41139895cfd253e1a0490933abe65bd",
+  "xy_gap": 1.875
+ },
+ {
+  "letter": "Y",
+  "token": "151fcdd8f7940c32622613bd732d77448e1b5907ff15e75979ee98bed3e73913",
+  "xy_gap": -2.0
+ },
+ {
+  "letter": "Y",
+  "token": "bf8395f5a586197d11b8e1688e4a1416839601ef09f6d5f047f30439b9c37083",
+  "xy_gap": -0.875
+ },
+ {
+  "letter": "Y",
+  "token": "963878449b1bbf3b2cc358e8b7087d30d0c32f1bc233fd6db0903c13f83507b7",
+  "xy_gap": -2.75
+ },
+ {
+  "letter": "X",
+  "token": "120bf4b3eeec6944b227c39861deb39732a025fbd2469823f3e9fbabf4f16213",
+  "xy_gap": 3.875
+ },
+ {
+  "letter": "X",
+  "token": "f5473f4c7834d067c214439e503b038d35b4aad58caaf38d58bbe1a1293db9f9",
+  "xy_gap": 1.625
+ },
+ {
+  "letter": "Y",
+  "token": "34eb0847985f0f7ef66b8ce02e27b896d86eb224d5e7eba4f0ea71902668fd02",
+  "xy_gap": -2.625
+ },
+ {
+  "letter": "Y",
+  "token": "ffa1af4558a723b1a3a0e3f849d36fb9e282b3cbc16ff6f93392cfbdf661a636",
+  "xy_gap": -1.25
+ },
+ {
+  "letter": "X",
+  "token": "f73731a05d856bf05441bc1d24c411e1dd3c790535a255d071440464da394e55",
+  "xy_gap": 3.625
+ },
+ {
+  "letter": "X",
+  "token": "4b2596af53d02aaecf8553bcc1ce581aa6a37b5ba7715b0ec6d8d597a2f92470",
+  "xy_gap": 4.125
+ },
+ {
+  "letter": "Y",
+  "token": "06d9bde8d65511a389e1b900b36eb8646037005672b18b7e35547b8bb78f1f45",
+  "xy_gap": -0.5
+ },
+ {
+  "letter": "X",
+  "token": "49aa1451b7fc09059d210cc027132a7eb9243f145284064642975e4e9f5e10b5",
+  "xy_gap": 3.0
+ },
+ {
+  "letter": "X",
+  "token": "6dd9f6665a760be6cf4a579d05449f45617feef6d2b82a484d8e29375bfae315",
+  "xy_gap": 6.375
+ },
+ {
+  "letter": "X",
+  "token": "468d88b6cf884cde9c3397860dc547bc95ec63d91b4cbe6129dabb3c22e180ae",
+  "xy_gap": 5.625
+ },
+ {
+  "letter": "Y",
+  "token": "a1229d7cb340f857d5509ea818876ddf856282202a4251b979c12d2f6b91d6fc",
+  "xy_gap": -2.875
+ },
+ {
+  "letter": "X",
+  "token": "1fd626c7a597bc1df02ee51876723c362b6b166e2bca91fcb88f59764e3a74b8",
+  "xy_gap": 2.375
+ },
+ {
+  "letter": "X",
+  "token": "23020c4728916d79f9fe87dfbd481ddfaeee2998bcdeeee993506f9613503de9",
+  "xy_gap": 3.625
+ },
+ {
+  "letter": "X",
+  "token": "2701f4998573e68d2935c46fcb4db550e2437596b04bac236a81be043cf2d9d9",
+  "xy_gap": 1.25
+ },
+ {
+  "letter": "Y",
+  "token": "743a6329656ef69c92b1e0f8fe305610d960a5f2467f244e75bbaf003ae4141f",
+  "xy_gap": -3.625
+ },
+ {
+  "letter": "X",
+  "token": "3a905c9f97c21ac77bf8d147564ea11f6d475dbcbae4e31491dc77afa600c40c",
+  "xy_gap": 2.125
+ },
+ {
+  "letter": "Y",
+  "token": "38aa2eec8fef973a286b2c2fb72186d42b16f452fafd125c063a9c88269b9201",
+  "xy_gap": -1.125
+ },
+ {
+  "letter": "X",
+  "token": "d8a9f209ad6ccfbdcfabae60594226005a1d8014ef123ddc29195cc829a74034",
+  "xy_gap": 4.625
+ },
+ {
+  "letter": "Y",
+  "token": "74bd4d2ae42537befc7d8f22355e20ab9d75d8396e85b4aa52a8aa0e11cf7bbc",
+  "xy_gap": -3.25
+ },
+ {
+  "letter": "Y",
+  "token": "c435ed5a70a274593ff8bd74776668afb969ae4d4768f403ddaae8d30f8338e3",
+  "xy_gap": -2.625
+ },
+ {
+  "letter": "X",
+  "token": "47bf11964c5bebcf8face3e077ad007558c8f3deb57809e9144e8bbd4769efe0",
+  "xy_gap": 5.75
+ },
+ {
+  "letter": "Y",
+  "token": "e924909d62a8640d889b2d5d37637233523eabfb3fea8e4ce2fa3c6da8b83696",
+  "xy_gap": -2.375
+ },
+ {
+  "letter": "Y",
+  "token": "5e8668754430ff5eb8e407afdb6237d621d966c2d2a580a29f77ff71591c1e7a",
+  "xy_gap": -4.0
+ },
+ {
+  "letter": "Y",
+  "token": "5051956350a16407b643a67070d43a2bcf99b9e236c6a3158ab107fc3e4f359b",
+  "xy_gap": -1.75
+ },
+ {
+  "letter": "X",
+  "token": "9ec0e1de5637e9c9470edf7b6b378181ae50ab94cf6869a529c8763fcd84f987",
+  "xy_gap": 3.25
+ },
+ {
+  "letter": "Y",
+  "token": "4c2f32f0f508d6b6041dab47268621b4ea5a7e265271ac4824090aedd7593984",
+  "xy_gap": -6.5
+ },
+ {
+  "letter": "Y",
+  "token": "1bb5e731f3dc6b27d29f7440377dfc1bcd6aae377e0f1a8bba6eb56efbfbf84c",
+  "xy_gap": -3.875
+ },
+ {
+  "letter": "X",
+  "token": "9c1ff0a74b1bd2365d7c119f0f47844f233087f0ea08db3db2e1be776f5678b5",
+  "xy_gap": 2.5
+ },
+ {
+  "letter": "Y",
+  "token": "baf8fc88a1f4d98f35741826405dab6f63aba863a39f088a42990f98000f7798",
+  "xy_gap": -3.875
+ },
+ {
+  "letter": "X",
+  "token": "1b4e8017b6b1b7e4d0fa229a3ed4701842e750626730752a4c6c3442c66308ab",
+  "xy_gap": 1.875
+ },
+ {
+  "letter": "X",
+  "token": "43d083d7362db8572675902a9bee3138b4f93ee7f5764f73d3952876e024322b",
+  "xy_gap": 1.875
+ },
+ {
+  "letter": "Y",
+  "token": "7bf7e90088fcb2aed3e1db606e3e5d4644c7e71216275236842ba31bc26fdc9c",
+  "xy_gap": -8.0
+ },
+ {
+  "letter": "Y",
+  "token": "5136a10cc7c9c7db1b5b56c1793dfbb3b051afc3d1d7a99a37c15d3574c8ba6f",
+  "xy_gap": -2.75
+ },
+ {
+  "letter": "Y",
+  "token": "2d21ff5619b9c1e3b2ff977fca0fced2e208595c7102532bc792acb459d2a912",
+  "xy_gap": -2.75
+ },
+ {
+  "letter": "X",
+  "token": "be8efafca432118dbcb6bab3150956db3896e2c2953b53d8887c5891aa92e9c7",
+  "xy_gap": 1.375
+ },
+ {
+  "letter": "X",
+  "token": "c94a8adcf7119a41dfc2d0c7f2b10d9e641f47103b944b53fe1bec35634e1308",
+  "xy_gap": 3.5
+ },
+ {
+  "letter": "X",
+  "token": "66fc41a7f3a3743b65c6335cd990480c3b6d486072af5e268ff1710ec5912812",
+  "xy_gap": 3.125
+ },
+ {
+  "letter": "Y",
+  "token": "def6e9c5f91cf05b69e151726418317447bc895251413181568df4090ab169a7",
+  "xy_gap": -4.5
+ },
+ {
+  "letter": "Y",
+  "token": "0f6758ccbf80ad5b5c8b0a355541b1741e534346cdbeb6332b7dea458e1ad90e",
+  "xy_gap": -2.625
+ },
+ {
+  "letter": "Y",
+  "token": "98c1f7ae40bc10ffb1840d24f3ab24fac9f2d2af0dda38fa4a8597449fabc678",
+  "xy_gap": -4.5
+ },
+ {
+  "letter": "Y",
+  "token": "d6b9cd5c67f3918d79521179c7c597d22db946c82aecd12e7fb74b77377a59a2",
+  "xy_gap": -1.0
+ },
+ {
+  "letter": "Y",
+  "token": "17c214cde22b149ad0b368f9a667d30c9ffb91750a4e8b95d6d25a82bbd3aa19",
+  "xy_gap": -2.375
+ },
+ {
+  "letter": "Y",
+  "token": "c27bee9dafe4adb3b9f1925794fda26ee0dfe3ae5169315309108311058f9b13",
+  "xy_gap": -0.75
+ },
+ {
+  "letter": "X",
+  "token": "2d8fe3f9147880829a2b12a439753f38ba158675bbe49dc903deff0cce6eb6e8",
+  "xy_gap": 2.875
+ },
+ {
+  "letter": "X",
+  "token": "5a6a0294cede9847eff0155980cbd4127012cf44d3cf57d6fb5344cc95cdc644",
+  "xy_gap": 4.25
+ },
+ {
+  "letter": "Y",
+  "token": "a5d3b5b829bf6beafa4ed6bd18437dea3dd97dc0bfc0a140500de0882f21a2dc",
+  "xy_gap": -5.25
+ },
+ {
+  "letter": "X",
+  "token": "0970facaf0e0d8630ac1210c640bae0f2232b59882464f5c10a6b2dd1b61276c",
+  "xy_gap": 2.375
+ },
+ {
+  "letter": "Y",
+  "token": "26777051f684c90b5305e69e7101804409c1918042134aa9183e49a20e41e537",
+  "xy_gap": -3.0
+ },
+ {
+  "letter": "X",
+  "token": "4942435a07d809e43123673c4e696e714d5c022c8d0a25c6218c1e9b5a071276",
+  "xy_gap": 2.25
+ },
+ {
+  "letter": "Y",
+  "token": "8d884bcb1cd22e3c80036e4392a7180bca385931e9ba66757f7eabe1dcda8222",
+  "xy_gap": -0.125
+ },
+ {
+  "letter": "X",
+  "token": "51c7a77ad4229aee0fffa0d98aeb991ee097602ad39cf0113bebcd4ab70700c6",
+  "xy_gap": 5.75
+ },
+ {
+  "letter": "Y",
+  "token": "01b4b7deeacfca3f7e70c5d0b48bfa024b8f185c6f24be32ea2faf258e140368",
+  "xy_gap": -2.375
+ },
+ {
+  "letter": "X",
+  "token": "efe84bbc85e9e96ab2403950d7458c8578672f76866cf051608898eda09ccdd9",
+  "xy_gap": 2.125
+ },
+ {
+  "letter": "Y",
+  "token": "de26d3ebb6bca1204132c2c649b2ed6e514721114a33636b6d96ef588a477489",
+  "xy_gap": -3.875
+ },
+ {
+  "letter": "Y",
+  "token": "cf34b901b6ed113b9242f6d63271e45b1845b01e3bba37102d67ef700eb8f073",
+  "xy_gap": -3.125
+ },
+ {
+  "letter": "X",
+  "token": "0bcafe00d32f07c2d5154bc043905ab0c43c42b18fd801b474db09f5ed228c82",
+  "xy_gap": 1.5
+ },
+ {
+  "letter": "X",
+  "token": "cebdbe6938a3736b61e79b97941d543d1340f0c5a2205dd02ad4a8ee026bec01",
+  "xy_gap": 5.625
+ },
+ {
+  "letter": "X",
+  "token": "7308a996d9caca9b4c94be459cc8ae82f02949ee83065e3db94c9e0e8e68b84f",
+  "xy_gap": 0.0
+ },
+ {
+  "letter": "Y",
+  "token": "4df4fef09aad5bfec813ca5b67715e5422d167165a917f491b4e6a74a1997dc8",
+  "xy_gap": -1.375
+ },
+ {
+  "letter": "X",
+  "token": "411d44575851a8b80194afc3270f446f551c6338ebe73c6d328264217355eedd",
+  "xy_gap": 3.25
+ },
+ {
+  "letter": "X",
+  "token": "5268bce4b42cf47d1009a33b17d1eca94d8ec51997fd2a475b89991652e5037f",
+  "xy_gap": 2.25
+ },
+ {
+  "letter": "X",
+  "token": "d59925f0c898341b7df33a0599c1710a89ff51fb168548021c53e35a01c89f97",
+  "xy_gap": 4.75
+ },
+ {
+  "letter": "Y",
+  "token": "10d730d273e8af8d5e48e1b42a36d2c76fae1d7b147b64540e1b24b64fbe0a26",
+  "xy_gap": -3.0
+ },
+ {
+  "letter": "Y",
+  "token": "9860bd59249e1aac8208d046c985de80188f2267ead11c99591c55b11fc0b59f",
+  "xy_gap": -2.375
+ },
+ {
+  "letter": "X",
+  "token": "1b4ce60894a836bba6996c0e3da2822fb1a6065a96cd6cb13e3df2401aeea2d1",
+  "xy_gap": 2.75
+ },
+ {
+  "letter": "X",
+  "token": "16126ec7a67f40e4dc668cfd4169c40cf9df25998121bac4b59425bd0069d0bb",
+  "xy_gap": 1.75
+ },
+ {
+  "letter": "Y",
+  "token": "56bd476c2c8ea18262b8a2f72d60433ce7809dfe644d3f7808b654f191ac6b9c",
+  "xy_gap": -3.5
+ },
+ {
+  "letter": "Y",
+  "token": "4ab1ed2522fed612571432a773c61b97bb5644c4c6b95ac797ee7bbf8843da97",
+  "xy_gap": -1.875
+ },
+ {
+  "letter": "Y",
+  "token": "dadc37997708928ca418fa8339d8d775d4813ba7e978766a57f21b726a56c14d",
+  "xy_gap": -3.0
+ },
+ {
+  "letter": "X",
+  "token": "479f9c22e1ca3d97f5e80938a37883456bc5b9b6ed10307eddd1d0cfcf938602",
+  "xy_gap": 3.625
+ },
+ {
+  "letter": "X",
+  "token": "7a3df6330c684a8baba63d23265d472d256146e8873e83c2e99a192bd7686f75",
+  "xy_gap": 1.75
+ },
+ {
+  "letter": "X",
+  "token": "7ace8845967099a2d5718fa552adbb0e9809b1af8cab4ed2b5a177bce969c8a9",
+  "xy_gap": 1.125
+ },
+ {
+  "letter": "Y",
+  "token": "07ab66edc4877933f23396d2d13335a07d3f69a7d2cbfde0d275928cbac0f405",
+  "xy_gap": -2.0
+ },
+ {
+  "letter": "Y",
+  "token": "c3a96bf772d9d1a7322299c3c9e8d005dc3b08d36a2f0d5749c753ef4eab8295",
+  "xy_gap": -4.375
+ },
+ {
+  "letter": "Y",
+  "token": "760872f14fbff55daa45c8c8ad8651cc4068729cbca03c89e6c32f3cfd5e7309",
+  "xy_gap": -4.0
+ },
+ {
+  "letter": "X",
+  "token": "fc97d561a72a8c97d2d9a78fef8a27619c0d965703a3b6d28c2898e836276589",
+  "xy_gap": 4.5
+ },
+ {
+  "letter": "Y",
+  "token": "51708235df397a3dd36b7cb8d72184bb29d4664bd1f546b54e93e53b90bccca6",
+  "xy_gap": -5.0
+ },
+ {
+  "letter": "X",
+  "token": "74dfcba207bf32bb72d9675a16c21967472870d6be1726655e09fd281ef2c8e7",
+  "xy_gap": 6.75
+ },
+ {
+  "letter": "Y",
+  "token": "4beac80719568611a8668fbe650a03383a523b9fb1ffb23bf186e85106f81800",
+  "xy_gap": -4.0
+ },
+ {
+  "letter": "X",
+  "token": "225b7b7899b7ef38aa1e10cf3e6c3e7d9748a37634473acb936449c9ff2b320e",
+  "xy_gap": 1.75
+ },
+ {
+  "letter": "Y",
+  "token": "6900f9e7919fa031e55a1796def0fc75276dd2cbf6bf3596ff8941a774ab452b",
+  "xy_gap": -1.375
+ },
+ {
+  "letter": "Y",
+  "token": "6790982aafba4144901a9d09b41efa73cdad0beb357a0151d564bce45815ec12",
+  "xy_gap": -0.75
+ },
+ {
+  "letter": "Y",
+  "token": "0af15f4b3eac4657d54b27be436adf8a104be8f023d9a9cd68e058031e049990",
+  "xy_gap": -4.375
+ },
+ {
+  "letter": "X",
+  "token": "5d03e726890f4dc3c86888912fd27f110ae24d516feb81c66716718b13cae8bd",
+  "xy_gap": 5.375
+ },
+ {
+  "letter": "Y",
+  "token": "853ed4d5a5fb989ea6f8548c4c453c139cfe08e8f5de9d4f4eae9f336edfbca2",
+  "xy_gap": -2.25
+ },
+ {
+  "letter": "Y",
+  "token": "901538f940ffd5a1397590be14ef0c70d21d37c9346576822f7aa29f88d2af51",
+  "xy_gap": -4.5
+ },
+ {
+  "letter": "X",
+  "token": "5ec1473b85baf7eed93f79038b5b957dd4c6adb60f54a3aa5b84354598100975",
+  "xy_gap": 3.125
+ },
+ {
+  "letter": "Y",
+  "token": "d7cedb4b531af945a471b062283a1fc47378402e16520dcbce8d13a359e6e5b7",
+  "xy_gap": -5.0
+ },
+ {
+  "letter": "Y",
+  "token": "994833974557421a9048d3cfc57923d32b9f051e2a2f02cccb92a9daa88b91fb",
+  "xy_gap": -4.0
+ },
+ {
+  "letter": "Y",
+  "token": "85839a7cb78bddd14924269054243b83b40f425a392edae5cac1652529650c69",
+  "xy_gap": -0.25
+ },
+ {
+  "letter": "Y",
+  "token": "9e97de59212b56cddbbf0e83c1c340ea7b87a60a4c1bbc8709e0868577b6d10c",
+  "xy_gap": -4.125
+ },
+ {
+  "letter": "Y",
+  "token": "fcc627c7e1ea66f6eea701414a8b7d7a60c21f14e22414bed7a2e19350b3cb37",
+  "xy_gap": -2.0
+ },
+ {
+  "letter": "X",
+  "token": "da91c3d3944fd4fcf9f130d38cda353e8910be3f570a4039d69e44dce6f67682",
+  "xy_gap": 1.25
+ },
+ {
+  "letter": "Y",
+  "token": "1f558921cf271fdddb97b088c5780ebc0a525c652bbbf5cef4eaac30c2f13a84",
+  "xy_gap": -1.375
+ },
+ {
+  "letter": "X",
+  "token": "3ac82f249a98815b1c34ce39f90a200989dd7fdec0a9b688821dc4d9975c2c9d",
+  "xy_gap": 1.5
+ },
+ {
+  "letter": "Y",
+  "token": "4d414908bf602001386adeaa76ed46e949893741467f61a1df5ae89c8810fb03",
+  "xy_gap": -2.25
+ },
+ {
+  "letter": "Y",
+  "token": "3a14d4bdbf9e47d9589523b6fad247ffd6f3bf634655bf80df806a4e53277111",
+  "xy_gap": -1.625
+ },
+ {
+  "letter": "X",
+  "token": "2e4e4dd413d1cafed0a9e825aa02505f6478e6d17ac81332bc95561e58fa86f9",
+  "xy_gap": 4.625
+ },
+ {
+  "letter": "Y",
+  "token": "97087abd30dbf71b7752e1668bc58fa79af28533c0fc49bcfe306571514aab43",
+  "xy_gap": -2.375
+ },
+ {
+  "letter": "Y",
+  "token": "e6872ed29c76d3ac87d7736182b839c0d77b1950847e25f6ca9475cb1cdac20e",
+  "xy_gap": -2.25
+ },
+ {
+  "letter": "Y",
+  "token": "fcba54cf963d4cfea61764250a5113be8d6f8d6c6aca2eeb4056d1d3a49b3ad2",
+  "xy_gap": -1.375
+ },
+ {
+  "letter": "Y",
+  "token": "359473dcad92f2427a15ca6347fd04ee6ea4e984427723fac017c210e4f9ec69",
+  "xy_gap": -0.875
+ },
+ {
+  "letter": "Y",
+  "token": "9357093c3d5d9eebacd3f871b84f2c3b2c79e4e3dbfe7bbae3496dc49233831c",
+  "xy_gap": -4.25
+ },
+ {
+  "letter": "Y",
+  "token": "f6af9d23fcfd3910feeb145e8de34b4af60da09f68e05faa69ce7e13e5094812",
+  "xy_gap": -6.0
+ },
+ {
+  "letter": "X",
+  "token": "3e97e454c5ee7694ca60d640595ac4f69b1d6c63cb53116d4e6eaa0bdc3b6f2f",
+  "xy_gap": 6.0
+ },
+ {
+  "letter": "X",
+  "token": "84fe335d6058b0188dedd5f5156407a2f79726487c89ebbfa45d359081215fb3",
+  "xy_gap": 3.0
+ },
+ {
+  "letter": "X",
+  "token": "511212cd8b24235ef161ac885c11e836aeebdafd33cd46decca9bb541537a190",
+  "xy_gap": 6.875
+ },
+ {
+  "letter": "Y",
+  "token": "86095294480e8a0c84e07891cc456af526a44c9252514476ee3d7f5c3924c850",
+  "xy_gap": -3.5
+ },
+ {
+  "letter": "X",
+  "token": "c3f32ad9e9274193313587599f6ce23a197eef59e15d1be6ad87882eee1af3c6",
+  "xy_gap": 3.25
+ },
+ {
+  "letter": "X",
+  "token": "755709e672cba5990171c38d2175f2cc1dfc364ceed36ec395498bb1f161f2f0",
+  "xy_gap": 3.375
+ },
+ {
+  "letter": "Y",
+  "token": "eeafcc5f1d6bda2dbc36de49151bb9d2442b2b7b604b660c91435008943853fa",
+  "xy_gap": -2.625
+ },
+ {
+  "letter": "Y",
+  "token": "68232f5b77637da1928ca77e442c63abb4ac9d678cb551517288b5c6fee290e3",
+  "xy_gap": -3.0
+ },
+ {
+  "letter": "Y",
+  "token": "e48ece49c40fbcb3931126de024fb55fb0cd4c6a527159ee7902dc62af356c3d",
+  "xy_gap": -1.0
+ },
+ {
+  "letter": "X",
+  "token": "f41086b260f03b7ac933ea1e6ae66135fa2b31bd817e3cad37f5745af2e543d8",
+  "xy_gap": 2.75
+ },
+ {
+  "letter": "Y",
+  "token": "454f58e1d7c16916d09a222b49e83a52168b0030a10d8fe70020892616765287",
+  "xy_gap": -4.5
+ },
+ {
+  "letter": "X",
+  "token": "cbfd69b45d9a1124ee3e577cbaceed04911b44c9d97cd8106d59b327c85e8127",
+  "xy_gap": 2.5
+ },
+ {
+  "letter": "Y",
+  "token": "172c7190f6e7ebb3ce0fc69ec028fd35f9e0fea4b6f0f901edf0cb59ab8b6456",
+  "xy_gap": -4.25
+ },
+ {
+  "letter": "Y",
+  "token": "e76af903ced0d95e523f3ba3ffc5892a61758dee895057b8e48edc97d7184875",
+  "xy_gap": -4.625
+ },
+ {
+  "letter": "X",
+  "token": "ee277bf0b497f88556dfb8eeeb798614c24173d57878b2f7dcf01905d41c6e80",
+  "xy_gap": 6.375
+ },
+ {
+  "letter": "Y",
+  "token": "7783f0e1412ec85b92ac5afa543abc232b3613866bda0b22a9bf49fcdc89efbb",
+  "xy_gap": -1.5
+ },
+ {
+  "letter": "X",
+  "token": "cbe1fcf8345a76fc577246d279aebdf167fb80aca6f74b3cdcf7e789d80d6baa",
+  "xy_gap": 6.25
+ },
+ {
+  "letter": "Y",
+  "token": "d7716c6fb77fe7801235187e3f6710805347984fc140eb8b168129efb69cea9b",
+  "xy_gap": -1.5
+ },
+ {
+  "letter": "Y",
+  "token": "a37d826bc4ce4a7e34dc1187d1f1ea280cc156c061580ec57b33c5858bc9fa54",
+  "xy_gap": -5.25
+ },
+ {
+  "letter": "Y",
+  "token": "2b49d0c421a55e4bd060c0980cdd90e94d2bec06e3a3ba6d61dd6181ff8cda43",
+  "xy_gap": -0.125
+ },
+ {
+  "letter": "X",
+  "token": "a9fdd7701ce305671bacbf1b54076a71a25893f63c2d4e4cbc88b52f08047388",
+  "xy_gap": 3.125
+ },
+ {
+  "letter": "X",
+  "token": "bc4d4c1759afcc989be1fa0e2a8ab26ef3f02827fcd855560a840bfcd9ba9dfa",
+  "xy_gap": 3.0
+ },
+ {
+  "letter": "X",
+  "token": "0760a8ac43e5b91d083c1f54e864af1011d858875e860ddf23fcdb8a031a6aa4",
+  "xy_gap": 0.75
+ },
+ {
+  "letter": "X",
+  "token": "9123b1534d26b0970fa3cb8450869063a14e03a20a291a6137bdf880c2c29b6d",
+  "xy_gap": 0.0
+ },
+ {
+  "letter": "Y",
+  "token": "e4f9b5238cb522756978e7b1ed39d8703e923593e4bf97c2af3997b36d2aed56",
+  "xy_gap": -4.25
+ },
+ {
+  "letter": "Y",
+  "token": "53893c8580eb98a047c5c2a6065a9537450d35f78a8c719c8eabdabcc56748a1",
+  "xy_gap": -4.25
+ },
+ {
+  "letter": "X",
+  "token": "abdc57eb872df572749a2faf4e728b77e40b6fbed8812a5fef9655b1ce275873",
+  "xy_gap": 2.5
+ },
+ {
+  "letter": "Y",
+  "token": "8dfaba830b46708138ed9b29fe0e03408303a7a55d64e1dd8f2e03d50c5a2317",
+  "xy_gap": -1.75
+ },
+ {
+  "letter": "Y",
+  "token": "0b1cadb712659670c6dbbc9699271b854e95bd3e3816e8e00224023823d5334a",
+  "xy_gap": -3.5
+ },
+ {
+  "letter": "Y",
+  "token": "bb5575e11e817df6875d5ad08cdcc8d91cd0c86da2e49a5c358186a7f64e3d37",
+  "xy_gap": -5.5
+ },
+ {
+  "letter": "Y",
+  "token": "7646f14bbf02d29fc372b3a9ad855315ab0088263830767d75e10bffedd27d8a",
+  "xy_gap": -1.0
+ },
+ {
+  "letter": "Y",
+  "token": "7fef5c6833fcbf25fa326c8cdd8de290161e32e650a25dea59fdb80bc643b65c",
+  "xy_gap": -4.875
+ },
+ {
+  "letter": "Y",
+  "token": "5d916edb24a9fdcbc7b7b0b52f029d22f2244bd8593bd6f775c69ecdcc352507",
+  "xy_gap": -4.875
+ },
+ {
+  "letter": "Y",
+  "token": "db80da91bd45b94e6919bc87932b33a8b8a474e3ad1a7d2fb063cfb785ca7b2e",
+  "xy_gap": -3.875
+ },
+ {
+  "letter": "Y",
+  "token": "fa49e6a39cfaba7cbc1865caf826a9febf85b1b45751ccf2841f53022d6c6a15",
+  "xy_gap": -4.25
+ },
+ {
+  "letter": "X",
+  "token": "02a8c842638b7177e4c7b7a683f6776c682d1cd3b25f1b0ed696297dab6ae532",
+  "xy_gap": 1.25
+ },
+ {
+  "letter": "X",
+  "token": "0c11e11b303dd584ea32b3abaa543d86cd55bdc42e468ed98b49b697a754962e",
+  "xy_gap": 3.5
+ },
+ {
+  "letter": "Y",
+  "token": "076f1ea520caf31b457e459fff33df50f9b0d7c510e9bd4250b0b55cb84e0ee4",
+  "xy_gap": -2.125
+ },
+ {
+  "letter": "Y",
+  "token": "8648aa03ab94bce41059e7e4afeeab1172b91c33f0ef2de2055c5cd5dac185e3",
+  "xy_gap": -0.875
+ },
+ {
+  "letter": "Y",
+  "token": "50e8057b76a11d5415ef3f98c55fa82f13f2b14beb686338a76007aca94630d0",
+  "xy_gap": -2.125
+ },
+ {
+  "letter": "Y",
+  "token": "c15faf49dfe442574c195a2ef93e9ad39fc34aa2eed4b5e9ed463f9432c30957",
+  "xy_gap": -6.5
+ },
+ {
+  "letter": "X",
+  "token": "24a2fde49c854c385de1fdff13b88c578e325c63f25c737cfc2da1287c0cafa5",
+  "xy_gap": 0.625
+ },
+ {
+  "letter": "Y",
+  "token": "536e730607772e3c69c0c2ed77cbeff08de7c65bbb7a5c3eee6e3dfe5d75820d",
+  "xy_gap": -1.625
+ },
+ {
+  "letter": "X",
+  "token": "4ee67294c91cbef2a90f71bcf3dbc9da82afb5289af41dcf2423f4419b67df9b",
+  "xy_gap": 1.5
+ },
+ {
+  "letter": "Y",
+  "token": "f5451f15c0097e8f7243cfccd55ba777b4556c8385f60b51c6cc6db07b125459",
+  "xy_gap": -0.75
+ },
+ {
+  "letter": "X",
+  "token": "6c3428262116b75d1b9fc1f375d3f8603562e7a71faad52ab357c71b582bce3a",
+  "xy_gap": 1.625
+ },
+ {
+  "letter": "X",
+  "token": "94fad1b69e972727062127ab04c918be57a2d3770c4fd05764cfe59570d5848d",
+  "xy_gap": 2.125
+ },
+ {
+  "letter": "Y",
+  "token": "46d529eff65252ac64bb707ec6c29b792ac1e28b3e2aa3ccd667c825adf0cd6d",
+  "xy_gap": -3.875
+ },
+ {
+  "letter": "X",
+  "token": "89abdd7ceb171f98f538cd7de53267d9ad913168ee08b7e1fc360f61658b3541",
+  "xy_gap": 0.5
+ },
+ {
+  "letter": "X",
+  "token": "3a45e8ff2fcc2b3a2b6d5e8368d380c53507d67e0640dac0a816bde92642bc16",
+  "xy_gap": 3.125
+ },
+ {
+  "letter": "Y",
+  "token": "75d811352fb269103d8a34033f4ecea327cecb97b7b86d942e61b693f566e015",
+  "xy_gap": -1.5
+ },
+ {
+  "letter": "Y",
+  "token": "898d5b5349d34a830df90e5ad1e0060ee176b9e5af3fb5d603cb9fb387ade8bb",
+  "xy_gap": -1.25
+ },
+ {
+  "letter": "Y",
+  "token": "731ead92f997abd89ceb818eff991e344224ffec818a830b7170daa0d7ccd25a",
+  "xy_gap": -4.75
+ },
+ {
+  "letter": "X",
+  "token": "36f4f883375600aeb95ccfdee20a9e0849a4bed06a733445e6c9209e3a7dde1d",
+  "xy_gap": 5.0
+ },
+ {
+  "letter": "Y",
+  "token": "1132828a80022a5e34fefcf9a0ac1558b761165cfdd18ffe154dcfc9afc4d86b",
+  "xy_gap": -3.75
+ },
+ {
+  "letter": "Y",
+  "token": "73eb25653434c8a4b0b773f435cf5b13184ea0e61339d26bbb7eef3901972731",
+  "xy_gap": -0.875
+ },
+ {
+  "letter": "X",
+  "token": "4b366eaff94860446e747975feff117dc48d62d869e249455b78566cfb0a5076",
+  "xy_gap": 5.5
+ },
+ {
+  "letter": "X",
+  "token": "08edce5fee120adc6e13023f631e7ede192944c79132a2cb6c0f0ddcda12affe",
+  "xy_gap": 1.5
+ },
+ {
+  "letter": "Y",
+  "token": "cb213cd00fefbb1ebbf131b1ddda29a719ddcf8976ab774b4d0da417094c0a60",
+  "xy_gap": -2.25
+ },
+ {
+  "letter": "Y",
+  "token": "1622d402a0ea65cb249a7175fb232969282e54a51af94d530c4b70bd41dec61e",
+  "xy_gap": -0.75
+ },
+ {
+  "letter": "X",
+  "token": "7319b24c097858b9850c5183def06454ba7a18600580567049ca00745cc721a2",
+  "xy_gap": 0.0
+ },
+ {
+  "letter": "X",
+  "token": "28ff6e7376589ec3838c32785cd9e310adb513be5875ea6e5014d2b2b4d7dea0",
+  "xy_gap": 0.5
+ },
+ {
+  "letter": "Y",
+  "token": "8f865d802681027a45ba3f2e009fe811ab71786053120d1ed682d0f35ec44562",
+  "xy_gap": -2.75
+ },
+ {
+  "letter": "X",
+  "token": "085dd17d62a1ead321e6dd053156a65445d8a7f29bbdefa458ca5ffa9aba3fda",
+  "xy_gap": 5.375
+ },
+ {
+  "letter": "Y",
+  "token": "111c5880bbf51777d219b186aae4a2ac2acd8b136047f9ddc678455668319e64",
+  "xy_gap": -1.75
+ },
+ {
+  "letter": "X",
+  "token": "735f6019cf63b42a9c693fdf065c0fdfa641c786a3d63b2382011b89b9d986a7",
+  "xy_gap": 6.75
+ },
+ {
+  "letter": "Y",
+  "token": "4e0ecd1c21b8abfe1c4330b92649f74eead33190326dd606b8e930123c4a271d",
+  "xy_gap": -3.875
+ },
+ {
+  "letter": "X",
+  "token": "b439eb269b7d899cf72c943bb02f36393467142bf3e575415f33ef02671cf28d",
+  "xy_gap": 5.0
+ },
+ {
+  "letter": "X",
+  "token": "25b78ecdec865fc9cb797a9f978332a0f18ab5db937a40421ebc5be9a5c61f2d",
+  "xy_gap": 1.375
+ },
+ {
+  "letter": "Y",
+  "token": "84a1c1136e233f12fa5b5733aa3dd280d65cf4f2f11c5e7b707d02939bc54c9f",
+  "xy_gap": -0.25
+ },
+ {
+  "letter": "X",
+  "token": "3fd3d1f11cd59ae21511734a974ae4a2a53418ce84fb06b300351908d87203ae",
+  "xy_gap": 6.0
+ },
+ {
+  "letter": "X",
+  "token": "80159e2ef45910c84e0107a0ae83c2a0bee8e934404a55aca6cc9230d1fa87a6",
+  "xy_gap": 5.625
+ },
+ {
+  "letter": "X",
+  "token": "688ad0e92d7dc8c3f5a6a1ed7d35896a241f83fbc5c832a80347c078de634989",
+  "xy_gap": 0.75
+ },
+ {
+  "letter": "X",
+  "token": "66a3335351a925bf6fa380a192479c02e995c0c384e00292919cc56b20aafd38",
+  "xy_gap": 0.875
+ },
+ {
+  "letter": "X",
+  "token": "9918f0848491733ccab73c357f1c18871a879a7afded305a4c486d4600a31705",
+  "xy_gap": 1.5
+ },
+ {
+  "letter": "X",
+  "token": "5f2d85817c0599855be3ac48dff05438ae610a2a8b91e4abd69282e9c3db4a21",
+  "xy_gap": 1.625
+ },
+ {
+  "letter": "X",
+  "token": "5387d9410a018d9ddc9a7e516adc11cca51d294997ddcee5ddcb9f2a0ee8158a",
+  "xy_gap": 3.75
+ },
+ {
+  "letter": "X",
+  "token": "8c2af736f175859b0a6d100bf7c5e8cccdc8a1578c62b91871d798108ffdfc4e",
+  "xy_gap": 0.125
+ },
+ {
+  "letter": "Y",
+  "token": "122ccc547803d23a3b9ae73707c5c6fd4519131db47c7e70b652f271dea5a7ad",
+  "xy_gap": -3.375
+ },
+ {
+  "letter": "Y",
+  "token": "0cd3caa7e0508d98feb8f82d67848fdb36d7deb2ff9191762c32573eda3ef1d7",
+  "xy_gap": -6.125
+ },
+ {
+  "letter": "Y",
+  "token": "dd7a88ad8db5968a082b8d496460c4278a501afd63e6fd848c18fcf0c6c90575",
+  "xy_gap": -3.375
+ },
+ {
+  "letter": "X",
+  "token": "e73664bd03d93369beb9964a87cbf61a7d765383867067ade3750c4db23c9fc2",
+  "xy_gap": 3.125
+ },
+ {
+  "letter": "Y",
+  "token": "ed839a8a34750fb07004132349d71f29494981f129a39842b0592fe4b7946c7b",
+  "xy_gap": -3.375
+ },
+ {
+  "letter": "Y",
+  "token": "c8743e5a57c32edc303ed040384a90c2864dd21e495004fcdd4869ce4db2b1d1",
+  "xy_gap": -3.75
+ },
+ {
+  "letter": "Y",
+  "token": "afe91bb93fbd63da6ac745c54d13632e0dbd74cba498b3a18b14eac628475ed6",
+  "xy_gap": -3.125
+ },
+ {
+  "letter": "Y",
+  "token": "7e26bc5a8e2801171cd0c0a987461106a83e6cc5829e20f9b803b613ec82d19a",
+  "xy_gap": -0.75
+ },
+ {
+  "letter": "Y",
+  "token": "0ddc40ff1f4024a3c71fd28a6ef0e53981befb14029ae6aafda1e131942494cd",
+  "xy_gap": -1.25
+ },
+ {
+  "letter": "X",
+  "token": "e427d0de69e067b910b4cd5b5c2f9123348746d3a8db2aa2c2ee8924af64706a",
+  "xy_gap": 5.5
+ },
+ {
+  "letter": "Y",
+  "token": "c7c578e2ed73bb59037612fdf013096285dee134a534c1d59e0e8891dfa8954a",
+  "xy_gap": -2.0
+ },
+ {
+  "letter": "Y",
+  "token": "26b531884ed630223aa939596e48bcb1712e65aab81cbbb1872e211ce99780bd",
+  "xy_gap": -3.625
+ },
+ {
+  "letter": "X",
+  "token": "349b1130c243a6c9cf4b6cb0bacc78baed4882ffab7dbb5929ba5b4200a05edf",
+  "xy_gap": 5.25
+ },
+ {
+  "letter": "Y",
+  "token": "0b93e0258045927ca4b4744e181ab54d1488898f970216736349099bd82f61db",
+  "xy_gap": -3.625
+ },
+ {
+  "letter": "X",
+  "token": "d6e3b0d95f5e15cf5f319ffaad2773c332436e69cecacae1322651d51d6b3ac3",
+  "xy_gap": 2.875
+ },
+ {
+  "letter": "X",
+  "token": "44556f5ff69a0a598c11be68f91ad971bd0c92ae12ae0bf13c19a6f21fb3e413",
+  "xy_gap": 0.5
+ },
+ {
+  "letter": "Y",
+  "token": "dcd2c8f0f889a1356c7a44016e2091f1c6c9f19a95c607070333e12df700621d",
+  "xy_gap": -1.75
+ },
+ {
+  "letter": "X",
+  "token": "b84795fa5de7009b992c36b546e9a692da4a79657a09821f1695ee4090eb3cf1",
+  "xy_gap": 0.375
+ },
+ {
+  "letter": "X",
+  "token": "3ccf3e83b2036b93c59108c661ee9ec20fdc93adae4e56928e13f815b1f893e5",
+  "xy_gap": 1.25
+ },
+ {
+  "letter": "X",
+  "token": "7a54063205840cc50e70245137094f0a3af13ae613f06fde4dd85899501e23a8",
+  "xy_gap": 0.625
+ },
+ {
+  "letter": "X",
+  "token": "653078e03a72d14e93b8cd4158dc9b0a657e6ead1accf3d88845b1ffa7a46720",
+  "xy_gap": 0.375
+ },
+ {
+  "letter": "X",
+  "token": "2002b028ac080224fd16887adb7c89c52c15ccf8d2aa27b89107823c32e9e6d4",
+  "xy_gap": 1.0
+ },
+ {
+  "letter": "X",
+  "token": "cdf7c35755fa9e584f8e3f7892fa6f36ec44a491a4dfaef985ef1425d1433d50",
+  "xy_gap": 2.875
+ },
+ {
+  "letter": "Y",
+  "token": "2aa27491bc8e78504199561ac82ba75bb1397a57330491a5ae26cc5e5d38627b",
+  "xy_gap": -4.625
+ },
+ {
+  "letter": "X",
+  "token": "41a292aaed568525e5bd6ef0e04007885d9d5075f6da8a413852cfd04d75fd7d",
+  "xy_gap": 4.0
+ },
+ {
+  "letter": "X",
+  "token": "474335bcea59697977bd2c9c0f4f0d1f9e5ce02586c31ce4d12904f03a4af5d8",
+  "xy_gap": 2.125
+ },
+ {
+  "letter": "X",
+  "token": "a519125ca93d5c4f5ee51736b108f791521cdfc21656cf9f1adc6493b55cc029",
+  "xy_gap": 4.875
+ },
+ {
+  "letter": "X",
+  "token": "db58f66daaad128e4a54cbd63b767c8e11d0027e80c138a4b7145f1ace8f213b",
+  "xy_gap": 2.5
+ },
+ {
+  "letter": "X",
+  "token": "dd3f80956f477d30751193155f596195d4d7c5fee0619e25fc4ce4e9c06e0277",
+  "xy_gap": 4.875
+ },
+ {
+  "letter": "Y",
+  "token": "d7788dda9929c3d82c76bbf00b165caa967336c8152ed220ee84da199bc142d3",
+  "xy_gap": -2.25
+ },
+ {
+  "letter": "X",
+  "token": "b05d35712a0d567b3ef04598a780c4485ce3a4bfbb6e3e24e223d7aa6c674eb3",
+  "xy_gap": 2.0
+ },
+ {
+  "letter": "Y",
+  "token": "242c50e7a085b2643bbc3fbefa73dc3bc342b427831011da74419586bb696d38",
+  "xy_gap": -1.875
+ },
+ {
+  "letter": "X",
+  "token": "c8b969274adbe48705b6e2b35d41db6fa1b411dc3bced571ad24d9085a612c4e",
+  "xy_gap": 2.375
+ },
+ {
+  "letter": "X",
+  "token": "d82d2cfb070a0bd154306bcefe880139d2690050ed3d4044bbd11cd4417dc83b",
+  "xy_gap": 1.25
+ },
+ {
+  "letter": "Y",
+  "token": "975784044077c64a73b3a9cbcd8c2571467da20a11df1add4bb9b1b740b0d3a1",
+  "xy_gap": -0.875
+ },
+ {
+  "letter": "X",
+  "token": "d8bda99556eb40b3ad8d9e79617b0d7f8f7fd600753fdc134fdadd5d769793f1",
+  "xy_gap": 4.375
+ },
+ {
+  "letter": "X",
+  "token": "0abf952e907c6053f0670714bfa47dfcee910c1b831d8c8554346b4684a0248e",
+  "xy_gap": 2.375
+ },
+ {
+  "letter": "Y",
+  "token": "e109dd9362ac18d0acc2c36c721f5108b060aab261096819675db74cec9acc89",
+  "xy_gap": -6.375
+ },
+ {
+  "letter": "X",
+  "token": "b7427346042d26e429cd90ea4bb7bf5ab3758aa4e1fbdeecd27ed63a67067622",
+  "xy_gap": 2.75
+ },
+ {
+  "letter": "X",
+  "token": "ddef321a67b7ec56fba4e2c250a15dfa873742c600160bceb58b9d165614a2fb",
+  "xy_gap": 5.625
+ },
+ {
+  "letter": "X",
+  "token": "228a089977e479d33d5c86ce9c942d0a8a20745fe2711316c656c8d57119be9a",
+  "xy_gap": 2.125
+ },
+ {
+  "letter": "X",
+  "token": "dbaf447f5f1dd43617f3ed7881f6878e48594bdf4b42f46880346c5491f72c5f",
+  "xy_gap": 3.875
+ },
+ {
+  "letter": "Y",
+  "token": "03e0ab5e83f761ee9373cd862bde37c2a6ba9cbe41cf38078d1a638a5255da06",
+  "xy_gap": -3.375
+ },
+ {
+  "letter": "Y",
+  "token": "9ff665077ac557963a38fab3f2c04c5d15509ecec54b793c042aabaaa21d9b39",
+  "xy_gap": -2.625
+ },
+ {
+  "letter": "X",
+  "token": "70271f15bf306325f5ed9e64f0ed0747f92de48d8f2c235b60ad4553c58c62b6",
+  "xy_gap": 3.875
+ },
+ {
+  "letter": "Y",
+  "token": "2ae7b4d34a92d77b2bb5db85a81c87d0abb59a26d1970cb4c3b64693ca5fff07",
+  "xy_gap": -1.5
+ },
+ {
+  "letter": "Y",
+  "token": "89453bc5f165c0365c57f2090c97f79246bc3ca97b04065205bdfe80fe47701a",
+  "xy_gap": -2.25
+ },
+ {
+  "letter": "Y",
+  "token": "8f1aeef967eb2c5732dbb88ac5ac30136afdd19b113f113497def5e2991692f1",
+  "xy_gap": -1.125
+ },
+ {
+  "letter": "Y",
+  "token": "80856f706928e6993b40e1ca615ec6fb2b63c44f7a27654d0d67ce05d4fad99d",
+  "xy_gap": -2.25
+ },
+ {
+  "letter": "Y",
+  "token": "513cf6aab378d7fac9a0edd8a3ca0e377dfb6735a98abebb3aa743e3ef8885d3",
+  "xy_gap": -2.625
+ },
+ {
+  "letter": "Y",
+  "token": "7c7a62eaef4592ded4525547305d38c419d32c2d2ee5cafa5f2913a3f51dde53",
+  "xy_gap": -0.75
+ },
+ {
+  "letter": "X",
+  "token": "c0885ee645107e010cb8830be38b8c612a8b4101afa5dbf747154341e1a3f87e",
+  "xy_gap": 5.375
+ },
+ {
+  "letter": "Y",
+  "token": "44a221ef87c6345c51452d45312af4c86958b005486d690742c6816fd181b066",
+  "xy_gap": -2.875
+ },
+ {
+  "letter": "X",
+  "token": "ec8f5d7bb50219fd3673959ad03672c94994e136c67c2cc2581c1c50a5d2dc1d",
+  "xy_gap": 4.25
+ },
+ {
+  "letter": "Y",
+  "token": "114ab83dde7a390d931cbfbbafcbd5bb1b4e4eba63be686ebd4ca239c0917689",
+  "xy_gap": -4.0
+ },
+ {
+  "letter": "Y",
+  "token": "67e732602d18719dbc98b1adb3d6bc8b70861dbe8744d3bf1067fdcdf40c0207",
+  "xy_gap": -3.625
+ },
+ {
+  "letter": "X",
+  "token": "4530a5af0fc6b05d7f2c0745768d9a20d86c1467ccc06b1886fec5144a425ca7",
+  "xy_gap": 3.0
+ },
+ {
+  "letter": "Y",
+  "token": "11b7cc096c2ce2d1ce2d7743afccad4aff082e43e8d9281ccd393ce4a4b4ad75",
+  "xy_gap": -4.75
+ },
+ {
+  "letter": "Y",
+  "token": "0bed39f039857a766805cb10b572179709da6c9a63dbe7bd83629207e4f4c060",
+  "xy_gap": -1.375
+ },
+ {
+  "letter": "Y",
+  "token": "52cf5893fc1a4be71b1f98dddd7f6c8af4801c3c8de2da2842029c6b82abf931",
+  "xy_gap": -1.75
+ },
+ {
+  "letter": "Y",
+  "token": "e1abb8e4f0a00e3038057d0f7a37acf9253cd24e4d7d63dd07eaca7bee0d6ce6",
+  "xy_gap": -1.875
+ },
+ {
+  "letter": "X",
+  "token": "5dbbc62b29cc148b011039862a77924ac561e97ab6d6b77b53435c20042a3a6c",
+  "xy_gap": 5.625
+ },
+ {
+  "letter": "Y",
+  "token": "16b07c85a0405916ec61fbdcecff77f2be05c1948a5100afb3755fc988117a51",
+  "xy_gap": -2.25
+ },
+ {
+  "letter": "Y",
+  "token": "e7220ff82f0d665328b1ae843867f852a95dac82b3dbda44faab2ac623d53d4a",
+  "xy_gap": -1.125
+ },
+ {
+  "letter": "Y",
+  "token": "398d89a52dc9df8c4c737923cad25227ba5bc627856503d227b952d8365a5764",
+  "xy_gap": -1.5
+ },
+ {
+  "letter": "X",
+  "token": "4eb70468deacf307ea3e6c6e748034ffccb78588a3d0cd3f49bb97d8b8614a23",
+  "xy_gap": 4.75
+ },
+ {
+  "letter": "X",
+  "token": "4279b43880489e2a02693b429e86d47238d2b993911eb58b39f6ec9fae373fdd",
+  "xy_gap": 1.5
+ },
+ {
+  "letter": "Y",
+  "token": "8c6d7596ff5c5d68c52fc63024cb2bc8e379a84e92e565f7e6f0c8b9ecef7cb1",
+  "xy_gap": -2.875
+ },
+ {
+  "letter": "Y",
+  "token": "de4f680be8a7bea3d265f69d54b6f7e4a57e2c2a8999eafd6eecf7cbe126558d",
+  "xy_gap": -3.0
+ },
+ {
+  "letter": "Y",
+  "token": "ecbb5a531ad8d9dd560109d88f3bdf918c2d8c1cf11cddd5967e0256b59650d7",
+  "xy_gap": -5.125
+ },
+ {
+  "letter": "Y",
+  "token": "73bc003a8e5dacd7673e9aff59eca0ad44da76ae480b14a8c77443782ad8593c",
+  "xy_gap": -2.5
+ },
+ {
+  "letter": "X",
+  "token": "e5f0918a56c502dff5ffa44c641c022c6267329d895202554191fc6be27d2cd1",
+  "xy_gap": 4.25
+ },
+ {
+  "letter": "Y",
+  "token": "975c9f5f34740e9fd4fc2c25b0ae0b3ca70ed8fff77d87134c090ad6a37eaab1",
+  "xy_gap": -0.5
+ },
+ {
+  "letter": "X",
+  "token": "b9fd0edf716f2dc1ad052914c26ed427c44856ee56f5a6e90c8dde4add2420e2",
+  "xy_gap": 4.125
+ },
+ {
+  "letter": "X",
+  "token": "53b65f536ff28e309d63ea7b25a1f7df0aa03a98a873e62e207a782664994ea0",
+  "xy_gap": 4.375
+ },
+ {
+  "letter": "X",
+  "token": "fe7f1d5d36213dc209f0e66b5e01f8029bf06694d90f31fbfad93134fe95ad74",
+  "xy_gap": 2.5
+ },
+ {
+  "letter": "Y",
+  "token": "2ec0b22bd9887e0c39b3b59d5c79809849960c0d258dc8cf8ea8b7d933f8c29f",
+  "xy_gap": -0.375
+ },
+ {
+  "letter": "Y",
+  "token": "18846e81ad94be0a629c7d4f089deb18bd2588f521beb362a06f68c83c6189e7",
+  "xy_gap": -1.5
+ },
+ {
+  "letter": "X",
+  "token": "265726327dae9cdfb5b044b17c09ebbf1a5520a49f227a01b08b4c4441a89396",
+  "xy_gap": 5.0
+ },
+ {
+  "letter": "X",
+  "token": "26770ed50234cfb685a5f9850575d80d028d31c38539a76dc5873a8681079984",
+  "xy_gap": 2.25
+ },
+ {
+  "letter": "Y",
+  "token": "0d8efa4d6083f05a2c4ad690f44c6758201f7f56fec25048b1e78e3dd123535a",
+  "xy_gap": -3.0
+ },
+ {
+  "letter": "Y",
+  "token": "509d6906b7694066f89d358f8129e300c51e6e0e2abf100eda483203f520a20b",
+  "xy_gap": -2.0
+ },
+ {
+  "letter": "Y",
+  "token": "46b93ad732260ef8faed9358d9c16afa5d0c8cecaf59b8e4f93725008a32c9a0",
+  "xy_gap": -3.0
+ },
+ {
+  "letter": "X",
+  "token": "869c5c11f69ad8943ef91bfa947bf59413b2d9be1d28e62e19bf977891a7e7de",
+  "xy_gap": 0.75
+ },
+ {
+  "letter": "X",
+  "token": "5e5d23bdce440b7aec9e2e0fc0d668cb84aabab245d962d16fd8deb2d215e4a1",
+  "xy_gap": 2.75
+ },
+ {
+  "letter": "Y",
+  "token": "1135e6d323eeeaf62883646747ed2251cc12e453e69a21a5f22c5f806fb57854",
+  "xy_gap": -4.125
+ },
+ {
+  "letter": "X",
+  "token": "f65de72456c03d1c91fd13ce3d7d73527819699eb9479c9842fe8fad55a3cff5",
+  "xy_gap": 0.0
+ },
+ {
+  "letter": "X",
+  "token": "17c316deddcbc2e73900f74f5ec1a159d1ab469e14390e42131d9f69ad33d231",
+  "xy_gap": 0.25
+ },
+ {
+  "letter": "X",
+  "token": "142a16591494d76b6583ae1a4cea1a0ecf110893763c272e43066e75f6356c9c",
+  "xy_gap": 4.0
+ },
+ {
+  "letter": "Y",
+  "token": "59d9044ee5c363e32aba0e9d46137f9575c12b5f8fa4e0f65d59732a5a363038",
+  "xy_gap": -4.625
+ },
+ {
+  "letter": "Y",
+  "token": "f4ab20b35c5e0248e3734354ee6c231b131035bc9393ea498d6080836024dd64",
+  "xy_gap": -2.5
+ },
+ {
+  "letter": "X",
+  "token": "eda8e2e799a37f56495e48b1bdee2594090af792c6e70a099164d2549910119a",
+  "xy_gap": 2.5
+ },
+ {
+  "letter": "X",
+  "token": "8db750903166c4c2d864c6c8e3ae6ca6138d892d05984139dc3ee18d422245e2",
+  "xy_gap": 2.5
+ },
+ {
+  "letter": "Y",
+  "token": "11b1074034e29972a1517c755bdc084ac78104ca167086468c7de73da2ff3826",
+  "xy_gap": -4.875
+ },
+ {
+  "letter": "Y",
+  "token": "e5cbb86490768eb322bd57a52e653e77a6ffd56c19a2cb5973123033b2b30421",
+  "xy_gap": -0.25
+ },
+ {
+  "letter": "Y",
+  "token": "7619d186a79166ad0ba9fd40b380bbe2d392d6dc8c33ea9d34f9a7c94d7c0a74",
+  "xy_gap": -2.625
+ },
+ {
+  "letter": "Y",
+  "token": "160bb6ea31a12c9b06d9e016d9a2671b4c104e5308636166a4a14a6c16e2dbeb",
+  "xy_gap": -3.5
+ },
+ {
+  "letter": "Y",
+  "token": "ae2d2c8576c99b76649e96c1a5e59c3e3a5c692b90db0723b2a669d94b931561",
+  "xy_gap": -3.0
+ },
+ {
+  "letter": "X",
+  "token": "935d0199a72dba4c2abb44e8a03f0cb911048f62f1e12e6cd3b3f1356bf5c04e",
+  "xy_gap": 1.75
+ },
+ {
+  "letter": "Y",
+  "token": "c9acfc06bd298324254006105602f63a2cee714a522d2e777f7aca922061340b",
+  "xy_gap": -0.75
+ },
+ {
+  "letter": "X",
+  "token": "3decf6ca83f77b94157b9f2794c2daf8844405f572174f6e0382346d32158e12",
+  "xy_gap": 3.625
+ },
+ {
+  "letter": "Y",
+  "token": "3c997a494835ab51cf8e5ac266b48d1e329b67394642339ec875475e995ef052",
+  "xy_gap": -1.875
+ },
+ {
+  "letter": "X",
+  "token": "5e76efa6f5e456c9436a1b871f47d61c3a3fdc9f5a632fa60baa574a4d5ec2b5",
+  "xy_gap": 3.625
+ },
+ {
+  "letter": "X",
+  "token": "493354f86903f1cdc5ddd7f2045789a352c6d397ab6d432a4c0cc35b5f669674",
+  "xy_gap": 2.125
+ },
+ {
+  "letter": "Y",
+  "token": "9cd94d815d76f97195e58b7eb05ef99801cae2495049bbea68322602a03f5d40",
+  "xy_gap": -3.0
+ },
+ {
+  "letter": "Y",
+  "token": "05013f0ff7ecafb35bf650bbfa0e8bea805f4ddec3cbc08567a4601ee3f5bd6f",
+  "xy_gap": -0.25
+ },
+ {
+  "letter": "Y",
+  "token": "c799e245978363c96ac9c74a8bc972bd7ce920573532d95727ff5c4ab5dccaa9",
+  "xy_gap": -4.375
+ },
+ {
+  "letter": "X",
+  "token": "8aec7fb2fc32cf40b27b41784c846e50cf9353f83f294f903017bf87d721b208",
+  "xy_gap": 0.375
+ },
+ {
+  "letter": "X",
+  "token": "43bbb51ba2a39884571a78c4be0b892ed70f1adf6ef015d8435a9f94f7c62703",
+  "xy_gap": 6.0
+ },
+ {
+  "letter": "Y",
+  "token": "44f9c5952583b56eceb9783f227658ccd292fe60e11ebc9b1702c4d64dcbf57c",
+  "xy_gap": -1.5
+ },
+ {
+  "letter": "X",
+  "token": "26954a5c2518977755b47e27bbef2ecb7b1a33295db6ded535c73bebfb42831e",
+  "xy_gap": 3.875
+ },
+ {
+  "letter": "X",
+  "token": "d2e0b6990c0f3e088aa04af07559b66aaebd1785794ae08474fa197303aeb832",
+  "xy_gap": 1.0
+ },
+ {
+  "letter": "X",
+  "token": "fcb337be4f759a88cab1fa8f973ccbfcc25e80453b1ad2ba91b76cb875860ccf",
+  "xy_gap": 4.75
+ },
+ {
+  "letter": "Y",
+  "token": "71a17c1a6392a9c0c7f79bfa2e3d8330c024e319527246d32cd0d1e20fce50d5",
+  "xy_gap": -0.5
+ },
+ {
+  "letter": "Y",
+  "token": "6fb59efa1ebdd8b22c02b25d88d5f7a47a2c7efd35f600ad56e5ccc069746d63",
+  "xy_gap": -1.125
+ },
+ {
+  "letter": "Y",
+  "token": "4a3d6284e71da4f90d1b1d2ac1f1525b66c0e791552a6bbc97f5515825d9a83d",
+  "xy_gap": -3.125
+ },
+ {
+  "letter": "X",
+  "token": "eb43747d824d658dd02c2c3e3793b95aa5775a359c87a6f384bf12b937dd9883",
+  "xy_gap": 1.25
+ },
+ {
+  "letter": "X",
+  "token": "f63a47b34b202622e5108ff910a7ee49c414dd67fd481f9aa5fe169b9ed9a27d",
+  "xy_gap": 3.875
+ },
+ {
+  "letter": "X",
+  "token": "bdc642518bc4675e01407f5c52ae720906d7e3ffda418d3016560382f468b71d",
+  "xy_gap": 3.0
+ },
+ {
+  "letter": "Y",
+  "token": "8959361fa648172f4e6a66732354807ecbb8285253b9c5cae79a3400c6827bb4",
+  "xy_gap": -4.375
+ },
+ {
+  "letter": "X",
+  "token": "499e1db5536f00ffa681955e95c869fb87f91b1d693167fa1fb19c93e67c537b",
+  "xy_gap": 4.0
+ },
+ {
+  "letter": "X",
+  "token": "15e35b2d60355cc51bfb225b9f566c6db565ea487af3ef132d40caad89c04cb8",
+  "xy_gap": 0.375
+ },
+ {
+  "letter": "X",
+  "token": "8df9072efda789ce404abf91901dfb28479d5f9d5499797c47cfc485f7dd722f",
+  "xy_gap": 3.0
+ },
+ {
+  "letter": "Y",
+  "token": "5c6bdee1aabbda0e11e1d5ab6b012f5e65432b99952c9df21ceb851434f55b31",
+  "xy_gap": -2.875
+ },
+ {
+  "letter": "X",
+  "token": "c61f05ff0f81ef39584b5d613146c3b1c196b930ca16d17a70cf79270020a63b",
+  "xy_gap": 0.25
+ },
+ {
+  "letter": "Y",
+  "token": "da6f0ad660183d86d0bab22e8216e484cc7f0963c6173886473b14d850a2697f",
+  "xy_gap": -2.625
+ },
+ {
+  "letter": "X",
+  "token": "71d0fb86f54b87dc34d9497d643aefb915b891b0ce26e0373fa615c56ab56731",
+  "xy_gap": 1.25
+ },
+ {
+  "letter": "X",
+  "token": "fbe31fa953e6eda6c3c0a5423a972a07924fbfd9bc10e560b903165ca9ade3f2",
+  "xy_gap": 2.375
+ },
+ {
+  "letter": "Y",
+  "token": "f5ab330feee2c029326771f366968ac3bc31c97851726146d35d0635243d2a26",
+  "xy_gap": -3.0
+ },
+ {
+  "letter": "Y",
+  "token": "db2f3335c9df60aedd5f4ee23838f3f45ddb2080ff087d297fe5c2078d122bf0",
+  "xy_gap": -3.0
+ },
+ {
+  "letter": "X",
+  "token": "4ac875f5308e051f14ccec0a7677b4d638dc75a97df5da6d6d036cb7e7ac1036",
+  "xy_gap": 0.375
+ },
+ {
+  "letter": "Y",
+  "token": "8e450623ba599b1306b6467e3227876af9cbe35eac11243b4d6a0a51b52423fa",
+  "xy_gap": -0.75
+ },
+ {
+  "letter": "Y",
+  "token": "1eba39419860655a061d5e029c09eb7834ec8cc9c8a243689d71b1da9b868dd2",
+  "xy_gap": -3.125
+ },
+ {
+  "letter": "X",
+  "token": "38ed367595599c2bbca65f23613d108afa4b940c3f4225b99a06378fa635e7dc",
+  "xy_gap": 1.625
+ },
+ {
+  "letter": "X",
+  "token": "a39794a7886f36d3564b50730b333dfdcd29208656e5c9247e78a41fe2e56f0b",
+  "xy_gap": 1.125
+ },
+ {
+  "letter": "X",
+  "token": "f159bb9b5322f37983047b8265e00e2732da447f1851247badf92ebd0cb90f6b",
+  "xy_gap": 4.25
+ },
+ {
+  "letter": "X",
+  "token": "f85a123ea5f2d1bb92b7fce1d8b8d0abee56fd7a542644f2078b888adeb6587e",
+  "xy_gap": 1.875
+ },
+ {
+  "letter": "X",
+  "token": "7a8cd938e9d120ceddccf669e7592f413703483097949832c1c75bd52b60b2eb",
+  "xy_gap": 0.75
+ },
+ {
+  "letter": "X",
+  "token": "78b85b416d2660693af4138c90bc6d078bd4ad93e9e468d946962cfe9db6071a",
+  "xy_gap": 7.25
+ },
+ {
+  "letter": "X",
+  "token": "ff61beda45ee6215f9b4ac338486b43da450c95e8568a7631f4059506dbaaefb",
+  "xy_gap": 1.875
+ },
+ {
+  "letter": "Y",
+  "token": "0d08dcf32df197b45b92cb9c72627252253e56a63812b0cf20edf30f0413e60c",
+  "xy_gap": -4.5
+ },
+ {
+  "letter": "X",
+  "token": "529850e01405f41858001012451a1753586997d7a997899034692302060d7545",
+  "xy_gap": 3.625
+ },
+ {
+  "letter": "X",
+  "token": "02eb78031f8211c6319b27a584a38a1529c03dafe9399494a2a7eb7a2445fec8",
+  "xy_gap": 4.5
+ },
+ {
+  "letter": "X",
+  "token": "e15ba6363660fedd06f1214155d1162a0d18dc6773cace0093ac10c8e46709ff",
+  "xy_gap": 4.75
+ },
+ {
+  "letter": "X",
+  "token": "e915f731f477b1d5fe2da173dc174bf53215f5bba6a5cd56123a82370bb166ac",
+  "xy_gap": 2.375
+ },
+ {
+  "letter": "X",
+  "token": "f903fddc352e3fec3a699f254d6b576529107bc21b21bd24291227855400b7cb",
+  "xy_gap": 5.5
+ },
+ {
+  "letter": "X",
+  "token": "8724c7417f48d5c1a1557af367f0230a2ccd37f1d9b0de576eaf4d3ebe9b90ab",
+  "xy_gap": 1.125
+ },
+ {
+  "letter": "X",
+  "token": "93d205cf2888d0c788e4232416e3512e678f70e65a361bd17f11ba239f9b3a6d",
+  "xy_gap": 2.25
+ },
+ {
+  "letter": "X",
+  "token": "f2fb2d283aec56a92fce98ca4811e2273bdb20a353f78fae151bc3970c58da9f",
+  "xy_gap": 2.625
+ },
+ {
+  "letter": "X",
+  "token": "8434c0cf4a186041dad3d62661d16e4fa35190acd8cb22532ed4c63147b1f5bf",
+  "xy_gap": 3.0
+ },
+ {
+  "letter": "X",
+  "token": "2f9836d30726bc8a503f3f0de9f9cc4b9c32fec706670731431a4b623ca8932e",
+  "xy_gap": 3.0
+ },
+ {
+  "letter": "X",
+  "token": "ab20857ae839a6a00bd074d97345cf83a1a05ae154ecc12e3f074627bbc5da07",
+  "xy_gap": 3.625
+ },
+ {
+  "letter": "X",
+  "token": "5404a531458f3e23e35766313542aac5e449de1458c15c70838d157f27ecce72",
+  "xy_gap": 1.375
+ },
+ {
+  "letter": "X",
+  "token": "cc0c31a87412fe93a9499216114b56f6809af373dd7e78ce1a9b8c81bd0128b0",
+  "xy_gap": 3.25
+ },
+ {
+  "letter": "Y",
+  "token": "a9ddaaaec9991e391ca1aaaf152df150727804b65204f843947be6f1b67bf81c",
+  "xy_gap": -2.75
+ },
+ {
+  "letter": "X",
+  "token": "5c98577da04d8dc291b215cc305e8cd3c05c1be78d7faff5db08ee60e145c7c8",
+  "xy_gap": 3.0
+ },
+ {
+  "letter": "Y",
+  "token": "af9f13ab134a7cd6db46814a333437e21b7b4ca466ba631245c115170f6248f1",
+  "xy_gap": -2.25
+ },
+ {
+  "letter": "Y",
+  "token": "3bfa02b022b82242f89588b255b3f270691c796a310ee922546064adb5f8d2f4",
+  "xy_gap": -5.125
+ },
+ {
+  "letter": "Y",
+  "token": "42d40abf7206946a187d9bc049084e8ec09afbffe5cb6d53c8148f075e9bd4b0",
+  "xy_gap": -2.75
+ },
+ {
+  "letter": "X",
+  "token": "daa2bc72e0da568bb83362f2ab34eaebd33bb6527410f9cd8f1a0295f9972439",
+  "xy_gap": 4.625
+ },
+ {
+  "letter": "X",
+  "token": "8cd368525e559de367963fb4d42f9b033b3fc6ea7c8a41d0889a66c222614ff4",
+  "xy_gap": 1.0
+ },
+ {
+  "letter": "X",
+  "token": "237f7a93d13b273a9cf6392a130b0117054a5be47c379c3ff3a691156682561a",
+  "xy_gap": 6.125
+ },
+ {
+  "letter": "X",
+  "token": "5f7ace92e13ff0b0dcff53c228b035108fb871ab253b72b329fd06efa70b2984",
+  "xy_gap": 2.625
+ },
+ {
+  "letter": "Y",
+  "token": "f6777da53c527e27f6a49caa8f8f58060792540a7633eeba565c2044e636052f",
+  "xy_gap": -2.875
+ },
+ {
+  "letter": "X",
+  "token": "4d6cef8456327617f27a1a408fdffeee9cef0de738516240000e39f4ecd976c0",
+  "xy_gap": 2.625
+ },
+ {
+  "letter": "X",
+  "token": "92c1cc504921571cff29889c34080836527f1cb144a656ef5dc6c48090852c6e",
+  "xy_gap": 6.25
+ },
+ {
+  "letter": "Y",
+  "token": "b72ba9198ae090be049fdd92e5ca02907b154a1115a479b3d16eaf88da2d341e",
+  "xy_gap": -1.375
+ },
+ {
+  "letter": "Y",
+  "token": "0ea56ddd7b044a4a74a5fb55ae23c6e378e9d6241e8b488b18bbb9c0cb283c5f",
+  "xy_gap": -0.5
+ },
+ {
+  "letter": "X",
+  "token": "90443a9a5a8210a61b3a65d8f26f251c7b0d3aba8c747864f3ea9452cad5d941",
+  "xy_gap": 3.125
+ },
+ {
+  "letter": "Y",
+  "token": "64b3f944c76f5df66ea9083ee9a12222f29a0303d81f622fbfd64c1949240c40",
+  "xy_gap": -3.375
+ },
+ {
+  "letter": "Y",
+  "token": "1a90be48415ff1dfb9ae7ebd4287d8e1fe047d1da3a40bb09f40a6b7dbfac0cc",
+  "xy_gap": -2.75
+ },
+ {
+  "letter": "X",
+  "token": "a218357eec5a64a774666e031d3deb65ed5a1bfe0c945566ea3d3e38ded113af",
+  "xy_gap": 2.875
+ },
+ {
+  "letter": "Y",
+  "token": "7b8a389eb8c21b3794d3b1b976674319f34b210742d026ff6b2cb7616e9438e2",
+  "xy_gap": -1.625
+ },
+ {
+  "letter": "Y",
+  "token": "13c12a2936b71e812e27e2d975ec7f9b5ccffb43845544b80d1483bc68302c30",
+  "xy_gap": -1.625
+ },
+ {
+  "letter": "X",
+  "token": "03b2469d26e04e1b77456344eb4735c24412620eac8c1c0b50f5a51f9840f735",
+  "xy_gap": 5.75
+ },
+ {
+  "letter": "Y",
+  "token": "2b1b4fdb3a0ee6418ae3bde15824cbabde0d6c3d08ff647678d77170a92623ca",
+  "xy_gap": -0.75
+ },
+ {
+  "letter": "Y",
+  "token": "8ac61e5f4234f36d556b81e7919c9c3483f527600d64cef6cae0d8541970d844",
+  "xy_gap": -2.75
+ },
+ {
+  "letter": "Y",
+  "token": "e4d9bd82fe6acedd86c9bb9e045a62a40c18a0d0a29e166daa037a9dd2382448",
+  "xy_gap": -3.125
+ },
+ {
+  "letter": "X",
+  "token": "651d68489f29a271b886bbdfb453f92b2dc55fc3aa78fa9ffb4463f79dff3ada",
+  "xy_gap": 4.75
+ },
+ {
+  "letter": "Y",
+  "token": "666ae351061ac3f83ce425fe215141bb9e3b53319b8859699834947324178925",
+  "xy_gap": -1.375
+ },
+ {
+  "letter": "X",
+  "token": "66822f19b152bf668b0ffe10b59120a246db27c29a5145dacdc07b644e009d11",
+  "xy_gap": 3.75
+ },
+ {
+  "letter": "Y",
+  "token": "c7f9577c6aa42c4485d61ac896b94e06c0033aa8b022d06202860bf0f12c0030",
+  "xy_gap": -1.875
+ },
+ {
+  "letter": "Y",
+  "token": "af1a5a5370d1e5738a116e315840b36145bcdb4b8ba416050f655267a69bf04f",
+  "xy_gap": -2.5
+ },
+ {
+  "letter": "Y",
+  "token": "ad4b143cbfd8761ed03593aa5f8182ee91a6c1afc4980107807883ae306af3f9",
+  "xy_gap": -2.0
+ },
+ {
+  "letter": "X",
+  "token": "0f703a4d184818a7b316d86669d90398b3af8dcf524e4ca497a8ff88ae23b821",
+  "xy_gap": 0.75
+ },
+ {
+  "letter": "X",
+  "token": "ca020b86d8431f7d41e6fac0a47a9055d602b415dfc15d7b306a65d7895e6508",
+  "xy_gap": 3.125
+ },
+ {
+  "letter": "X",
+  "token": "507d9c8f39feb9ba682a862f44f13b3343b20bed5be4b723e22d04120d4af98a",
+  "xy_gap": 1.0
+ },
+ {
+  "letter": "X",
+  "token": "f1f9190006be2a7b1806de68c1507ed520f381af11e9664941228311758e9762",
+  "xy_gap": 3.5
+ },
+ {
+  "letter": "Y",
+  "token": "1628177541cc732619cb2d6639757cd1a2469dd994825c161fc85aa5567ed99a",
+  "xy_gap": -2.875
+ },
+ {
+  "letter": "X",
+  "token": "080aa86f2fa56bf6301be04c265ebc455493d40de5eb6e1254c343dcdc8a6557",
+  "xy_gap": 1.75
+ },
+ {
+  "letter": "X",
+  "token": "103af878f90ea5188bb194d26513b9307535454f84a576ed7234051556669fb2",
+  "xy_gap": 1.25
+ },
+ {
+  "letter": "Y",
+  "token": "5d0275ae68f81c8991129a3abb6a40863c685ac1aa4946391ee54c074d9691b1",
+  "xy_gap": -1.625
+ },
+ {
+  "letter": "X",
+  "token": "0399d6e287b2b95f145755da094abc23ea285a6c8661498a208a6f29a4ab18c3",
+  "xy_gap": 3.375
+ },
+ {
+  "letter": "X",
+  "token": "5261943c9a48341e53f74545ea71263ba0284360fe9c0d206e0475fdce829c85",
+  "xy_gap": 5.125
+ },
+ {
+  "letter": "X",
+  "token": "00f0eae6983e9a5271133ae440d82c3742356a58ab1f2b301eb02dbd57b15975",
+  "xy_gap": 2.5
+ },
+ {
+  "letter": "X",
+  "token": "b9261cf962e9c8bb9b4143650c8341da7b3a839d1b90ed173a0018f8b7e2943b",
+  "xy_gap": 5.75
+ },
+ {
+  "letter": "X",
+  "token": "a43147b50a4e998046065b07128d7f6962f44ae93c86971ab1a517d7d1246501",
+  "xy_gap": 5.375
+ },
+ {
+  "letter": "X",
+  "token": "f3ef11347c0041574cc1d0d15539055ca2a2c3bfa3a747ca52a1bb6537f35faf",
+  "xy_gap": 3.375
+ },
+ {
+  "letter": "X",
+  "token": "57556818897a384e6a5a74f7d427c063667eb744bdc4a683b97cc81cce3c46a3",
+  "xy_gap": 3.375
+ },
+ {
+  "letter": "X",
+  "token": "0326db2f996b8817799731dec4d48199cce1127a5181749812822fceadf5751b",
+  "xy_gap": 5.25
+ },
+ {
+  "letter": "Y",
+  "token": "356d29224a829febbdbc4ef113a16b6188941ba7a895ef0b20f9ff4a2ad34dd0",
+  "xy_gap": -3.0
+ },
+ {
+  "letter": "X",
+  "token": "d57e2759699d7fac8a33593359e9f89f913d5333c6ffcb24d70f7314985b6741",
+  "xy_gap": 2.625
+ },
+ {
+  "letter": "Y",
+  "token": "acb9d0abed8ccc2fbf957c29bd14b528c57f8a90cba15d2bdcb448f379e03efd",
+  "xy_gap": -4.375
+ },
+ {
+  "letter": "X",
+  "token": "9929d1bd5459857068af599d9f70408f8c1c55a412558b4fb2c33749ae8d4b60",
+  "xy_gap": 2.25
+ },
+ {
+  "letter": "Y",
+  "token": "3ad271c434075e056d37953e5ec61a6467ad2b7c3c56344c5fc0e79511c1d014",
+  "xy_gap": -0.875
+ },
+ {
+  "letter": "Y",
+  "token": "4e459c7e7fe8d3530ae0da9e566c9bc4e7e2458e78b33a4fbda39e9a9b3bece8",
+  "xy_gap": -2.75
+ },
+ {
+  "letter": "Y",
+  "token": "5c4054bd0f46b549290f39c57c2aac35453e7b59372784bbef5a09e2e44d6489",
+  "xy_gap": -0.75
+ },
+ {
+  "letter": "Y",
+  "token": "86996b6747713538b7f5998f1236fa0158624aa075659fbe5f74a35cc63f93e1",
+  "xy_gap": -4.75
+ },
+ {
+  "letter": "X",
+  "token": "83c9a94c29eea33b7c302bdfa3a0f6827dfa85b513abb47f23978f755e83c20a",
+  "xy_gap": 5.75
+ },
+ {
+  "letter": "Y",
+  "token": "853ccdaf9ecca0e71c92c9425d3e0be1151d8df2987d9375fce9ad75ec181530",
+  "xy_gap": -0.625
+ },
+ {
+  "letter": "X",
+  "token": "02636a009be2382373dcf4f3913affeba5f8d583abea2e97a19f4674bb80b682",
+  "xy_gap": 3.125
+ },
+ {
+  "letter": "Y",
+  "token": "52d4b9a9973f244ebda969bcb1dcb2df1f404d8bb8770d452db9eb939325a4b3",
+  "xy_gap": -2.5
+ },
+ {
+  "letter": "Y",
+  "token": "ef9ab27e63d6918c221f56c35b6a84a14574a729296ec3ab1a000bba5d0cfaad",
+  "xy_gap": -2.25
+ },
+ {
+  "letter": "Y",
+  "token": "35822121f09e07d92f6f488cb89ea3c6fea42c532a165e0625715422702dca25",
+  "xy_gap": -2.125
+ },
+ {
+  "letter": "X",
+  "token": "37f073fbdc56683fef6adefcc09961a69aa9b6fba1dbed0b1a77aa6fd5b92d31",
+  "xy_gap": 5.25
+ },
+ {
+  "letter": "X",
+  "token": "a0d2f2887ce8f2c5b1df0d0b5a514b81245fec9f724684c2a00f4616767b63e8",
+  "xy_gap": 6.875
+ },
+ {
+  "letter": "X",
+  "token": "08df8fc55842bc7a57a60d9231e30dfc8d65315bd318e705b3ef61116589c3c6",
+  "xy_gap": 5.875
+ },
+ {
+  "letter": "X",
+  "token": "783105804365a042bc3a01c28538ba4412f2d0427986103d05ba3e127eb87825",
+  "xy_gap": 1.625
+ },
+ {
+  "letter": "Y",
+  "token": "1608e12c0bd53444340f2376bab3179f8c28c69ba782388ad86622b85ea85673",
+  "xy_gap": -3.25
+ },
+ {
+  "letter": "Y",
+  "token": "8f0eee22f760fc1e8a9ee75c73b5569985cbdf62572ccdf0f40d84a0d24628e7",
+  "xy_gap": -1.75
+ },
+ {
+  "letter": "Y",
+  "token": "8c130335cb480fd91926bfb28b6c59cde1884c567a1258ae5bb77405777d493a",
+  "xy_gap": -5.0
+ },
+ {
+  "letter": "Y",
+  "token": "d995b5f7b92ab9a3c2a5571dae0e1606beadae78ff1da076256e0622f2355fcc",
+  "xy_gap": -3.875
+ },
+ {
+  "letter": "X",
+  "token": "c3b76d8d278bd220739e37be40340d07ca624ed0bc7b54e7f8a036841d23126c",
+  "xy_gap": 0.875
+ },
+ {
+  "letter": "X",
+  "token": "8a683453cf4cbf96be762e5bd79544db4356c2906924c9aafb78b19cbe0cf6ce",
+  "xy_gap": 5.5
+ },
+ {
+  "letter": "X",
+  "token": "f0824b812e63a79c9edfd9fd660bb191d1f186edd60d485127d9b7634e3a9e35",
+  "xy_gap": 3.5
+ },
+ {
+  "letter": "Y",
+  "token": "ef76b0617893f5141b1aae99fb8f979f844897b62eeafe6915549ba837e3b541",
+  "xy_gap": -3.25
+ },
+ {
+  "letter": "X",
+  "token": "54744b30779fa5294c13872114dbfad87469429d051b04ea1e9803c54a71dd0e",
+  "xy_gap": 5.75
+ },
+ {
+  "letter": "Y",
+  "token": "e1c8f5ad2704e0dd461c08dfbeb0872ce401c45b2b172727ce03ff17b9e1a3a3",
+  "xy_gap": -1.5
+ },
+ {
+  "letter": "X",
+  "token": "ccb3c122f4c5285c97c69254ba1c8ccb4046cbe06792e21750511fa7e56b98c9",
+  "xy_gap": 6.0
+ },
+ {
+  "letter": "X",
+  "token": "d2d6dbea0f5f47f11fffa35a9cb5c8020946af865c8ec552afb64920eb7fa18e",
+  "xy_gap": 3.0
+ },
+ {
+  "letter": "Y",
+  "token": "9a086272fc8f65b06da9fae00408fc7c24ad095002c95b241bbeba581b12d669",
+  "xy_gap": -1.125
+ },
+ {
+  "letter": "Y",
+  "token": "6c7eb4fc62c6d5b41eff1f4ca8c7a0c9428564240edf951a1c76a1fe4b98d8e4",
+  "xy_gap": -1.75
+ },
+ {
+  "letter": "X",
+  "token": "9847391d93b474d5ff14c786f41c5aad1aab56efb2597e502cf36fd4330b9fa3",
+  "xy_gap": 2.0
+ },
+ {
+  "letter": "X",
+  "token": "d9e489c33c97fc91aa19352535936fad0bedfcf52edab2fafcd2b6eabadb7d54",
+  "xy_gap": 2.875
+ },
+ {
+  "letter": "Y",
+  "token": "142b99662c7a451b222109bab5ec4a6593991244adad4cc83cd62b245d712c2c",
+  "xy_gap": -1.75
+ },
+ {
+  "letter": "X",
+  "token": "8243a9bedb7eaea0a3dc377ddf4663e17117cdbaeeeda28a2ff29a33e7bb081f",
+  "xy_gap": 4.25
+ },
+ {
+  "letter": "X",
+  "token": "7dcc0b96e523efe5c98f8bfdf58b540380e24b06ad347429f3903409e3f823ec",
+  "xy_gap": 6.25
+ },
+ {
+  "letter": "Y",
+  "token": "d49a56f105fa3a5fd56cf577e87a724e204339e0f6d2dfb5fa814b2dec05a1b1",
+  "xy_gap": -1.25
+ },
+ {
+  "letter": "Y",
+  "token": "f76625b52f552ebe6cea048978d9588c575796a898b38f31473aedec2d1d98e3",
+  "xy_gap": -0.625
+ },
+ {
+  "letter": "X",
+  "token": "500307f672458e4843cea7d8d9a12b420d90b0ac2228c69af7845e6a201f8a3d",
+  "xy_gap": 3.625
+ },
+ {
+  "letter": "Y",
+  "token": "0ccd4dc7a6d1462f8d2ce59d3930c381dfb8d0d3fbe870b12bbcc65dc71c22f6",
+  "xy_gap": -2.0
+ },
+ {
+  "letter": "X",
+  "token": "94d7b00d1160797992c134bedccc8963040104e26cb4e1c496e813dd02f6a630",
+  "xy_gap": 2.625
+ },
+ {
+  "letter": "Y",
+  "token": "49e8cd40a5220af11b15b5b69b9b321fea49a05175ff113021810f56afbbe4f7",
+  "xy_gap": -4.0
+ },
+ {
+  "letter": "Y",
+  "token": "b3d7e7dfe98ae7e54395ecf3aea6b8779a94c497bd8fc866702d474f76cbd4ca",
+  "xy_gap": -3.5
+ },
+ {
+  "letter": "Y",
+  "token": "3e09bd46e4c80b454f1e034c189d7fc783f96d83b01217ffcce11f08dbee3f6f",
+  "xy_gap": -1.5
+ },
+ {
+  "letter": "Y",
+  "token": "766dc9be07c1594007ab51e8b68641d1998f7825a81b5811cd908c156080c9cb",
+  "xy_gap": -3.75
+ },
+ {
+  "letter": "Y",
+  "token": "6866024764b8177eebe7af83d652efbde557ee339df1294b8e23c587e3df5811",
+  "xy_gap": -3.875
+ },
+ {
+  "letter": "X",
+  "token": "54d58fa38a8511f00637fe18ebb5c5ade6bd1fd6e0a54c2b63d079d3774ab64d",
+  "xy_gap": 4.75
+ },
+ {
+  "letter": "X",
+  "token": "b0b4c970d5a3222ecdbd40a235c5ee463a7feaed00b4c9c25acaccfca9190e8a",
+  "xy_gap": 2.0
+ },
+ {
+  "letter": "Y",
+  "token": "509a5eb32cf53c8d912fd6e932d627435551f1e399bc5bc76cc4a0df69f81c7e",
+  "xy_gap": -3.375
+ },
+ {
+  "letter": "Y",
+  "token": "73ff9b8844f2210a11619f030e27684b8d3f018a6951142c6db85cce4967b526",
+  "xy_gap": -4.5
+ },
+ {
+  "letter": "Y",
+  "token": "511e91bbc87fcbfd4dfca769ecf8628d68ed1a8df3e8e908f6da5a02d7152fde",
+  "xy_gap": -1.375
+ },
+ {
+  "letter": "Y",
+  "token": "524e8e20de05fa48391ee46d9971e5233393f61bbf8602fe28104098f716bf1b",
+  "xy_gap": -4.25
+ },
+ {
+  "letter": "Y",
+  "token": "4b2093501b7091a507c5fb31fa94af70e53ed590c781c6124110ef964fa046ca",
+  "xy_gap": -0.5
+ },
+ {
+  "letter": "Y",
+  "token": "0198172a03aa515f5d00e1c5d48bf39c6c9f37ef0dd7dbc1c7c6784890a1cc26",
+  "xy_gap": -2.75
+ },
+ {
+  "letter": "X",
+  "token": "85f591679fd7c08ac44a96dfd4dc3eb00b0f84b283d590fe3e176ba1460b8b5e",
+  "xy_gap": 3.375
+ },
+ {
+  "letter": "X",
+  "token": "07866105db39173bfee8348982f4e627d2e166e7914e4eae9517d4e3e52ddfe8",
+  "xy_gap": 0.875
+ },
+ {
+  "letter": "Y",
+  "token": "dca3a9c15cfd631c1f3f5182608d35d35490cd63839a72f6672b569c37b8ece6",
+  "xy_gap": -1.0
+ },
+ {
+  "letter": "Y",
+  "token": "cad7c7fcba0db4f67c8c9458ea2a877d3e0a9be3a2067f9b6ee0cbf183339175",
+  "xy_gap": -2.5
+ },
+ {
+  "letter": "X",
+  "token": "7785188b56eebb590460799a0b299635605851d58fcb8a7f7616ceb4fed8be87",
+  "xy_gap": 6.25
+ },
+ {
+  "letter": "Y",
+  "token": "5afead6e1c09b147f8ba884a0b2b533fa974056e6f9194182cf918bf34740654",
+  "xy_gap": -2.25
+ },
+ {
+  "letter": "X",
+  "token": "d72182300e053c6d8625d0e0a7394edaedf10eec984b88d46e31e170b0e555e4",
+  "xy_gap": 0.25
+ },
+ {
+  "letter": "Y",
+  "token": "29a82ea21d173c296d77b0329283a92762d3642300bf554a6fa5ca0b5d32a3be",
+  "xy_gap": -0.5
+ },
+ {
+  "letter": "Y",
+  "token": "5af69990a57dab88eef2888cb81dd3b5fe82f4d939aac8920ca59f8844bb1d36",
+  "xy_gap": -6.25
+ },
+ {
+  "letter": "X",
+  "token": "119f72b240555bc3af25dc8fb4e732ac99343ca11617455dab2dd5be1192be75",
+  "xy_gap": 4.875
+ },
+ {
+  "letter": "X",
+  "token": "0189f8a9ed89fad5bd7818d5013a9f9343c587ac24af5e99402de270b3544a28",
+  "xy_gap": 2.375
+ },
+ {
+  "letter": "Y",
+  "token": "b718835e0db804a48f35242a75629e637e1da3392b8e108e50332208e236cd72",
+  "xy_gap": -0.25
+ },
+ {
+  "letter": "X",
+  "token": "251b2052bff26a021932d4a22a14fa2a779fae9b8277e15bf86a9cbc03c8261a",
+  "xy_gap": 4.0
+ },
+ {
+  "letter": "X",
+  "token": "64c4319c09b4cabb49b298445be7c86aa95ce667d0bc7b64e2a633d84af10b60",
+  "xy_gap": 4.25
+ },
+ {
+  "letter": "Y",
+  "token": "6af48fef5e5c6f4517dd337e6aef5f48fca0190639a2338ee9a29f7d7004c6d9",
+  "xy_gap": -0.25
+ },
+ {
+  "letter": "Y",
+  "token": "6c04cc5ac5798ee5462d652c5c126ee6e46f6f038ebd9e6fbcf7e37adea9031e",
+  "xy_gap": -0.25
+ },
+ {
+  "letter": "Y",
+  "token": "05ff1dc4712d5d566c0afacdb4196390d05567c780d6d22c190c79e78e52d17b",
+  "xy_gap": -3.75
+ },
+ {
+  "letter": "Y",
+  "token": "1d325b5c254b9a5158c0317a5f96ee618155562b061ec3675d81c3b827a2c86b",
+  "xy_gap": -3.875
+ },
+ {
+  "letter": "Y",
+  "token": "e6069180042380456120bfd8ba7fdec98679b292a132ff095dd5afba74128e99",
+  "xy_gap": -2.375
+ },
+ {
+  "letter": "X",
+  "token": "03eb42b72ea54b5e09076dcd6964bec8e62266c695f385d81058db01fcb6ed83",
+  "xy_gap": 3.25
+ },
+ {
+  "letter": "Y",
+  "token": "495533785cb6f923db6b571110ac76464940ad9ed7cc89598de9cb7ec21f016f",
+  "xy_gap": -2.25
+ },
+ {
+  "letter": "X",
+  "token": "83d4bc1d6a2b929345afec22208f5727897140eed0207ac934f04307134457bf",
+  "xy_gap": 3.75
+ },
+ {
+  "letter": "Y",
+  "token": "e259b083ffe971d9ac9f123ac1f0791e0144affab1d46b93e9afdc3a79969090",
+  "xy_gap": -0.5
+ },
+ {
+  "letter": "X",
+  "token": "827a113eea46cdb5752e318d1ed265d762b7d8718b38ff7dcc3700f8a3492ffa",
+  "xy_gap": 2.875
+ },
+ {
+  "letter": "X",
+  "token": "25b9c015ab19e9ee08e7e5799b46ff5743c1ba335aadfb1a40e9f235a4142bc1",
+  "xy_gap": 5.75
+ },
+ {
+  "letter": "Y",
+  "token": "cf52c1816e5c1d68c6da191e05d7cd35d82747a613e559dafcc616562946ce99",
+  "xy_gap": -3.125
+ },
+ {
+  "letter": "X",
+  "token": "ea0f36b916ad39990cd27b401a505f0b4b07fde4b0eda6ad078396bfda78340f",
+  "xy_gap": 1.875
+ },
+ {
+  "letter": "X",
+  "token": "36ccacde4a571cb635d5f13c9a22a1a1da8e1522935c8d32d302f21cda045f25",
+  "xy_gap": 0.125
+ },
+ {
+  "letter": "Y",
+  "token": "e0a7a996ae99af4900cad56b4fea3d97f9323cff58d8853f84a79c9a79243dfa",
+  "xy_gap": -0.25
+ },
+ {
+  "letter": "X",
+  "token": "abc6dd38c3de67bf6b171ca0da6db56bab2641ca3d2653e3a6c8dcc47a619d32",
+  "xy_gap": 1.375
+ },
+ {
+  "letter": "Y",
+  "token": "76ade3d7fdcab7dfe882840c99c7ac3648bebd08d8e8c2b51dbb0645da1ab99b",
+  "xy_gap": -0.75
+ },
+ {
+  "letter": "X",
+  "token": "978b2c0fea26f2a2353830354363ddd6f0449870424461d7f376dc5630d1c0fb",
+  "xy_gap": 5.625
+ },
+ {
+  "letter": "X",
+  "token": "af197cbc19d4e20da66ee125d10e5bbbe03e8a6907c4ac2df04426b71742aca0",
+  "xy_gap": 3.75
+ },
+ {
+  "letter": "Y",
+  "token": "d657db038413137385e062454fae3f4a2053d0612dbeefbee0023f530c065f31",
+  "xy_gap": -3.0
+ },
+ {
+  "letter": "Y",
+  "token": "3270195d726bc7909848ab9e10fa2a41c671874c0f6dd8146d498dc5f130fb26",
+  "xy_gap": -2.0
+ },
+ {
+  "letter": "X",
+  "token": "974d079fc46d497eaf7989eecbd5f0ccc80dfd3c3535651b3c31c82f730766b5",
+  "xy_gap": 0.25
+ },
+ {
+  "letter": "X",
+  "token": "7d0d58d08c2ed48887823cfbd099c8841361ed30a5d5f503785c0e3242fc7553",
+  "xy_gap": 0.25
+ },
+ {
+  "letter": "Y",
+  "token": "a5dc9841e6e37ca41a6a31c02d666d0afe18ee2c4d98ea5a85be4b43edf7ffba",
+  "xy_gap": -3.625
+ },
+ {
+  "letter": "Y",
+  "token": "cd1fca9c58bd19d2b726877eceaa0de49d1751a0ec9a404185e67696079e95d4",
+  "xy_gap": -1.75
+ },
+ {
+  "letter": "Y",
+  "token": "91aa7a08415edaa7d5ae214f596864afe6b89cf64e5901bbf62a3ef98169d579",
+  "xy_gap": -3.0
+ },
+ {
+  "letter": "X",
+  "token": "2ffc7d0fc32c0196f2731af4f4969c8eb52f0c7de838d6623d51edb785658c88",
+  "xy_gap": 5.625
+ },
+ {
+  "letter": "Y",
+  "token": "a18874245430ae96a10c777929b7ad7ca0749f34066e0231e47dc1d58c8a2d53",
+  "xy_gap": -2.75
+ },
+ {
+  "letter": "X",
+  "token": "e775f9cae95c674facc52dfb0f3cec1906e35f7466f11203c1398df289aa47ea",
+  "xy_gap": 3.5
+ },
+ {
+  "letter": "Y",
+  "token": "d2b71c5c173849b011839d5aa191b71b00b78210538f06cbae3aa13455290f31",
+  "xy_gap": -0.5
+ },
+ {
+  "letter": "X",
+  "token": "0fff0d2a0c978306eb8146d43585c5d6ec7584f8690842302fe6ea3d02f14cee",
+  "xy_gap": 4.0
+ },
+ {
+  "letter": "X",
+  "token": "525a80ac7d7aa0ae82e584c2efbd79412ab5fdea67ac00459dde3a7eaa2c56a8",
+  "xy_gap": 0.125
+ },
+ {
+  "letter": "X",
+  "token": "b5af00d6325cb3082d64e0c0c8822bf324589cf57acdc1e75853a75c70419e3d",
+  "xy_gap": 2.75
+ },
+ {
+  "letter": "Y",
+  "token": "b9d371d4c9c1b4cbc3aa3999deef0524797957dcb39142f59d6603eace21fc7d",
+  "xy_gap": -5.75
+ },
+ {
+  "letter": "X",
+  "token": "10170798e0fae44b1461618a25df6a77b603c0044896637eac07b07b2a28d59c",
+  "xy_gap": 4.625
+ },
+ {
+  "letter": "X",
+  "token": "8d3f06f6a040f466fd9e0cb10e5ac3edfc64c2a307946375c4280c2b8ba0f68e",
+  "xy_gap": 3.75
+ },
+ {
+  "letter": "Y",
+  "token": "c4bf5dbaecf819931dab0635fe3714c19bcf6333321c084164abe6cb677a9cea",
+  "xy_gap": -1.375
+ },
+ {
+  "letter": "X",
+  "token": "bed09c03588acef09c6f520cff38bcbb083533d1236e725de94c2a1623229b38",
+  "xy_gap": 3.625
+ },
+ {
+  "letter": "Y",
+  "token": "368772bf91c2db807414c7ff4493ddd38db5ded7b2eb7c5bb1a49fc89ca2b1e6",
+  "xy_gap": -3.125
+ },
+ {
+  "letter": "X",
+  "token": "7a7ec10d0ba2fba3bbad72c9813aaff7d83f97a91c378607dfb6f96891aca9c8",
+  "xy_gap": 2.875
+ },
+ {
+  "letter": "X",
+  "token": "9f47510a5c4da680a1ade83e181a45daf2ee662d9cb4479fd4ca505704b6a200",
+  "xy_gap": 2.75
+ },
+ {
+  "letter": "X",
+  "token": "4c6b400dbcaa999458b982ef2e0ff421ed5338fbfe26fd4ece539e03bd658720",
+  "xy_gap": 3.375
+ },
+ {
+  "letter": "Y",
+  "token": "7f3073ed03e1e928166d5fd9ad1075cd03ac54397cc08220d5dca37cfeb7c83f",
+  "xy_gap": -2.25
+ },
+ {
+  "letter": "X",
+  "token": "8d3c8e2a2f66429e8a0e8075aef193947fbde6776864a7690eeaa6e87966c539",
+  "xy_gap": 2.375
+ },
+ {
+  "letter": "X",
+  "token": "8c7b6cd086eb16acfe6ad612604792297feebdae5e8525ab125f54f033179ddc",
+  "xy_gap": 3.5
+ },
+ {
+  "letter": "Y",
+  "token": "1122402721343acccab49baf89e0097de435f1b2f466fb46bf5f28bf67d92662",
+  "xy_gap": -6.5
+ },
+ {
+  "letter": "X",
+  "token": "e4dd121ab209874a84c5f6f22dc14a178a1a9d4cae69c4ea958a728aaf21de58",
+  "xy_gap": 0.875
+ },
+ {
+  "letter": "Y",
+  "token": "94bccf3728eaa3a513deceada89a5a9281b2202918795d1bc6581d536b904f2e",
+  "xy_gap": -3.625
+ },
+ {
+  "letter": "Y",
+  "token": "f4a479a51f4926c3485ae4f86009f51366ddd7d617fbe0dd0de94e0cf03959ed",
+  "xy_gap": -2.25
+ },
+ {
+  "letter": "Y",
+  "token": "b11ea56c402fb0bfa1d934a2bdede66de0e6699958eee29e28aaacc75fc4e266",
+  "xy_gap": -3.5
+ },
+ {
+  "letter": "X",
+  "token": "97b36ec62b336b965384afbaa6f777bad6dd4e1693e01e66f08d7169bee798fb",
+  "xy_gap": 2.875
+ },
+ {
+  "letter": "X",
+  "token": "27ca3f294f4ffa4ad9442660f23be0b4f97b8a5686b8d64baa8f080ab551b7e2",
+  "xy_gap": 0.375
+ },
+ {
+  "letter": "X",
+  "token": "5a5436e270aa207e13d690f69c2dd56695092fa0e3127576589093aa2c922ac0",
+  "xy_gap": 2.75
+ },
+ {
+  "letter": "Y",
+  "token": "4e0ed6d445f4b4f055455f9019a742764eb711bfbae1c574706202ade9648286",
+  "xy_gap": -1.875
+ },
+ {
+  "letter": "X",
+  "token": "3f6a2e7ebe8d87828e71cbd90336cff617c1d247086e7f0c617fa3be1dd4be96",
+  "xy_gap": 0.5
+ },
+ {
+  "letter": "X",
+  "token": "382eda99dedf74311701f80bbcda7d2f473c42d440cf16410afdff55e62d515d",
+  "xy_gap": 2.0
+ },
+ {
+  "letter": "Y",
+  "token": "234f92ba0847499b507e9eb13d4426bfda1d288ca4fdc2246ea526ac1a72eb1d",
+  "xy_gap": -5.0
+ },
+ {
+  "letter": "Y",
+  "token": "a1a7022e6a695b75ef921096b97d1e64f9dab4759dbc83b2ebe8b658131f8c9b",
+  "xy_gap": -4.75
+ },
+ {
+  "letter": "X",
+  "token": "bd6fa57583c9d797342f6b1664f6836d70e6e42273aa2d497dcb2b2f4bb8738e",
+  "xy_gap": 1.125
+ },
+ {
+  "letter": "X",
+  "token": "bd15ff790a1193641b29afcda2e73ca90cf1bf658b90522370b309ae8a35361f",
+  "xy_gap": 2.0
+ },
+ {
+  "letter": "Y",
+  "token": "4ca2826437c5820efb1da7ffb7ec83a83f6210b4c5726942db1bdbaf9f4949d0",
+  "xy_gap": -2.875
+ },
+ {
+  "letter": "Y",
+  "token": "b5415129eac6e03463c082a102d9da0671bd8125708a633a85db6cc07c6cf8dc",
+  "xy_gap": -4.0
+ },
+ {
+  "letter": "X",
+  "token": "25e28b091d8fbe76700e8f237a1bed92a421df32a9fd50146f4cb588ca99ac28",
+  "xy_gap": 0.75
+ },
+ {
+  "letter": "X",
+  "token": "6f821aab8b5f7ac4091740aefc9614716422072da644cd31b60fcf0ac2d4c899",
+  "xy_gap": 2.875
+ },
+ {
+  "letter": "X",
+  "token": "9fb52195bb0fd2a717650e2349b22eed7681fff3daca50a76e172bac734812d3",
+  "xy_gap": 0.875
+ },
+ {
+  "letter": "Y",
+  "token": "c781f8b4b1f87e1be6a1f337d4ab4c09706dfce2379fa1c783adc199d7bf788f",
+  "xy_gap": -2.125
+ },
+ {
+  "letter": "X",
+  "token": "eb1dca118b6f056d7671cf9e9495bcc74f809f70bb38c9d18ba2d187f37c97b0",
+  "xy_gap": 1.375
+ },
+ {
+  "letter": "Y",
+  "token": "ea5e62e33c81ff37197ae1567bea841df58c68abf7cf726de2503d45731c214a",
+  "xy_gap": -2.25
+ },
+ {
+  "letter": "X",
+  "token": "22abf4c97c2b418314df003d2370123026b4b1072f23a8febf50433eec9fda6f",
+  "xy_gap": 5.25
+ },
+ {
+  "letter": "X",
+  "token": "f06d50ec492600ff37c1bd00caa719dfe31294fa848209668c2692ab58f603ae",
+  "xy_gap": 4.875
+ },
+ {
+  "letter": "Y",
+  "token": "609ceb08468ba8252a619517eb1ad35cf87bb8f18d2dee4e601dd2cdb81ad7e7",
+  "xy_gap": -3.25
+ },
+ {
+  "letter": "Y",
+  "token": "c221f0e5d62cc100c08544aad1af9a81e8d256a597e1fec589dde86310159e9c",
+  "xy_gap": -2.0
+ },
+ {
+  "letter": "Y",
+  "token": "7a7ee347c5060adc6dd20f3c30db6b68b5a7028a9ca8c1ad67e0c1823f137474",
+  "xy_gap": -2.625
+ },
+ {
+  "letter": "X",
+  "token": "a1456af972886c6adebdd83b413e7e1e975e848807dd72798fa29d11122400ef",
+  "xy_gap": 3.0
+ },
+ {
+  "letter": "X",
+  "token": "f664c2a81bea77f444678a185a04c7c5dd5af0ef51b9c8ebbce903e7a736ebb9",
+  "xy_gap": 2.0
+ },
+ {
+  "letter": "X",
+  "token": "e5cf405dc9acbfe4c43890f6d758c4c54e3d22cc38cae1ca7057db934cef9753",
+  "xy_gap": 2.625
+ },
+ {
+  "letter": "Y",
+  "token": "71eafcad0295a2dd9f727baf11ffbcf8807fd94bcb56e7ed9bd0d2208756e362",
+  "xy_gap": -2.0
+ },
+ {
+  "letter": "Y",
+  "token": "2d7d3a162747bc9e6cae58126c905b7836a07999331cb48c49fe1805e893f5bf",
+  "xy_gap": -0.875
+ },
+ {
+  "letter": "X",
+  "token": "4c20c52957c8e295eedf8acc508b4724d6c8134036448d93a7dd94341f3cd15e",
+  "xy_gap": 6.125
+ },
+ {
+  "letter": "Y",
+  "token": "23af5f64e43462cb19db6428095ae4f06220127c0d4bcfb7f1d0181f5844368b",
+  "xy_gap": -4.25
+ },
+ {
+  "letter": "Y",
+  "token": "9631f3583f8df8d0b30d5caab1bd0463102cffb5ec8c65143e40a1f88e8f0af0",
+  "xy_gap": -2.25
+ },
+ {
+  "letter": "X",
+  "token": "5e97181b691c6f3169c2b6b8a8e333e5ce83a1d121a847d2f9b2409f25792b7a",
+  "xy_gap": 3.375
+ },
+ {
+  "letter": "X",
+  "token": "a23ea37f18d5e469ff731193b26d93809b1b3e8dee076a61f0b1a00005638170",
+  "xy_gap": 5.875
+ },
+ {
+  "letter": "X",
+  "token": "a87336a684406c19d585d2eae7812a040b474e7bbc9ff1302f3deefbfb699300",
+  "xy_gap": 0.875
+ },
+ {
+  "letter": "X",
+  "token": "1514b74fd3e550db5e77b6715df50bd2755ee0b65d114811fa16575f77cb3cb7",
+  "xy_gap": 6.375
+ },
+ {
+  "letter": "X",
+  "token": "64633f40e0339d6c7fa459c3388493140f8a77b429e00ae30e4bc49f9262c1d0",
+  "xy_gap": 3.0
+ },
+ {
+  "letter": "X",
+  "token": "60102896a8fe61bfa55ba86b48584f6c7a94f55436874b1136db48ab1559d56b",
+  "xy_gap": 2.75
+ },
+ {
+  "letter": "Y",
+  "token": "73fc997d699f4e957349a5bbb536f8e78f796ee0d23ddd160ab683e8b272cd96",
+  "xy_gap": -0.75
+ },
+ {
+  "letter": "Y",
+  "token": "cf06e9c0e780f37e02e6b2eb57a8dd61ecd4d034950e72e0f24cdb1329d00542",
+  "xy_gap": -3.625
+ },
+ {
+  "letter": "Y",
+  "token": "ef0bba78eb7cd5c3cb7f3ee38228571b3e96fafe7964df20a8dba84dc2c3a04a",
+  "xy_gap": -6.125
+ },
+ {
+  "letter": "X",
+  "token": "a56a6cd9deb6e43e9cd8374d13c27bbc60d43940273d4ef844ee5ef7207aba52",
+  "xy_gap": 4.375
+ },
+ {
+  "letter": "X",
+  "token": "654c3f99e00865a2302d1139382f1fcb483f695f33c1898d92f50caaca7ac89e",
+  "xy_gap": 1.625
+ },
+ {
+  "letter": "Y",
+  "token": "2f79b2c2d1f2924828db1a423ace7d77db7ba3ce4699dd3b1b53946cc3ad8e0c",
+  "xy_gap": -2.75
+ },
+ {
+  "letter": "X",
+  "token": "fd7cc14fa486843f7e0ee62f83ca7ac4507faab9cc7ce4b844d792aafc6fda70",
+  "xy_gap": 0.5
+ },
+ {
+  "letter": "X",
+  "token": "8283ab56ce3d8aebaf4503fd603e17b36a7f3637be0bcffc3d9e54cf90d98988",
+  "xy_gap": 2.125
+ },
+ {
+  "letter": "Y",
+  "token": "31cd4d5c3ea03ff487554f2cf50d308a3a7bf406bcdbfb0cd968ee42be9a171a",
+  "xy_gap": -3.75
+ },
+ {
+  "letter": "Y",
+  "token": "a86bf5b756c1ef8129395863dc3477afc5ee6a9c9828071f927b1f49d13b1bd1",
+  "xy_gap": -4.0
+ },
+ {
+  "letter": "X",
+  "token": "2913337d17260da725525ddf6a11cc52193093567143204e91e5822755952df5",
+  "xy_gap": 0.375
+ },
+ {
+  "letter": "Y",
+  "token": "d71933209cb0a89e5e9b993d4535911b0c77bd28fc4a5719b726e5a27c030de5",
+  "xy_gap": -3.25
+ },
+ {
+  "letter": "X",
+  "token": "8bc9b0db5367c4ec022236d9092bde0f41cdccc8c3492083034a109ce882b0a4",
+  "xy_gap": 2.125
+ },
+ {
+  "letter": "Y",
+  "token": "cf79da1ab5df6122e1130c2d6f77c2d17a86d6190aa572f2cf420470674c1000",
+  "xy_gap": -0.25
+ },
+ {
+  "letter": "X",
+  "token": "68a7102828671deac543cb1656446294cd5cb2855de3b5deac0543e3119951a4",
+  "xy_gap": 3.75
+ },
+ {
+  "letter": "Y",
+  "token": "d2ce45747dd29bf383cb9b52d00f58a9d92acec51b07ae1a6ad9b6773f04f456",
+  "xy_gap": -1.75
+ },
+ {
+  "letter": "Y",
+  "token": "ff87800f84fff9b1082dbf5e3564609af37b2dccf60faed156827c3791d7a3d7",
+  "xy_gap": -6.0
+ },
+ {
+  "letter": "X",
+  "token": "e2608e2d26f53cd54c4baf6aaf60e6f4c9a04c14edda9e2c2a19711a9435340d",
+  "xy_gap": 2.0
+ },
+ {
+  "letter": "X",
+  "token": "7041700930aafc133ffd0f91a784d1b51043c0d8311ebf681bcc6a1526819399",
+  "xy_gap": 0.5
+ },
+ {
+  "letter": "Y",
+  "token": "76f86de25361fcae39763d9e6008a34b39fbdd2497de1b785ba4278862b411d4",
+  "xy_gap": -0.25
+ },
+ {
+  "letter": "X",
+  "token": "3771ddd933298c0dfd26f6ba0e4030a9ccce61c0da8a2832f5923bb098ace3f5",
+  "xy_gap": 5.625
+ },
+ {
+  "letter": "Y",
+  "token": "e82f7b9d8f014dbe4deafc6fe9169ef1741a7ea450dd652f863414f94fd05d06",
+  "xy_gap": -1.0
+ },
+ {
+  "letter": "X",
+  "token": "d599675f8122358417e61cbf67fdb117515a281dfa978cb066ec65f1f4a5d1da",
+  "xy_gap": 2.25
+ },
+ {
+  "letter": "Y",
+  "token": "96566febad513018f3ebdf248b7b59aa63d13a51879914423f99db9aebc3fde9",
+  "xy_gap": -1.375
+ },
+ {
+  "letter": "X",
+  "token": "983b7312a25e2b634dfbb00c02285562eb4314b4a8c3a06a33bd8e307ae97bb6",
+  "xy_gap": 4.125
+ },
+ {
+  "letter": "X",
+  "token": "916147e96e65619b761f27eed66b673a8ba34b04477a78e683aa862a92a7cc80",
+  "xy_gap": 0.125
+ },
+ {
+  "letter": "X",
+  "token": "f828562e4f989ec05df5e560c020a59f6a2b03c63c16e226fe04b9fe72b7104d",
+  "xy_gap": 4.25
+ },
+ {
+  "letter": "X",
+  "token": "4733d8be35a880e9ed5b6c3ab6828fb4493e997c7e712a165367c7324ea5cca0",
+  "xy_gap": 3.75
+ },
+ {
+  "letter": "X",
+  "token": "65d1aa4f912ccd67d7205f408a215d2da7aa6c831f70d80cc0820db21be0b0a3",
+  "xy_gap": 3.5
+ },
+ {
+  "letter": "X",
+  "token": "8e7c5f50ffc4f8eec7cdf193ac6cdb18d1749207abde146dbfe6fe09659c01b1",
+  "xy_gap": 4.375
+ },
+ {
+  "letter": "X",
+  "token": "4648b7189914e3da067d22c108c41213a7483dc998285a375b6de30a2bd013a1",
+  "xy_gap": 4.875
+ },
+ {
+  "letter": "Y",
+  "token": "3ac8f88481d9cd0e069d9959cd6887518a4db6223c3e10d30b8c9f858e3a6168",
+  "xy_gap": -1.25
+ },
+ {
+  "letter": "Y",
+  "token": "058f662347723322fad21b457674e6f713cf3cf289c16ea84bc2630545057bb1",
+  "xy_gap": -2.375
+ },
+ {
+  "letter": "X",
+  "token": "bf3facfa347b900a837ebb7289f8d6f82b33c7a851b340fa927b8d998736ffd0",
+  "xy_gap": 4.25
+ },
+ {
+  "letter": "Y",
+  "token": "37ae76bd539ab1f77d11ebd7a76bbbb118728ecc0cfbadbdf98574a63cd07e32",
+  "xy_gap": -2.0
+ },
+ {
+  "letter": "Y",
+  "token": "0b8089f15f28a72f5a9c1a3e91925ca5bc0256d12e8427aae6b702716b1f0002",
+  "xy_gap": -6.125
+ },
+ {
+  "letter": "X",
+  "token": "f9546abb51ad2afd22dcd93a823dbcb390efbcaf780a47341d91191bc16dbb7b",
+  "xy_gap": 6.125
+ },
+ {
+  "letter": "Y",
+  "token": "0b2172a9e15fd5f2b97c58bab91298550bf6dd8cb2c3dc7d36f5733a62aec7df",
+  "xy_gap": -1.25
+ },
+ {
+  "letter": "Y",
+  "token": "b476cd8f06c0c4198a920bbeb69af6774987bbb54802f50001e04bc16475b5a3",
+  "xy_gap": -3.625
+ },
+ {
+  "letter": "Y",
+  "token": "bd66f7c705b82e6bfd79f0376ef4c0fa80c29f8be174e1ef98b8f8a3f2c80952",
+  "xy_gap": -0.5
+ },
+ {
+  "letter": "X",
+  "token": "64d4bead0057e0f9abea08690f1b01466b850f647e7b9bce53d099c2635cda64",
+  "xy_gap": 5.5
+ },
+ {
+  "letter": "Y",
+  "token": "c748ac4af18ce157ab956b362fc17d440dd8d504d20dd201d07973858e5868c3",
+  "xy_gap": -5.5
+ },
+ {
+  "letter": "Y",
+  "token": "f0d7f17b949f18700c18c81c183dce61aadd88e01c8962895ddeae767985f8db",
+  "xy_gap": -2.75
+ },
+ {
+  "letter": "X",
+  "token": "af9094ab163121e3f2c2ad5e7c28f4606c5244c2c18eabdd49b7ce07b2ee7a76",
+  "xy_gap": 2.75
+ },
+ {
+  "letter": "Y",
+  "token": "3cd3014f096104a3a55a2b4b0f1e879c9f68a2cb46a140766886644b0dfd2626",
+  "xy_gap": -2.625
+ },
+ {
+  "letter": "Y",
+  "token": "1a492596710ef5df0248da76c79185e44b106d34c81e18b95ac2943128736c8d",
+  "xy_gap": -2.875
+ },
+ {
+  "letter": "X",
+  "token": "005c6450ff68d1c56ece38458c175bfa5ecef7469c79f76ee091ccaf873b165c",
+  "xy_gap": 2.125
+ },
+ {
+  "letter": "X",
+  "token": "3c335e332fcc158aa9ee7e56499fec5cf9f0b6ceff85ffec445f8f14408be824",
+  "xy_gap": 2.875
+ },
+ {
+  "letter": "X",
+  "token": "d77d3d000481ec3393384d7c5e513b42db6db8a66ea0e5afa63f47312b9c608f",
+  "xy_gap": 2.125
+ },
+ {
+  "letter": "Y",
+  "token": "2ccbb9a310e89f8fcc74604b68494a0855cb25c02c013b83efd8abf012051312",
+  "xy_gap": -3.5
+ },
+ {
+  "letter": "Y",
+  "token": "d5bb46a343579bac8b701b047fe179ab33d1bd39b064537f993833d8a64af16c",
+  "xy_gap": -3.875
+ },
+ {
+  "letter": "Y",
+  "token": "12dbdbad913187a021c3f56a6e86e6e0fa5699ead58bb480dedcf645faf3252b",
+  "xy_gap": -2.25
+ },
+ {
+  "letter": "Y",
+  "token": "64ea6bc972e076f4bbd551e74298363b8eb7fe23debe2fad74722ec2047300e9",
+  "xy_gap": -6.125
+ },
+ {
+  "letter": "X",
+  "token": "a95022f6e06dba4b62271517047ba9c53ae33ef10af272d86dae5fdee05c64a1",
+  "xy_gap": 2.25
+ },
+ {
+  "letter": "Y",
+  "token": "0e522c55357e6420d6bd39109cd63550adfceaa25741c1c8f66f04b2efd004b7",
+  "xy_gap": -4.0
+ },
+ {
+  "letter": "Y",
+  "token": "447e242dbad60ba35c15faeafede21cd35f6e8fdcab71b14e0fcd644d423fa09",
+  "xy_gap": -2.0
+ },
+ {
+  "letter": "Y",
+  "token": "84ea31d9c7f7a21448f88f537dd94e025b4eff218c4fd474d29b7f83d089ecd5",
+  "xy_gap": -6.125
+ },
+ {
+  "letter": "Y",
+  "token": "f2579acab984b178789ac7dc2aa1c87e590fd1871a49e1c6e2acdb9f5927d893",
+  "xy_gap": -3.5
+ },
+ {
+  "letter": "Y",
+  "token": "7975a6f3ef9e0c493e195fa37a239de5c45a40195fa394e12525606b205aa281",
+  "xy_gap": -3.625
+ },
+ {
+  "letter": "X",
+  "token": "9e07894fe9cb64f07a3dd1ea1453c9213aafc8649867f2dc379d3cb9cd3d23ee",
+  "xy_gap": 3.5
+ },
+ {
+  "letter": "Y",
+  "token": "bc863cc709d59f3c9c729184bbe73c7c4a3b605cff98746cd11c8cb2092514af",
+  "xy_gap": -0.875
+ },
+ {
+  "letter": "Y",
+  "token": "a96bb6c9b5a724dfdfd9a8eddc113242698dd5981d95a0834c6439dab6cf4fa2",
+  "xy_gap": -2.625
+ },
+ {
+  "letter": "Y",
+  "token": "680828a3b6f4dfb99686459445c16d9267fbdea2f68f1079e43d1901687ac1cf",
+  "xy_gap": -4.625
+ },
+ {
+  "letter": "X",
+  "token": "2353dccb7308b9b6ac0eace49504cbd29e311a8cc08fd027bb8e7e44d6174223",
+  "xy_gap": 0.75
+ },
+ {
+  "letter": "X",
+  "token": "56ad1ca11cda1ad23bdbf81ab736503b92135adbd021fb0f63ec25f6ebf62bcc",
+  "xy_gap": 6.125
+ },
+ {
+  "letter": "X",
+  "token": "c02b796833a2e2161f615de2bcd0f1dabb6fb5eeb87e79b256ddf78fa43cd034",
+  "xy_gap": 0.625
+ },
+ {
+  "letter": "X",
+  "token": "7ae1eb36ca5f3c8d03a56ebb5cd5883efbe9e3bdcab6d461f0c04622d7d9f91d",
+  "xy_gap": 3.125
+ },
+ {
+  "letter": "X",
+  "token": "d7779aecaa6047c6cea7319f4231e74f7a30008a3a7b177b5e8952379ea2a5ba",
+  "xy_gap": 0.25
+ },
+ {
+  "letter": "X",
+  "token": "2c71835d57f93571302e2f8fa5fc454a006cdc88272870859b1f5254e6c29519",
+  "xy_gap": 2.5
+ },
+ {
+  "letter": "X",
+  "token": "9f64cc2a7e876e6c35827b19367e8433ab396a81547ef3fa6716e0f6da67cc9f",
+  "xy_gap": 2.375
+ },
+ {
+  "letter": "Y",
+  "token": "e3d6cd9e4ff9f3c0a4a7748928c428f29c9e2d40ea583dbc343cdba1227d7973",
+  "xy_gap": -1.25
+ },
+ {
+  "letter": "Y",
+  "token": "3707d05076b530fcfb66a0bfaca69a2e9a748f54b64c9c4a878cf99d77746995",
+  "xy_gap": -3.375
+ },
+ {
+  "letter": "X",
+  "token": "8b3f8f6d0dda4cd89a2718016d5f7e2dbb4189827499ee7d83ee503a860243ba",
+  "xy_gap": 2.375
+ },
+ {
+  "letter": "X",
+  "token": "91c709f60fbb214feffb535aafb3cbcfa47ab63e67a450c23596346b463b272e",
+  "xy_gap": 1.625
+ },
+ {
+  "letter": "Y",
+  "token": "27a38257843a9e68ae6bacdea7ce6e114064fa0ec1482ee596bdad09e1ba5e2b",
+  "xy_gap": -3.125
+ },
+ {
+  "letter": "X",
+  "token": "9ea72724b6bdc7d877a1b84ff1891cb2dd09a97a32cdcc61bb5552906d1efc0e",
+  "xy_gap": 4.125
+ },
+ {
+  "letter": "Y",
+  "token": "c8bf4b16fc83eb61518c13ff05e3c36631049a0812d918a64db39152a6cacb9b",
+  "xy_gap": -2.625
+ },
+ {
+  "letter": "Y",
+  "token": "e785ab29ee984186d75ac66f50c8d2f6d32bd05b8523326471eb5679705ea084",
+  "xy_gap": -2.125
+ },
+ {
+  "letter": "Y",
+  "token": "ee1a76d7e23c24977d45dcc66d2cd92742d4a8892af2c2020602cc4fd7c66fc5",
+  "xy_gap": -1.125
+ },
+ {
+  "letter": "Y",
+  "token": "536f3264c084b0dd06a183ab1084bfbd7491ad87740c14d3907c46a8f2f5dba2",
+  "xy_gap": -3.5
+ },
+ {
+  "letter": "X",
+  "token": "96609961377c1cd775bf94a4e0bb1fb9d1a192ddd51e5f412fa39e3fb881bfe9",
+  "xy_gap": 0.5
+ },
+ {
+  "letter": "X",
+  "token": "8d37ca58ce116640274b51234f24d195af9456b514955821a7a8538d617a87d8",
+  "xy_gap": 6.75
+ },
+ {
+  "letter": "X",
+  "token": "86d35de80b11702e9388b9191c760d48937b4c49825a329e7e9862058c0d7cb7",
+  "xy_gap": 4.375
+ },
+ {
+  "letter": "Y",
+  "token": "212f14ed3fff5002703300d9db1883c6b0b205d8ac3d11e950234f82c0a7aa06",
+  "xy_gap": -1.0
+ },
+ {
+  "letter": "X",
+  "token": "1451b8d3178781dbdfc4c6ed6647c7c8383d7be9713524faf77511a1dbe32cf8",
+  "xy_gap": 5.25
+ },
+ {
+  "letter": "X",
+  "token": "ee30e8793a376dfc3a9c3afe2fc51080248b62d59326112881372ff50e510d95",
+  "xy_gap": 1.5
+ },
+ {
+  "letter": "X",
+  "token": "42a43d2bcd92364721de8ed692a8599c77778a4552e5e4745f0e5605f164a5de",
+  "xy_gap": 0.75
+ },
+ {
+  "letter": "X",
+  "token": "03d804db9d90e9285d3d5348e44faecdba41b6e5ffc2b0b4bce17a3ea5f49225",
+  "xy_gap": 0.875
+ },
+ {
+  "letter": "X",
+  "token": "2e70e2ee7576b812d9ff2820a5b29bfdaa9979943ca0a1711e0a84868d9d38fa",
+  "xy_gap": 0.0
+ },
+ {
+  "letter": "X",
+  "token": "35cd6b0691db50a393758c417525e9fbf142f28ee95f5731971da420a9c1ee91",
+  "xy_gap": 1.625
+ },
+ {
+  "letter": "Y",
+  "token": "ba0ea10c2e30259ea1e1057ea1eef69e4fa783522a656a77da6ac4edd493d5f7",
+  "xy_gap": -5.75
+ },
+ {
+  "letter": "Y",
+  "token": "16766b2fcf7648e07694949a43b5bf0566d3aaccd7b97b248a9b8897c89a5d2b",
+  "xy_gap": -1.25
+ },
+ {
+  "letter": "Y",
+  "token": "7906059c3545901495c2602ddd35513c4d6bcd042210ed1f92ade2f17233b767",
+  "xy_gap": -2.625
+ },
+ {
+  "letter": "Y",
+  "token": "9f9af3fd8d620ac5160dbdbf705c907f2472fc6b8c6b5dbe254a5eae7d9c92c6",
+  "xy_gap": -1.75
+ },
+ {
+  "letter": "X",
+  "token": "1afb11cca45f7a0253b5cb2747c882ca4b6b63aa29fba3cf5b22f458e7f9a7fe",
+  "xy_gap": 4.25
+ },
+ {
+  "letter": "Y",
+  "token": "9feaf84d1929c23ff6e6d8429535943de1405697fb47a13134e9b99403f9997e",
+  "xy_gap": -3.125
+ },
+ {
+  "letter": "Y",
+  "token": "11068b67a61f15825e8c3d568660fda4031c02b8c1349f8de114e68b8117d07a",
+  "xy_gap": -2.625
+ },
+ {
+  "letter": "Y",
+  "token": "474f97a7f95d5b2c8cb82ffe4e4e6f3c5581e24f8db1d56e716062ad6dc965ce",
+  "xy_gap": -4.5
+ },
+ {
+  "letter": "Y",
+  "token": "d484c254eae41415e412b946601528265b7de6e5408a9f04d79fcf1a082aa32d",
+  "xy_gap": -3.25
+ },
+ {
+  "letter": "X",
+  "token": "7910ea6f639d1be705e94484d27b5c574855cba118df1c1b5fe1387c7099302c",
+  "xy_gap": 2.5
+ },
+ {
+  "letter": "X",
+  "token": "a256b354d4dc81bf14510e9cdd7648188bfafe24502a119d269356ca8e60977e",
+  "xy_gap": 3.5
+ },
+ {
+  "letter": "Y",
+  "token": "1ae8ec3182ddb7b81ea771e2dd6662fde8f5f7690c356246059438e837fb04c1",
+  "xy_gap": -3.25
+ },
+ {
+  "letter": "X",
+  "token": "72732ee51995cfb97b45e1caf9c8427591408826c0b912af852d8e1330538e64",
+  "xy_gap": 2.25
+ },
+ {
+  "letter": "X",
+  "token": "a01279e6d0897e90de93012f9a90a5a6aa7e9efc7e15d7cb343a7ffd6b64a186",
+  "xy_gap": 1.25
+ },
+ {
+  "letter": "X",
+  "token": "a5353d7a0d446ebcdf1651e82d2a6f3491e114d27b0abc031b17e1e3f83c237c",
+  "xy_gap": 3.625
+ },
+ {
+  "letter": "X",
+  "token": "17d69d9a5109570fa84a97e4e433e42633b80fa85549d2b12443cf4c9547d7dd",
+  "xy_gap": 5.25
+ },
+ {
+  "letter": "Y",
+  "token": "28a5c3a7dd91b18cb05865bdd37c3627828c88d6ac3d0b821a7bbf857ed3b540",
+  "xy_gap": -1.875
+ },
+ {
+  "letter": "Y",
+  "token": "f17d23b2ca5769a9403a0aaf42a95bd1158ccf13dee09ed553aeb7af41010ad3",
+  "xy_gap": -1.625
+ },
+ {
+  "letter": "Y",
+  "token": "7035ea2102948276500cf52a17268b345e31bf0cf62a8e7aa8572985085e180d",
+  "xy_gap": -1.5
+ },
+ {
+  "letter": "Y",
+  "token": "7d72f14a92c6af166243a51aac2d97ed1f05c55e0c55e412be1f80c97563baeb",
+  "xy_gap": -1.125
+ },
+ {
+  "letter": "X",
+  "token": "fa584a6167214cf69a21dc1343ce3fa344b8aa9dffd11db6d9f9658907d777c1",
+  "xy_gap": 2.125
+ },
+ {
+  "letter": "X",
+  "token": "551f32abec072b02c6200d0cc602ee05f94da565dcf6a0c07186be53d034d28e",
+  "xy_gap": 6.125
+ },
+ {
+  "letter": "X",
+  "token": "2f5cf1db68d4fd2e4fc5de4d26c5e7a2f86ed0932f65965694cc9eab76e0170b",
+  "xy_gap": 2.0
+ },
+ {
+  "letter": "Y",
+  "token": "d79c3241cc3ae80501b133669ff5dd6ea7717a6cd933cb9ea05360984c84639a",
+  "xy_gap": -3.125
+ },
+ {
+  "letter": "X",
+  "token": "2f6cff2bc16576cf1df424f43d26a1d206ab5b752d739ab048ba9d31662ff411",
+  "xy_gap": 1.25
+ },
+ {
+  "letter": "X",
+  "token": "04860b322a322b8f3cd881c43810e3c9d70afbfed18e0b365c403a915c199944",
+  "xy_gap": 0.875
+ },
+ {
+  "letter": "X",
+  "token": "38c9afafcc8d0640c34d16abebce0ecd91f4fc2bd500345fb02e5ce990e8c7d0",
+  "xy_gap": 2.25
+ },
+ {
+  "letter": "Y",
+  "token": "9f7e150c6496ed019463ac19b0af75210aa756f1c84b627308a74c0ab57eeb8b",
+  "xy_gap": -2.375
+ },
+ {
+  "letter": "Y",
+  "token": "ada50c907c9890d4023990688d29e308454da86851ac420e960122bc870e50ef",
+  "xy_gap": -0.75
+ },
+ {
+  "letter": "Y",
+  "token": "6599dd7f245d3db52f3a77379ffabfa932907ce8b33aff40c92f487010279090",
+  "xy_gap": -1.375
+ },
+ {
+  "letter": "Y",
+  "token": "b06cf624dad42417fdad3ec267b5dee89b1946f1eecd609a740de117098ea21a",
+  "xy_gap": -2.25
+ },
+ {
+  "letter": "Y",
+  "token": "90090f14a32c7aced139051b1c0ab2503316ff0fb96f86790b4bdafa059f9f0b",
+  "xy_gap": -0.875
+ },
+ {
+  "letter": "X",
+  "token": "0d0dd3dfb3d59cb7bbc2c6f0adde88201e94424c168399792df65f837300c804",
+  "xy_gap": 0.625
+ },
+ {
+  "letter": "Y",
+  "token": "f4411324585ac5c9302eb4f56fd43ceaf49ee30949c03fa4323ec21db55c898a",
+  "xy_gap": -3.0
+ },
+ {
+  "letter": "Y",
+  "token": "3da2336af9a5d9c23545b8d11148d2761e8c480a85f8403cf8e70c5f1c6336bf",
+  "xy_gap": -3.0
+ },
+ {
+  "letter": "Y",
+  "token": "8ba955521a42c9e04e4ab35878b978054a7b78668009e183c11ce5d2cddc7799",
+  "xy_gap": -1.25
+ },
+ {
+  "letter": "Y",
+  "token": "93f8be113ab46cab16806fbb95ac0037fec083b4c4ac42dcabbdaff85def86ed",
+  "xy_gap": -2.875
+ },
+ {
+  "letter": "X",
+  "token": "4eebe00919351ed96eba2602a56f24966822a0fb1f6211ad41be871656ea2756",
+  "xy_gap": 1.375
+ },
+ {
+  "letter": "X",
+  "token": "f10cca6ec258090f93db0e0d50d5ec2b0452ed3c56d4444f2abc97934d29e680",
+  "xy_gap": 4.25
+ },
+ {
+  "letter": "X",
+  "token": "e94e0239a099d66c86263be9432ed7af7b4bf68b7cdcf8ce29ab4d8872a2e057",
+  "xy_gap": 1.125
+ },
+ {
+  "letter": "X",
+  "token": "f8e2a77d546fbd42a16921a16bf3891f9568e5a65ed2c353baa3a1a9d30cf0d3",
+  "xy_gap": 5.125
+ },
+ {
+  "letter": "Y",
+  "token": "f8e792ed727e1bc8720c78d1d503e8117225ccf229a7755f94ec77814c3b08b0",
+  "xy_gap": -1.875
+ },
+ {
+  "letter": "Y",
+  "token": "f69d3fc95cb0351dd3baf81867a561f1e892a77e3a187c9ba1fee7443135add7",
+  "xy_gap": -1.125
+ },
+ {
+  "letter": "X",
+  "token": "4660379f2684e68bad17a17e5817099893a03c749cf3c93086c3938cb576532e",
+  "xy_gap": 3.25
+ },
+ {
+  "letter": "Y",
+  "token": "8dbcc756fe261d46e5f3fbb9f44aab89dabf7d61acfeb8fd3882eed4f5b82a18",
+  "xy_gap": -2.875
+ },
+ {
+  "letter": "X",
+  "token": "ddc0886bf178efb1d54c5bb7e36cdb458fb344b9bdcfe063dd53a1614cd1184c",
+  "xy_gap": 1.5
+ },
+ {
+  "letter": "Y",
+  "token": "c0fb61a685709de5034afc95e91c7ac1d1ab61125fa7dce171a09086a8516f23",
+  "xy_gap": -5.0
+ },
+ {
+  "letter": "Y",
+  "token": "fe7308e7f472f95b2926c56cbde89ea736a96b116451ac360d78f22575561c2b",
+  "xy_gap": -2.625
+ },
+ {
+  "letter": "Y",
+  "token": "1926c4474f1eeeb94d94a6a92914cc28b894e05b8d2e175f77679452436bdeed",
+  "xy_gap": -1.25
+ },
+ {
+  "letter": "X",
+  "token": "c092369486c1eabd3ff895863c3eaa9949278149892476d2cf3c3b8601fb452f",
+  "xy_gap": 3.125
+ },
+ {
+  "letter": "Y",
+  "token": "17c8ce89f03283edd4bd4dd472b88113374ae595456ba0244870ac43aacec2e8",
+  "xy_gap": -1.375
+ },
+ {
+  "letter": "Y",
+  "token": "9a691c2774a11ca660e8401dba52256d14f3f8a6df1f9a6feef7188ec9342ff7",
+  "xy_gap": -2.875
+ },
+ {
+  "letter": "Y",
+  "token": "c31e08ecf38e71573790f9ae1e0d723a8d848dfa1d35b8827d682860d9817cd7",
+  "xy_gap": -2.875
+ },
+ {
+  "letter": "X",
+  "token": "d1666ba22ebedfe1663a537349611e2c3a491507ee9124b806d41a751d148528",
+  "xy_gap": 3.125
+ },
+ {
+  "letter": "X",
+  "token": "e7832f0c11a44f6f902457404de19ebbccb4a83c19361b6223a18896ca1952d6",
+  "xy_gap": 1.5
+ },
+ {
+  "letter": "Y",
+  "token": "d6a29561ea050ab0e26e0ef8f40cba978abad1cae583a1410f49b521db3370c7",
+  "xy_gap": -2.75
+ },
+ {
+  "letter": "Y",
+  "token": "bc16953359c26308aa2c85b736c06643d6fa235784a9e51d9c1c331ba5183405",
+  "xy_gap": -2.5
+ },
+ {
+  "letter": "X",
+  "token": "bf88971178603b2685373965ce6bfa337c910231a030c52076af5fcfe51becd6",
+  "xy_gap": 4.25
+ },
+ {
+  "letter": "X",
+  "token": "0318a98dac4463666de9c6dfd6c237fcecbcefa2ee9d1cfaa01147c9064327b9",
+  "xy_gap": 0.875
+ },
+ {
+  "letter": "Y",
+  "token": "232252fd323ba27ca836811a88e92cf6b91f0683301dc5b167e3d5f0aec5fb00",
+  "xy_gap": -2.625
+ },
+ {
+  "letter": "X",
+  "token": "5d31696d11a2cb6733e691aa82a4f281ef6bc1704faec06a2e75c9bd42dd4326",
+  "xy_gap": 4.75
+ },
+ {
+  "letter": "X",
+  "token": "5c42b6ae7149cf214da23d9acc08a913c05a05635f527a66dc6dd103ae4f46a5",
+  "xy_gap": 0.0
+ },
+ {
+  "letter": "X",
+  "token": "f001d1d48d144c517fd8d5f65f1f763f5e5f49fc0730759a9b61bd4e90298860",
+  "xy_gap": 6.125
+ },
+ {
+  "letter": "Y",
+  "token": "04db34f655fd0782eee4e1343e04add091ff4e8a12038f193d8fa09051fc5132",
+  "xy_gap": -4.125
+ },
+ {
+  "letter": "Y",
+  "token": "3c3c8e0da0b8f8e6edb55c36ade7809c7a44cd86ec4a4f5f04375061b34745d0",
+  "xy_gap": -3.5
+ },
+ {
+  "letter": "Y",
+  "token": "993bbba8b2bed18b6858e884b7e8c0d598b276fcb5e8f501683b38716249c88a",
+  "xy_gap": -3.875
+ },
+ {
+  "letter": "Y",
+  "token": "7d1b798b5f46d0eb70b5d73063e96c3d5b1f12509fdf4e89c2abbd9cb810c780",
+  "xy_gap": -2.875
+ },
+ {
+  "letter": "X",
+  "token": "cfb53002dccabf571c83f29ebcbbb22e208c2cf6a298e653b0a3a56fc325a4c5",
+  "xy_gap": 3.125
+ },
+ {
+  "letter": "Y",
+  "token": "76eaa70659838838f13b888acea5f821a83a82d16f8f969da927c9d5a56a6025",
+  "xy_gap": -2.875
+ },
+ {
+  "letter": "Y",
+  "token": "a535da31df91be68ba63ef55123d6647f6dff1719af9b7cbfefee3f813e7cf97",
+  "xy_gap": -2.25
+ },
+ {
+  "letter": "X",
+  "token": "3491d39a0c714074bab6255623b95741f7ace0e69c8ae97f8de4657a8de827b6",
+  "xy_gap": 4.125
+ },
+ {
+  "letter": "X",
+  "token": "e4ffa946250510489e74f5597bb5ce4267f8954c2f2c04f9b4e67d3b6a32d44c",
+  "xy_gap": 3.375
+ },
+ {
+  "letter": "Y",
+  "token": "a6f60a7f9d86eda494bf7fef6df5e5716eec9b82f24984076628c72376431bda",
+  "xy_gap": -2.25
+ },
+ {
+  "letter": "X",
+  "token": "6625309d4938c5b232c8b81e8af9dfed04605a5308cc1ac29e2eb0229c99a436",
+  "xy_gap": 3.875
+ },
+ {
+  "letter": "Y",
+  "token": "d410259d593c96d40515cceb4f1eeef7e9d252d2c14d3bff1353a31c996c1d99",
+  "xy_gap": -3.5
+ },
+ {
+  "letter": "Y",
+  "token": "9f5c5e1cade6be8b422d728b842a359d619cd349f77f7643263c22f189cd9ed6",
+  "xy_gap": -4.25
+ },
+ {
+  "letter": "X",
+  "token": "1a086a560e8da2df1cacff3482cc309726046ea323de2ea0be16bf0823b706fb",
+  "xy_gap": 5.75
+ },
+ {
+  "letter": "Y",
+  "token": "77527013fc03b19cb08bdd98c70ca69bd50757053ddb6d4b08c1da5197b657b3",
+  "xy_gap": -2.625
+ },
+ {
+  "letter": "X",
+  "token": "40f8b6086f89346710313a3725eb1819970d62aa7de10ab00b05da467dc2be80",
+  "xy_gap": 5.375
+ },
+ {
+  "letter": "Y",
+  "token": "8d9df85210e1aeb712d97c8d5584469762768766329ba244d83f1c0998955176",
+  "xy_gap": -2.5
+ },
+ {
+  "letter": "Y",
+  "token": "ea82ed64422c2d2de2173babcaf4aef9735f6a8f238806e6f7dbaf2448a798a7",
+  "xy_gap": -3.625
+ },
+ {
+  "letter": "Y",
+  "token": "dbda940b3187e519e8f5b9fea5b3cab468ebb9840ea252141d0d7b844a065dd5",
+  "xy_gap": -3.0
+ },
+ {
+  "letter": "Y",
+  "token": "eb1cdbe2f4a6889fd9659c2b5d90233f67e9dc6ddfb7e662266e432a675ebcac",
+  "xy_gap": -2.375
+ },
+ {
+  "letter": "X",
+  "token": "a52d5810fd940a811093e417476430663238a3b09dcbb44e1b00ca46ef796cd1",
+  "xy_gap": 1.75
+ },
+ {
+  "letter": "Y",
+  "token": "981367a552b260a4e1c38cc146e8ef4034e320e2870f1efcc01f00b2bdce3905",
+  "xy_gap": -1.875
+ },
+ {
+  "letter": "Y",
+  "token": "1c21811485243a3920215e8d8086db81de38ba7784a35e304cae801cf16b903a",
+  "xy_gap": -1.875
+ },
+ {
+  "letter": "X",
+  "token": "e856513a235a6fa464e2dfe28a56d41c432543a3613f923625920fe5b19dda5f",
+  "xy_gap": 1.375
+ },
+ {
+  "letter": "X",
+  "token": "f15c1bbdebd17b50d695a5dd089a8c41c011eb355af7b8b6c3485ca19846a1fd",
+  "xy_gap": 1.0
+ },
+ {
+  "letter": "Y",
+  "token": "4484d99b68bb7d998f51cbeff75f1b05aa137d0f408c8cdc83023b07fbd91654",
+  "xy_gap": -3.0
+ },
+ {
+  "letter": "Y",
+  "token": "2609aad776939bdcda8e45708fa164518505ebb58f9ebe0dd635fdb56a2c1a71",
+  "xy_gap": -2.75
+ },
+ {
+  "letter": "X",
+  "token": "37d6e8b134517841cac6ba151f563cf48ec13700ffdba55cf3d468d8c34b3a3d",
+  "xy_gap": 2.875
+ },
+ {
+  "letter": "X",
+  "token": "72b03cf13d633d10c345078675dd25bcf5deb863bb45cba222a7421e7f587ac8",
+  "xy_gap": 4.75
+ },
+ {
+  "letter": "X",
+  "token": "39092873a0328a44e93fb3d0805826cb3a11645b8eaed918160d3c5968e1ca65",
+  "xy_gap": 2.875
+ },
+ {
+  "letter": "Y",
+  "token": "4c81d35f63746e397b7faa64b622f23e0b32fb5b96d77292f21b03ce5402f878",
+  "xy_gap": -3.375
+ },
+ {
+  "letter": "Y",
+  "token": "dffcde762174cd962993506b2f0491faed64de0400271824306a6b4017a653e4",
+  "xy_gap": -1.875
+ },
+ {
+  "letter": "X",
+  "token": "aa062264fc09b01e387a26f7364db02d8b5bb9f9a13a87fdf41046999141f9ff",
+  "xy_gap": 3.625
+ },
+ {
+  "letter": "X",
+  "token": "631f027c30a37c8600b5a76e892c343b5aa0556714ce85e5a87a541a09e3702b",
+  "xy_gap": 2.25
+ },
+ {
+  "letter": "X",
+  "token": "37369f5dfdf1f69e817414673f358a66e23321b19e750e6d505cbea08654bf24",
+  "xy_gap": 6.75
+ },
+ {
+  "letter": "Y",
+  "token": "24ffdadaabb5777c6200b7527d9064d3c7c6f6895c9dff6027f417a863e88516",
+  "xy_gap": -3.625
+ },
+ {
+  "letter": "Y",
+  "token": "4f95676f41799be96a879ebcad745745be7a424b94eaa458d8f32bf380d851b4",
+  "xy_gap": -3.25
+ },
+ {
+  "letter": "Y",
+  "token": "a5e7695eb4ff1c7646da339aa0c727a96c7142f81c6290207d8d0988dc5b30f2",
+  "xy_gap": -3.375
+ },
+ {
+  "letter": "X",
+  "token": "67b3f4a03178d1822c4cff5fa0e8dadb914a513d77ed779598144917256f2785",
+  "xy_gap": 3.0
+ },
+ {
+  "letter": "X",
+  "token": "45636be637808f725402b6c0097b79a2165d4c11918e23665d8a4e0360313761",
+  "xy_gap": 4.5
+ },
+ {
+  "letter": "X",
+  "token": "c9eb29ccb8d4ac1e07cb4ec60d87d8b6b8f043da9cfc38e6df20b6188eb520a2",
+  "xy_gap": 5.0
+ },
+ {
+  "letter": "Y",
+  "token": "89ea13eeacdf240080c79bbff121785d5970385f828e12927b08782e5938e72e",
+  "xy_gap": -1.25
+ },
+ {
+  "letter": "Y",
+  "token": "5098a4f94cc1a62c9cb25b2e93e1648d08ef38e2909a1afbe54e92727f4afc05",
+  "xy_gap": -1.625
+ },
+ {
+  "letter": "X",
+  "token": "59eaa668d56b86849050479bf71cad4e3c7dd37056cdf3c298fd8245f238b862",
+  "xy_gap": 2.25
+ },
+ {
+  "letter": "Y",
+  "token": "badc25eb1e6c923364357e5a1496ae2dc5bb622c05618bd46d610e78a519309d",
+  "xy_gap": -2.0
+ },
+ {
+  "letter": "X",
+  "token": "c6b81774a1131ae9c867dc0f775c7ab66c685110f38438690279383d08e864ad",
+  "xy_gap": 3.25
+ },
+ {
+  "letter": "Y",
+  "token": "246cf5ca014a02563eabe0f67542c57da19f3e650091bd30c84030b840eb56b7",
+  "xy_gap": -1.0
+ },
+ {
+  "letter": "Y",
+  "token": "ec88495eaa639db6a0785891beca4502f0351e95e5e9519224de7709cc7f2dfd",
+  "xy_gap": -3.0
+ },
+ {
+  "letter": "Y",
+  "token": "5fd128cb7ba9f6b1fb33ae6ca7e7a76a3ce93eb7af5ebeb5b85f85ba77f51699",
+  "xy_gap": -3.5
+ },
+ {
+  "letter": "Y",
+  "token": "e9deeae953fd3f2908661f1a50c9856bad30bf1b9bf1b48c91b6c008b81d4572",
+  "xy_gap": -2.5
+ },
+ {
+  "letter": "X",
+  "token": "1bfa94a1a108f584e0086c556e3d7c177e9a8a8d9f478df3eb8e3cb385c0a891",
+  "xy_gap": 3.75
+ },
+ {
+  "letter": "Y",
+  "token": "48a6c8a957c4ff4a13b5f304fca68dfafc8612eddd7ffe71668a11bb3f17f744",
+  "xy_gap": -3.25
+ },
+ {
+  "letter": "Y",
+  "token": "f91c6d6eadcc832f1a14a3142e5fcb4bd87a81431dcf68d88b92d2c7d21a36dc",
+  "xy_gap": -1.125
+ },
+ {
+  "letter": "X",
+  "token": "b135ad464dbbc1e89bf436d0b789e9e3df87c983e6c6bc15ac0b4c7fde5b0c46",
+  "xy_gap": 3.25
+ },
+ {
+  "letter": "Y",
+  "token": "bba83a1bd9d7b8a95a210605e99b8a70001e2be18dc24665d5b50e630b93029d",
+  "xy_gap": -3.25
+ },
+ {
+  "letter": "Y",
+  "token": "393a509d6a1442d2f5213249008d29673cd8937ca1cc84ab999bc0fbaf996ed6",
+  "xy_gap": -3.25
+ },
+ {
+  "letter": "X",
+  "token": "aa1c996cab95b33974b78cdcb249829cafb3b46e9840e2434bfa152d591cd31f",
+  "xy_gap": 3.375
+ },
+ {
+  "letter": "X",
+  "token": "2cf6461f039e00a56a243bf00335d072fb78bf31ecb89f5e2eceb441700c02d5",
+  "xy_gap": 2.875
+ },
+ {
+  "letter": "X",
+  "token": "43818237c67316720192b32e632e897278c476317f4578426d721f449e389c75",
+  "xy_gap": 4.5
+ },
+ {
+  "letter": "X",
+  "token": "fbdb5a1f87922cab7d2f99a165add8b43c61dbdb016c8b57832251aa9e1cb54c",
+  "xy_gap": 4.5
+ },
+ {
+  "letter": "Y",
+  "token": "244d7520d7a6157177ff56788edc9ec49092a9f32c63c7099c447f8da167ad78",
+  "xy_gap": -6.125
+ },
+ {
+  "letter": "X",
+  "token": "d6b70f83a0322d8af71765b07c92a7c99e3b46c69619d3064a109a3dc58151c7",
+  "xy_gap": 4.25
+ },
+ {
+  "letter": "Y",
+  "token": "2bb2ae7d16bedb3d8c0332207baff224a73a87fcfe7a8a04eb77a6cd8f9e7338",
+  "xy_gap": -4.5
+ },
+ {
+  "letter": "X",
+  "token": "9e25b5df67fc5ff04fea5ea26819de02e062ac4575fa841db4eebcfacd247b17",
+  "xy_gap": 0.75
+ },
+ {
+  "letter": "Y",
+  "token": "2ea7a94e583bdac09352b933ea60de018b19774912442b6f79547a997f89f0fc",
+  "xy_gap": -2.125
+ },
+ {
+  "letter": "X",
+  "token": "faaac2827baf73ea540efccd212e3f2094f520a844b7cb668c9f3cd0c3e5cf36",
+  "xy_gap": 1.5
+ },
+ {
+  "letter": "Y",
+  "token": "91a8d3859f5ad03760871fec5fed64205be5d3723a447c212dd9c52ff5c61f76",
+  "xy_gap": -1.75
+ },
+ {
+  "letter": "X",
+  "token": "bd7f093a5bf631e49e7defb45cdd33eebc1c37a28daecfecf0183397fa893473",
+  "xy_gap": 0.875
+ },
+ {
+  "letter": "X",
+  "token": "c0b88ce72b40ace9d2ce7c973af790cf8e2b9e5324507317654f1d4f30094f68",
+  "xy_gap": 5.0
+ },
+ {
+  "letter": "X",
+  "token": "6b3122de75b82aaaaf428d285d135208d1beffd6241b78a066c8b875a24acb5a",
+  "xy_gap": 4.375
+ },
+ {
+  "letter": "Y",
+  "token": "973d4a373a30d82dd256581092e7f6495850050a1146ba891903dfa934b9a004",
+  "xy_gap": -1.0
+ },
+ {
+  "letter": "X",
+  "token": "8de02e69848c9c2f16b6f7082b72cb16b18e9c43d62b9a12f30bd82cbcf49936",
+  "xy_gap": 2.875
+ },
+ {
+  "letter": "X",
+  "token": "7d5b9510eb559b5a97cb9640b294c58f117914c9ad0f8cf5ebb86e374184d12d",
+  "xy_gap": 6.5
+ },
+ {
+  "letter": "X",
+  "token": "d9f63267d75d4bf17c75582c7cfb1c634bab74a393512c2a6e23b23d917af5fc",
+  "xy_gap": 0.25
+ },
+ {
+  "letter": "X",
+  "token": "deb098ab5e94ea88c612c31264e246df4f27b9154c0d76a5db4dafcc14060470",
+  "xy_gap": 4.375
+ },
+ {
+  "letter": "X",
+  "token": "b08d2342a9a73bffdea5f3344c4aa7e9bf3d9eb7982a0206bfa3a3aa1dab7a06",
+  "xy_gap": 4.875
+ },
+ {
+  "letter": "X",
+  "token": "cda4bf8b6f997199650599e2baa8566c01ff2fec610d2eda7047f4fbf7df5088",
+  "xy_gap": 0.625
+ },
+ {
+  "letter": "X",
+  "token": "59ffc25c5560d81ce130d055a2c9340c78f5559f94aa520e2c040aed26a9e795",
+  "xy_gap": 1.0
+ },
+ {
+  "letter": "Y",
+  "token": "fea1a8ec8f4bc6854670736e614e8e8ca4d0569612d9ca37df145b0d37e4e7f9",
+  "xy_gap": -1.5
+ },
+ {
+  "letter": "X",
+  "token": "7c37a65c8d25a6f9799be1a84e7403906e86c5d4186d8a565a26bd1d921b7171",
+  "xy_gap": 2.875
+ },
+ {
+  "letter": "X",
+  "token": "c26d77166ee1b14524a4bb232cb1b20ae7d59785088832957737561ab46d8397",
+  "xy_gap": 2.625
+ },
+ {
+  "letter": "Y",
+  "token": "70e20cbe5baa662a3182f66b4134112a095819524d7c3a0c5deb2763e95ddf30",
+  "xy_gap": -0.625
+ },
+ {
+  "letter": "X",
+  "token": "dcff6b1de15abdaf4fbabbd999d315f29a45555ff1ded3ed3367b38df45661e2",
+  "xy_gap": 0.375
+ },
+ {
+  "letter": "X",
+  "token": "92775a00d3b020ec4c46adfe3444ee886c66ae19da8684420e169aaa2972803f",
+  "xy_gap": 3.75
+ },
+ {
+  "letter": "X",
+  "token": "b62c3b3d4a40a3f5443c3fa49aa31cd0332ce6408bc3e6880dc55b7b166e2344",
+  "xy_gap": 6.375
+ },
+ {
+  "letter": "Y",
+  "token": "b2eeb4f4930c62ceb4e819a0d16d44eab48b1468b3033ffdc2db1164fd474230",
+  "xy_gap": -2.0
+ },
+ {
+  "letter": "Y",
+  "token": "a3151b8b494d686f4ca5fa6dc46a4fa0ee9c8703244e087d71bc4d688fde9984",
+  "xy_gap": -1.375
+ },
+ {
+  "letter": "Y",
+  "token": "cc297d36d665dc5edd2569d8c46f1693923a9cfc5685d948bb0175f1de9e7903",
+  "xy_gap": -3.625
+ },
+ {
+  "letter": "Y",
+  "token": "76be8febfbd35457812c788ce5a561e80ee1dc0d40e75d8101ced23e6c58319a",
+  "xy_gap": -3.125
+ },
+ {
+  "letter": "X",
+  "token": "01edf5c13aee85cd809946054a85fda7eced2edf58c4f3bd7241cbe11d83b9ff",
+  "xy_gap": 2.625
+ },
+ {
+  "letter": "X",
+  "token": "26f38d384b02305145d9f1a2157e4c09f14d6c83b6d0083229d1d252dfcce62d",
+  "xy_gap": 6.0
+ },
+ {
+  "letter": "Y",
+  "token": "6c89b8543f26357a372e9fee2043808d4ac868b971e952bb3c24f3ebef51c675",
+  "xy_gap": -1.75
+ },
+ {
+  "letter": "Y",
+  "token": "53cd4312afd799c1e038423c9ad645d3054f78d43dca6c03129aac962ce5afe4",
+  "xy_gap": -2.0
+ },
+ {
+  "letter": "X",
+  "token": "a8a2e15cc7fa774fae36b91df24ba5f753058c661a467eabbf0f7db2e68d3ddb",
+  "xy_gap": 5.0
+ },
+ {
+  "letter": "X",
+  "token": "19000619de41e1b2d880b7185f93860588c89f9fe5af7d254bb6f7deb3ad9779",
+  "xy_gap": 4.875
+ },
+ {
+  "letter": "X",
+  "token": "51c528021322bade115c43dbe676b8ee11fd9fb3a2042533b389796fc4ddb6d0",
+  "xy_gap": 3.875
+ },
+ {
+  "letter": "X",
+  "token": "cbf6ed591f951c0449fb34146e54a0b86858068ad5ca32c4cbe3a0b123d14121",
+  "xy_gap": 3.125
+ },
+ {
+  "letter": "X",
+  "token": "0009d0985a197907ab260773e5939325fa48fa87e0e4862fc05ff067ed640587",
+  "xy_gap": 4.75
+ },
+ {
+  "letter": "X",
+  "token": "73ea4ed64ebba0e27ff83232d6b8995e8a39875f2104ffc8d77c554d17c96ff9",
+  "xy_gap": 3.875
+ },
+ {
+  "letter": "Y",
+  "token": "ab852cf1ccc25c2ef5f724da008698dc97ea9d56dab8a7491b732c52969d8627",
+  "xy_gap": -2.0
+ },
+ {
+  "letter": "X",
+  "token": "4dc3cfa2bc9dffc7add317e01071bcad6d65184276421f2bd38175993accd397",
+  "xy_gap": 2.25
+ },
+ {
+  "letter": "X",
+  "token": "2fae64c550faf6a8155a51c394a90df10139f37d8a7784558f631c2b143e4879",
+  "xy_gap": 5.5
+ },
+ {
+  "letter": "X",
+  "token": "ee39bb5120a9f29ee2d03e7d3cd1d0ce2b5c961df744708918a07ea8d0afb48c",
+  "xy_gap": 5.0
+ },
+ {
+  "letter": "Y",
+  "token": "725645b76ca58cd5b904e9dd12f872952f5fe3ac8406dc4d2bede82ec8b54edb",
+  "xy_gap": -2.0
+ },
+ {
+  "letter": "Y",
+  "token": "c8af2439f4bcb89f6fbaffacdf3e19ce0a7517aa42b6743c60e3365a92c0f9db",
+  "xy_gap": -1.625
+ },
+ {
+  "letter": "Y",
+  "token": "026e743d268ef29171192af66d8e1663b8578cda6369373be478be9be6a1ed12",
+  "xy_gap": -2.5
+ },
+ {
+  "letter": "X",
+  "token": "96aa008ed669183409e3d305a8d167d2cad7b00a5256f4d5eb61b7f2edaaa8cb",
+  "xy_gap": 0.625
+ },
+ {
+  "letter": "Y",
+  "token": "5b385941db72b3151c6d07f54d286c82f91da2133fae6ef2e84fa132dbc596ca",
+  "xy_gap": -2.0
+ },
+ {
+  "letter": "X",
+  "token": "bd34d8811da3820fe77bba513225dc87cd4e38aa9ba70edefccf36151687330a",
+  "xy_gap": 2.25
+ },
+ {
+  "letter": "X",
+  "token": "e6de78129bbf2faa46c31294f8e5bbdddc4c3bfdf0daf9bec5d36de783149a47",
+  "xy_gap": 1.875
+ },
+ {
+  "letter": "X",
+  "token": "dfd7c38aec7b50259d1354e80c3b85a0fea6b7a0e2e0b8de1b442a7a633bfb0f",
+  "xy_gap": 2.375
+ },
+ {
+  "letter": "Y",
+  "token": "524ca00d58903670d3ae4efc1c8a8070ca65178977eba1c5c10d65319831b6c7",
+  "xy_gap": -2.75
+ },
+ {
+  "letter": "Y",
+  "token": "8693ad0b487153914e0a4012437ed32a77931e97a99a4f574396e99f526c5273",
+  "xy_gap": -3.875
+ },
+ {
+  "letter": "X",
+  "token": "781946b2daec7feb26e67ac398cf4871d046c30b2e2c154a7386033f11168d3d",
+  "xy_gap": 3.875
+ },
+ {
+  "letter": "Y",
+  "token": "05cb742cc2e9af74d4016716c132f5b26c66dd71d90277e4d3078de1bb5aec51",
+  "xy_gap": -6.0
+ },
+ {
+  "letter": "X",
+  "token": "c622542acf27a09a141d65c4a8e13c76441358cdcd43888f4dfeb5a261c47f1c",
+  "xy_gap": 0.75
+ },
+ {
+  "letter": "Y",
+  "token": "fc6aced6fd77382ef2a78c591a872fe6948a7f7abcd8568c572cfb188aab5f2b",
+  "xy_gap": -2.0
+ },
+ {
+  "letter": "Y",
+  "token": "b7d6f70d4646b6aa1ea18e2d8b7c477a48bce83d80276feaf97f4cfe3cf43108",
+  "xy_gap": -2.125
+ },
+ {
+  "letter": "X",
+  "token": "0f37cf35c368480133e64e2ad64ec8130ce0ed2c034c6914633c8b473a365910",
+  "xy_gap": 4.0
+ },
+ {
+  "letter": "Y",
+  "token": "32bba669d7fb54f36ad8fdb9324ab323f63dc48bfb5add2a5e8b5fa365b65910",
+  "xy_gap": -1.0
+ },
+ {
+  "letter": "Y",
+  "token": "f131ea7c7325784c76e240c8f3c55db22033eafb4d63931fa78fbf0a5e41f3b2",
+  "xy_gap": -1.375
+ },
+ {
+  "letter": "Y",
+  "token": "45979b073c83fd291702f62dd6aa16b0bd9e91fc2c1fda492b13161aeb4453b0",
+  "xy_gap": -0.875
+ },
+ {
+  "letter": "Y",
+  "token": "342dcf4f77a6f6f9a1ce868fc3382b386ce6d5c663577222e3327c7019d6cc70",
+  "xy_gap": -0.125
+ },
+ {
+  "letter": "Y",
+  "token": "c199cd0bd633fdc580a1968893c0a68e5c3c05a79f589b1950d56b15e7a82fff",
+  "xy_gap": -1.375
+ },
+ {
+  "letter": "X",
+  "token": "66aa9efa5d28b19650988322533eef1058bad9530290e4f2ebe5fc7f84ca9ce0",
+  "xy_gap": 1.75
+ },
+ {
+  "letter": "Y",
+  "token": "11df67ba2535b60d698cc652cd453ca7a9df71f9ae6f6d16a363b12d0049f0a9",
+  "xy_gap": -6.625
+ },
+ {
+  "letter": "X",
+  "token": "d519e2606fe2312db0c138bbd8c92232273b90dd5cc7c7fe04a09b8247dce3b8",
+  "xy_gap": 2.5
+ },
+ {
+  "letter": "Y",
+  "token": "f53b6cceb31aee3f8ded945c0072f9d9344f631e046646652e7ce4f68fecca63",
+  "xy_gap": -4.375
+ },
+ {
+  "letter": "Y",
+  "token": "747d67453beb78de3213baf2f60ba356fa80d805522521a996282bf5d0603fe7",
+  "xy_gap": -2.25
+ },
+ {
+  "letter": "Y",
+  "token": "d58eaf09224efd418c0c1422650574edadf9bec09ad4dbbd87c6f081724c1dc8",
+  "xy_gap": -3.375
+ },
+ {
+  "letter": "Y",
+  "token": "6da2ac929e3d15a07394c2295bd41194c5b5b079b12abf1db540a5aab53367c3",
+  "xy_gap": -5.375
+ },
+ {
+  "letter": "X",
+  "token": "75461b3165fdb7f1158c6e6899b8150fa046ee5c989fe5d03da5870a6ed3cd1f",
+  "xy_gap": 1.75
+ },
+ {
+  "letter": "Y",
+  "token": "77bebb6b2f44f9203f611c5b274def7f60f3d909f14315b76f7fbe4fb58f8c5c",
+  "xy_gap": -5.0
+ },
+ {
+  "letter": "Y",
+  "token": "37657e81081298d5cb0572555c0bd6c1c4fa6d20d7a16da69b5dc08e7043d69e",
+  "xy_gap": -5.25
+ },
+ {
+  "letter": "X",
+  "token": "1166660cfb6110b0ff9160dadddc23ca65cca78b97aaeb7ce07549e333f3affd",
+  "xy_gap": 0.625
+ },
+ {
+  "letter": "X",
+  "token": "abb14c09d8b5e0538cb3136ee4f89782f5f9d00cb56e6f525486db150722e2e6",
+  "xy_gap": 2.25
+ },
+ {
+  "letter": "Y",
+  "token": "e8c676648c87e2cf55abec6cd8d7322416cf13fa2f23e26a621e6fb02c9a758d",
+  "xy_gap": -3.125
+ },
+ {
+  "letter": "Y",
+  "token": "69c2de9ec686ed364d5791b3147ef47be6dab119e572221bbc162cb421005f0d",
+  "xy_gap": -1.0
+ },
+ {
+  "letter": "X",
+  "token": "b21584fef6928e09559e088019fa03d041a227d7f483c62d95766ddd81b09037",
+  "xy_gap": 3.25
+ },
+ {
+  "letter": "X",
+  "token": "1cdecf6c5becd944037f7e85eeef00b3fe96d6b1c3a257569b30473f6db3c584",
+  "xy_gap": 6.125
+ },
+ {
+  "letter": "Y",
+  "token": "817e7656e524917f284919397897d92fcd0484e18815c23082ace1017535ecda",
+  "xy_gap": -4.0
+ },
+ {
+  "letter": "Y",
+  "token": "22857a544e3264a48207a95ec8eef6effbd2d7c956201ad426e924259235d267",
+  "xy_gap": -3.125
+ },
+ {
+  "letter": "Y",
+  "token": "10f5fca7daab310be45837b3b16952f98a34e2aa89de85d8dfbc2002fd5d1faa",
+  "xy_gap": -2.875
+ },
+ {
+  "letter": "Y",
+  "token": "c8195a93bdceb6a2fbc4f5fae7a7a3c5899504325373d5ab691bc4079f33637c",
+  "xy_gap": -2.125
+ },
+ {
+  "letter": "X",
+  "token": "f0590b0677175103ecd52487497d5bded557b2295cea24b1cbb319437dd8c39d",
+  "xy_gap": 1.375
+ },
+ {
+  "letter": "Y",
+  "token": "a4e378510c03797fc2029bb71d140377cab07e8514acaa5b96cb3049f17a13d0",
+  "xy_gap": -4.25
+ },
+ {
+  "letter": "X",
+  "token": "961584c469ee0daf4dc841126b546257c86dd349e1a576e5f2a897c9a593bc20",
+  "xy_gap": 5.75
+ },
+ {
+  "letter": "X",
+  "token": "91acfead17d9835ddb8fa26924a8fde1ca860be8d8cd400e058b12a905d975e1",
+  "xy_gap": 4.875
+ },
+ {
+  "letter": "X",
+  "token": "c420bcf43eb64e724f57f64ef7545bba25c50d899f65e7d29efee0f0922b9357",
+  "xy_gap": 0.75
+ },
+ {
+  "letter": "Y",
+  "token": "cd470d7757fc0003062a0352932f87be058287a31596fc44cc2394c38b31c509",
+  "xy_gap": -2.125
+ },
+ {
+  "letter": "Y",
+  "token": "3ce80b658906428f70293b1abb1b7de01cf5291738929ed6e7c6b96de2b50017",
+  "xy_gap": -2.75
+ },
+ {
+  "letter": "X",
+  "token": "8423855f7890026b5a02b8f343f8279a89d07e3ecb53c0ff524b470426425e57",
+  "xy_gap": 4.125
+ },
+ {
+  "letter": "X",
+  "token": "4df2b96eb9b946f651fc37a546b6a05c7522fdc734bcb0a2ed96d9f4884ca619",
+  "xy_gap": 2.375
+ },
+ {
+  "letter": "X",
+  "token": "f5cac37753b2d7a6fc63d862e3465b42a41e5a8fc63f5188a2650834ff7c33b2",
+  "xy_gap": 3.875
+ },
+ {
+  "letter": "Y",
+  "token": "29b8419abfd1878b7bfb6928bf63359866408c71cca68a824c2014f81c2b9499",
+  "xy_gap": -2.0
+ },
+ {
+  "letter": "Y",
+  "token": "2405d9607df562ed481e647242b86f641ba1b3462757ab323ade6ab6636762a2",
+  "xy_gap": -3.25
+ },
+ {
+  "letter": "Y",
+  "token": "1041e56a9b3f93e03818afbaa8a4f6a3ecb64ad4f9f41ade61562cd5055f714c",
+  "xy_gap": -3.0
+ },
+ {
+  "letter": "Y",
+  "token": "484ef550eeb0157217c398c880c0b5e8988676fcc333b66b636aaf3e64217aab",
+  "xy_gap": -2.5
+ },
+ {
+  "letter": "X",
+  "token": "097cfefcfb9f1a0d11af51895333893ef2c18461ce91711a8fb9822e4f6ad3bb",
+  "xy_gap": 5.75
+ },
+ {
+  "letter": "Y",
+  "token": "01d8a74acbd218b69771cf1ff719f86b22e2d8d0d615d87d0d8ef990768fd9c5",
+  "xy_gap": -2.75
+ },
+ {
+  "letter": "Y",
+  "token": "fb4eaf2d73f62aecb088282581ec3262578d2fc3f0d4b44a8be35abb60450af8",
+  "xy_gap": -4.75
+ },
+ {
+  "letter": "Y",
+  "token": "f64231b407b44cbc3d9b4cf6290fc841782ff13b958b036810af7ebfd3084361",
+  "xy_gap": -3.125
+ },
+ {
+  "letter": "X",
+  "token": "3b08ea1f4e5a9788d5d94958c633d6dae7723b144bdc65770fb2bb49940b164d",
+  "xy_gap": 0.0
+ },
+ {
+  "letter": "Y",
+  "token": "c8aeee897a24d2911284ce29d316fee5dd4056edd439de1ed83576c849085f32",
+  "xy_gap": -1.875
+ },
+ {
+  "letter": "X",
+  "token": "28d1d1db59ae2f7da425553cb70932f8c125bfa6fbe8dc5bedcd5b73a800edbc",
+  "xy_gap": 1.25
+ },
+ {
+  "letter": "Y",
+  "token": "d16789f3dc7f526d8c09045de4c99c23987fcd9bf6c9cf3716d6a490f8e5ad2c",
+  "xy_gap": -4.75
+ },
+ {
+  "letter": "X",
+  "token": "6b8fb9245b92c62016007aeaafba9e6534693bb676064049cd89a3135be3e1a1",
+  "xy_gap": 5.375
+ },
+ {
+  "letter": "X",
+  "token": "2bdaf76c8f2d891eef8ae4b5be4563aadfdf2bee4788da1faab2be70079d9abc",
+  "xy_gap": 4.125
+ },
+ {
+  "letter": "Y",
+  "token": "c03bd03982826d7ff79e5a399f59baa2bd27b154cbed1fe8dd9b73bf1c1203df",
+  "xy_gap": -3.25
+ },
+ {
+  "letter": "Y",
+  "token": "09bee44dbb3e218ba001f3f641e5bcf96a1a2d975ea1ef9569f88bc946662b7f",
+  "xy_gap": -2.25
+ },
+ {
+  "letter": "Y",
+  "token": "2c0bf2609c46800b74156ec012aed151f970bd3536a90da694e0ddcb6a96a583",
+  "xy_gap": -6.0
+ },
+ {
+  "letter": "Y",
+  "token": "7b7e5c52818b4d3a94b601674a27153a0bbcd088147cef18fadb6a773c69be47",
+  "xy_gap": -2.125
+ },
+ {
+  "letter": "X",
+  "token": "24e0acd4688005b3142b65973ae8b3d5abb46ce179b7185af2eef65f7d92f912",
+  "xy_gap": 2.875
+ },
+ {
+  "letter": "X",
+  "token": "9ad4aaa2990b05610e551dcefed3acd3e6901dcb244ace2155f4c5fb171848bc",
+  "xy_gap": 4.25
+ },
+ {
+  "letter": "X",
+  "token": "2b3ed802e43269bedeba35561be40dfdaa8e9341ced01b051e27c5d8d2c1fa68",
+  "xy_gap": 5.5
+ },
+ {
+  "letter": "Y",
+  "token": "3ba799d20ef3d22895d28a433c6f1bb182e4060aaf84f8aeaf11e616bfc65543",
+  "xy_gap": -0.75
+ },
+ {
+  "letter": "Y",
+  "token": "2d94ee396e0f0f885d24493830bdbebb20c1524277122a30744a4558e9124f39",
+  "xy_gap": -3.875
+ },
+ {
+  "letter": "Y",
+  "token": "37be7f7f3af73bcd6e2b608794985cf4f07da3cc483f5dfe8e1d434893b7f272",
+  "xy_gap": -0.625
+ },
+ {
+  "letter": "Y",
+  "token": "f22dd60a1f5772a1ef41822b9306b6e8e4d2ab32037d713fe7573cf61a6479a3",
+  "xy_gap": -3.75
+ },
+ {
+  "letter": "Y",
+  "token": "7abf85a53f93dd3f0420e3d10526e86114b7cb140606599409fa5e4278df9231",
+  "xy_gap": -0.5
+ },
+ {
+  "letter": "Y",
+  "token": "1d1cf4159335de70d431826544db0623e45e6d8d154ca5fd9e066fa7464d508e",
+  "xy_gap": -3.375
+ },
+ {
+  "letter": "Y",
+  "token": "342d4be70b82481b6cff1907b5804baf562d9f112eafc92f5dac8b13a97f0b0b",
+  "xy_gap": -1.5
+ },
+ {
+  "letter": "X",
+  "token": "022c5f0d7e3b8933e9c5372dc6b76a0bf62cba4591e591adb29ee25c28bbdf3b",
+  "xy_gap": 0.75
+ },
+ {
+  "letter": "Y",
+  "token": "c6f9033302d216bc100531a3353e1cec66e6d79bbfeb943a897ae5c2590587f4",
+  "xy_gap": -4.625
+ },
+ {
+  "letter": "X",
+  "token": "d4beb7a17e7c3416b08f928a353d3bad8f0947f8149e10bbba97a68e21772fb8",
+  "xy_gap": 1.875
+ },
+ {
+  "letter": "Y",
+  "token": "0d52dc13702c9fb886851fb70b3f313f4d03ce09ab1802b4aa9e3f638406c40e",
+  "xy_gap": -1.5
+ },
+ {
+  "letter": "X",
+  "token": "07fba9e7da988b4491cd84162b9dac0715ad3d0a9ef2ddad5cd620d64d955805",
+  "xy_gap": 5.125
+ },
+ {
+  "letter": "X",
+  "token": "01300c52b8b7f552a66fb014f9d4f868d3c652437481920401dbfb1270352f6e",
+  "xy_gap": 1.5
+ },
+ {
+  "letter": "Y",
+  "token": "88aa24dedbc2f60df88533bc5ddc71d2df86cbc7fdea1a348ee8616a795e4e4b",
+  "xy_gap": -0.25
+ },
+ {
+  "letter": "Y",
+  "token": "92ce742f3030012c722bce85ffd8f9bae6b72a0521422ce0de9b1ce3220b2e31",
+  "xy_gap": -3.25
+ },
+ {
+  "letter": "Y",
+  "token": "4d29c4f74bd13153dfb346c37c4ba4cf83813d25c4565eb58543c9e029791761",
+  "xy_gap": -2.875
+ },
+ {
+  "letter": "Y",
+  "token": "04c3db64e64467b1312d42888ef52b25bf9c7bc6234008f5406fe64a6ed0b0bd",
+  "xy_gap": -3.375
+ },
+ {
+  "letter": "Y",
+  "token": "3c82158057a9ec37b25c968deef9eeca476a76dfa0dca4794f9c2ed11663c0b9",
+  "xy_gap": -5.375
+ },
+ {
+  "letter": "X",
+  "token": "506f8ed47aaa81b72011f3895c47419a2cb90e2d63c28efe49fd6a63663764b9",
+  "xy_gap": 2.0
+ },
+ {
+  "letter": "Y",
+  "token": "50a92e2f0efd4c8f3c9541b830faefc13045dac9b36340e331624b87f321ea6c",
+  "xy_gap": -1.25
+ },
+ {
+  "letter": "Y",
+  "token": "ac5a175554ef86dd7741ce8e5b5faf3abc9f1182ff438be7d69af42a014fecb1",
+  "xy_gap": -7.125
+ },
+ {
+  "letter": "Y",
+  "token": "55b46031a7c526c6e76adeb04305eaae76349a0e4bc8adf04e35f53db6c1ec44",
+  "xy_gap": -0.25
+ },
+ {
+  "letter": "X",
+  "token": "889662e521e6b7f6340fa685d16ec8abeeef94d820c8fd062f8315ee3dc07e2f",
+  "xy_gap": 2.125
+ },
+ {
+  "letter": "X",
+  "token": "e599f360df4fe85993a9e05a83a7fa5c106e7e90389e9852d64a660282ce7052",
+  "xy_gap": 6.625
+ },
+ {
+  "letter": "Y",
+  "token": "fc25e87a34f65be2d2c9c4c9c98502e3d736d46345e6644d3358e6336dcfda6f",
+  "xy_gap": -3.0
+ },
+ {
+  "letter": "X",
+  "token": "4267e88ddd895dad8f6d8c1d115357f229a317207633b805b8fd235db339f7b9",
+  "xy_gap": 2.5
+ },
+ {
+  "letter": "Y",
+  "token": "f361db96f6a9d1ccffe8793e1483caf20574755eb3d29416ed5a3d47574ba43c",
+  "xy_gap": -2.75
+ },
+ {
+  "letter": "Y",
+  "token": "6fe96052eece35e30a4455902ba573fc1549be7fd8b37a82ab7cfc4bd30c00d1",
+  "xy_gap": -0.875
+ },
+ {
+  "letter": "X",
+  "token": "7bacd4b258814858ff1c831a8a84171348bff98ab9ac73e20ffc3e717fc173d2",
+  "xy_gap": 0.125
+ },
+ {
+  "letter": "Y",
+  "token": "ba854705a496bc99bc6e8c7fbbe64dbd0e7fe9ec4e5ef339aecf1f5566d21362",
+  "xy_gap": -4.75
+ },
+ {
+  "letter": "Y",
+  "token": "1cbf369766f29149e12acca489e450cc95bd123ba8d5d7c775e297c6c3e9d9db",
+  "xy_gap": -3.375
+ },
+ {
+  "letter": "X",
+  "token": "f191b8b24c7def6fa17b53ce1766a0da77aa5999169e2715fcf04927b04ecb4b",
+  "xy_gap": 3.125
+ },
+ {
+  "letter": "Y",
+  "token": "4147a48d1aa93c093af642666d2a22f66be322778c1b0c7ad47bfdb391ffe6e0",
+  "xy_gap": -6.5
+ },
+ {
+  "letter": "X",
+  "token": "ef9e2bf154b08f93657926e494dc09a22ef5ed0b4351ae8a92252ae4bd2862a3",
+  "xy_gap": 0.25
+ },
+ {
+  "letter": "X",
+  "token": "3b1424bdeb4c363d6956a2435122533172e57a45f93c61e545a65ac565a21e4a",
+  "xy_gap": 6.5
+ },
+ {
+  "letter": "Y",
+  "token": "5ecfe4f7d86c0ec3b212e184a2825c1c4e0b72752e58db3b820996e93ba92cca",
+  "xy_gap": -4.5
+ },
+ {
+  "letter": "Y",
+  "token": "93356807581f4407d66fe6a8cb4ca0ea1d291fb4b813b3fa30b352e903344ebd",
+  "xy_gap": -2.0
+ },
+ {
+  "letter": "X",
+  "token": "2b945221c18e38f002e45c54ef1d7c8835cc167df13e27ddc0eabb991609ce73",
+  "xy_gap": 2.375
+ },
+ {
+  "letter": "X",
+  "token": "eed525b1ae36cf388ddac2ee08341cb741736341cf59e9845e3a12c8d96d0d7b",
+  "xy_gap": 1.0
+ },
+ {
+  "letter": "Y",
+  "token": "a2f59b56ec92464c6790946916861fe6231008c5755b359bbf169c24c8321e9a",
+  "xy_gap": -3.75
+ },
+ {
+  "letter": "Y",
+  "token": "9a3b03d3fe3fe997a695e43783da726218be4e88eefbcd55e2e6dfa52d5b5b66",
+  "xy_gap": -4.0
+ },
+ {
+  "letter": "Y",
+  "token": "6faaeae8009e78c97764c581b84a52a069a744edc9b5de5c86c627d23d0e400b",
+  "xy_gap": -1.875
+ },
+ {
+  "letter": "X",
+  "token": "0843e3fe324921eb3f6f8bdc5e6f51db76d68b7aee1f8181a929738ef4772e60",
+  "xy_gap": 4.25
+ },
+ {
+  "letter": "Y",
+  "token": "4f621b1bc5d5dc1a5366da0d5b57c90ef936ca817d8da7798d100f151953ecfb",
+  "xy_gap": -3.375
+ },
+ {
+  "letter": "X",
+  "token": "dcd68cdd32f4f41dbe9adcf6b549a743573885b700eb85e4d3e30336c55edd93",
+  "xy_gap": 4.75
+ },
+ {
+  "letter": "X",
+  "token": "2999e2f48bb6e0f288c3ad72e378f4c658dd898c929f8c34508365211afa547c",
+  "xy_gap": 3.125
+ },
+ {
+  "letter": "Y",
+  "token": "46c8f755e290a93b46192131a0fdaa3552e01fda89733ea28dc0a597b2634449",
+  "xy_gap": -3.125
+ },
+ {
+  "letter": "X",
+  "token": "d3f7d1e683fad954e325f369c15764680e03f04510b7028dfde745fa546ec7ef",
+  "xy_gap": 3.625
+ },
+ {
+  "letter": "Y",
+  "token": "e9d5dad44e3a38775cc6ed53c55b70ca92765b937dd9f1ab80dca966bfc4de2d",
+  "xy_gap": -1.75
+ },
+ {
+  "letter": "X",
+  "token": "7cc0f1bd61deb29d630d8ae4c1f497d8c724a3fea0822038dc4b43d79cd6a72b",
+  "xy_gap": 4.625
+ },
+ {
+  "letter": "X",
+  "token": "eee78501b9704091e7afc11018b014c29f111fd9e1410c25a71dcc6de51d512d",
+  "xy_gap": 6.0
+ },
+ {
+  "letter": "Y",
+  "token": "87e22d2bc0146f51f6ca37aebfdb168e9ce7383b5c2180dc50b2f0aa025e9457",
+  "xy_gap": -2.25
+ },
+ {
+  "letter": "X",
+  "token": "584b3236dc339c3f4f617efa9e8c95144abdf25d0e1fa1902e598d1742e122ca",
+  "xy_gap": 1.625
+ },
+ {
+  "letter": "Y",
+  "token": "e93b9c8cddd6044a760ded1cb4779704eca8ee3a4edaceec15ad68e6f6eba951",
+  "xy_gap": -4.25
+ },
+ {
+  "letter": "X",
+  "token": "606ff8ebf1f51c1530085f37da5b1e2a37b2cbfe3b6386ec87200d90a5fa3f07",
+  "xy_gap": 1.125
+ },
+ {
+  "letter": "Y",
+  "token": "298357236b5d70332643d1a4b72fd1eb97156886d388faa9e229836925cc6263",
+  "xy_gap": -1.0
+ },
+ {
+  "letter": "X",
+  "token": "e8de3d5f20e88c004c72b788eba28d062b2d520a55ad9b26b51207ae69a5db67",
+  "xy_gap": 1.5
+ },
+ {
+  "letter": "X",
+  "token": "f2ec7de98fbb58d0364be3454ec620196d0e24a9f744d9f42e2df90b8e4c8f90",
+  "xy_gap": 5.25
+ },
+ {
+  "letter": "X",
+  "token": "b3634c27ba7db5d7a25ab9888e40be412eb92f884877e45a5b0d2afae384d1ef",
+  "xy_gap": 3.25
+ },
+ {
+  "letter": "X",
+  "token": "18e8be62b0d660b08d383f86b82bb3095b0517d5ddce8512064eba731deb2efb",
+  "xy_gap": 3.75
+ },
+ {
+  "letter": "Y",
+  "token": "d436b20968bc81713d4bd4a69541b18a4df87834a7fc38be0d96face172da7b2",
+  "xy_gap": -2.75
+ },
+ {
+  "letter": "X",
+  "token": "4c07223e7f8c0893927101744e3326011fab238ea05718d9ad94806529f2e970",
+  "xy_gap": 5.75
+ },
+ {
+  "letter": "X",
+  "token": "f49aae66c58edafb13deb88c48865366b3e408a31bb6e239e2d9a162d77ace4a",
+  "xy_gap": 4.5
+ },
+ {
+  "letter": "X",
+  "token": "e5333fe0f5581ba6e6afd5a554318f115c063f25f1746ea104d59db3aae3a9b2",
+  "xy_gap": 1.125
+ },
+ {
+  "letter": "Y",
+  "token": "d365e295ae9670145ce8c62f010d3e9755a67b0848838bc10b16285327cab766",
+  "xy_gap": -1.875
+ },
+ {
+  "letter": "X",
+  "token": "2b603d3558680d5a7006c0d5cbe2c94a264aabea7c3f264c5203a904291ccd82",
+  "xy_gap": 5.625
+ },
+ {
+  "letter": "Y",
+  "token": "1b2c339a0bdc1f6173c9613ab5cdc13c8c09ba9375aa5654bc856f7fe55362fc",
+  "xy_gap": -6.0
+ },
+ {
+  "letter": "X",
+  "token": "d9789bde99f2c724114588c31156f015c2a060b3c7773f7aae1a0f7290231fdf",
+  "xy_gap": 2.625
+ },
+ {
+  "letter": "Y",
+  "token": "05b5f8b09470bec9c6b358a7bd604310f3216d608aab55d65aed924413806ea3",
+  "xy_gap": -1.125
+ },
+ {
+  "letter": "Y",
+  "token": "77c650b0bf0fa37a92fdcc089f1acdcdcaeab806507949dce8479434fa8f16e3",
+  "xy_gap": -0.5
+ },
+ {
+  "letter": "X",
+  "token": "38f271d0b8262816fecc8210a98e01658f312b0049afea5b0930a79d98dc6d12",
+  "xy_gap": 1.625
+ },
+ {
+  "letter": "X",
+  "token": "fcd1feb32986c34c2b1b5fdb2e05c76c0801f2d9e145c9de5bf388cb17e70386",
+  "xy_gap": 5.5
+ },
+ {
+  "letter": "X",
+  "token": "51a7505ea2e3c699a9ffb321cb9a6e12ef9f624ac87ed05fb673198f133df771",
+  "xy_gap": 3.875
+ },
+ {
+  "letter": "X",
+  "token": "3a559c64dd6f0edcd878b500fcbd30c2f4ff5e53e044584dd9685d47d13b60ab",
+  "xy_gap": 4.625
+ },
+ {
+  "letter": "X",
+  "token": "af2ed827f0739dcc70e85f05226cdebeacd3fd28049ff5ae5eced53c19d65e57",
+  "xy_gap": 6.0
+ },
+ {
+  "letter": "Y",
+  "token": "a970bed196cbd44a0ca47aeb16be45e2371a2a6f9fba05123808e3504b87b947",
+  "xy_gap": -0.25
+ },
+ {
+  "letter": "Y",
+  "token": "822950c95e8a9b4b9fde9194a055de9d47157c2e2d8bfebf45b7a0f5fbd9582f",
+  "xy_gap": -4.25
+ },
+ {
+  "letter": "Y",
+  "token": "a83b0613ca0267654fcc0f93baa4e81bd04c764bbbb3d615a3d9fdbf1cba03c6",
+  "xy_gap": -2.875
+ },
+ {
+  "letter": "Y",
+  "token": "765d015dcbff1f4ab9e274f5371e8836e0f4651291592811a247aa9faf8c92e0",
+  "xy_gap": -4.25
+ },
+ {
+  "letter": "Y",
+  "token": "42889707996d85ae3cb8fc6b68dd10ca2fc9b5a5bb5bb7cb6b58203c39f26bae",
+  "xy_gap": -1.0
+ },
+ {
+  "letter": "X",
+  "token": "6af293d026b29f508787f1565715da090146ac3f5e1ff0b6a9af0825191d90e0",
+  "xy_gap": 4.75
+ },
+ {
+  "letter": "X",
+  "token": "272044ae5c6e3be42f74f69016367449b562e792f62187531d138a621ee9dd9e",
+  "xy_gap": 1.5
+ },
+ {
+  "letter": "Y",
+  "token": "d79410e0d9ce15f70d89d2e2759ee849fec0d648a441b7f695f3e4aee422c7cd",
+  "xy_gap": -2.375
+ },
+ {
+  "letter": "X",
+  "token": "43f4b0867ddb706ff1dcb8233fafb66355dba14fd9891923d78e1e6e806a39c0",
+  "xy_gap": 2.0
+ },
+ {
+  "letter": "X",
+  "token": "534eeea20a793940e37e104c94c7d72d1d9626a5cc0dc5108ab7eb7820c6d70e",
+  "xy_gap": 0.625
+ },
+ {
+  "letter": "X",
+  "token": "37489d36ef757461c1898fed71c4f5fb3e15a7600e7cfe72f4620138d94524d2",
+  "xy_gap": 0.75
+ },
+ {
+  "letter": "X",
+  "token": "a2551ca79d4dafc950816ed281f6ea5df44d15e3c2ea52c7e8f7d38c6d0f9c88",
+  "xy_gap": 2.0
+ },
+ {
+  "letter": "Y",
+  "token": "52c4ef364d67a21a65b94fa535072bbe547938b5cdabb6f016920c0ad5732158",
+  "xy_gap": -4.625
+ },
+ {
+  "letter": "Y",
+  "token": "954c2ef79795de1d04240df39774acefd74d6c281dc7f843945a11eb4a0ce3be",
+  "xy_gap": -3.125
+ },
+ {
+  "letter": "Y",
+  "token": "c8ae7766b0ebc96c3a64eb9bf271cf092dece55af21ff8f04e94099fc39061b0",
+  "xy_gap": -0.25
+ },
+ {
+  "letter": "X",
+  "token": "5f802a99514ba3b8b35a28d6813efed2219f8bc10b48f1410f47428df60d26ea",
+  "xy_gap": 5.25
+ },
+ {
+  "letter": "X",
+  "token": "d47d701dec362c2877e19471eed420d3cdfeabb3430cec6b41c75ece58f3c729",
+  "xy_gap": 6.0
+ },
+ {
+  "letter": "X",
+  "token": "442f473c72aea22b85e25f1e541f97ee0978554234d427d76193064bea99cacc",
+  "xy_gap": 0.0
+ },
+ {
+  "letter": "X",
+  "token": "9f23fe96749db3766360ee96d013783def7f64d9eee183a94da520d4b03e5f81",
+  "xy_gap": 2.625
+ },
+ {
+  "letter": "Y",
+  "token": "aa092eec07d33f63d04802d69bc48f29e79dbcaa5d008c9a012d0594cca8053a",
+  "xy_gap": -5.125
+ },
+ {
+  "letter": "X",
+  "token": "c494d140a9bd5307fef46ebf09cb71720737d75e72c9e68fbf7c26818605d3b4",
+  "xy_gap": 0.375
+ },
+ {
+  "letter": "Y",
+  "token": "4d4b896d1f5414f749ae99148ea25eb8ee326b6fbc42e7b3847dafa93a504f29",
+  "xy_gap": -3.375
+ },
+ {
+  "letter": "X",
+  "token": "e03ac2a764906c7438a1be5e3fa75ba0d96215e8005f4cc848f7b6a9cbe90f03",
+  "xy_gap": 1.875
+ },
+ {
+  "letter": "Y",
+  "token": "24ec535f99d13e5793443682c797e7944adb1e3cdb9207f0b31085cdd06b3eec",
+  "xy_gap": -3.875
+ },
+ {
+  "letter": "Y",
+  "token": "c0013377137e8ad692ee7cc60e7955879af462739162c874444320289972bf7d",
+  "xy_gap": -3.25
+ },
+ {
+  "letter": "Y",
+  "token": "b019996f05e6ad5751bf2af42598293aa6393b98b753d91d4b55d3182554d373",
+  "xy_gap": -2.125
+ },
+ {
+  "letter": "Y",
+  "token": "560fb245e3f7dfced295a92efc26816602a02b4c363dfc898aa9b8b0509413b6",
+  "xy_gap": -3.25
+ },
+ {
+  "letter": "X",
+  "token": "836de809c83ac4df5809dca45654b4523787de0acde9bf2f607e98efc5a73b9f",
+  "xy_gap": 3.5
+ },
+ {
+  "letter": "X",
+  "token": "a10b33524d690a2d4c52e8dfc88c7071082935c1ba3a8d7a1b5ae2bd09bdd185",
+  "xy_gap": 2.625
+ },
+ {
+  "letter": "X",
+  "token": "9742de6358324fb2a1f2df879ed79d127492d2bef7b8737a9a25f65d667484f5",
+  "xy_gap": 4.375
+ },
+ {
+  "letter": "Y",
+  "token": "13624743eedfcd7abbbc94199f4cbe19b5dea273539190d8657103e77bb25072",
+  "xy_gap": -5.25
+ },
+ {
+  "letter": "X",
+  "token": "35f7e03c48318a7c91d7f5ccf86280f9146e187f7cd20f1987c1737eabfd2a73",
+  "xy_gap": 5.25
+ },
+ {
+  "letter": "X",
+  "token": "d8ca4399e1b987252df54d9b121a309594af27432639766a8450ff6c1c145b8c",
+  "xy_gap": 5.875
+ },
+ {
+  "letter": "Y",
+  "token": "761f617fb4e27fbada9855b14093b437c50195daac0125b0c338345c9079a08f",
+  "xy_gap": -2.125
+ },
+ {
+  "letter": "X",
+  "token": "127933ca99e3363650f279d9db0978048c28a71b9ea78e95d6e7fa1b74dbb3b2",
+  "xy_gap": 3.125
+ },
+ {
+  "letter": "Y",
+  "token": "628465d5afb0a04c938e171a1e60d2fb30bf0cd181d9be5f09c6d52d11a1d951",
+  "xy_gap": -2.0
+ },
+ {
+  "letter": "Y",
+  "token": "afabe95227c4c0dfc2602aaf41b735434a40a09962fa51e3228b763327f12995",
+  "xy_gap": -3.125
+ },
+ {
+  "letter": "X",
+  "token": "7c4efb382981bde890a19ba9f5788706a8b4e9d47422adf0e42f706811f867c5",
+  "xy_gap": 4.25
+ },
+ {
+  "letter": "Y",
+  "token": "f2153b013a6f02e1a51e6785c4b1a83dea9f05d722c7ac783c0caa8d4be85fa9",
+  "xy_gap": -2.125
+ },
+ {
+  "letter": "Y",
+  "token": "e79fedd82f904efcb3a98c700da9106e5ae9b101399638384aadf5a7aebc6b71",
+  "xy_gap": -4.75
+ },
+ {
+  "letter": "X",
+  "token": "219d877b07014949bed0c6ad3a1ebe8421ce33e7050ed814edbcf19f5934465b",
+  "xy_gap": 1.5
+ },
+ {
+  "letter": "Y",
+  "token": "32345a0fdd573c291aae898ce68ce5fd084d8558fe6d4fce895fa3b759003c4b",
+  "xy_gap": -4.875
+ },
+ {
+  "letter": "X",
+  "token": "1a2f645644920abf78d60759a13586624063cd329a4587f6495fc3f4b0240b04",
+  "xy_gap": 4.0
+ },
+ {
+  "letter": "X",
+  "token": "4e96fd760da4457620d4248df7465681c30d7ef81624cc6e1442551996c4f691",
+  "xy_gap": 2.875
+ },
+ {
+  "letter": "Y",
+  "token": "4493e957d344a75743ae28ce8fce54ae9a58dae0ce9ae547adc267cbf9f14a7c",
+  "xy_gap": -4.375
+ },
+ {
+  "letter": "Y",
+  "token": "d65668c89b0a44965c974fee590c083fa3159e7fa12fab8496414128a8dc19a7",
+  "xy_gap": -3.875
+ },
+ {
+  "letter": "Y",
+  "token": "98e0dca74b2a606ecd1ada722258c938012d6a799a8407f5b618d3fe4749ad0f",
+  "xy_gap": -3.75
+ },
+ {
+  "letter": "X",
+  "token": "c1efc44c391d03ef6429853a2c0d558c1ab1770c31beea6762d24d707a144015",
+  "xy_gap": 4.875
+ },
+ {
+  "letter": "X",
+  "token": "9e0ae3688d8c22055b1cf4199fea3e997718e2557514299f204812498447b830",
+  "xy_gap": 1.875
+ },
+ {
+  "letter": "Y",
+  "token": "57f0a19c2bb28da13bf2e77b83fc8b4eec6658e37cd7bc2e3c76b7b87ce0aa1c",
+  "xy_gap": -2.875
+ },
+ {
+  "letter": "X",
+  "token": "537069952e41a4dc2df7b00a2407ef8798fefbea179800c2d8bcea3bb9b2fcb1",
+  "xy_gap": 2.375
+ },
+ {
+  "letter": "Y",
+  "token": "91e9f6cbbc71fc8fe3ca7bd7e4b9b361faf3e92c335e8343ba87f1a1c1d94d05",
+  "xy_gap": -5.875
+ },
+ {
+  "letter": "Y",
+  "token": "7f38e22c0d288782581189c2a20345ff0b6473d3bd64a16a657b52f2de6d9da7",
+  "xy_gap": -5.75
+ },
+ {
+  "letter": "Y",
+  "token": "00cf02ec17232f80d7aa56972736a7ce785b8f05e7ff78f7b562e8be814ad6aa",
+  "xy_gap": -6.75
+ },
+ {
+  "letter": "X",
+  "token": "5fe21c1fc290114199924f46f40cce09e902f2e11659b95133d1ec9e375cf15c",
+  "xy_gap": 3.875
+ },
+ {
+  "letter": "X",
+  "token": "3e5beea1675fc7dff1a262afd3cce5d272900490cf7c235db80ac13fb52d8ab5",
+  "xy_gap": 2.375
+ },
+ {
+  "letter": "X",
+  "token": "d905e184148a620cb56336ad8613d1fc05998ee924f008dc5ae8eae783cffda0",
+  "xy_gap": 2.875
+ },
+ {
+  "letter": "X",
+  "token": "723d46c6391f683a16d66e79b2ce81caf6c5f46fd5264eeed9ff93f92be29806",
+  "xy_gap": 0.125
+ },
+ {
+  "letter": "Y",
+  "token": "daec4d3062c8968fc46fb655dbfb3659c948e25eec2e07105441162fedb6981c",
+  "xy_gap": -2.75
+ },
+ {
+  "letter": "Y",
+  "token": "6ef5af31c41524c7d7eb6da81807f612beeddbd06f8a113c5353080e74113f7f",
+  "xy_gap": -1.125
+ },
+ {
+  "letter": "Y",
+  "token": "7c3b2582de1507cb8ed249bf3c344f970251c32b58b542ad80b98f44fee0ed4e",
+  "xy_gap": -2.5
+ },
+ {
+  "letter": "X",
+  "token": "c69164f99065e929c17d5fcd19bab4d646de25a484ba4bd7086ac94de61f97ac",
+  "xy_gap": 4.125
+ },
+ {
+  "letter": "X",
+  "token": "6e7a6f63c7e3a174868ff921ce3a0de7749616825a86e9917f892c72a38a42fc",
+  "xy_gap": 5.25
+ },
+ {
+  "letter": "X",
+  "token": "c532536d99a753b4459ae9ea47fab91f9d038889101c9d3580b5a13d876a8ede",
+  "xy_gap": 3.375
+ },
+ {
+  "letter": "X",
+  "token": "c800c4fd97eee6c3ad5763a9c967253d671db3cdac5595c90de3b0f83eb5356b",
+  "xy_gap": 4.0
+ },
+ {
+  "letter": "X",
+  "token": "7ab4a71571ddd280aac11c4bc430b6d1bd730fb0101c19a58a99dc9d5500c617",
+  "xy_gap": 3.0
+ },
+ {
+  "letter": "Y",
+  "token": "e0d5851e81503546670611534fd06a6cfed9e217a9e2192226948500321edfcc",
+  "xy_gap": -3.5
+ },
+ {
+  "letter": "Y",
+  "token": "c93e5bb84d817afd091fe7e0cc362235c13da3aebe7a63f9fb5b0128157daba1",
+  "xy_gap": -2.375
+ },
+ {
+  "letter": "X",
+  "token": "4cc1f0575f8c6efdf2d07953440ddd5a88a0c3934a2f29b0d3bd09904ec3a145",
+  "xy_gap": 2.0
+ },
+ {
+  "letter": "Y",
+  "token": "482fcef691188dc055ceacaa9f120970a2f16240d972a86f5ae86a345d7dbbbd",
+  "xy_gap": -3.0
+ },
+ {
+  "letter": "X",
+  "token": "a88f5578bfaf72f2c2d32d0557968256a65fffb9d7fd239f27e991d0b52417d1",
+  "xy_gap": 5.0
+ },
+ {
+  "letter": "X",
+  "token": "02e5284d52d90878f4c8858ac54594eaf411528f62554573a2bccd126c77bc57",
+  "xy_gap": 6.125
+ },
+ {
+  "letter": "Y",
+  "token": "b7b5fb4369c4c5f7ab99a99edd5f6c4ce47c2b716cf8f0c4b3647a5dfe87ee51",
+  "xy_gap": -2.0
+ },
+ {
+  "letter": "X",
+  "token": "511e56a34fa08a7f15e5127d43c4595ae30097dfa5a443088e2dbd2379a876c7",
+  "xy_gap": 1.875
+ },
+ {
+  "letter": "Y",
+  "token": "b1c72a5fa1a3a25d9eb9624135da6c2311c56be1e110c037d0fa1f074bd9f9bc",
+  "xy_gap": -2.0
+ },
+ {
+  "letter": "X",
+  "token": "1a23be57c99b16ac23bf9526d7ac3882e3163ed7847da89d0b10e031c865bcac",
+  "xy_gap": 4.375
+ },
+ {
+  "letter": "Y",
+  "token": "d8b0995ef7ed998ca0c29e640dfd0a63440660a98a091112caaa61497c1ee194",
+  "xy_gap": -3.75
+ },
+ {
+  "letter": "Y",
+  "token": "b08cd58506461f40be9c39fe65264ff568377f7affb4168f764646b09599e98a",
+  "xy_gap": -2.25
+ },
+ {
+  "letter": "Y",
+  "token": "bbfda1e08d74ebea927b43ab4c52bf8bd7a39fb70ecc7908640729940dd0333c",
+  "xy_gap": -0.875
+ },
+ {
+  "letter": "Y",
+  "token": "4c668d6b39a7c18bdadd75ee9a0dd9f2932ac7a40f5209e63e0568a67f355ae3",
+  "xy_gap": -1.5
+ },
+ {
+  "letter": "X",
+  "token": "7f12f037292f3ff7332a63770d8d55f967f42577a2f608660f0099f4529e1075",
+  "xy_gap": 1.625
+ },
+ {
+  "letter": "Y",
+  "token": "54d041a4cfde8a0b40f420307b9a995271b239653d7a5daf3955f081cc10b580",
+  "xy_gap": -5.875
+ },
+ {
+  "letter": "X",
+  "token": "630f4f30fa460c0e63944c3d9c77d5b4dc356ef3c5c04e395d9f60a748fe2f38",
+  "xy_gap": 2.625
+ },
+ {
+  "letter": "Y",
+  "token": "144067e07d518ab13f324fd743d2fdfda188497e6529387deb280223cd40487b",
+  "xy_gap": -2.875
+ },
+ {
+  "letter": "X",
+  "token": "e83268e7ad36117a0108440bba01a3b990fe48ff6fecf21893ec102614ac508a",
+  "xy_gap": 0.0
+ },
+ {
+  "letter": "Y",
+  "token": "fa2e5750ab2504a29bc1eb856900f4c56163cefd8674adc986f2e4588e95fcbc",
+  "xy_gap": -2.0
+ },
+ {
+  "letter": "X",
+  "token": "e048923866932e5c94ecbdb40d5fb7e062f1b5e221e5e01a0b2076192f1964c4",
+  "xy_gap": 4.25
+ },
+ {
+  "letter": "X",
+  "token": "c97cb5e1b93938c2bbaa130521bd4467c9b84abe88eb511ffa427c3de353c449",
+  "xy_gap": 0.25
+ },
+ {
+  "letter": "X",
+  "token": "68038055bf66b45bdb994640d291a2c318733763c3ac694ba9b7c64a1b8ae1be",
+  "xy_gap": 5.375
+ },
+ {
+  "letter": "X",
+  "token": "b2c8b296a1fe10178fc79efe1593eea47c51335586d9e0d8b88817d2266b9a9d",
+  "xy_gap": 6.625
+ },
+ {
+  "letter": "X",
+  "token": "5d86b4030f51e5766366df14a5218b319f7f6e39da547754574e01e816164bfd",
+  "xy_gap": 5.625
+ },
+ {
+  "letter": "X",
+  "token": "daa080e8aeb04d3f691662ea29f0cbeb2357e6a05024973328ac6473dcc0d023",
+  "xy_gap": 6.625
+ },
+ {
+  "letter": "X",
+  "token": "84be3b54fcfe212b944c68997608186b3e91067bfbc3bf26c7fa28c3924cc9a3",
+  "xy_gap": 2.125
+ },
+ {
+  "letter": "Y",
+  "token": "4cb51c4a04060182ec77c15443443eb1f3be9853a78aa4ecc20da35fcfe69247",
+  "xy_gap": -3.375
+ },
+ {
+  "letter": "X",
+  "token": "6e584d29309aea231c531bc6a41d51ded9cd7907eefc770a19a051c8605e9253",
+  "xy_gap": 2.0
+ },
+ {
+  "letter": "Y",
+  "token": "43b3180d0188fc5c8f7ac07b5cbbf8c513b582e30bec7593940745f7849cad5f",
+  "xy_gap": -0.875
+ },
+ {
+  "letter": "X",
+  "token": "6ed6a3a0c856d5062975d7eae7a5287c60b5be8de3cd954ac11db0aacf04f7ee",
+  "xy_gap": 0.375
+ },
+ {
+  "letter": "X",
+  "token": "60c319f1948ccf0f443a3cf2b2a750061f314ed6303fbb2091de1b3a4faff84f",
+  "xy_gap": 0.25
+ },
+ {
+  "letter": "Y",
+  "token": "0a2aecff82cf41151928e17f62fd3025bf6356683dc863f4fd4b9e8c58899dab",
+  "xy_gap": -4.375
+ },
+ {
+  "letter": "Y",
+  "token": "ef494ffc84d3d97ebf917097e27b77c7d59293ed8926542e3303d0c226b986c3",
+  "xy_gap": -4.75
+ },
+ {
+  "letter": "Y",
+  "token": "958f1bf08c6df9d44cb9a1c2db92506cbdcebbf609c2b45d06d7a38cbffef971",
+  "xy_gap": -2.625
+ },
+ {
+  "letter": "Y",
+  "token": "d589d6eb78e32dd8d9bfece4135fdeea0c137985a610cfc53c4c97efbeacfe89",
+  "xy_gap": -4.25
+ },
+ {
+  "letter": "X",
+  "token": "2bf95bc6c59334269b81a742450c8f706bc94f488372833df88745911aae69cd",
+  "xy_gap": 1.125
+ },
+ {
+  "letter": "X",
+  "token": "16c0b863a3325aa5c50628daf18ab07461a09630481e52c77cba2dfeeb39923a",
+  "xy_gap": 3.375
+ },
+ {
+  "letter": "Y",
+  "token": "c8ea1536af2499fbfafecf822b30dd05bc812211143d9212e6c367946f86f0b0",
+  "xy_gap": -5.25
+ },
+ {
+  "letter": "Y",
+  "token": "19e0134cc9be1cfaae0281874b406b0f271c13d7b20bc628eb98cc6f1fae546c",
+  "xy_gap": -0.25
+ }
+]
