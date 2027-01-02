@@ -26,6 +26,7 @@ All attempts are included in accuracy. A house qualifies only after all eight ba
 | explicit | OLMo 3.1 32B | 88/128 | 0/16 | 67/128 | 304/512 | 248/256 | 41/256 | 208/256 | 57.4 [48.4, 66.4] |
 | explicit | Qwen3.8 27B | 99/128 | 0/16 | 75/128 | 354/512 | 256/256 | 25/256 | 231/256 | 75.4 [68.4, 81.6] |
 | fresh explicit | Gemma 4 31B | 219/256 | 8/32 | 204/256 | 906/1024 | 512/512 | 77/512 | 435/512 | 67.4 [61.3, 72.7] |
+| pilot calculate final | Mistral Small 3.2 24B | 23/32 | 0/4 | 27/32 | 116/128 | 63/64 | 47/64 | 16/64 | 11.4 [3.0, 25.0] |
 | pilot immediate | Mistral Small 3.2 24B | 19/32 | 0/4 | 16/32 | 86/128 | 62/64 | 18/64 | 34/64 | 46.5 [30.4, 58.1] |
 | pilot justify final | Mistral Small 3.2 24B | 12/32 | 0/4 | 13/32 | 65/128 | 61/64 | 0/64 | 61/64 | 71.9 [60.9, 82.8] |
 

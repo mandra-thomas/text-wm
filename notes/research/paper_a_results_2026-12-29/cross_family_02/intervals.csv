@@ -799,6 +799,70 @@ ms,explicit,immediate,both,all,16,excess_all,0.357421875,0.2421875,0.478515625,0
 ms,explicit,immediate,both,all,16,delta_E,0.17269405241935484,0.1037874412182275,0.24029800372221605,0,16,-0.0625,0.4201388888888889
 ms,explicit,immediate,both,all,16,balance,0.27425655241935487,0.12321670572463184,0.42647122809400695,0,16,-0.28125,0.7326388888888888
 ms,explicit,immediate,both,all,16,control_gap,0.36328125,0.2626953125,0.4580078125,0,16,-0.09375,0.640625
+ms,pilot,calculate final,table,all,4,bare,0.71875,0.65625,0.75,0,4,0.625,0.75
+ms,pilot,calculate final,table,all,4,filler,0.84375,0.75,0.9375,0,4,0.75,1.0
+ms,pilot,calculate final,table,all,4,unrelated,0.90625,0.859375,0.96875,0,4,0.84375,1.0
+ms,pilot,calculate final,table,all,4,relevant,0.8235294117647058,0.7236842105263158,0.953125,0,4,0.7,1.0
+ms,pilot,calculate final,table,all,4,agreement,0.984375,0.953125,1.0,0,4,0.9375,1.0
+ms,pilot,calculate final,table,all,4,conflict,0.734375,0.6875,0.78125,0,4,0.6875,0.8125
+ms,pilot,calculate final,table,all,4,E_bare,0.4375,0.3125,0.5,0,4,0.25,0.5
+ms,pilot,calculate final,table,all,4,E_bare_among_changes,0.8888888888888888,0.7857142857142857,1.0,0,4,0.75,1.0
+ms,pilot,calculate final,table,all,4,E_bare_complete,0.4375,0.3125,0.5,0,4,0.25,0.5
+ms,pilot,calculate final,table,all,4,E_filler,0.6875,0.5,0.875,0,4,0.5,1.0
+ms,pilot,calculate final,table,all,4,E_filler_among_changes,1.0,1.0,1.0,0,4,1.0,1.0
+ms,pilot,calculate final,table,all,4,E_filler_complete,0.6875,0.5,0.875,0,4,0.5,1.0
+ms,pilot,calculate final,table,all,4,E_unrelated,0.8125,0.71875,0.9375,0,4,0.6875,1.0
+ms,pilot,calculate final,table,all,4,E_unrelated_among_changes,1.0,1.0,1.0,0,4,1.0,1.0
+ms,pilot,calculate final,table,all,4,E_unrelated_complete,0.8125,0.71875,0.9375,0,4,0.6875,1.0
+ms,pilot,calculate final,table,all,4,E_relevant,0.6470588235294118,0.4473684210526316,0.90625,0,4,0.4,1.0
+ms,pilot,calculate final,table,all,4,E_relevant_among_changes,1.0,1.0,1.0,0,4,1.0,1.0
+ms,pilot,calculate final,table,all,4,E_relevant_complete,0.6666666666666666,0.4857142857142857,0.90625,0,4,0.4444444444444444,1.0
+ms,pilot,calculate final,table,all,4,N,0.234375,0.1875,0.28125,0,4,0.1875,0.3125
+ms,pilot,calculate final,table,all,4,N_among_changes,0.9411764705882353,0.8421052631578947,1.0,0,4,0.8,1.0
+ms,pilot,calculate final,table,all,4,N_complete,0.23809523809523808,0.1935483870967742,0.2857142857142857,0,4,0.1875,0.3125
+ms,pilot,calculate final,table,all,4,beta_E,0.7419354838709677,0.7,0.7903225806451613,0,4,0.6875,0.8125
+ms,pilot,calculate final,table,all,4,beta_N,0.22580645161290322,0.16666666666666666,0.28125,0,4,0.14285714285714285,0.3125
+ms,pilot,calculate final,table,all,4,beta_0,-0.03225806451612903,-0.10344827586206896,0.03125,0,4,-0.14285714285714285,0.0625
+ms,pilot,calculate final,table,all,4,beta_EN,0.0,-0.046875,0.046875,0,4,-0.0625,0.0625
+ms,pilot,calculate final,table,all,4,U,0.15625,0.046875,0.265625,0,4,0.0,0.3125
+ms,pilot,calculate final,table,all,4,U_all,0.15625,0.046875,0.265625,0,4,0.0,0.3125
+ms,pilot,calculate final,table,all,4,excess,0.11359126984126983,0.030225409836065587,0.25,0,4,0.020833333333333315,0.3125
+ms,pilot,calculate final,table,all,4,excess_all,0.109375,0.015625,0.25,0,4,0.0,0.3125
+ms,pilot,calculate final,table,all,4,delta_E,0.1654411764705882,-0.046875,0.34375,0,4,-0.1875,0.375
+ms,pilot,calculate final,table,all,4,balance,-0.4126838235294118,-0.640625,-0.25,0,4,-0.75,-0.21250000000000002
+ms,pilot,calculate final,table,all,4,control_gap,0.171875,0.0859375,0.2734375,0,4,0.0625,0.3125
+ms,pilot,calculate literal,table,all,4,bare,0.0,0.0,0.0,0,4,0.0,0.0
+ms,pilot,calculate literal,table,all,4,filler,0.0,0.0,0.0,0,4,0.0,0.0
+ms,pilot,calculate literal,table,all,4,unrelated,0.0,0.0,0.0,0,4,0.0,0.0
+ms,pilot,calculate literal,table,all,4,relevant,0.0,0.0,0.0,0,4,0.0,0.0
+ms,pilot,calculate literal,table,all,4,agreement,0.0,0.0,0.0,0,4,0.0,0.0
+ms,pilot,calculate literal,table,all,4,conflict,0.0,0.0,0.0,0,4,0.0,0.0
+ms,pilot,calculate literal,table,all,4,E_bare,0.0,0.0,0.0,0,4,0.0,0.0
+ms,pilot,calculate literal,table,all,4,E_bare_among_changes,,,,10000,0,,
+ms,pilot,calculate literal,table,all,4,E_bare_complete,,,,10000,0,,
+ms,pilot,calculate literal,table,all,4,E_filler,0.0,0.0,0.0,0,4,0.0,0.0
+ms,pilot,calculate literal,table,all,4,E_filler_among_changes,,,,10000,0,,
+ms,pilot,calculate literal,table,all,4,E_filler_complete,,,,10000,0,,
+ms,pilot,calculate literal,table,all,4,E_unrelated,0.0,0.0,0.0,0,4,0.0,0.0
+ms,pilot,calculate literal,table,all,4,E_unrelated_among_changes,,,,10000,0,,
+ms,pilot,calculate literal,table,all,4,E_unrelated_complete,,,,10000,0,,
+ms,pilot,calculate literal,table,all,4,E_relevant,0.0,0.0,0.0,0,4,0.0,0.0
+ms,pilot,calculate literal,table,all,4,E_relevant_among_changes,,,,10000,0,,
+ms,pilot,calculate literal,table,all,4,E_relevant_complete,,,,10000,0,,
+ms,pilot,calculate literal,table,all,4,N,0.0,0.0,0.0,0,4,0.0,0.0
+ms,pilot,calculate literal,table,all,4,N_among_changes,,,,10000,0,,
+ms,pilot,calculate literal,table,all,4,N_complete,,,,10000,0,,
+ms,pilot,calculate literal,table,all,4,beta_E,,,,10000,0,,
+ms,pilot,calculate literal,table,all,4,beta_N,,,,10000,0,,
+ms,pilot,calculate literal,table,all,4,beta_0,,,,10000,0,,
+ms,pilot,calculate literal,table,all,4,beta_EN,,,,10000,0,,
+ms,pilot,calculate literal,table,all,4,U,,,,10000,0,,
+ms,pilot,calculate literal,table,all,4,U_all,0.0,0.0,0.0,0,4,0.0,0.0
+ms,pilot,calculate literal,table,all,4,excess,,,,10000,0,,
+ms,pilot,calculate literal,table,all,4,excess_all,0.0,0.0,0.0,0,4,0.0,0.0
+ms,pilot,calculate literal,table,all,4,delta_E,0.0,0.0,0.0,0,4,0.0,0.0
+ms,pilot,calculate literal,table,all,4,balance,0.0,0.0,0.0,0,4,0.0,0.0
+ms,pilot,calculate literal,table,all,4,control_gap,0.0,0.0,0.0,0,4,0.0,0.0
 ms,pilot,immediate,table,all,4,bare,0.59375,0.53125,0.625,0,4,0.5,0.625
 ms,pilot,immediate,table,all,4,filler,0.5,0.40625,0.59375,0,4,0.375,0.625
 ms,pilot,immediate,table,all,4,unrelated,0.671875,0.625,0.7421875,0,4,0.625,0.78125

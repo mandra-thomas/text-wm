@@ -1,3 +1,7 @@
 model,sample,mode,reference,blocks,mean,low,high,empty,informative_blocks,minimum,maximum
+ms,pilot,calculate literal,immediate,4,-0.28125,-0.375,-0.1875,0,4,-0.375,-0.1875
+ms,pilot,calculate literal,justify literal,4,0.0,0.0,0.0,0,4,0.0,0.0
+ms,pilot,calculate final,immediate,4,0.453125,0.359375,0.53125,0,4,0.3125,0.5625
+ms,pilot,calculate final,justify final,4,0.734375,0.6875,0.78125,0,4,0.6875,0.8125
 ms,pilot,justify literal,immediate,4,-0.28125,-0.375,-0.1875,0,4,-0.375,-0.1875
 ms,pilot,justify final,immediate,4,-0.28125,-0.375,-0.1875,0,4,-0.375,-0.1875
