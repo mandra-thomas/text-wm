@@ -1,6 +1,6 @@
 # Does organizing evidence by code reduce interference?
 
-**New acquisition** covers 24,960 of 37,184 planned choices in 9 of 14 batches. Only complete verified batches enter the tables. The archival comparison is retrospective. The [frozen plan](plan.md) and [inventory](inventory.json) distinguish the new samples and the earlier Qwen materials.
+**New acquisition** covers 28,160 of 37,184 planned choices in 10 of 14 batches. Only complete verified batches enter the tables. The archival comparison is retrospective. The [frozen plan](plan.md) and [inventory](inventory.json) distinguish the new samples and the earlier Qwen materials.
 
 Each house has two possible cards. The more informative one can denote the target object or its competitor. The penalty is unrelated accuracy minus accuracy when the statistically better card names the competitor. A positive reduction means a smaller penalty when the two frequencies for each code appear together. Excess switching compares changes after exchanging relevant definitions with changes after exchanging unrelated ones. Effects are in percentage points with 95% paired house intervals.
 
@@ -89,6 +89,8 @@ Bare accuracy where choosing the larger occupied count fails, with a matched sym
 
 | Model | Display | Shortcut wrong | Shortcut right | Symmetric | Same strength asymmetric |
 |---|---|---:|---:|---:|---:|
+| Gemma 4 31B | State | 48.4 [37.5, 59.4] | 100.0 [100.0, 100.0] | 100.0 [100.0, 100.0] | 59.4 [56.2, 62.5] |
+| Gemma 4 31B | Code | 100.0 [100.0, 100.0] | 100.0 [100.0, 100.0] | 100.0 [100.0, 100.0] | 100.0 [100.0, 100.0] |
 | OLMo 3.1 32B | State | 25.0 [15.6, 37.5] | 71.9 [65.6, 75.0] | 53.1 [50.0, 59.4] | 46.9 [43.8, 50.0] |
 | OLMo 3.1 32B | Code | 4.7 [1.6, 6.2] | 100.0 [100.0, 100.0] | 81.2 [75.0, 93.8] | 50.0 [50.0, 50.0] |
 
@@ -96,6 +98,8 @@ On trials where the larger occupied count gives the wrong answer, the rows below
 
 | Model | Display | Bare | Unrelated | Conflict | Penalty |
 |---|---|---:|---:|---:|---:|
+| Gemma 4 31B | State | 48.4 [37.5, 59.4] | 35.9 [27.0, 48.0] | 0.0 [0.0, 0.0] | 35.9 [27.0, 48.0] |
+| Gemma 4 31B | Code | 100.0 [100.0, 100.0] | 100.0 [100.0, 100.0] | 96.1 [93.8, 98.4] | 3.9 [1.6, 6.2] |
 | OLMo 3.1 32B | State | 25.0 [15.6, 37.5] | 34.8 [27.7, 41.4] | 0.0 [0.0, 0.0] | 34.8 [27.7, 41.4] |
 | OLMo 3.1 32B | Code | 4.7 [1.6, 6.2] | 19.1 [14.1, 24.6] | 2.3 [0.0, 4.7] | 16.8 [14.1, 19.5] |
 

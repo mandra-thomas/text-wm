@@ -1,4 +1,12 @@
 model,display,fixed,value,pairs,invalid,same,correct,reverse
+gemma,0,a,4,16,0,12,4,0
+gemma,0,a,16,16,0,14,2,0
+gemma,0,b,4,16,0,2,14,0
+gemma,0,b,16,16,0,5,11,0
+gemma,1,a,4,16,0,0,16,0
+gemma,1,a,16,16,0,0,16,0
+gemma,1,b,4,16,0,0,16,0
+gemma,1,b,16,16,0,0,16,0
 ol,0,a,4,16,0,15,0,1
 ol,0,a,16,16,0,15,0,1
 ol,0,b,4,16,0,16,0,0
