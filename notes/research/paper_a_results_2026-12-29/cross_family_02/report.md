@@ -29,6 +29,7 @@ All attempts are included in accuracy. A house qualifies only after all eight ba
 | pilot calculate final | Mistral Small 3.2 24B | 23/32 | 0/4 | 27/32 | 116/128 | 63/64 | 47/64 | 16/64 | 11.4 [3.0, 25.0] |
 | pilot immediate | Mistral Small 3.2 24B | 19/32 | 0/4 | 16/32 | 86/128 | 62/64 | 18/64 | 34/64 | 46.5 [30.4, 58.1] |
 | pilot justify final | Mistral Small 3.2 24B | 12/32 | 0/4 | 13/32 | 65/128 | 61/64 | 0/64 | 61/64 | 71.9 [60.9, 82.8] |
+| pilot calculate final | OLMo 3.1 32B | 25/32 | 0/4 | 18/32 | 86/128 | 51/64 | 22/64 | 25/64 | 26.5 [11.8, 38.3] |
 | pilot immediate | OLMo 3.1 32B | 22/32 | 0/4 | 17/32 | 75/128 | 63/64 | 16/64 | 47/64 | 40.6 [34.4, 43.8] |
 | pilot justify final | OLMo 3.1 32B | 23/32 | 0/4 | 23/32 | 84/128 | 63/64 | 6/64 | 55/64 | 67.6 [40.6, 88.5] |
 
