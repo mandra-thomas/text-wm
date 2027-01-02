@@ -2,3 +2,12 @@ model,sample,mode,format,question,heading,subset,blocks,bare_n,bare_correct,bare
 ms,original,immediate,table,q2,neutral,all,16,128,87,9,26,2,28,8,86,41,54,27,19,256,220,78,137,2,76,31,10,3,8,512,394,7,256,47,6,128,87,4,16,0,0,0,0
 ms,original,immediate,table,q2,neutral,strict,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 ms,original,immediate,table,q2,neutral,strict_unrelated,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+ms,original,immediate,table,q4,neutral,all,16,128,68,11,8,0,47,9,105,41,58,41,12,256,222,76,146,0,76,32,2,2,0,512,326,7,256,32,6,128,70,17,16,0,0,0,0
+ms,original,immediate,table,q4,neutral,strict,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+ms,original,immediate,table,q4,neutral,strict_unrelated,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+ol,original,immediate,table,q2,neutral,all,16,128,82,0,18,0,46,0,90,86,72,28,26,256,255,7,248,0,7,1,0,0,0,512,295,0,256,77,0,128,71,0,16,0,0,0,0
+ol,original,immediate,table,q2,neutral,strict,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+ol,original,immediate,table,q2,neutral,strict_unrelated,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+ol,original,immediate,table,q4,neutral,all,16,128,83,0,19,0,45,0,73,101,59,17,39,256,253,10,243,0,10,3,0,0,0,512,278,0,256,56,0,128,69,0,16,0,0,0,0
+ol,original,immediate,table,q4,neutral,strict,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+ol,original,immediate,table,q4,neutral,strict_unrelated,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
