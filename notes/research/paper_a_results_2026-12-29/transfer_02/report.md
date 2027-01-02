@@ -47,6 +47,8 @@ Across all 1,600 code-grouped pilot decisions, leaving one house out at a time g
 
 - OLMo 3.1 32B grouped by state — 46/64 versus 16/64 when the occupied shortcut agrees versus disagrees with the better code.
 - OLMo 3.1 32B grouped by code — 64/64 versus 3/64 when the occupied shortcut agrees versus disagrees with the better code.
+- Gemma 4 31B grouped by state — 64/64 versus 31/64 when the occupied shortcut agrees versus disagrees with the better code.
+- Gemma 4 31B grouped by code — 64/64 versus 64/64 when the occupied shortcut agrees versus disagrees with the better code.
 
 On the independent 16-house rate test, 256 choices separated occupied from marginal frequency. OLMo chose the larger occupied count 190 times and greater marginal frequency 66 times, with 0 invalid. The paired difference was 48.4 [40.6, 57.0] points.
 

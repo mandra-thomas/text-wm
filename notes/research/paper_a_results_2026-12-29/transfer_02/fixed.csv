@@ -1,4 +1,12 @@
 study,model,display,field,value,pairs,both,neither,unchanged,invalid
+rates,gemma,state,a,4,16,4,0,12,0
+rates,gemma,state,a,16,16,2,0,14,0
+rates,gemma,state,b,4,16,14,0,2,0
+rates,gemma,state,b,16,16,11,0,5,0
+rates,gemma,code,a,4,16,16,0,0,0
+rates,gemma,code,a,16,16,16,0,0,0
+rates,gemma,code,b,4,16,16,0,0,0
+rates,gemma,code,b,16,16,16,0,0,0
 rates,ol,state,a,4,16,0,1,15,0
 rates,ol,state,a,16,16,0,1,15,0
 rates,ol,state,b,4,16,0,0,16,0

@@ -1,4 +1,12 @@
 study,model,display,group,attempts,correct,n,estimate,low,high
+rates,gemma,state,aligned,64,64,4,1.0,1.0,1.0
+rates,gemma,state,opposed,64,31,4,0.484375,0.375,0.59375
+rates,gemma,state,equal_strength_asym,64,38,4,0.59375,0.5625,0.625
+rates,gemma,state,equal_strength_sym,32,32,4,1.0,1.0,1.0
+rates,gemma,code,aligned,64,64,4,1.0,1.0,1.0
+rates,gemma,code,opposed,64,64,4,1.0,1.0,1.0
+rates,gemma,code,equal_strength_asym,64,64,4,1.0,1.0,1.0
+rates,gemma,code,equal_strength_sym,32,32,4,1.0,1.0,1.0
 rates,ol,state,aligned,64,46,4,0.71875,0.65625,0.75
 rates,ol,state,opposed,64,16,4,0.25,0.15625,0.375
 rates,ol,state,equal_strength_asym,64,30,4,0.46875,0.4375,0.5
