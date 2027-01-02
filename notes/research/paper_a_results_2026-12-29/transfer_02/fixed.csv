@@ -1,0 +1,9 @@
+study,model,display,field,value,pairs,both,neither,unchanged,invalid
+rates,ol,state,a,4,16,0,1,15,0
+rates,ol,state,a,16,16,0,1,15,0
+rates,ol,state,b,4,16,0,0,16,0
+rates,ol,state,b,16,16,1,1,14,0
+rates,ol,code,a,4,16,0,0,16,0
+rates,ol,code,a,16,16,0,0,16,0
+rates,ol,code,b,4,16,2,0,14,0
+rates,ol,code,b,16,16,1,0,15,0

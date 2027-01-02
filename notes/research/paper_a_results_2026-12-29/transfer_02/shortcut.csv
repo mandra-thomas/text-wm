@@ -1,0 +1,9 @@
+study,model,display,group,attempts,correct,n,estimate,low,high
+rates,ol,state,aligned,64,46,4,0.71875,0.65625,0.75
+rates,ol,state,opposed,64,16,4,0.25,0.15625,0.375
+rates,ol,state,equal_strength_asym,64,30,4,0.46875,0.4375,0.5
+rates,ol,state,equal_strength_sym,32,17,4,0.53125,0.5,0.59375
+rates,ol,code,aligned,64,64,4,1.0,1.0,1.0
+rates,ol,code,opposed,64,3,4,0.046875,0.015625,0.0625
+rates,ol,code,equal_strength_asym,64,32,4,0.5,0.5,0.5
+rates,ol,code,equal_strength_sym,32,26,4,0.8125,0.75,0.9375

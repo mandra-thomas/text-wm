@@ -1,0 +1,29 @@
+[
+ {
+  "count": 3456,
+  "manifest": "e2c8f3f31ef86009bca5fcab93e05fd16bcc9948d26c6ca40244362065b2668f",
+  "model": "meta-llama/Llama-3.3-70B-Instruct",
+  "ordered_tokens": "7f357ab9a6b90fafd8263dd5b1a7c8539ac7a799a3bdc29244a44a46860d35cd",
+  "precision": "bf16",
+  "revision": "6f6073b423013f6a7d4d9f39144961bfbfbc386b",
+  "snapshot": "da72be1fd2f8619612b3058d53c75800d41f7120ee4a6f00b974c8c455d6bc6c"
+ },
+ {
+  "count": 5120,
+  "manifest": "9c5a9a26463654f9a19e11c84dbc13f890aa426a3834ff36c10973a454426127",
+  "model": "meta-llama/Llama-3.3-70B-Instruct",
+  "ordered_tokens": "9e1855fe9a9db8d6fee4093d4e8a113a7ffc233d9a5ba197f0fdecb4dc10e850",
+  "precision": "bf16",
+  "revision": "6f6073b423013f6a7d4d9f39144961bfbfbc386b",
+  "snapshot": "da72be1fd2f8619612b3058d53c75800d41f7120ee4a6f00b974c8c455d6bc6c"
+ },
+ {
+  "count": 1024,
+  "manifest": "afa4ad401298e62403153c079c1067a7381467cb0c976b4547faf963c18b6775",
+  "model": "allenai/Olmo-3.1-32B-Instruct",
+  "ordered_tokens": "c9240e3fe1f6066b12f43565b7907c6442bfb4f93f6b8fbc63d0bf5819fbe103",
+  "precision": "bf16",
+  "revision": "ac0587e4a7744a551c059d8cd17ba220bc940dae",
+  "snapshot": "c34ebf4e6d665b325eb817e5e7b3639b89f88dd4a1b2f4022ba4e7a798990b63"
+ }
+]

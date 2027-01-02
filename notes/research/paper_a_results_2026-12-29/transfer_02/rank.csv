@@ -1,0 +1,263 @@
+study,model,display,training,method,terms,columns,rank,min_train_rank,validation
+original,ol,state,same_display,evidence,E,2,2,2,leave_house_out
+original,ol,state,same_display,additive,E m l x d,6,6,6,leave_house_out
+original,ol,state,same_display,direction,r m l x d,6,6,6,leave_house_out
+original,ol,state,same_display,no_name,E l x d,5,5,5,leave_house_out
+original,ol,state,same_display,no_listing,E m x d,5,5,5,leave_house_out
+original,ol,state,same_display,no_letter,E m l d,5,5,5,leave_house_out
+original,ol,state,same_display,conflict_position,E m l x d conflict_first,7,7,7,leave_house_out
+original,ol,state,no_conflict,additive,E m l x d,6,6,6,leave_house_out
+original,ol,state,other_display,additive,E m l x d,6,6,6,leave_house_out
+original,ol,state,pooled_displays,additive,E m l x d,6,6,6,leave_house_out
+original,ol,state,pickup_to_presence,additive,E m l x d,6,6,6,leave_house_out
+pickup,ol,pickup,presence_to_pickup,additive,E m l x d,6,6,6,leave_house_out
+original,ol,code,same_display,evidence,E,2,2,2,leave_house_out
+original,ol,code,same_display,additive,E m l x d,6,6,6,leave_house_out
+original,ol,code,same_display,direction,r m l x d,6,6,6,leave_house_out
+original,ol,code,same_display,no_name,E l x d,5,5,5,leave_house_out
+original,ol,code,same_display,no_listing,E m x d,5,5,5,leave_house_out
+original,ol,code,same_display,no_letter,E m l d,5,5,5,leave_house_out
+original,ol,code,same_display,conflict_position,E m l x d conflict_first,7,7,7,leave_house_out
+original,ol,code,no_conflict,additive,E m l x d,6,6,6,leave_house_out
+original,ol,code,other_display,additive,E m l x d,6,6,6,leave_house_out
+original,ol,code,pooled_displays,additive,E m l x d,6,6,6,leave_house_out
+original,ms,state,same_display,evidence,E,2,2,2,leave_house_out
+original,ms,state,same_display,additive,E m l x d,6,6,6,leave_house_out
+original,ms,state,same_display,direction,r m l x d,6,6,6,leave_house_out
+original,ms,state,same_display,no_name,E l x d,5,5,5,leave_house_out
+original,ms,state,same_display,no_listing,E m x d,5,5,5,leave_house_out
+original,ms,state,same_display,no_letter,E m l d,5,5,5,leave_house_out
+original,ms,state,same_display,conflict_position,E m l x d conflict_first,7,7,7,leave_house_out
+original,ms,state,no_conflict,additive,E m l x d,6,6,6,leave_house_out
+original,ms,state,other_display,additive,E m l x d,6,6,6,leave_house_out
+original,ms,state,pooled_displays,additive,E m l x d,6,6,6,leave_house_out
+original,ms,state,pickup_to_presence,additive,E m l x d,6,6,6,leave_house_out
+pickup,ms,pickup,presence_to_pickup,additive,E m l x d,6,6,6,leave_house_out
+original,ms,code,same_display,evidence,E,2,2,2,leave_house_out
+original,ms,code,same_display,additive,E m l x d,6,6,6,leave_house_out
+original,ms,code,same_display,direction,r m l x d,6,6,6,leave_house_out
+original,ms,code,same_display,no_name,E l x d,5,5,5,leave_house_out
+original,ms,code,same_display,no_listing,E m x d,5,5,5,leave_house_out
+original,ms,code,same_display,no_letter,E m l d,5,5,5,leave_house_out
+original,ms,code,same_display,conflict_position,E m l x d conflict_first,7,7,7,leave_house_out
+original,ms,code,no_conflict,additive,E m l x d,6,6,6,leave_house_out
+original,ms,code,other_display,additive,E m l x d,6,6,6,leave_house_out
+original,ms,code,pooled_displays,additive,E m l x d,6,6,6,leave_house_out
+original,gemma,state,same_display,evidence,E,2,2,2,leave_house_out
+original,gemma,state,same_display,additive,E m l x d,6,6,6,leave_house_out
+original,gemma,state,same_display,direction,r m l x d,6,6,6,leave_house_out
+original,gemma,state,same_display,no_name,E l x d,5,5,5,leave_house_out
+original,gemma,state,same_display,no_listing,E m x d,5,5,5,leave_house_out
+original,gemma,state,same_display,no_letter,E m l d,5,5,5,leave_house_out
+original,gemma,state,same_display,conflict_position,E m l x d conflict_first,7,7,7,leave_house_out
+original,gemma,state,no_conflict,additive,E m l x d,6,6,6,leave_house_out
+original,gemma,state,other_display,additive,E m l x d,6,6,6,leave_house_out
+original,gemma,state,pooled_displays,additive,E m l x d,6,6,6,leave_house_out
+original,gemma,state,pickup_to_presence,additive,E m l x d,6,6,6,leave_house_out
+pickup,gemma,pickup,presence_to_pickup,additive,E m l x d,6,6,6,leave_house_out
+original,gemma,code,same_display,evidence,E,2,2,2,leave_house_out
+original,gemma,code,same_display,additive,E m l x d,6,6,6,leave_house_out
+original,gemma,code,same_display,direction,r m l x d,6,6,6,leave_house_out
+original,gemma,code,same_display,no_name,E l x d,5,5,5,leave_house_out
+original,gemma,code,same_display,no_listing,E m x d,5,5,5,leave_house_out
+original,gemma,code,same_display,no_letter,E m l d,5,5,5,leave_house_out
+original,gemma,code,same_display,conflict_position,E m l x d conflict_first,7,7,7,leave_house_out
+original,gemma,code,no_conflict,additive,E m l x d,6,6,6,leave_house_out
+original,gemma,code,other_display,additive,E m l x d,6,6,6,leave_house_out
+original,gemma,code,pooled_displays,additive,E m l x d,6,6,6,leave_house_out
+original,qwen,state,same_display,evidence,E,2,2,2,leave_house_out
+original,qwen,state,same_display,additive,E m l x d,6,6,6,leave_house_out
+original,qwen,state,same_display,direction,r m l x d,6,6,6,leave_house_out
+original,qwen,state,same_display,no_name,E l x d,5,5,5,leave_house_out
+original,qwen,state,same_display,no_listing,E m x d,5,5,5,leave_house_out
+original,qwen,state,same_display,no_letter,E m l d,5,5,5,leave_house_out
+original,qwen,state,same_display,conflict_position,E m l x d conflict_first,7,7,7,leave_house_out
+original,qwen,state,no_conflict,additive,E m l x d,6,6,6,leave_house_out
+original,qwen,state,other_display,additive,E m l x d,6,6,6,leave_house_out
+original,qwen,state,pooled_displays,additive,E m l x d,6,6,6,leave_house_out
+original,qwen,state,pickup_to_presence,additive,E m l x d,6,6,6,leave_house_out
+pickup,qwen,pickup,presence_to_pickup,additive,E m l x d,6,6,6,leave_house_out
+original,qwen,code,same_display,evidence,E,2,2,2,leave_house_out
+original,qwen,code,same_display,additive,E m l x d,6,6,6,leave_house_out
+original,qwen,code,same_display,direction,r m l x d,6,6,6,leave_house_out
+original,qwen,code,same_display,no_name,E l x d,5,5,5,leave_house_out
+original,qwen,code,same_display,no_listing,E m x d,5,5,5,leave_house_out
+original,qwen,code,same_display,no_letter,E m l d,5,5,5,leave_house_out
+original,qwen,code,same_display,conflict_position,E m l x d conflict_first,7,7,7,leave_house_out
+original,qwen,code,no_conflict,additive,E m l x d,6,6,6,leave_house_out
+original,qwen,code,other_display,additive,E m l x d,6,6,6,leave_house_out
+original,qwen,code,pooled_displays,additive,E m l x d,6,6,6,leave_house_out
+pickup,gemma,pickup,same_display,evidence,E,2,2,2,leave_house_out
+pickup,gemma,pickup,same_display,additive,E m l x d,6,6,6,leave_house_out
+pickup,gemma,pickup,same_display,direction,r m l x d,6,6,6,leave_house_out
+pickup,gemma,pickup,same_display,no_name,E l x d,5,5,5,leave_house_out
+pickup,gemma,pickup,same_display,no_listing,E m x d,5,5,5,leave_house_out
+pickup,gemma,pickup,same_display,no_letter,E m l d,5,5,5,leave_house_out
+pickup,gemma,pickup,same_display,conflict_position,E m l x d conflict_first,7,7,7,leave_house_out
+pickup,gemma,pickup,no_conflict,additive,E m l x d,6,6,6,leave_house_out
+pickup,qwen,pickup,same_display,evidence,E,2,2,2,leave_house_out
+pickup,qwen,pickup,same_display,additive,E m l x d,6,6,6,leave_house_out
+pickup,qwen,pickup,same_display,direction,r m l x d,6,6,6,leave_house_out
+pickup,qwen,pickup,same_display,no_name,E l x d,5,5,5,leave_house_out
+pickup,qwen,pickup,same_display,no_listing,E m x d,5,5,5,leave_house_out
+pickup,qwen,pickup,same_display,no_letter,E m l d,5,5,5,leave_house_out
+pickup,qwen,pickup,same_display,conflict_position,E m l x d conflict_first,7,7,7,leave_house_out
+pickup,qwen,pickup,no_conflict,additive,E m l x d,6,6,6,leave_house_out
+pickup,ms,pickup,same_display,evidence,E,2,2,2,leave_house_out
+pickup,ms,pickup,same_display,additive,E m l x d,6,6,6,leave_house_out
+pickup,ms,pickup,same_display,direction,r m l x d,6,6,6,leave_house_out
+pickup,ms,pickup,same_display,no_name,E l x d,5,5,5,leave_house_out
+pickup,ms,pickup,same_display,no_listing,E m x d,5,5,5,leave_house_out
+pickup,ms,pickup,same_display,no_letter,E m l d,5,5,5,leave_house_out
+pickup,ms,pickup,same_display,conflict_position,E m l x d conflict_first,7,7,7,leave_house_out
+pickup,ms,pickup,no_conflict,additive,E m l x d,6,6,6,leave_house_out
+pickup,ol,pickup,same_display,evidence,E,2,2,2,leave_house_out
+pickup,ol,pickup,same_display,additive,E m l x d,6,6,6,leave_house_out
+pickup,ol,pickup,same_display,direction,r m l x d,6,6,6,leave_house_out
+pickup,ol,pickup,same_display,no_name,E l x d,5,5,5,leave_house_out
+pickup,ol,pickup,same_display,no_listing,E m x d,5,5,5,leave_house_out
+pickup,ol,pickup,same_display,no_letter,E m l d,5,5,5,leave_house_out
+pickup,ol,pickup,same_display,conflict_position,E m l x d conflict_first,7,7,7,leave_house_out
+pickup,ol,pickup,no_conflict,additive,E m l x d,6,6,6,leave_house_out
+pickup,DeepSeek-V4-Pro,pickup,same_display,evidence,E,2,2,2,leave_house_out
+pickup,DeepSeek-V4-Pro,pickup,same_display,additive,E m l x d,6,6,6,leave_house_out
+pickup,DeepSeek-V4-Pro,pickup,same_display,direction,r m l x d,6,6,6,leave_house_out
+pickup,DeepSeek-V4-Pro,pickup,same_display,no_name,E l x d,5,5,5,leave_house_out
+pickup,DeepSeek-V4-Pro,pickup,same_display,no_listing,E m x d,5,5,5,leave_house_out
+pickup,DeepSeek-V4-Pro,pickup,same_display,no_letter,E m l d,5,5,5,leave_house_out
+pickup,DeepSeek-V4-Pro,pickup,same_display,conflict_position,E m l x d conflict_first,7,7,7,leave_house_out
+pickup,DeepSeek-V4-Pro,pickup,no_conflict,additive,E m l x d,6,6,6,leave_house_out
+confirmation,gemma,code,same_display,evidence,E,2,2,2,leave_house_out
+confirmation,gemma,code,same_display,additive,E m l x d,6,6,6,leave_house_out
+confirmation,gemma,code,same_display,direction,r m l x d,6,6,6,leave_house_out
+confirmation,gemma,code,same_display,no_name,E l x d,5,5,5,leave_house_out
+confirmation,gemma,code,same_display,no_listing,E m x d,5,5,5,leave_house_out
+confirmation,gemma,code,same_display,no_letter,E m l d,5,5,5,leave_house_out
+confirmation,gemma,code,same_display,conflict_position,E m l x d conflict_first,7,7,7,leave_house_out
+confirmation,gemma,code,no_conflict,additive,E m l x d,6,6,6,leave_house_out
+confirmation,gemma,code,other_display,additive,E m l x d,6,6,6,leave_house_out
+confirmation,gemma,code,pooled_displays,additive,E m l x d,6,6,6,leave_house_out
+confirmation,gemma,state,same_display,evidence,E,2,2,2,leave_house_out
+confirmation,gemma,state,same_display,additive,E m l x d,6,6,6,leave_house_out
+confirmation,gemma,state,same_display,direction,r m l x d,6,6,6,leave_house_out
+confirmation,gemma,state,same_display,no_name,E l x d,5,5,5,leave_house_out
+confirmation,gemma,state,same_display,no_listing,E m x d,5,5,5,leave_house_out
+confirmation,gemma,state,same_display,no_letter,E m l d,5,5,5,leave_house_out
+confirmation,gemma,state,same_display,conflict_position,E m l x d conflict_first,7,7,7,leave_house_out
+confirmation,gemma,state,no_conflict,additive,E m l x d,6,6,6,leave_house_out
+confirmation,gemma,state,other_display,additive,E m l x d,6,6,6,leave_house_out
+confirmation,gemma,state,pooled_displays,additive,E m l x d,6,6,6,leave_house_out
+confirmation,qwen,code,same_display,evidence,E,2,2,2,leave_house_out
+confirmation,qwen,code,same_display,additive,E m l x d,6,6,6,leave_house_out
+confirmation,qwen,code,same_display,direction,r m l x d,6,6,6,leave_house_out
+confirmation,qwen,code,same_display,no_name,E l x d,5,5,5,leave_house_out
+confirmation,qwen,code,same_display,no_listing,E m x d,5,5,5,leave_house_out
+confirmation,qwen,code,same_display,no_letter,E m l d,5,5,5,leave_house_out
+confirmation,qwen,code,same_display,conflict_position,E m l x d conflict_first,7,7,7,leave_house_out
+confirmation,qwen,code,no_conflict,additive,E m l x d,6,6,6,leave_house_out
+confirmation,qwen,code,other_display,additive,E m l x d,6,6,6,leave_house_out
+confirmation,qwen,code,pooled_displays,additive,E m l x d,6,6,6,leave_house_out
+confirmation,qwen,state,same_display,evidence,E,2,2,2,leave_house_out
+confirmation,qwen,state,same_display,additive,E m l x d,6,6,6,leave_house_out
+confirmation,qwen,state,same_display,direction,r m l x d,6,6,6,leave_house_out
+confirmation,qwen,state,same_display,no_name,E l x d,5,5,5,leave_house_out
+confirmation,qwen,state,same_display,no_listing,E m x d,5,5,5,leave_house_out
+confirmation,qwen,state,same_display,no_letter,E m l d,5,5,5,leave_house_out
+confirmation,qwen,state,same_display,conflict_position,E m l x d conflict_first,7,7,7,leave_house_out
+confirmation,qwen,state,no_conflict,additive,E m l x d,6,6,6,leave_house_out
+confirmation,qwen,state,other_display,additive,E m l x d,6,6,6,leave_house_out
+confirmation,qwen,state,pooled_displays,additive,E m l x d,6,6,6,leave_house_out
+confirmation,ms,code,same_display,evidence,E,2,2,2,leave_house_out
+confirmation,ms,code,same_display,additive,E m l x d,6,6,6,leave_house_out
+confirmation,ms,code,same_display,direction,r m l x d,6,6,6,leave_house_out
+confirmation,ms,code,same_display,no_name,E l x d,5,5,5,leave_house_out
+confirmation,ms,code,same_display,no_listing,E m x d,5,5,5,leave_house_out
+confirmation,ms,code,same_display,no_letter,E m l d,5,5,5,leave_house_out
+confirmation,ms,code,same_display,conflict_position,E m l x d conflict_first,7,7,7,leave_house_out
+confirmation,ms,code,no_conflict,additive,E m l x d,6,6,6,leave_house_out
+confirmation,ms,code,other_display,additive,E m l x d,6,6,6,leave_house_out
+confirmation,ms,code,pooled_displays,additive,E m l x d,6,6,6,leave_house_out
+confirmation,ms,state,same_display,evidence,E,2,2,2,leave_house_out
+confirmation,ms,state,same_display,additive,E m l x d,6,6,6,leave_house_out
+confirmation,ms,state,same_display,direction,r m l x d,6,6,6,leave_house_out
+confirmation,ms,state,same_display,no_name,E l x d,5,5,5,leave_house_out
+confirmation,ms,state,same_display,no_listing,E m x d,5,5,5,leave_house_out
+confirmation,ms,state,same_display,no_letter,E m l d,5,5,5,leave_house_out
+confirmation,ms,state,same_display,conflict_position,E m l x d conflict_first,7,7,7,leave_house_out
+confirmation,ms,state,no_conflict,additive,E m l x d,6,6,6,leave_house_out
+confirmation,ms,state,other_display,additive,E m l x d,6,6,6,leave_house_out
+confirmation,ms,state,pooled_displays,additive,E m l x d,6,6,6,leave_house_out
+confirmation,ol,code,same_display,evidence,E,2,2,2,leave_house_out
+confirmation,ol,code,same_display,additive,E m l x d,6,6,6,leave_house_out
+confirmation,ol,code,same_display,direction,r m l x d,6,6,6,leave_house_out
+confirmation,ol,code,same_display,no_name,E l x d,5,5,5,leave_house_out
+confirmation,ol,code,same_display,no_listing,E m x d,5,5,5,leave_house_out
+confirmation,ol,code,same_display,no_letter,E m l d,5,5,5,leave_house_out
+confirmation,ol,code,same_display,conflict_position,E m l x d conflict_first,7,7,7,leave_house_out
+confirmation,ol,code,no_conflict,additive,E m l x d,6,6,6,leave_house_out
+confirmation,ol,code,other_display,additive,E m l x d,6,6,6,leave_house_out
+confirmation,ol,code,pooled_displays,additive,E m l x d,6,6,6,leave_house_out
+confirmation,ol,state,same_display,evidence,E,2,2,2,leave_house_out
+confirmation,ol,state,same_display,additive,E m l x d,6,6,6,leave_house_out
+confirmation,ol,state,same_display,direction,r m l x d,6,6,6,leave_house_out
+confirmation,ol,state,same_display,no_name,E l x d,5,5,5,leave_house_out
+confirmation,ol,state,same_display,no_listing,E m x d,5,5,5,leave_house_out
+confirmation,ol,state,same_display,no_letter,E m l d,5,5,5,leave_house_out
+confirmation,ol,state,same_display,conflict_position,E m l x d conflict_first,7,7,7,leave_house_out
+confirmation,ol,state,no_conflict,additive,E m l x d,6,6,6,leave_house_out
+confirmation,ol,state,other_display,additive,E m l x d,6,6,6,leave_house_out
+confirmation,ol,state,pooled_displays,additive,E m l x d,6,6,6,leave_house_out
+earlier_fresh,qwen,code,same_display,evidence,E,2,2,2,leave_house_out
+earlier_fresh,qwen,code,same_display,additive,E m l x d,6,6,6,leave_house_out
+earlier_fresh,qwen,code,same_display,direction,r m l x d,6,6,6,leave_house_out
+earlier_fresh,qwen,code,same_display,no_name,E l x d,5,5,5,leave_house_out
+earlier_fresh,qwen,code,same_display,no_listing,E m x d,5,5,5,leave_house_out
+earlier_fresh,qwen,code,same_display,no_letter,E m l d,5,5,5,leave_house_out
+earlier_fresh,qwen,code,same_display,conflict_position,E m l x d conflict_first,7,7,7,leave_house_out
+earlier_fresh,qwen,code,no_conflict,additive,E m l x d,6,6,6,leave_house_out
+factor,ol,00,other_wording,additive,E m l x d,6,6,6,leave_house_out
+factor,ol,00,other_grouping,additive,E m l x d,6,6,6,leave_house_out
+factor,ol,01,other_wording,additive,E m l x d,6,6,6,leave_house_out
+factor,ol,01,other_grouping,additive,E m l x d,6,6,6,leave_house_out
+factor,ol,10,other_wording,additive,E m l x d,6,6,6,leave_house_out
+factor,ol,10,other_grouping,additive,E m l x d,6,6,6,leave_house_out
+factor,ol,11,other_wording,additive,E m l x d,6,6,6,leave_house_out
+factor,ol,11,other_grouping,additive,E m l x d,6,6,6,leave_house_out
+rates,ol,state,rates,evidence,E,2,2,2,leave_house_out
+rates,ol,state,rates,additive,E m l x d,6,6,6,leave_house_out
+rates,ol,state,rates,direction,r m l x d,6,6,6,leave_house_out
+rates,ol,state,rates,no_name,E l x d,5,5,5,leave_house_out
+rates,ol,state,rates,no_listing,E m x d,5,5,5,leave_house_out
+rates,ol,state,rates,no_letter,E m l d,5,5,5,leave_house_out
+rates,ol,state,rates,conflict_position,E m l x d conflict_first,7,7,7,leave_house_out
+rates,ol,state,rates,occupied,occ m l x d,6,6,6,leave_house_out
+rates,ol,state,rates,marginal,marg m l x d,6,6,6,leave_house_out
+rates,ol,state,rates,empty,empty m l x d,6,6,6,leave_house_out
+rates,ol,state,rates,with_occupied,E m l x d occ,7,7,7,leave_house_out
+rates,ol,state,rates,with_marginal,E m l x d marg,7,7,7,leave_house_out
+rates,ol,state,rates,both,E m l x d occ marg,8,8,8,leave_house_out
+rates,ol,state,rates,with_direction,E m l x d r,7,7,7,leave_house_out
+rates,ol,state,rates,full,E m l x d occ marg empty r,10,9,9,leave_house_out
+rates,ol,state,rates,no_evidence,m l x d occ marg,7,7,7,leave_house_out
+rates,ol,state,complementary_to_asymmetric,additive,E m l x d,6,6,6,external
+rates,ol,state,complementary_to_asymmetric,occupied,occ m l x d,6,6,6,external
+rates,ol,state,complementary_to_asymmetric,direction,r m l x d,6,6,6,external
+rates,ol,code,rates,evidence,E,2,2,2,leave_house_out
+rates,ol,code,rates,additive,E m l x d,6,6,6,leave_house_out
+rates,ol,code,rates,direction,r m l x d,6,6,6,leave_house_out
+rates,ol,code,rates,no_name,E l x d,5,5,5,leave_house_out
+rates,ol,code,rates,no_listing,E m x d,5,5,5,leave_house_out
+rates,ol,code,rates,no_letter,E m l d,5,5,5,leave_house_out
+rates,ol,code,rates,conflict_position,E m l x d conflict_first,7,7,7,leave_house_out
+rates,ol,code,rates,occupied,occ m l x d,6,6,6,leave_house_out
+rates,ol,code,rates,marginal,marg m l x d,6,6,6,leave_house_out
+rates,ol,code,rates,empty,empty m l x d,6,6,6,leave_house_out
+rates,ol,code,rates,with_occupied,E m l x d occ,7,7,7,leave_house_out
+rates,ol,code,rates,with_marginal,E m l x d marg,7,7,7,leave_house_out
+rates,ol,code,rates,both,E m l x d occ marg,8,8,8,leave_house_out
+rates,ol,code,rates,with_direction,E m l x d r,7,7,7,leave_house_out
+rates,ol,code,rates,full,E m l x d occ marg empty r,10,9,9,leave_house_out
+rates,ol,code,rates,no_evidence,m l x d occ marg,7,7,7,leave_house_out
+rates,ol,code,complementary_to_asymmetric,additive,E m l x d,6,6,6,external
+rates,ol,code,complementary_to_asymmetric,occupied,occ m l x d,6,6,6,external
+rates,ol,code,complementary_to_asymmetric,direction,r m l x d,6,6,6,external

@@ -1,5 +1,7 @@
 # Paper A experiments on prediction, goal assignment and reasoning
 
+**[How well do the predictions transfer?](transfer_02/report.md)**
+
 **[Gemma search decisions and the Llama 3.3 baseline](ice_02/report.md)**
 
 **[Does OLMo follow associated objects?](specificity_02/report.md)**
