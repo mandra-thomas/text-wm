@@ -98,6 +98,12 @@ The grouping pilot changes the order of labeled triples within common wording. T
 | OLMo 3.1 32B | factor | State, explicit | 12.5 [-7.8, 40.6] |
 | OLMo 3.1 32B | factor | Code, generic | 16.4 [-1.6, 34.4] |
 | OLMo 3.1 32B | factor | Code, explicit | 21.1 [-4.7, 46.9] |
+| Gemma 4 31B | shortcut right | state | 3.9 [-4.7, 12.5] |
+| Gemma 4 31B | shortcut right | code | 0.0 [0.0, 0.0] |
+| Gemma 4 31B | shortcut wrong | state | 12.5 [-10.2, 34.4] |
+| Gemma 4 31B | shortcut wrong | code | 7.8 [3.1, 12.5] |
+| Gemma 4 31B | symmetric | state | -4.7 [-18.8, 7.8] |
+| Gemma 4 31B | symmetric | code | 0.0 [0.0, 0.0] |
 | OLMo 3.1 32B | shortcut right | state | -48.4 [-78.1, -18.8] |
 | OLMo 3.1 32B | shortcut right | code | 38.3 [9.4, 62.5] |
 | OLMo 3.1 32B | shortcut wrong | state | -43.0 [-70.3, -12.5] |
