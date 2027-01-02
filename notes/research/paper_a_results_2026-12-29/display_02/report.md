@@ -1,8 +1,27 @@
 # Does organizing evidence by code reduce interference?
 
-**New acquisition** covers 0 of 37,184 planned choices in 0 of 14 batches. Only complete verified batches enter the tables. The archival comparison is retrospective. The [frozen plan](plan.md) and [inventory](inventory.json) distinguish the new samples and the earlier Qwen materials.
+**New acquisition** covers 10,880 of 37,184 planned choices in 3 of 14 batches. Only complete verified batches enter the tables. The archival comparison is retrospective. The [frozen plan](plan.md) and [inventory](inventory.json) distinguish the new samples and the earlier Qwen materials.
 
 Each house has two possible cards. The more informative one can denote the target object or its competitor. The penalty is unrelated accuracy minus accuracy when the statistically better card names the competitor. A positive reduction means a smaller penalty when the two frequencies for each code appear together. Excess switching compares changes after exchanging relevant definitions with changes after exchanging unrelated ones. Effects are in percentage points with 95% paired house intervals.
+
+## New houses
+
+Planned samples include 32 houses for Gemma, OLMo and Qwen, and 16 for Mistral. A 16-house result for a 32-house sample is interim.
+
+| Model | Display | Houses | Bare | Bare perfect | Filler | Unrelated | Agreement | Conflict | Toward target | Excess switching |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| OLMo 3.1 32B | State | 32 | 165/256 | 0 | 140/256 | 606/1024 | 504/512 | 28/512 | 476/512 | 69.9 [64.3, 75.6] |
+| OLMo 3.1 32B | Code | 32 | 247/256 | 24 | 255/256 | 934/1024 | 506/512 | 289/512 | 217/512 | 34.2 [29.1, 39.3] |
+
+| Model | Penalty reduction | Bare-reference reduction | Excess switching reduction | Remaining code-grouped penalty |
+|---|---:|---:|---:|---:|
+| OLMo 3.1 32B | 18.9 [14.5, 23.3] | 18.9 [13.7, 24.2] | 35.7 [29.5, 41.8] | 34.8 [29.8, 39.7] |
+
+Among houses perfect on every bare and unrelated choice under the code-grouped presentation, conflict accuracy was as follows.
+
+- OLMo 3.1 32B had 62/112 in 7 houses.
+
+OLMo 3.1 32B had a remaining code-grouped penalty of 34.8 [28.6, 40.9] points using the prespecified simultaneous interval.
 
 ## Original 16 houses
 
@@ -32,6 +51,34 @@ Among houses perfect on every bare and unrelated choice under the code-grouped p
 - Mistral Small 3.2 24B had no qualifying houses.
 
 These observations show different responses to the same bundled change. Gemma eliminated its conflict errors. OLMo made 72 errors in 144 conflicts even in the nine houses passing both revised controls perfectly. Those nine houses were selected by their performance, so the full-sample estimates come first. The change also affects length, wording and position.
+
+## Asymmetric counts
+
+Bare accuracy where choosing the larger occupied count fails, with a matched symmetric comparison and a subset at exactly the same absolute log odds gap as that comparison. Each pilot uses four houses. The last column includes every asymmetric setting at that exact strength.
+
+| Model | Display | Shortcut wrong | Shortcut right | Symmetric | Same strength asymmetric |
+|---|---|---:|---:|---:|---:|
+| OLMo 3.1 32B | State | 25.0 [15.6, 37.5] | 71.9 [65.6, 75.0] | 53.1 [50.0, 59.4] | 46.9 [43.8, 50.0] |
+| OLMo 3.1 32B | Code | 4.7 [1.6, 6.2] | 100.0 [100.0, 100.0] | 81.2 [75.0, 93.8] | 50.0 [50.0, 50.0] |
+
+On trials where the larger occupied count gives the wrong answer, the rows below compare the same rate settings across definitions. Values are percentages, with the penalty in percentage points.
+
+| Model | Display | Bare | Unrelated | Conflict | Penalty |
+|---|---|---:|---:|---:|---:|
+| OLMo 3.1 32B | State | 25.0 [15.6, 37.5] | 34.8 [27.7, 41.4] | 0.0 [0.0, 0.0] | 34.8 [27.7, 41.4] |
+| OLMo 3.1 32B | Code | 4.7 [1.6, 6.2] | 19.1 [14.1, 24.6] | 2.3 [0.0, 4.7] | 16.8 [14.1, 19.5] |
+
+See [alternative predictions by rate](shortcuts.csv) and [fixed-row reversals](fixed_rows.csv). A correct binary comparison can follow a direct count comparison within one code.
+
+## Controlled display contrasts
+
+A positive grouping estimate means the penalty is smaller when grouped by code. Wording is generic minus explicit. The interaction is the difference between grouping effects in that order.
+
+| Model | Grouping | Wording | Interaction |
+|---|---:|---:|---:|
+| OLMo 3.1 32B | 2.9 [-10.0, 10.5] | -5.3 [-14.1, 6.4] | -7.4 [-10.2, -3.5] |
+
+Position changes with grouping. See [token diagnostics](lengths.csv).
 
 ## Reproduction
 
