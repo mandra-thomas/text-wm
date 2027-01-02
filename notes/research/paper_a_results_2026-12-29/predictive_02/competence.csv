@@ -19,6 +19,16 @@ gemma,original,code,filler,128,128,128,1.0
 gemma,original,code,unrelated,512,512,512,1.0
 gemma,original,code,agreement,256,256,256,1.0
 gemma,original,code,bare,128,128,128,1.0
+gemma,rates,code,unrelated,640,640,640,1.0
+gemma,rates,code,conflict,320,320,315,0.984375
+gemma,rates,code,agreement,320,320,320,1.0
+gemma,rates,code,bare,160,160,160,1.0
+gemma,rates,code,filler,160,160,160,1.0
+gemma,rates,state,agreement,320,320,320,1.0
+gemma,rates,state,unrelated,640,640,448,0.7
+gemma,rates,state,filler,160,160,112,0.7
+gemma,rates,state,bare,160,160,127,0.79375
+gemma,rates,state,conflict,320,320,5,0.015625
 ll,original,code,bare,128,128,127,0.9921875
 ll,original,state,bare,128,128,105,0.8203125
 ll,pickup,pickup,bare,128,128,125,0.9765625

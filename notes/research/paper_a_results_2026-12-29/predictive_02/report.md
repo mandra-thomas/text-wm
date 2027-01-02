@@ -49,8 +49,8 @@ The following cells give correct bare answers among asymmetric trials, split by 
 | OLMo 3.1 32B | rates | state | 46/64 | 16/64 |
 | OLMo 3.1 32B | rates | code | 64/64 | 3/64 |
 | OLMo 3.1 32B | challenge | code | 693/768 | 15/256 |
-| Gemma 4 31B | rates | state | — | — |
-| Gemma 4 31B | rates | code | — | — |
+| Gemma 4 31B | rates | state | 64/64 | 31/64 |
+| Gemma 4 31B | rates | code | 64/64 | 64/64 |
 | Qwen3.8 27B | rates | state | — | — |
 | Qwen3.8 27B | rates | code | — | — |
 | DeepSeek-V4-Pro | rates | state | — | — |
