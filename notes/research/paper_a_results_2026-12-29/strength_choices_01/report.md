@@ -1,6 +1,6 @@
 # Completed Gemma choices across evidence strengths
 
-**Partial.** Verified 2,304 of 11,520 fixed-denominator choices. Each batch contains whole scenario blocks. The denominator-20 baseline and available denominator-100 bridge are separate.
+**Partial.** Verified 4,608 of 11,520 fixed-denominator choices. Each batch contains whole scenario blocks. The denominator-20 baseline and available denominator-100 bridge are separate.
 
 ## Change from 99% to 99.9% reliability
 
@@ -8,24 +8,24 @@ The estimates use all scheduled responses in verified blocks. Invalid responses 
 
 | Format | Condition | Blocks | Correct at 99% | Correct at 99.9% | Change in percentage points [95% interval] |
 |---|---|---:|---:|---:|---:|
-| both | agreement | 8 | 256/256 | 256/256 | +0.0 [+0.0, +0.0] |
-| both | unrelated | 8 | 386/512 | 350/512 | -7.0 [-9.6, -4.5] |
-| both | conflict | 8 | 36/256 | 66/256 | +11.7 [+6.2, +17.2] |
-| both | bare | 8 | 103/128 | 103/128 | +0.0 [-6.2, +6.2] |
-| both | conflict minus bare | 8 | — | — | +11.7 [+5.5, +18.0] |
-| both | conflict minus unrelated | 8 | — | — | +18.8 [+12.1, +26.2] |
-| table | agreement | 8 | 128/128 | 128/128 | +0.0 [+0.0, +0.0] |
-| table | unrelated | 8 | 220/256 | 206/256 | -5.5 [-9.0, -1.6] |
-| table | conflict | 8 | 32/128 | 54/128 | +17.2 [+6.2, +27.3] |
-| table | bare | 8 | 56/64 | 62/64 | +9.4 [+3.1, +17.2] |
-| table | conflict minus bare | 8 | — | — | +7.8 [-0.8, +15.6] |
-| table | conflict minus unrelated | 8 | — | — | +22.7 [+12.5, +33.6] |
-| tickets | agreement | 8 | 128/128 | 128/128 | +0.0 [+0.0, +0.0] |
-| tickets | unrelated | 8 | 166/256 | 144/256 | -8.6 [-14.1, -4.7] |
-| tickets | conflict | 8 | 4/128 | 12/128 | +6.2 [+1.6, +12.5] |
-| tickets | bare | 8 | 47/64 | 41/64 | -9.4 [-18.8, -3.1] |
-| tickets | conflict minus bare | 8 | — | — | +15.6 [+7.8, +23.4] |
-| tickets | conflict minus unrelated | 8 | — | — | +14.8 [+7.0, +26.2] |
+| both | agreement | 16 | 511/512 | 512/512 | +0.2 [+0.0, +0.6] |
+| both | unrelated | 16 | 740/1024 | 685/1024 | -5.4 [-7.7, -3.0] |
+| both | conflict | 16 | 55/512 | 120/512 | +12.7 [+9.6, +16.0] |
+| both | bare | 16 | 201/256 | 209/256 | +3.1 [-1.2, +7.8] |
+| both | conflict minus bare | 16 | — | — | +9.6 [+5.1, +14.3] |
+| both | conflict minus unrelated | 16 | — | — | +18.1 [+14.1, +22.7] |
+| table | agreement | 16 | 255/256 | 256/256 | +0.4 [+0.0, +1.2] |
+| table | unrelated | 16 | 426/512 | 403/512 | -4.5 [-7.8, -1.0] |
+| table | conflict | 16 | 47/256 | 102/256 | +21.5 [+14.8, +27.7] |
+| table | bare | 16 | 110/128 | 124/128 | +10.9 [+4.7, +17.2] |
+| table | conflict minus bare | 16 | — | — | +10.5 [+3.1, +18.0] |
+| table | conflict minus unrelated | 16 | — | — | +26.0 [+18.9, +33.0] |
+| tickets | agreement | 16 | 256/256 | 256/256 | +0.0 [+0.0, +0.0] |
+| tickets | unrelated | 16 | 314/512 | 282/512 | -6.2 [-10.2, -2.9] |
+| tickets | conflict | 16 | 8/256 | 18/256 | +3.9 [+0.8, +7.8] |
+| tickets | bare | 16 | 91/128 | 85/128 | -4.7 [-10.9, +0.8] |
+| tickets | conflict minus bare | 16 | — | — | +8.6 [+2.3, +14.8] |
+| tickets | conflict minus unrelated | 16 | — | — | +10.2 [+4.9, +17.2] |
 
 See the [frozen protocol](../strength_01/choice_plan.md), [accuracy and bare reversals](accuracy.csv), [dictionary switches](switches.csv), [individual presentations](presentations.csv) and [paired changes](changes.csv). The changes file separates invalid transitions, retention and settings passing both bare directions twice. A, or the first named code, is encoded as 1 and B as −1. A bare dictionary order is zero. Rates are per thousand regardless of the actual denominator. Chance trials have no correct direction and remain in the input records only. Empty matched subsets have no estimate.
 
