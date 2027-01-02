@@ -67,6 +67,8 @@ pickup_per_1000_999,gemma,tickets,all,16,0,0,16,-1.3125,-0.25,-0.8515625,-0.9570
 pickup_per_1000_999,gemma,tickets,strict,0,0,0,0,,,,,
 pickup_per_1000_999,gemma,table,all,16,0,0,16,-1.5625,-0.375,-0.95703125,-1.1328125,-0.78125
 pickup_per_1000_999,gemma,table,strict,0,0,0,0,,,,,
+earlier_qwen,qwen,state,all,16,0,1,15,-0.625,0.0,-0.34375,-0.4336914062499999,-0.25390625
+earlier_qwen,qwen,state,strict,0,0,0,0,,,,,
 earlier_qwen,qwen,code,all,16,2,13,1,-0.125,0.25,0.0234375,-0.015625,0.0703125
 earlier_qwen,qwen,code,strict,16,2,13,1,-0.125,0.25,0.0234375,-0.015625,0.0703125
 factor,ol,00,all,4,3,0,1,-0.03125,0.25,0.1015625,0.0078125,0.203125

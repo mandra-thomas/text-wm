@@ -179,6 +179,11 @@ pickup_per_1000_999,gemma,table,all,bare,64,60,64,0,4,60,0,0,0,0,0,0,-0.0625,-0.
 pickup_per_1000_999,gemma,table,all,unrelated,256,252,151,103,2,149,2,0,0,0,0,0,0.39453125,0.28125,0.5078125
 pickup_per_1000_999,gemma,table,all,agreement,128,128,128,0,0,128,0,0,0,0,0,0,0.0,0.0,0.0
 pickup_per_1000_999,gemma,table,all,conflict,128,15,87,5,77,10,36,0,0,0,0,0,-0.5625,-0.703125,-0.421875
+earlier_qwen,qwen,state,all,bare,64,64,28,36,0,28,0,0,0,0,0,0,0.5625,0.484375,0.65625
+earlier_qwen,qwen,state,all,filler,64,64,23,41,0,23,0,0,0,0,0,0,0.640625,0.546875,0.75
+earlier_qwen,qwen,state,all,unrelated,256,249,161,89,1,160,6,0,0,0,0,0,0.34375,0.25390625,0.4336914062499986
+earlier_qwen,qwen,state,all,agreement,128,128,128,0,0,128,0,0,0,0,0,0,0.0,0.0,0.0
+earlier_qwen,qwen,state,all,conflict,128,0,0,0,0,0,128,0,0,0,0,0,0.0,0.0,0.0
 earlier_qwen,qwen,code,all,bare,64,64,64,0,0,64,0,0,0,0,0,0,0.0,0.0,0.0
 earlier_qwen,qwen,code,all,filler,64,64,64,0,0,64,0,0,0,0,0,0,0.0,0.0,0.0
 earlier_qwen,qwen,code,all,unrelated,256,256,256,0,0,256,0,0,0,0,0,0,0.0,0.0,0.0
