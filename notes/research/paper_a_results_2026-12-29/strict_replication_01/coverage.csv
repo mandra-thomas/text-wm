@@ -1,6 +1,8 @@
 model,sample,mode,format,question,heading,bare,relevant,unrelated,filler
 gemma,original,immediate,table,q2,neutral,1,1,1,1
+gemma,original,immediate,table,q4,neutral,1,1,1,1
 ms,original,immediate,table,q2,neutral,1,1,1,1
 ms,original,immediate,table,q4,neutral,1,1,1,1
 ol,original,immediate,table,q2,neutral,1,1,1,1
 ol,original,immediate,table,q4,neutral,1,1,1,1
+qwen,original,immediate,table,q2,neutral,1,1,1,1
