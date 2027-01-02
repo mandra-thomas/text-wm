@@ -1,5 +1,7 @@
 # Paper A experiments on prediction, goal assignment and reasoning
 
+**[When do definitions override statistical evidence across families?](cross_family_02/report.md)**
+
 **[Matched unrelated and filler controls on 32 fresh houses](fresh_controls_02/report.md)**
 
 **[Matched presence and confidence choices across model families](strict_replication_01/report.md)**
