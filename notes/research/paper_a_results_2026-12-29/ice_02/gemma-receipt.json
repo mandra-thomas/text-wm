@@ -1,0 +1,15 @@
+{
+ "gpu": "NVIDIA H100 80GB HBM3",
+ "journal": "5f63cb5b87e1095e49e8c6503968f2a49402c3b42a124b1056da1017f987cf28",
+ "manifest_sha256": "d6f6f9a4d9dd2399253879cb67d6744d59442a2f29e421fe056d49bdbe9330b5",
+ "model": [
+  "google/gemma-4-31B-it",
+  "842da3794eaa0b77d5f08bae87a17459d91ff475"
+ ],
+ "precision": "bf16",
+ "rows": 128,
+ "seal": "1c9b70783ceac74428617c8faef3edaf351f0720f944a74242bf91c23ca88e61",
+ "torch": "2.14.1+cu126",
+ "transformers": "5.23.0",
+ "wall_seconds": 11653
+}

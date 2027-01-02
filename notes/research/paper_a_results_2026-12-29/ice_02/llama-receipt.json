@@ -1,0 +1,27 @@
+{
+ "first_four_peak_bytes": [
+  70775959040,
+  70768342016
+ ],
+ "gpu": [
+  "NVIDIA H100 80GB HBM3",
+  "NVIDIA H100 80GB HBM3"
+ ],
+ "journal": "9fb1ca77220d0a15ab3e7057cf6bee4704730a62b856d8d5ff44e3f57fba384f",
+ "loaded_bytes": [
+  70553699328,
+  70553714688
+ ],
+ "manifest_sha256": "d1170d358a6620a1de28e4759da92d4ea33683d196c9adb82b58d2098a3f3bfd",
+ "model": [
+  "meta-llama/Llama-3.3-70B-Instruct",
+  "6f6073b423013f6a7d4d9f39144961bfbfbc386b"
+ ],
+ "precision": "bf16",
+ "rows": 512,
+ "seal": "ae449c2d91ec9c89634f4e0403d9913c24dea5bc2f84ca303bb7ec0432ad3f54",
+ "torch": "2.14.1+cu126",
+ "transformers": "5.23.0",
+ "wall_seconds": 721,
+ "weight_setup_seconds": 412.5972610330209
+}
