@@ -1,5 +1,7 @@
 # Paper A experiments on prediction, goal assignment and reasoning
 
+**[Gemma choices across two wordings and six evidence levels](strength_wording_02/report.md)**
+
 **[Qwen confirmation on new houses](fresh_confirmation_02/report.md)**
 
 **[Gemma conflict accuracy rose from 6 to 256 of 256 with a revised evidence display](cross_family_02/gemma_display.md)**
