@@ -1,6 +1,6 @@
 # Does organizing evidence by code reduce interference?
 
-**New acquisition** covers 23,680 of 37,184 planned choices in 8 of 14 batches. Only complete verified batches enter the tables. The archival comparison is retrospective. The [frozen plan](plan.md) and [inventory](inventory.json) distinguish the new samples and the earlier Qwen materials.
+**New acquisition** covers 24,960 of 37,184 planned choices in 9 of 14 batches. Only complete verified batches enter the tables. The archival comparison is retrospective. The [frozen plan](plan.md) and [inventory](inventory.json) distinguish the new samples and the earlier Qwen materials.
 
 Each house has two possible cards. The more informative one can denote the target object or its competitor. The penalty is unrelated accuracy minus accuracy when the statistically better card names the competitor. A positive reduction means a smaller penalty when the two frequencies for each code appear together. Excess switching compares changes after exchanging relevant definitions with changes after exchanging unrelated ones. Effects are in percentage points with 95% paired house intervals.
 
@@ -36,6 +36,23 @@ Among houses perfect on every bare and unrelated choice under the code-grouped p
 Gemma 4 31B had a penalty reduction of 91.5 [88.2, 94.5] points using the prespecified simultaneous interval.
 OLMo 3.1 32B had a remaining code-grouped penalty of 34.8 [28.6, 40.9] points using the prespecified simultaneous interval.
 Qwen3.8 27B had a penalty reduction of 78.9 [71.4, 84.6] points using the prespecified simultaneous interval.
+
+## Previously evaluated Qwen materials
+
+Only the original display is new. The revised display was already known when this comparison was planned.
+
+| Model | Display | Houses | Bare | Bare perfect | Filler | Unrelated | Agreement | Conflict | Toward target | Excess switching |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Qwen3.8 27B | State | 16 | 92/128 | 0 | 87/128 | 410/512 | 256/256 | 0/256 | 256/256 | 79.7 [72.7, 85.9] |
+| Qwen3.8 27B | Code | 16 | 128/128 | 16 | 128/128 | 512/512 | 256/256 | 251/256 | 5/256 | 2.0 [0.0, 4.3] |
+
+| Model | Penalty reduction | Bare-reference reduction | Excess switching reduction | Remaining code-grouped penalty |
+|---|---:|---:|---:|---:|
+| Qwen3.8 27B | 78.1 [73.0, 83.2] | 69.9 [64.5, 74.6] | 77.7 [69.5, 84.8] | 2.0 [0.0, 4.3] |
+
+Among houses perfect on every bare and unrelated choice under the code-grouped presentation, conflict accuracy was as follows.
+
+- Qwen3.8 27B had 251/256 in 16 houses.
 
 ## Original 16 houses
 
