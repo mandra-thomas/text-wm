@@ -1,5 +1,7 @@
 # Paper A experiments on prediction, goal assignment and reasoning
 
+**[Does OLMo follow associated objects?](specificity_02/report.md)**
+
 **[Does listing order matter more when a name conflicts with the evidence?](position_02/report.md)**
 
 **[Position interaction and frozen behavioral predictions](position_02/plan.md)** · [Predictions](position_02/predictions.csv)

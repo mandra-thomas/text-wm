@@ -1,0 +1,11 @@
+[
+ {
+  "count": 2200,
+  "manifest": "14908331a2237cc4b1d5189a9b5b6b0ad54770e2a6957ca8439a61f8f1ceb0ee",
+  "model": "allenai/Olmo-3.1-32B-Instruct",
+  "ordered_tokens": "042d3a4ef5b62b16685eaf31eecbea9f4db8ab2465005470c1e9c00083ef6862",
+  "precision": "bf16",
+  "revision": "ac0587e4a7744a551c059d8cd17ba220bc940dae",
+  "snapshot": "33cd5c37fc0dd42934cc3d344262ead75a9303b31d3871eb0aa1363bad5c06ee"
+ }
+]
